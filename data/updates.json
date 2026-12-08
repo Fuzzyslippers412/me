@@ -1,8 +1,15 @@
 {
-  "generated_at": "2026-12-08T02:57:52.585Z",
-  "checked_at": "2026-12-08T02:57:52.585Z",
-  "latest_item_at": "2026-11-04T21:32:09Z",
+  "generated_at": "2026-12-08T14:18:01.321Z",
+  "checked_at": "2026-12-08T14:18:01.321Z",
+  "latest_item_at": "2026-12-08T05:00:18Z",
   "items": [
+    {
+      "source": "Door Notes",
+      "title": "Add the DC patient care technician training guide",
+      "date": "2026-12-08T05:00:18Z",
+      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/842152281acdb937154e46341ad59b79a7ae2bdc",
+      "verified_commit": "8421522"
+    },
     {
       "source": "Door Notes",
       "title": "Add sourced US-Cameroon medicine study and career discovery",
@@ -25,18 +32,6 @@
         "it": "Ampliamento di sei storie professionali e dei legami documentati con i luoghi di lavoro",
         "fr": "Enrichissement de six histoires professionnelles et des liens précis avec les lieux de travail",
         "pt": "Ampliação de seis histórias profissionais e das ligações documentadas a locais de trabalho"
-      }
-    },
-    {
-      "source": "Door Notes",
-      "title": "Deepen nursing teaching and computing histories with exact workplace evidence",
-      "date": "2026-11-04T18:38:37Z",
-      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/93a5d272635ffd6b704bd382b3c5c8712475fbfe",
-      "verified_commit": "93a5d27",
-      "display_titles": {
-        "it": "Storie di infermieristica, insegnamento e informatica con prove sui luoghi di lavoro",
-        "fr": "Histoires des soins infirmiers, de l’enseignement et de l’informatique avec preuves sur les lieux de travail",
-        "pt": "Histórias de enfermagem, ensino e informática com evidência sobre locais de trabalho"
       }
     },
     {
