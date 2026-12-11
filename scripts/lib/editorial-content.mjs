@@ -24,7 +24,16 @@ export function contentDigest(value) {
 export function assertReviewedContent(projects, editorial, review) {
   const records = Object.fromEntries(projects.map((p) => [p.slug, {
     status: p.status, summary: p.summary.en, seo: p.seo.en,
-    caseStudy: p.caseStudy?.en, pageContent: p.pageContent?.en, feature: p.feature?.labels.en
+    caseStudy: p.caseStudy?.en, pageContent: p.pageContent?.en, feature: p.feature?.labels.en,
+    ...(p.media ? { media: {
+      src: p.media.src,
+      width: p.media.width,
+      height: p.media.height,
+      href: p.media.href,
+      alt: p.media.alt?.en,
+      caption: p.media.caption?.en
+    } } : {}),
+    ...(p.links?.length ? { links: p.links.map((link) => ({ url: link.url, label: link.labels?.en })) } : {})
   }]));
   records.profile = editorial.locales.en;
   for (const [id, source] of Object.entries(records)) {

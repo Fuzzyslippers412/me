@@ -6,10 +6,12 @@
     <title>Page Not Found — Armel Tenkiang</title>
     <meta name="robots" content="noindex, follow" />
     <meta name="author" content="Armel Tenkiang" />
-    <meta name="theme-color" content="#F8F6F0" />
+    <meta name="theme-color" content="#F7F4EC" />
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=42" />
+    <link rel="stylesheet" href="/style.css?v=43" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=1" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
@@ -22,7 +24,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="site-header">
-      <a class="logo" href="/en/" aria-label="Armel Tenkiang — Home"><img src="/favicon.svg" width="38" height="38" alt="" /></a>
+      <a class="logo" href="/en/" aria-label="Armel Tenkiang — Home"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
       <!-- river:menu:start -->
 <details class="mobile-menu"><summary>Menu<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Primary navigation">
         <a href="/en/">Home</a>
@@ -44,13 +46,25 @@
 <!-- river:control:end -->
     </header>
 
-    <main id="main-content" class="page">
-      <span class="eyebrow">Error</span>
-      <h1>Page not found</h1>
-      <p class="lede">
-        This address does not resolve to a public page. Use the link below to return to the main site.
-      </p>
-      <a class="button" href="/en/">Back home</a>
+    <main id="main-content" class="page edition-error">
+      <h1>404</h1>
+      <nav class="recovery-languages" aria-label="Languages"><a href="#recovery-en" lang="en">English</a><a href="#recovery-fr" lang="fr">Français</a><a href="#recovery-pt" lang="pt">Português</a><a href="#recovery-it" lang="it">Italiano</a></nav>
+      <section class="recovery-panel" id="recovery-en" lang="en" aria-labelledby="recovery-title-en">
+        <h2 id="recovery-title-en">Page not found</h2>
+        <div class="recovery-links"><a href="/en/">Home</a><a href="/en/projects/">Browse projects</a><a href="mailto:atenkiang2019@gmail.com">Contact</a></div>
+      </section>
+      <section class="recovery-panel" id="recovery-fr" lang="fr" aria-labelledby="recovery-title-fr">
+        <h2 id="recovery-title-fr">Page introuvable</h2>
+        <div class="recovery-links"><a href="/fr/">Accueil</a><a href="/fr/projects/">Voir les projets</a><a href="mailto:atenkiang2019@gmail.com">Contact</a></div>
+      </section>
+      <section class="recovery-panel" id="recovery-pt" lang="pt" aria-labelledby="recovery-title-pt">
+        <h2 id="recovery-title-pt">Página não encontrada</h2>
+        <div class="recovery-links"><a href="/pt/">Início</a><a href="/pt/projects/">Ver projetos</a><a href="mailto:atenkiang2019@gmail.com">Contacto</a></div>
+      </section>
+      <section class="recovery-panel" id="recovery-it" lang="it" aria-labelledby="recovery-title-it">
+        <h2 id="recovery-title-it">Pagina non trovata</h2>
+        <div class="recovery-links"><a href="/">Home</a><a href="/projects/">Esplora i progetti</a><a href="mailto:atenkiang2019@gmail.com">Contatti</a></div>
+      </section>
     </main>
 
     <footer class="site-footer">

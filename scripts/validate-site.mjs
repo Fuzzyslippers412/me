@@ -1,4 +1,4 @@
-import { publicProjectSite, editorial } from "./lib/editorial-content.mjs";
+import { publicProjectSite, editorial, escapeHtml } from "./lib/editorial-content.mjs";
 import { notePath, getLocalizedNote, noteModified } from "./lib/update-locales.mjs";
 import fs from "fs/promises";
 import path from "path";
@@ -410,6 +410,10 @@ for (const priorityUrl of siteData.priority_urls || []) {
 
 const projectNames = new Set();
 const projectSlugs = new Set();
+const flagshipOrder = ["kinfolio", "door-notes", "theo-farm", "mudeca"];
+if (JSON.stringify(selectedProjects) !== JSON.stringify(flagshipOrder)) {
+  errors.push(`data/editorial.json: flagship order must be ${flagshipOrder.join(", ")}`);
+}
 const evidenceStatuses = new Set(["source_reviewed", "project_defined", "requirements_only"]);
 const designFrameHeadings = {
   it: "Quadro di progetto",
@@ -434,6 +438,49 @@ for (const project of projectData.projects || []) {
   if (projectNames.has(project.name)) errors.push(`data/projects.json: duplicate project name ${project.name}`);
   if (projectSlugs.has(project.slug)) errors.push(`data/projects.json: duplicate project slug ${project.slug}`);
   if (project.site && !/^https:\/\//.test(project.site)) errors.push(`data/projects.json: ${project.name} needs an HTTPS site URL`);
+  const isFlagship = flagshipOrder.includes(project.slug);
+  if (isFlagship && !publicProjectSite(project)) errors.push(`data/projects.json: flagship ${project.name} needs a verified public site`);
+  if (isFlagship && !(project.links || []).length) errors.push(`data/projects.json: flagship ${project.name} needs at least one supporting public link`);
+  for (const [index, link] of (project.links || []).entries()) {
+    try {
+      const url = new URL(link.url);
+      if (url.protocol !== "https:" || url.username || url.password) throw new Error("unsafe URL");
+    } catch {
+      errors.push(`data/projects.json: ${project.name} link ${index + 1} needs a safe HTTPS URL`);
+    }
+    for (const language of ["it", "en", "fr", "pt"]) {
+      if (!link.labels?.[language]?.trim()) errors.push(`data/projects.json: ${project.name} link ${index + 1} needs a ${language} label`);
+    }
+  }
+  if (isFlagship && !project.media) errors.push(`data/projects.json: flagship ${project.name} needs authentic product media`);
+  if (project.media) {
+    const media = project.media;
+    if (!/^\/media\/projects\/[a-z0-9][a-z0-9-]*\.png$/.test(media.src || "")) errors.push(`data/projects.json: ${project.name} needs a safe PNG media path`);
+    if (!Number.isInteger(media.width) || media.width < 1 || !Number.isInteger(media.height) || media.height < 1) errors.push(`data/projects.json: ${project.name} needs positive integer media dimensions`);
+    try {
+      const target = new URL(media.href);
+      if (target.protocol !== "https:" || target.username || target.password) throw new Error("unsafe URL");
+    } catch {
+      errors.push(`data/projects.json: ${project.name} media needs a safe HTTPS demonstration URL`);
+    }
+    for (const language of ["it", "en", "fr", "pt"]) {
+      if (!media.alt?.[language]?.trim()) errors.push(`data/projects.json: ${project.name} media needs ${language} alt text`);
+      if (!media.caption?.[language]?.trim()) errors.push(`data/projects.json: ${project.name} media needs a ${language} caption`);
+    }
+    if (/\/Users\/|(?:^|\D)(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)|BEGIN [A-Z ]*PRIVATE KEY|ssh-(?:rsa|ed25519)/i.test(JSON.stringify(media))) {
+      errors.push(`data/projects.json: ${project.name} media metadata exposes private information`);
+    }
+    if (/^\/media\/projects\//.test(media.src || "")) {
+      try {
+        const bytes = await fs.readFile(path.join(rootDir, media.src.slice(1)));
+        const signature = bytes.subarray(0, 8).toString("hex");
+        if (signature !== "89504e470d0a1a0a" || bytes.length < 24) throw new Error("not a PNG");
+        if (bytes.readUInt32BE(16) !== media.width || bytes.readUInt32BE(20) !== media.height) throw new Error("dimension mismatch");
+      } catch (error) {
+        errors.push(`data/projects.json: ${project.name} media file is missing or invalid (${error.message})`);
+      }
+    }
+  }
   for (const language of ["it", "en", "fr", "pt"]) {
     const seo = project.seo?.[language];
     const caseStudy = project.caseStudy?.[language];
@@ -455,6 +502,10 @@ for (const project of projectData.projects || []) {
   }
   projectNames.add(project.name);
   projectSlugs.add(project.slug);
+}
+const kinfolio = projectData.projects?.find((project) => project.slug === "kinfolio");
+if (!kinfolio?.feature?.item || ["it", "en", "fr", "pt"].some((language) => !kinfolio.feature.labels?.[language]?.trim())) {
+  errors.push("data/projects.json: primary Kinfolio feature needs localized evidence labels");
 }
 
 const researchOutputIds = new Set();
@@ -664,7 +715,8 @@ for (const language of expertiseLocales) {
     research: await readHtml(path.join(rootDir, researchFile))
   };
 
-  if (!rendered.home.includes(`href="${articleRoute}"`) || !rendered.home.includes(editorial.locales[language].galidimaDescription)) {
+  const homepageGalidima = editorial.locales[language].engineeringDetails?.galidima || editorial.locales[language].galidimaDescription;
+  if (!rendered.home.includes(`href="${articleRoute}"`) || !rendered.home.includes(homepageGalidima)) {
     errors.push(`${homeFile}: missing generated ${language} expertise section`);
   }
   if (!rendered.about.includes(`expertise:${expertiseData.slug}:about:start`) || !rendered.about.includes(locale.about.paragraphs[0])) {
@@ -830,15 +882,22 @@ for (const [homeFile, projectsFile] of [
   ["fr/index.html", "fr/projects/index.html"],
   ["pt/index.html", "pt/projects/index.html"]
 ]) {
-  const homeCards = extractProjectCards(await readHtml(path.join(rootDir, homeFile)));
+  const homeHtml = await readHtml(path.join(rootDir, homeFile));
+  const homeCards = extractProjectCards(homeHtml);
   const projectCards = extractProjectCards(await readHtml(path.join(rootDir, projectsFile)));
+  const language = homeFile.split("/").length === 1 ? "it" : homeFile.split("/")[0];
   for (const project of projectData.projects || []) {
     if (selectedProjects.includes(project.slug) && !homeCards.has(project.name)) errors.push(`${homeFile}: missing selected project ${project.name}`);
+    if (selectedProjects.includes(project.slug) && !homeHtml.includes(`data-project-media="${project.slug}"`)) errors.push(`${homeFile}: missing ${project.name} product media`);
     if (!projectCards.has(project.name)) errors.push(`${projectsFile}: missing project ${project.name}`);
-    const language = homeFile.split("/").length === 1 ? "it" : homeFile.split("/")[0];
     if (projectCards.get(project.name) !== project.summary?.[language]) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
   }
   if (homeCards.size !== selectedProjects.length) errors.push(`${homeFile}: unexpected homepage selection count`);
+  if ((homeHtml.match(/class="project-media project-media--(?:featured|card)"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected four flagship product figures`);
+  if (!homeHtml.includes('<section class="research-interlude" id="engineering"') || !homeHtml.includes(`${projectData.projects.find((project) => project.slug === "home")?.name}</a></h3>`) || !homeHtml.includes("Galidima</a></h3>") || !homeHtml.includes("Au Jour Le Jour</a></h3>")) {
+    errors.push(`${homeFile}: missing dedicated engineering section`);
+  }
+  if (/\/Users\/|(?:^|\D)(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)|BEGIN [A-Z ]*PRIVATE KEY|ssh-(?:rsa|ed25519)/i.test(homeHtml)) errors.push(`${homeFile}: homepage exposes private information`);
   for (const [name, description] of homeCards) {
     if (!projectCards.has(name)) errors.push(`${projectsFile}: missing ${name} from homepage`);
     if (projectCards.get(name) !== description) errors.push(`${projectsFile}: ${name} description differs from homepage`);
@@ -868,6 +927,32 @@ for (const project of projectData.projects || []) {
         errors.push(`sitemap.xml: ${canonical} modification date differs from project data`);
       }
       const caseStudy = project.caseStudy?.[language];
+      if (project.media) {
+        const absoluteMedia = `${siteUrl}${project.media.src}`;
+        if (!html.includes(`data-project-media="${project.slug}"`) || !html.includes(`src="${project.media.src}"`)) {
+          errors.push(`${relative}: missing authentic project media`);
+        }
+        if (!html.includes(`alt="${escapeHtml(project.media.alt?.[language])}"`) || !html.includes(escapeHtml(project.media.caption?.[language] || "__missing_caption__"))) {
+          errors.push(`${relative}: project media copy differs from project data`);
+        }
+        for (const marker of [
+          `<meta property="og:image" content="${absoluteMedia}"`,
+          `<meta property="og:image:width" content="${project.media.width}"`,
+          `<meta property="og:image:height" content="${project.media.height}"`,
+          `<meta property="og:image:alt" content="${escapeHtml(project.media.alt?.[language])}"`,
+          `<meta name="twitter:image" content="${absoluteMedia}"`,
+          `<meta name="twitter:image:alt" content="${escapeHtml(project.media.alt?.[language])}"`,
+          `"@type": "ImageObject"`,
+          `"contentUrl": "${absoluteMedia}"`
+        ]) if (!html.includes(marker)) errors.push(`${relative}: missing localized project social media metadata`);
+      }
+      for (const link of project.links || []) {
+        let normalizedLink;
+        try { normalizedLink = new URL(link.url).href; } catch { continue; }
+        if (!html.includes(`href="${escapeHtml(normalizedLink)}"`) || !html.includes(`>${escapeHtml(link.labels?.[language])}</a>`)) {
+          errors.push(`${relative}: missing localized project link ${link.url}`);
+        }
+      }
       if (caseStudy) {
         if (!html.includes(`project-evidence:${project.slug}:start`) || !html.replace(/<h2\b[^>]*>/g, "<h2>").includes(`<h2>${caseStudy.heading}</h2>`)) {
           errors.push(`${relative}: missing generated engineering frame`);

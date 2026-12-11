@@ -178,7 +178,7 @@
     "2026-04-respometer-article-shape": {
       "title": "A ingestão distingue relatos de acontecimentos de contexto",
       "seo_title": "Respometer: Classificação de artigos | Armel Tenkiang",
-      "source_label": "Consultar o commit publicado",
+      "source_label": "Abrir o produto online",
       "summary": "O Respometer reforçou a deteção do tipo de artigo, para que diretos, textos de opinião, explicações e notícias demasiado breves não sejam tratados como relatos de acontecimentos distintos.",
       "details": [
         "Os URL das fontes e o texto extraído ajudam agora a distinguir cobertura contínua, opinião, análise, reportagens de fundo e explicações antes de produzir uma avaliação do acontecimento.",
@@ -209,7 +209,7 @@
           ]
         }
       ],
-      "source_sha256": "6f23a470fd8505c4d3649a65ef8230cbf6d2acf350a2323f67a5a02472294157",
+      "source_sha256": "eafee7d34f173898f3ef30eaa54eee97c372fd91242281909e90d33554be776e",
       "seo_description": "O Respometer distingue relatos de acontecimentos, diretos, opiniões e explicações antes de avaliar o que uma fonte sustenta."
     },
     "2026-03-chattypatty-receipt-bound-inference": {

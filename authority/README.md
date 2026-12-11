@@ -13,16 +13,17 @@ These files are deployment patches for profiles and project sites outside the pe
 
 | Project | State | Action |
 | --- | --- | --- |
+| Kinfolio | ready | Install the visible creator line and matching JSON-LD on https://kinfolio.xyz/. |
 | Home | blocked | No verified public destination; no external authorship patch is generated. |
 | Door Notes | ready | Install the visible creator line and matching JSON-LD on https://doornotes.org/. |
-| MUDECA | blocked | No verified public destination; no external authorship patch is generated. |
+| MUDECA Tri-State | ready | Install the visible creator line and matching JSON-LD on https://mudecatristate.org/. |
 | MyCasaPro | ready | Install the visible creator line and matching JSON-LD on https://mycasapro.com. |
 | Liga do Povo | ready | Install the visible creator line and matching JSON-LD on https://ligadopovo.com. |
-| Theo.farm | ready | Install the visible creator line and matching JSON-LD on https://theo.farm. |
+| THEO | ready | Install the visible creator line and matching JSON-LD on https://www.theo.farm/about. |
 | Au Jour Le Jour | ready | Install the visible creator line and matching JSON-LD on https://aujourlejour.xyz. |
 | Respometer | ready | Install the visible creator line and matching JSON-LD on https://www.respometer.com. |
 | GhostProtocol | blocked | No verified public destination; no external authorship patch is generated. |
-| ChattyPatty | ready | Install the visible creator line and matching JSON-LD on https://chattpattyxyz.com. |
+| ChattyPatty | blocked | No verified public destination; no external authorship patch is generated. |
 | Soundcheck.AI | ready | Install the visible creator line and matching JSON-LD on https://sound-check.ai. |
 
 Do not deploy a snippet onto a parked, repurposed, or mismatched domain. Verify the canonical HTTPS page first.

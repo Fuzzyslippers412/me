@@ -1,0 +1,29 @@
+<!-- Reciprocal project identity for Kinfolio. Keep the visible creator line. -->
+<p class="project-creator">Created by <a href="https://armeltenkiang.com/en/projects/kinfolio/" rel="author">Armel Tenkiang</a>.</p>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kinfolio",
+  "url": "https://kinfolio.xyz/",
+  "description": "Kinfolio by Armel Tenkiang helps families research archives and review cited candidate records; sources remain necessary to verify identity and relationships.",
+  "dateModified": "2026-12-11",
+  "disambiguatingDescription": "AI-Assisted Family History Research",
+  "applicationCategory": "WebApplication",
+  "operatingSystem": "Web",
+  "creator": {
+    "@type": "Person",
+    "@id": "https://armeltenkiang.com/#person",
+    "name": "Armel Tenkiang",
+    "url": "https://armeltenkiang.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://kinfolio.xyz/"
+  },
+  "subjectOf": {
+    "@type": "WebPage",
+    "@id": "https://armeltenkiang.com/en/projects/kinfolio/"
+  }
+}
+</script>

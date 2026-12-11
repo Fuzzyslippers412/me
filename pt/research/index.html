@@ -7,7 +7,7 @@
     <meta name="description" content="Investigação aplicada de Armel Tenkiang sobre sistemas local-first, estado privado verificável, contexto LLM limitado e registos append-only." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Armel Tenkiang" />
-    <meta name="theme-color" content="#F8F6F0" />
+    <meta name="theme-color" content="#F7F4EC" />
     <link rel="canonical" href="https://armeltenkiang.com/pt/research/" />
     <link rel="author" href="/pt/about/" />
     <link rel="me" href="https://github.com/Fuzzyslippers412" />
@@ -31,20 +31,22 @@
     <meta property="og:site_name" content="Armel Tenkiang" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://armeltenkiang.com/pt/research/" />
-    <meta property="og:image" content="https://armeltenkiang.com/og-image.png" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/editorial/social-pt.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Armel Tenkiang — sistemas, investigação e software" />
+    <meta property="og:image:alt" content="Armel Tenkiang — Cientista da computação e investigador" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Investigação — Armel Tenkiang" />
     <meta name="twitter:description" content="Investigação aplicada de Armel Tenkiang sobre sistemas local-first, estado privado verificável, contexto LLM limitado e registos append-only." />
-    <meta name="twitter:image" content="https://armeltenkiang.com/og-image.png" />
-    <meta name="twitter:image:alt" content="Armel Tenkiang — sistemas, investigação e software" />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/editorial/social-pt.png" />
+    <meta name="twitter:image:alt" content="Armel Tenkiang — Cientista da computação e investigador" />
 
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=42" />
+    <link rel="stylesheet" href="/style.css?v=43" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=1" />
+    <link rel="stylesheet" href="/styles/editorial-research.css?v=1" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +93,7 @@
       "alternateName": "Fuzzyslippers412",
       "url": "https://armeltenkiang.com/",
       "jobTitle": "Cientista da computação e investigador",
-      "description": "Cientista da computação e investigador que trabalha em sistemas distribuídos, software local-first, inferência local e ferramentas de verificação.",
+      "description": "Cientista da computação e investigador que cria software prático para história familiar assistida por IA, agricultura, sistemas distribuídos e interesse público.",
       "mainEntityOfPage": {
         "@id": "https://armeltenkiang.com/pt/about/#profilepage"
       },
@@ -100,6 +102,10 @@
         "https://soundcloud.com/armel-tenkiang"
       ],
       "knowsAbout": [
+        "AI-assisted research",
+        "Family history research",
+        "Agricultural intelligence",
+        "Public-interest technology",
         "Distributed systems",
         "Local-first software",
         "Zero-knowledge proofs",
@@ -142,7 +148,7 @@
   <body class="research-view">
     <a class="skip-link" href="#main-content">Ir para o conteúdo</a>
     <header class="site-header">
-      <a class="logo" href="/pt/" aria-label="Armel Tenkiang — Início"><img src="/favicon.svg" width="38" height="38" alt="" /></a>
+      <a class="logo" href="/pt/" aria-label="Armel Tenkiang — Início"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
       <!-- river:menu:start -->
 <details class="mobile-menu"><summary>Menu<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Navegação principal">
         <a href="/pt/">Início</a>
@@ -170,75 +176,91 @@
 <!-- river:control:end -->
     </header>
 
-    <main id="main-content" class="page research-page">
+    <main id="main-content" class="page research-page research-edition">
       <nav class="breadcrumbs" aria-label="Navegação estrutural"><a href="/pt/">Armel Tenkiang</a><span aria-hidden="true">/</span><span aria-current="page">Investigação</span></nav>
-      <span class="eyebrow">Investigação aplicada</span>
-      <h1>Investigação</h1>
-      <div class="page-meta">
-        <span>Sistemas distribuídos</span>
-        <span>Privacidade</span>
-        <span>Raciocínio automático</span>
-      </div>
-<!-- presentation:contents:start -->
-      <details class="contents-disclosure"><summary>Nesta página</summary><nav class="page-contents" aria-label="Nesta página">
-        <ol><li><a href="#section-1">Âmbito</a></li><li><a href="#section-2">Estado local-first e recuperação</a></li><li><a href="#section-3">Estado privado e verificação seletiva</a></li><li><a href="#section-4">Contexto limitado para sistemas LLM</a></li><li><a href="#section-5">Inferência local e evidência</a></li><li><a href="#section-6">Verificação com provas em mudança</a></li><li><a href="#section-7">Método</a></li><li><a href="#section-8">Notas técnicas</a></li></ol>
-      </nav></details>
-<!-- presentation:contents:end -->
-      <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end -->
-        <h2 id="section-1">Âmbito</h2>
+      <div class="research-opening" id="section-1">
+        <h1>Investigação</h1>
         <p>A minha investigação trata de sistemas que devem continuar compreensíveis quando o estado é distribuído, a ligação é intermitente ou as decisões automatizadas são difíceis de inspecionar. É trabalho aplicado: cada área está ligada a software que estou a construir.</p>
+      </div>
+      <div class="research-spread">
+        <section class="research-feature" aria-labelledby="research-feature-title">
+          <p class="research-kicker">Pergunta em destaque</p>
+          <h2 id="research-feature-title">Quando é que um indício se torna uma prova?</h2>
+          <p class="research-feature-copy">O Kinfolio e o Door Notes permitem seguir um indício até à sua fonte. Quem investiga pode verificar o que o documento sustenta e deixar em aberto uma ligação incerta.</p>
+          <a class="research-note-link" href="/pt/research/research-leads-and-evidence/">Ler a nota de investigação <span aria-hidden="true">→</span></a>
+        </section>
+<div class="research-matrix">
+        <table><caption>Perguntas por projeto</caption>
+        <thead><tr><th scope="col">Tema</th><th scope="col">Kinfolio</th><th scope="col">Door Notes</th><th scope="col">Home</th><th scope="col">Galidima</th></tr></thead>
+        <tbody><tr><th scope="row"><a href="#changing-evidence">Provas em evolução</a></th><td><a class="research-relation" href="/pt/projects/kinfolio/" aria-label="Provas em evolução — Kinfolio"><span aria-hidden="true">●</span></a></td><td><a class="research-relation" href="/pt/projects/door-notes/" aria-label="Provas em evolução — Door Notes"><span aria-hidden="true">●</span></a></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td></tr>
+<tr><th scope="row"><a href="#local-state">Recuperação local</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><a class="research-relation" href="/pt/projects/home/" aria-label="Recuperação local — Home"><span aria-hidden="true">●</span></a></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td></tr>
+<tr><th scope="row"><a href="#private-state">Verificação seletiva</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><a class="research-relation" href="/pt/research/galidima/" aria-label="Verificação seletiva — Galidima"><span aria-hidden="true">●</span></a></td></tr>
+<tr><th scope="row"><a href="#bounded-context">Contexto limitado</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><a class="research-relation" href="/pt/research/galidima/" aria-label="Contexto limitado — Galidima"><span aria-hidden="true">●</span></a></td></tr>
+<tr><th scope="row"><a href="#local-inference">Inferência local</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Sem ligação indicada</span></td><td><a class="research-relation" href="/pt/research/galidima/" aria-label="Inferência local — Galidima"><span aria-hidden="true">●</span></a></td></tr></tbody></table>
+        <p class="research-matrix-key"><span aria-hidden="true">●</span> Projeto associado</p>
+      </div>
+      </div>
+      <header class="research-index-header">
+        <h2>Perguntas de investigação</h2>
+        <details class="research-contents"><summary>Nesta página</summary>
+          <nav aria-label="Nesta página"><ul><li><a href="#section-1">Âmbito</a></li><li><a href="#local-state">Estado local-first e recuperação</a></li><li><a href="#private-state">Estado privado e verificação seletiva</a></li><li><a href="#bounded-context">Contexto limitado para sistemas LLM</a></li><li><a href="#local-inference">Inferência local e evidência</a></li><li><a href="#changing-evidence">Verificação com provas em mudança</a></li><li><a href="#research-method">Método</a></li><li><a href="#technical-notes">Notas técnicas</a></li></ul></nav>
+        </details>
+      </header>
+      <section class="research-item" id="local-state">
+        <h3 id="section-2">O que continua disponível quando se perde a ligação?</h3>
+        <div><p class="research-label">Estado local-first e recuperação</p>
+          <p>Estudo como uma aplicação pode continuar útil offline, integrar alterações atrasadas sem esconder conflitos e preservar um histórico legível pelo operador.</p>
+          <p>As ferramentas principais são CRDTs, registos de eventos append-only, identificadores determinísticos e percursos de recuperação que não dependem da disponibilidade permanente de um serviço.</p>
+        <p class="research-links"><a class="card-link" href="/pt/projects/home/">Home</a><a class="card-link" href="/pt/projects/au-jour-le-jour/">Au Jour Le Jour</a><a class="card-link" href="/pt/projects/mycasapro/">MyCasaPro</a></p>
+        </div>
       </section>
 
-      <section class="page-section" id="local-state" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-2">Estado local-first e recuperação</h2>
-        <p>Estudo como uma aplicação pode continuar útil offline, integrar alterações atrasadas sem esconder conflitos e preservar um histórico legível pelo operador.</p>
-        <p>As ferramentas principais são CRDTs, registos de eventos append-only, identificadores determinísticos e percursos de recuperação que não dependem da disponibilidade permanente de um serviço.</p>
-        <p class="research-links"><a class="card-link" href="/pt/projects/mycasapro/">MyCasaPro</a><a class="card-link" href="/pt/projects/au-jour-le-jour/">Au Jour Le Jour</a><a class="card-link" href="/pt/projects/theo-farm/">Theo.farm</a></p>
-      </section>
-
-      <section class="page-section" id="private-state" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-3">Estado privado e verificação seletiva</h2>
-        <p>As provas de conhecimento zero e a liquidação privada são úteis quando um sistema precisa de demonstrar que uma condição foi cumprida sem expor todo o estado subjacente.</p>
-        <p>O trabalho atual considera ligações de pagamento, divulgação seletiva e registos de auditoria verificáveis sem transformar privacidade em opacidade.</p>
+      <section class="research-item" id="private-state">
+        <h3 id="section-3">O que pode um sistema provar sem divulgar um registo privado?</h3>
+        <div><p class="research-label">Estado privado e verificação seletiva</p>
+          <p>As provas de conhecimento zero e a liquidação privada são úteis quando um sistema precisa de demonstrar que uma condição foi cumprida sem expor todo o estado subjacente.</p>
+          <p>O trabalho atual considera ligações de pagamento, divulgação seletiva e registos de auditoria verificáveis sem transformar privacidade em opacidade.</p>
         <p class="research-links"><a class="card-link" href="/pt/projects/ghostprotocol/">GhostProtocol</a><a class="card-link" href="/pt/research/galidima/">Galidima</a></p>
+        </div>
       </section>
 
-      <section class="page-section" id="bounded-context" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-4">Contexto limitado para sistemas LLM</h2>
-        <p>O comportamento de um modelo depende do que entra no contexto, do que é excluído e de como a memória é comprimida.</p>
-        <p>Exploro desenho de restrições, limites de recuperação, proveniência e memória controlável para fluxos em que uma saída sem suporte custa mais do que uma recusa explícita.</p>
-        <p class="research-links"><a class="card-link" href="/pt/projects/chattypatty/">ChattyPatty</a><a class="card-link" href="/pt/research/galidima/">Galidima</a></p>
+      <section class="research-item" id="bounded-context">
+        <h3 id="section-4">O que deve um modelo recordar?</h3>
+        <div><p class="research-label">Contexto limitado para sistemas LLM</p>
+          <p>O comportamento de um modelo depende do que entra no contexto, do que é excluído e de como a memória é comprimida.</p>
+          <p>Exploro desenho de restrições, limites de recuperação, proveniência e memória controlável para fluxos em que uma saída sem suporte custa mais do que uma recusa explícita.</p>
+        <p class="research-links"><a class="card-link" href="/pt/research/galidima/">Galidima</a><a class="card-link" href="/pt/projects/chattypatty/">ChattyPatty</a></p>
+        </div>
       </section>
 
-      <section class="page-section" id="local-inference" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-5">Inferência local e evidência</h2>
-        <p>Um modelo local só é útil quando o sistema envolvente controla contexto, memória, fontes e modos de falha.</p>
-        <p>Em Galidima, o histórico tem limites explícitos, ferramentas determinísticas tratam cálculos e dados financeiros, e respostas contestadas não são reutilizadas como factos.</p>
+      <section class="research-item" id="local-inference">
+        <h3 id="section-5">Que decisões devem ser tomadas fora do modelo?</h3>
+        <div><p class="research-label">Inferência local e evidência</p>
+          <p>Um modelo local só é útil quando o sistema envolvente controla contexto, memória, fontes e modos de falha.</p>
+          <p>Em Galidima, o histórico tem limites explícitos, ferramentas determinísticas tratam cálculos e dados financeiros, e respostas contestadas não são reutilizadas como factos.</p>
         <p class="research-links"><a class="card-link" href="/pt/research/galidima/">Galidima</a></p>
+        </div>
       </section>
 
-      <section class="page-section" id="changing-evidence" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-6">Verificação com provas em mudança</h2>
-        <p>As análises públicas e os sistemas operacionais precisam de absorver novas provas sem reescrever o histórico. Interesso-me por registos sensíveis a revisões, alterações de confiança e filas de revisão que separam provas propostas de afirmações publicadas.</p>
-        <p class="research-links"><a class="card-link" href="/pt/projects/respometer/">Respometer</a><a class="card-link" href="/pt/projects/soundcheck-ai/">Soundcheck.AI</a><a class="card-link" href="/pt/projects/liga-do-povo/">Liga do Povo</a></p>
+      <section class="research-item" id="changing-evidence">
+        <h3 id="section-6">Quando é que um indício se torna uma prova?</h3>
+        <div><p class="research-label">Verificação com provas em mudança</p>
+          <p>As análises públicas e os sistemas operacionais precisam de absorver novas provas sem reescrever o histórico. Interesso-me por registos sensíveis a revisões, alterações de confiança e filas de revisão que separam provas propostas de afirmações publicadas.</p>
+        <p class="research-links"><a class="card-link" href="/pt/projects/kinfolio/">Kinfolio</a><a class="card-link" href="/pt/projects/door-notes/">Door Notes</a><a class="card-link" href="/pt/projects/theo-farm/">THEO</a><a class="card-link" href="/pt/projects/respometer/">Respometer</a><a class="card-link" href="/pt/projects/soundcheck-ai/">Soundcheck.AI</a><a class="card-link" href="/pt/projects/liga-do-povo/">Liga do Povo</a></p>
+        </div>
       </section>
 
-      <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-7">Método</h2>
-        <p>O método comum é definir primeiro os invariantes, tornar a incerteza visível, preservar as fontes e testar modos degradados em vez de apenas o percurso ideal.</p>
+      <section class="research-item" id="research-method">
+        <h3 id="section-7">Método</h3>
+        <div>
+          <p>O método comum é definir primeiro os invariantes, tornar a incerteza visível, preservar as fontes e testar modos degradados em vez de apenas o percurso ideal.</p>
         <p class="research-links"><a class="card-link" href="/pt/updates/">Notas de programação</a><a class="card-link" href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
       </section>
 <!-- presentation:technical-notes:start -->
 <section class="page-section editorial-notes" id="technical-notes" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-8">Notas técnicas</h2><ol class="technical-notes"><li><a href="/pt/research/retry-identity/"><span>Repetir uma ação sem a duplicar</span><small>Home</small></a></li><li><a href="/pt/research/receipts-and-inventory/"><span>Recibos e inventário são registos distintos</span><small>Home</small></a></li><li><a href="/pt/research/television-state-boundary/"><span>O que um cliente de televisão deve guardar</span><small>Home</small></a></li><li><a href="/pt/research/research-leads-and-evidence/"><span>Uma pista de investigação não é evidência</span><small>Door Notes</small></a></li></ol></section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><h2 id="section-8">Notas técnicas</h2><ol class="technical-notes"><li><a href="/pt/research/retry-identity/"><span>Repetir uma ação sem a duplicar</span><small>Home</small></a></li><li><a href="/pt/research/receipts-and-inventory/"><span>Recibos e inventário são registos distintos</span><small>Home</small></a></li><li><a href="/pt/research/television-state-boundary/"><span>O que um cliente de televisão deve guardar</span><small>Home</small></a></li><li><a href="/pt/research/research-leads-and-evidence/"><span>Uma pista de investigação não é evidência</span><small>Door Notes</small></a></li></ol></section>
 <!-- presentation:technical-notes:end -->
     </main>
 

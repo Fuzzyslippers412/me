@@ -4,6 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { writeFileAtomically } from "./lib/write-atomically.mjs";
 import { enhancePresentation } from "./lib/presentation.mjs";
+import { editionSocialCovers, stylesForRoute } from "./lib/edition-assets.mjs";
 import { resetRiverPresentation } from "./lib/river-presentation.mjs";
 import { notePath, getLocalizedNote, noteModified } from "./lib/update-locales.mjs";
 import { assertUniquePageCanonicals } from "./lib/check-page-copies.mjs";
@@ -28,7 +29,7 @@ const localeConfig = {
     aboutTitle: "Profilo di Armel Tenkiang",
     projectsTitle: "Progetti software di Armel Tenkiang",
     jobTitle: "Informatico e ricercatore",
-    description: "Informatico e ricercatore che lavora su sistemi distribuiti, software local-first, inferenza locale e strumenti orientati alla verifica.",
+    description: "Informatico e ricercatore che crea software pratico per ricerca familiare assistita dall’IA, agricoltura, sistemi distribuiti e tecnologia di interesse pubblico.",
     languageLabel: "Lingua",
     skipLabel: "Vai al contenuto",
     homeLabel: "Home",
@@ -38,7 +39,6 @@ const localeConfig = {
     aboutLabel: "Profilo",
     primaryNavLabel: "Navigazione principale",
     footerNavLabel: "Piè di pagina",
-    imageAlt: "Armel Tenkiang — sistemi, ricerca e software",
     breadcrumbLabel: "Percorso",
     projectByLabel: "Progetto di",
     updatedLabel: "Aggiornato",
@@ -58,7 +58,7 @@ const localeConfig = {
     aboutTitle: "About Armel Tenkiang",
     projectsTitle: "Software Projects by Armel Tenkiang",
     jobTitle: "Computer scientist and researcher",
-    description: "Computer scientist and researcher working on distributed systems, local-first software, local inference, and verification tools.",
+    description: "Computer scientist and researcher building practical software for AI-assisted family-history research, agriculture, distributed systems, and public-interest technology.",
     languageLabel: "Language",
     skipLabel: "Skip to content",
     homeLabel: "Home",
@@ -68,7 +68,6 @@ const localeConfig = {
     aboutLabel: "About",
     primaryNavLabel: "Primary navigation",
     footerNavLabel: "Footer",
-    imageAlt: "Armel Tenkiang — systems, research, and software",
     breadcrumbLabel: "Breadcrumb",
     projectByLabel: "Project by",
     updatedLabel: "Updated",
@@ -88,7 +87,7 @@ const localeConfig = {
     aboutTitle: "Profil d’Armel Tenkiang",
     projectsTitle: "Projets logiciels d’Armel Tenkiang",
     jobTitle: "Informaticien et chercheur",
-    description: "Informaticien et chercheur travaillant sur les systèmes distribués, les logiciels local-first, l’inférence locale et les outils de vérification.",
+    description: "Informaticien et chercheur créant des logiciels pratiques pour la généalogie assistée par l’IA, l’agriculture, les systèmes distribués et l’intérêt public.",
     languageLabel: "Langue",
     skipLabel: "Aller au contenu",
     homeLabel: "Accueil",
@@ -98,7 +97,6 @@ const localeConfig = {
     aboutLabel: "Profil",
     primaryNavLabel: "Navigation principale",
     footerNavLabel: "Pied de page",
-    imageAlt: "Armel Tenkiang — systèmes, recherche et logiciels",
     breadcrumbLabel: "Fil d’Ariane",
     projectByLabel: "Projet par",
     updatedLabel: "Mis à jour",
@@ -118,7 +116,7 @@ const localeConfig = {
     aboutTitle: "Perfil de Armel Tenkiang",
     projectsTitle: "Projetos de software de Armel Tenkiang",
     jobTitle: "Cientista da computação e investigador",
-    description: "Cientista da computação e investigador que trabalha em sistemas distribuídos, software local-first, inferência local e ferramentas de verificação.",
+    description: "Cientista da computação e investigador que cria software prático para história familiar assistida por IA, agricultura, sistemas distribuídos e interesse público.",
     languageLabel: "Idioma",
     skipLabel: "Ir para o conteúdo",
     homeLabel: "Início",
@@ -128,7 +126,6 @@ const localeConfig = {
     aboutLabel: "Perfil",
     primaryNavLabel: "Navegação principal",
     footerNavLabel: "Rodapé",
-    imageAlt: "Armel Tenkiang — sistemas, investigação e software",
     breadcrumbLabel: "Navegação estrutural",
     projectByLabel: "Projeto de",
     updatedLabel: "Atualizado",
@@ -155,10 +152,10 @@ const systemPaths = {
     pt: ["Campo", "Jogo recorrente", "Presenças", "Coordenação", "Relato de campo"]
   },
   "theo-farm": {
-    it: ["Piano di campo", "Attività", "Scorte", "Note locali", "Sync differita"],
-    en: ["Field plan", "Task flow", "Stock", "Local notes", "Delayed sync"],
-    fr: ["Plan de parcelle", "Tâches", "Stock", "Notes locales", "Sync différée"],
-    pt: ["Plano de campo", "Tarefas", "Inventário", "Notas locais", "Sync diferida"]
+    it: ["Registri aziendali", "Dati del suolo", "Fonti ufficiali", "Bozza del piano", "Revisione specialistica"],
+    en: ["Farm records", "Soil data", "Official sources", "Draft plan", "Specialist review"],
+    fr: ["Registres de l’exploitation", "Données sur les sols", "Sources officielles", "Projet de plan", "Examen par un spécialiste"],
+    pt: ["Registos da exploração", "Dados do solo", "Fontes oficiais", "Proposta de plano", "Revisão por um especialista"]
   },
   "au-jour-le-jour": {
     it: ["Piano mensile", "Scadenze", "Registro locale", "Backup leggibile", "Condivisione"],
@@ -247,6 +244,10 @@ const personNode = (config) => ({
     "https://soundcloud.com/armel-tenkiang"
   ],
   knowsAbout: [
+    "AI-assisted research",
+    "Family history research",
+    "Agricultural intelligence",
+    "Public-interest technology",
     "Distributed systems",
     "Local-first software",
     "Zero-knowledge proofs",
@@ -467,7 +468,8 @@ const projectSchema = (lang, canonical, title, description, project) => {
         isPartOf: { "@id": `${siteUrl}/#website` },
         author: { "@id": `${siteUrl}/#person` },
         mainEntity: { "@id": `${siteUrl}/#project-${project.slug}` },
-        breadcrumb: { "@id": breadcrumbId }
+        breadcrumb: { "@id": breadcrumbId },
+        ...(project.media ? { primaryImageOfPage: { "@id": `${canonical}#product-image` } } : {})
       },
       {
         "@type": "SoftwareApplication",
@@ -482,9 +484,18 @@ const projectSchema = (lang, canonical, title, description, project) => {
         author: { "@id": `${siteUrl}/#person` },
         creator: { "@id": `${siteUrl}/#person` },
         mainEntityOfPage: { "@id": `${canonical}#webpage` },
+        ...(project.media ? { screenshot: { "@id": `${canonical}#product-image` } } : {}),
         ...(notes.length ? { subjectOf: notes } : {}),
         ...(!publicProjectSite(project) ? {} : { sameAs: project.site })
       },
+      ...(project.media ? [{
+        "@type": "ImageObject",
+        "@id": `${canonical}#product-image`,
+        contentUrl: `${siteUrl}${project.media.src}`,
+        width: project.media.width,
+        height: project.media.height,
+        caption: project.media.caption?.[lang]
+      }] : []),
       personNode(config),
       {
         "@type": "BreadcrumbList",
@@ -791,6 +802,7 @@ const enhance = async (file) => {
 
   if (route === config.about) html = setDocumentTitle(html, config.aboutTitle);
   if (route === config.projects) html = setDocumentTitle(html, config.projectsTitle);
+  if (route === config.home) html = setMetaDescription(html, config.description);
 
   if (project) {
     const seo = project.seo?.[lang];
@@ -810,7 +822,7 @@ const enhance = async (file) => {
       `$1\n    <link rel="author" href="${config.about}" />`
     );
   }
-  html = html.replace(/<meta name="theme-color" content="#[0-9a-f]{6}" \/>/i, `<meta name="theme-color" content="#F8F6F0" />`);
+  html = html.replace(/<meta name="theme-color" content="#[0-9a-f]{6}" \/>/i, `<meta name="theme-color" content="#F7F4EC" />`);
   const iconBlock = [
     "    <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\" />",
     "    <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"16x16 32x32 48x48\" />",
@@ -852,14 +864,15 @@ const enhance = async (file) => {
     /\s*<meta property="og:site_name" content="Armel Tenkiang" \/>\s*<meta property="og:type" content="([^"]+)" \/>/i,
     `\n    <meta property="og:site_name" content="Armel Tenkiang" />\n    <meta property="og:type" content="$1" />`
   );
-  if (!/<meta property="og:image:width"/i.test(html)) {
-    html = html.replace(/(<meta property="og:image"[^>]*>)/i, `$1\n    <meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />\n    <meta property="og:image:alt" content="${escapeHtml(config.imageAlt)}" />`);
-  }
-  html = html.replace(/(<meta property="og:image:alt" content=")[^"]*(" \/>)/i, `$1${escapeHtml(config.imageAlt)}$2`);
-  if (!/<meta name="twitter:image"/i.test(html)) {
-    html = html.replace(/(<meta\s+name="twitter:description"[\s\S]*?>)/i, `$1\n    <meta name="twitter:image" content="https://armeltenkiang.com/og-image.png" />\n    <meta name="twitter:image:alt" content="${escapeHtml(config.imageAlt)}" />`);
-  }
-  html = html.replace(/(<meta name="twitter:image:alt" content=")[^"]*(" \/>)/i, `$1${escapeHtml(config.imageAlt)}$2`);
+  const socialImage = new URL(project?.media?.src || editionSocialCovers[lang], siteUrl).href;
+  const socialImageAlt = project?.media?.alt?.[lang] || `Armel Tenkiang — ${config.jobTitle}`;
+  const socialImageWidth = project?.media?.width || 1200;
+  const socialImageHeight = project?.media?.height || 630;
+  html = html.replace(/(<meta property="og:image" content=")[^"]*("[^>]*>)/i, `$1${escapeHtml(socialImage)}$2`);
+  html = html.replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/gi, "");
+  html = html.replace(/(<meta property="og:image"[^>]*>)/i, `$1\n    <meta property="og:image:width" content="${socialImageWidth}" />\n    <meta property="og:image:height" content="${socialImageHeight}" />\n    <meta property="og:image:alt" content="${escapeHtml(socialImageAlt)}" />`);
+  html = html.replace(/\s*<meta name="twitter:image(?::alt)?"[^>]*>/gi, "");
+  html = html.replace(/(<meta\s+name="twitter:description"[^>]*>)/i, `$1\n    <meta name="twitter:image" content="${escapeHtml(socialImage)}" />\n    <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}" />`);
 
   const fontPreload = "    <link rel=\"preload\" href=\"/fonts/hanken-grotesk-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin />";
   html = html.replace(
@@ -871,16 +884,21 @@ const enhance = async (file) => {
   }
   html = html.replace(
     /^[ \t]*<link rel="preload" href="\/fonts\/hanken-grotesk-latin\.woff2" as="font" type="font\/woff2" crossorigin \/>\r?\n[ \t]*<link rel="stylesheet" href="\/style\.css\?v=\d+" \/>/im,
-    `${fontPreload}\n    <link rel="stylesheet" href="/style.css?v=42" />`
+    `${fontPreload}\n    <link rel="stylesheet" href="/style.css?v=43" />`
   );
 
-  html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=42");
+  html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=43");
+  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/editorial-[a-z]+\.css(?:\?v=\d+)?" \/>/g, "");
+  if (!isRedirect) {
+    const editionLinks = stylesForRoute(route, config).map(file => `    <link rel="stylesheet" href="/${file}?v=1" />`).join("\n");
+    html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
+  }
   if (!html.includes('rel="preload" href="/fonts/newsreader-latin.woff2"')) {
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, '<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />\n    $1');
   }
   html = html.replace(/\/scripts\/updates\.js(?:\?v=\d+)?/g, "/scripts/updates.js?v=5");
   html = html.replace(/\/scripts\/profile-stats\.js(?:\?v=\d+)?/g, "/scripts/profile-stats.js?v=3");
-  html = html.replace(/<(?:div|a) class="logo"[^>]*>[\s\S]*?<\/(?:div|a)>/g, `<a class="logo" href="${config.home}" aria-label="Armel Tenkiang — ${config.homeLabel}"><img src="/favicon.svg" width="38" height="38" alt="" /></a>`);
+  html = html.replace(/<(?:div|a) class="logo"[^>]*>[\s\S]*?<\/(?:div|a)>/g, `<a class="logo" href="${config.home}" aria-label="Armel Tenkiang — ${config.homeLabel}"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>`);
   html = html.replace(/^[ \t]*<nav class="nav"(?:\s[^>]*)?>[\s\S]*?^[ \t]*<\/nav>/im, renderNavigation(config, route));
   // Localize generator defaults as well as missing labels; retain existing translations.
   html = html.replace(/<div class="lang-switch"(?: aria-label="Language")?>/g, `<div class="lang-switch" aria-label="${escapeHtml(config.languageLabel)}">`);

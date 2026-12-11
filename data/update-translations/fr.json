@@ -178,7 +178,7 @@
     "2026-04-respometer-article-shape": {
       "title": "L’ingestion distingue les comptes rendus du contexte",
       "seo_title": "Respometer : Classification des articles | Armel Tenkiang",
-      "source_label": "Consulter le commit publié",
+      "source_label": "Ouvrir le produit en ligne",
       "summary": "Respometer a renforcé la détection du type d’article afin que directs, tribunes, décryptages et brèves trop succinctes ne soient pas traités comme des comptes rendus d’événements distincts.",
       "details": [
         "Les URL des sources et le texte extrait permettent désormais de distinguer couverture continue, opinion, analyse, reportage de fond et décryptage avant de produire une évaluation d’événement.",
@@ -209,7 +209,7 @@
           ]
         }
       ],
-      "source_sha256": "6f23a470fd8505c4d3649a65ef8230cbf6d2acf350a2323f67a5a02472294157",
+      "source_sha256": "eafee7d34f173898f3ef30eaa54eee97c372fd91242281909e90d33554be776e",
       "seo_description": "Respometer distingue comptes rendus, directs, opinions et décryptages avant d’évaluer ce qu’une source permet d’étayer."
     },
     "2026-03-chattypatty-receipt-bound-inference": {

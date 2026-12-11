@@ -26,7 +26,7 @@ Atomic writes leave byte-identical files untouched. Changed output is still repl
 
 ## Presentation
 
-The homepage follows one reading sequence: identity; Home with a conceptual system diagram; Galidima, Door Notes and MUDECA; authored technical notes; five source-linked programming updates; Listening; and a short personal closing. Every project remains in its localized project index. Italian is the default; all four editions use the same composition.
+The homepage follows one reading sequence: identity; Kinfolio as the primary project; Door Notes, THEO and MUDECA Tri-State as additional flagship work; an engineering section for Home, Galidima and Au Jour Le Jour; five source-linked programming updates; Listening; and a short personal closing. Every project remains in its localized project index. Italian is the default; all four editions use the same composition.
 
 - `data/projects.json` owns localized project summaries, status, evidence, and substantive modification dates. The homepage and project index render the same summary records.
 - `data/editorial.json` owns homepage selection and first-person profile copy. `scripts/lib/personal-home.mjs` renders it. The featured disclosure uses a configurable evidence key rather than a MyCasaPro-specific assumption. New project pages and authored research notes are generated in all four languages, with translation freshness guards in `data/content-review.json`. See `EDITORIAL_HANDOFF.md` for the content map, source limits and release procedure.

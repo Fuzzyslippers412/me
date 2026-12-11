@@ -6,12 +6,13 @@ Computer scientist and researcher working on distributed systems, local-first so
 
 ## Selected systems
 
+- [Kinfolio](https://armeltenkiang.com/en/projects/kinfolio/) — AI-Assisted Family History Research. Live.
 - [Home](https://armeltenkiang.com/en/projects/home/) — Local Household Systems. Private development.
-- [Door Notes](https://armeltenkiang.com/en/projects/door-notes/) — Professional Entry Research. Live.
-- [MUDECA](https://armeltenkiang.com/en/projects/mudeca/) — Community Resource Directory. In the lab.
+- [Door Notes](https://armeltenkiang.com/en/projects/door-notes/) — Black Professional History. Live.
+- [MUDECA Tri-State](https://armeltenkiang.com/en/projects/mudeca/) — Bilingual Community Infrastructure. Live.
 - [MyCasaPro](https://armeltenkiang.com/en/projects/mycasapro/) — Private Home-Repair Operations. In the lab.
 - [Liga do Povo](https://armeltenkiang.com/en/projects/liga-do-povo/) — Pickup Football Directory. Live.
-- [Theo.farm](https://armeltenkiang.com/en/projects/theo-farm/) — Offline Farm Operations. Active.
+- [THEO](https://armeltenkiang.com/en/projects/theo-farm/) — Agricultural Intelligence. Live.
 - [Au Jour Le Jour](https://armeltenkiang.com/en/projects/au-jour-le-jour/) — Private Household Ledger. Live.
 - [Respometer](https://armeltenkiang.com/en/projects/respometer/) — Current-Event Analysis. Live.
 - [GhostProtocol](https://armeltenkiang.com/en/projects/ghostprotocol/) — Private Transaction Research. Exploration.

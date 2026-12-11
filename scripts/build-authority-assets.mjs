@@ -21,6 +21,12 @@ const escapeHtml = (value) => String(value)
 await fs.mkdir(projectOutputDir, { recursive: true });
 
 const publicProjects = (projectData.projects || []).filter((project) => publicProjectSite(project));
+const retiredSnippets = new Set(projectData.projects
+  .filter((project) => project.siteVerified === false)
+  .map((project) => `${project.slug}.snippet.txt`));
+for (const entry of await fs.readdir(projectOutputDir, { withFileTypes: true })) {
+  if (entry.isFile() && retiredSnippets.has(entry.name)) await fs.unlink(path.join(projectOutputDir, entry.name));
+}
 const publicRepositoryProjects = (projectData.projects || []).filter((project) =>
   project.identity?.repository && sourcesByName.get(project.name)?.visibility !== "private"
 );

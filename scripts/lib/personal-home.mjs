@@ -7,7 +7,73 @@ export const homeCopy = (lang) => {
   if (!editorial.locales[lang]) throw new Error(`Missing homepage language: ${lang}`);
   return editorial.locales[lang];
 };
-const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#39;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+const editionCopy = {
+  it: { about: "Profilo", education: "Formazione e primi incarichi", practice: "Il mio lavoro oggi", study: "Leggi il caso di studio", links: "Risorse del progetto" },
+  en: { about: "About", education: "Education and early work", practice: "Current practice", study: "Read the case study", links: "Project resources" },
+  fr: { about: "À propos", education: "Formation et débuts professionnels", practice: "Ma pratique actuelle", study: "Lire l’étude de cas", links: "Ressources du projet" },
+  pt: { about: "Sobre", education: "Formação e início de carreira", practice: "O meu trabalho atual", study: "Ler o estudo de caso", links: "Recursos do projeto" }
+};
+
+function editorialPlate(placement) {
+  const hero = placement === "hero";
+  return `<picture class="edition-plate edition-plate--${placement}"><source media="(max-width: 640px)" srcset="/media/editorial/paper-study-small.webp"><img src="/media/editorial/paper-study.webp" alt="" width="1536" height="1024" decoding="async"${hero ? ' fetchpriority="high"' : ""}></picture>`;
+}
+
+const projectMedia = (project, lang) => {
+  const media = project.media;
+  if (!media) return null;
+  if (!/^\/media\/projects\/[a-z0-9][a-z0-9-]*\.png$/.test(media.src || "")) throw new Error(`Unsafe project media path for ${project.slug}`);
+  if (!Number.isInteger(media.width) || media.width < 1 || !Number.isInteger(media.height) || media.height < 1) throw new Error(`Invalid project media dimensions for ${project.slug}`);
+  if (!media.alt?.[lang]?.trim() || !media.caption?.[lang]?.trim()) throw new Error(`Missing localized project media copy for ${project.slug}/${lang}`);
+  if (media.href) {
+    try {
+      const target = new URL(media.href);
+      if (target.protocol !== "https:" || target.username || target.password) throw new Error("unsafe URL");
+    } catch {
+      throw new Error(`Unsafe project media target for ${project.slug}`);
+    }
+  }
+  return media;
+};
+
+const projectLinks = (project, lang, includeSite = true) => {
+  const links = [];
+  const site = includeSite ? publicProjectSite(project) : null;
+  if (site) links.push({ url: site, label: homeCopy(lang).site });
+  for (const link of project.links || []) {
+    let url;
+    try {
+      url = new URL(link.url);
+      if (url.protocol !== "https:" || url.username || url.password) throw new Error("unsafe URL");
+    } catch {
+      throw new Error(`Unsafe project link for ${project.slug}`);
+    }
+    const label = link.labels?.[lang];
+    if (!label?.trim()) throw new Error(`Missing localized project link for ${project.slug}/${lang}`);
+    const existing = links.findIndex((item) => item.url === url.href);
+    if (existing >= 0) links[existing] = { url: url.href, label };
+    else links.push({ url: url.href, label });
+  }
+  return links;
+};
+
+export function renderProjectMedia(project, lang, variant = "card") {
+  const media = projectMedia(project, lang);
+  if (!media) return "";
+  const image = `<img src="${escape(media.src)}" width="${media.width}" height="${media.height}" alt="${escape(media.alt[lang])}" loading="lazy" decoding="async" />`;
+  const visual = media.href
+    ? `<a href="${escape(media.href)}" target="_blank" rel="noopener" aria-label="${escape(media.caption[lang])}">${image}</a>`
+    : image;
+  return `<figure class="project-media project-media--${escape(variant)}" data-project-media="${escape(project.slug)}">${visual}<figcaption>${escape(media.caption[lang])}</figcaption></figure>`;
+}
+
+export function renderProjectLinks(project, lang, { className = "card-link", includeSite = true } = {}) {
+  return projectLinks(project, lang, includeSite)
+    .map(({ url, label }) => `<a class="${escape(className)}" href="${escape(url)}" target="_blank" rel="noopener">${escape(label)}</a>`)
+    .join("\n          ");
+}
 
 export function renderInvitationBoundary(lang, id = "invitation-boundary") {
   const text = homeCopy(lang);
@@ -23,23 +89,26 @@ export function renderInvitationBoundary(lang, id = "invitation-boundary") {
         </figure>`;
 }
 
-export function renderProjectCard(project, lang, route, feature = false) {
+function renderFeatureAside(project, lang, links = "") {
+  const key = project.feature?.item;
+  const delivery = project.caseStudy?.[lang]?.items.find((item) => item.id === key)?.description;
+  const label = project.feature?.labels[lang];
+  if (!key || !delivery || !label) throw new Error(`Missing featured evidence for ${project.slug}/${lang}`);
+  return `<details class="project-aside"><summary>${escape(label)}</summary><p>${escape(delivery)}</p>${links ? `<div class="edition-resources">${links}</div>` : ""}</details>`;
+}
+
+export function renderProjectCard(project, lang, route, feature = false, landing = false) {
   const text = homeCopy(lang);
   const state = project.status.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  const key = project.feature?.item;
-  const delivery = feature ? project.caseStudy?.[lang]?.items.find((item) => item.id === key)?.description : "";
-  if (feature && (!key || !delivery || !project.feature.labels[lang])) throw new Error(`Missing featured evidence for ${project.slug}/${lang}`);
-  const site = publicProjectSite(project);
-  const detail = feature ? `
-        <details class="project-aside"><summary>${escape(project.feature.labels[lang])}</summary><p>${escape(delivery)}</p></details>` : "";
+  const links = renderProjectLinks(project, lang);
+  const studyLink = `<a class="card-link card-note" href="${route}${project.slug}/">${landing ? editionCopy[lang].study : text.note}</a>`;
+  const detail = feature && !landing ? renderFeatureAside(project, lang) : "";
+  const resources = landing && !feature && links ? `<details class="edition-project-links"><summary>${editionCopy[lang].links}</summary><div class="edition-resources">${links}</div></details>` : "";
   return `<article class="card card--${state}${feature ? " card--featured" : ""}" data-project="${project.slug}" data-state="${state}">
         <div class="tag${["Live", "Active"].includes(project.status) ? " tag-active" : ""}">${text.statuses[project.status] || escape(project.status)}</div>
         <h3><a href="${route}${project.slug}/">${escape(project.name)}</a></h3>
         <p>${escape(project.summary[lang])}</p>${detail}
-        <div class="card-actions">
-          <a class="card-link card-note" href="${route}${project.slug}/">${text.note}</a>${site ? `
-          <a class="card-link" href="${escape(site)}" target="_blank" rel="noopener">${text.site}</a>` : ""}
-        </div>
+        <div class="card-actions">${studyLink}${landing ? "" : links}</div>${resources ? `\n        ${resources}` : ""}
       </article>`;
 }
 
@@ -51,34 +120,45 @@ export function renderPersonalHome(html, { lang, config, projectData, expertiseD
   const stats = [...html.matchAll(/<p class="section-note"[^>]*>[\s\S]*?<\/p>/g)].find(([paragraph]) => paragraph.includes("data-github-contribs"))?.[0];
   if (!updates || !stats) throw new Error(`Missing activity fallback in ${lang} homepage`);
   const articleUrl = `${config.research}galidima/`;
+  const home = projectData.projects.find((project) => project.slug === "home");
+  const auJour = projectData.projects.find((project) => project.slug === "au-jour-le-jour");
+  if (!home?.summary?.[lang] || !auJour?.summary?.[lang]) throw new Error(`Missing engineering-project content for ${lang}`);
+  const engineeringDetails = text.engineeringDetails || {};
   const main = `<main id="main-content">
       <section class="introduction" id="home">
-        <span class="identity-label">${text.role}</span>
-        <h1>Armel Tenkiang</h1>
-        <div class="intro-copy"><p>${text.intro}</p><p>${text.welcome}</p><p class="technical-spine">${text.orientation}</p></div>
+        <div class="edition-hero-copy"><span class="identity-label">${text.role}</span>
+          <h1>Armel Tenkiang</h1>
+          <div class="intro-copy"><p>${text.intro}</p><p>${text.welcome}</p></div>
+        </div>
+        ${editorialPlate("hero")}
       </section>
 
       <section class="selected-work" id="projects" aria-labelledby="selected-work-title">
-        <h2 id="selected-work-title">${text.work}</h2>
+        <div class="edition-section-heading"><h2 id="selected-work-title">${text.work}</h2><a href="${config.projects}">${text.index} <span aria-hidden="true">↗</span></a></div>
         <div class="work-body">
           <div class="featured-system">
-          ${renderProjectCard(projects[0], lang, config.projects, true)}
-          ${renderArchitecture(projects[0].slug, lang)}
+          ${renderProjectCard(projects[0], lang, config.projects, true, true)}
+          ${renderProjectMedia(projects[0], lang, "featured") || renderArchitecture(projects[0].slug, lang)}
           </div>
+          ${renderFeatureAside(projects[0], lang, renderProjectLinks(projects[0], lang))}
           <div class="supporting-work">
-          <article class="research-selection"><span class="tag">${text.galidimaLabel}</span><h3><a href="${articleUrl}">Galidima</a></h3><p>${text.galidimaDescription}</p><a class="card-link" href="${articleUrl}">${text.reading}</a></article>
-          ${projects.slice(1).map((project) => renderProjectCard(project, lang, config.projects)).join("\n          ")}
+          ${projects.slice(1).map((project) => `<div class="flagship-project">${renderProjectMedia(project, lang)}${renderProjectCard(project, lang, config.projects, false, true)}</div>`).join("\n          ")}
           </div>
-          <div class="work-index"><span>${text.more}</span><nav aria-label="${text.more}">${["mycasapro", "au-jour-le-jour", "liga-do-povo"].map((slug) => { const p = projectData.projects.find((item) => item.slug === slug); return `<a href="${config.projects}${slug}/">${p.name}</a>`; }).join("")}<a href="${config.projects}">${text.index} <span aria-hidden="true">↗</span></a></nav></div>
+          <div class="work-index"><span>${text.more}</span><nav aria-label="${text.more}">${["mycasapro", "liga-do-povo"].map((slug) => { const p = projectData.projects.find((item) => item.slug === slug); return `<a href="${config.projects}${slug}/">${p.name}</a>`; }).join("")}<a href="${config.projects}">${text.index} <span aria-hidden="true">↗</span></a></nav></div>
         </div>
       </section>
 
-      <section class="research-interlude" id="private-intelligence" aria-labelledby="research-question">
-        <span class="eyebrow">${text.related}</span>
+      <section class="research-interlude" id="engineering" aria-labelledby="engineering-title">
+        <span class="eyebrow">${text.engineering || text.related}</span>
         <div class="research-copy">
-          <h2 id="research-question">${text.question}</h2>
-          <p class="practice-statement">${escape(text.questionIntro)}</p>
-          ${renderResearchNotes(lang)}
+          <h2 id="engineering-title">${text.engineeringTitle || text.question}</h2>
+          <p class="practice-statement">${escape(text.engineeringIntro || text.questionIntro)}</p>
+          <div class="engineering-grid">
+            <article class="engineering-card"><span class="tag">${text.statuses[home.status] || escape(home.status)}</span><h3><a href="${config.projects}home/">Home</a></h3><p>${escape(engineeringDetails.home || home.summary[lang])}</p></article>
+            <article class="engineering-card"><span class="tag">${text.galidimaLabel}</span><h3><a href="${articleUrl}">Galidima</a></h3><p>${escape(engineeringDetails.galidima || text.galidimaDescription)}</p></article>
+            <article class="engineering-card"><span class="tag">${text.statuses[auJour.status] || escape(auJour.status)}</span><h3><a href="${config.projects}au-jour-le-jour/">Au Jour Le Jour</a></h3><p>${escape(engineeringDetails.auJourLeJour || auJour.summary[lang])}</p></article>
+          </div>
+          <div class="engineering-notes"><h3>${text.related}</h3>${renderResearchNotes(lang)}</div>
         </div>
       </section>
 
@@ -109,7 +189,18 @@ export function renderPersonalHome(html, { lang, config, projectData, expertiseD
 
 export function refineAbout(html, lang) {
   const text = homeCopy(lang);
+  const copy = editionCopy[lang];
+  const [identity, education, experience, practice] = text.about;
+  const head = `<div class="edition-about-head"><h1>${copy.about}</h1><div class="edition-about-name">Armel Tenkiang<span>${escape(text.role)}</span></div></div>`;
+  const opening = `<section class="page-section about-intro">
+        <div class="edition-identity"><p>${escape(identity)}</p></div>
+        <div class="edition-biography">
+          ${editorialPlate("biography")}
+          <div class="edition-bio-copy"><h2>${copy.education}</h2><p>${escape(education)}</p><p>${escape(experience)}</p><h2>${copy.practice}</h2><p>${escape(practice)}</p></div>
+        </div>
+      </section>`;
   html = html.replace(/\s*<div class="page-meta">[\s\S]*?<\/div>/, "");
-  html = html.replace(/<section class="page-section(?: about-intro)?">[\s\S]*?<\/section>/, `<section class="page-section about-intro">\n${text.about.map((paragraph) => `        <p>${paragraph}</p>`).join("\n")}\n      </section>`);
+  html = html.replace(/<div class="edition-about-head">[\s\S]*?<\/span><\/div><\/div>|<h1>[^<]+<\/h1>/, head);
+  html = html.replace(/<section class="page-section(?: about-intro)?">[\s\S]*?<\/section>/, opening);
   return html.replace(/\s*<section class="page-section">\s*<h2>([^<]+)<\/h2>[\s\S]*?<\/section>/g, (section, heading) => text.redundant.includes(heading.trim()) ? "" : section);
 }

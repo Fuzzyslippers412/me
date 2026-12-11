@@ -3,6 +3,7 @@ import { renderArchitecture } from "./system-figures.mjs";
 import { enhanceRiverPresentation, resetRiverPresentation } from "./river-presentation.mjs";
 import { editorial } from "./editorial-content.mjs";
 import { renderResearchNotes } from "./research-notes.mjs";
+import { enhanceEditorialReading } from "./editorial-reading.mjs";
 
 const copy = {
   it: {
@@ -25,8 +26,8 @@ const copy = {
 
 const topicIds = ["local-state", "private-state", "bounded-context", "local-inference", "changing-evidence"];
 const projectTopics = {
-  home: 0, "door-notes": 4, mudeca: 4,
-  mycasapro: 0, "au-jour-le-jour": 0, "theo-farm": 0, ghostprotocol: 1,
+  home: 0, kinfolio: 4, "door-notes": 4, mudeca: 4,
+  mycasapro: 0, "au-jour-le-jour": 0, "theo-farm": 4, ghostprotocol: 1,
   chattypatty: 3, respometer: 4, "soundcheck-ai": 4, "liga-do-povo": 4
 };
 const projectOrder = editorial.projectOrder;
@@ -59,7 +60,8 @@ export function enhancePresentation(html, { lang, route, config, project, projec
   if (route === config.research || route === config.about || project) {
     const notes = renderResearchNotes(lang, project?.slug);
     if (notes) {
-      const region = `\n<!-- presentation:technical-notes:start -->\n<section class="page-section editorial-notes" id="technical-notes"><h2>${editorial.locales[lang].related}</h2>${notes}</section>\n<!-- presentation:technical-notes:end -->\n`;
+      const noteHeadingAnchor = route === config.research ? ' id="section-8"' : "";
+      const region = `\n<!-- presentation:technical-notes:start -->\n<section class="page-section editorial-notes" id="technical-notes"><h2${noteHeadingAnchor}>${editorial.locales[lang].related}</h2>${notes}</section>\n<!-- presentation:technical-notes:end -->\n`;
       html = html.replace(/\s*<\/main>/, `${region}    </main>`);
     }
   }
@@ -77,28 +79,20 @@ export function enhancePresentation(html, { lang, route, config, project, projec
     else html = html.replace(/(\s*<section class="page-section")/, `\n${region}\n$1`);
   }
 
-  if (route === config.research) {
-    let sectionIndex = 0;
-    html = html.replace(/<section class="page-section"[^>]*>/g, (match) => {
-      const id = topicIds[sectionIndex++ - 1];
-      return id ? `<section class="page-section" id="${id}">` : match;
-    });
-  }
-
   if (project && projectTopics[project.slug] !== undefined) {
     const topic = projectTopics[project.slug];
     const related = `\n<!-- presentation:related:start -->\n      <section class="page-section related-research">\n        <h2>${text.related}</h2>\n        <p><a href="${config.research}#${topicIds[topic]}">${text.topics[topic]}</a></p>\n      </section>\n<!-- presentation:related:end -->\n`;
     html = html.replace(/\s*<\/main>/, `${related}    </main>`);
   }
 
-  const isReadingPage = project || route.includes("/research/") || /class="update-note-view"/.test(html);
+  const isReadingPage = project || (route !== config.research && route.includes("/research/")) || /class="update-note-view"/.test(html);
   // Introduce the project before its architecture. Keep the same order in the DOM
   // for sighted readers, keyboard navigation and assistive technology.
   if (project) {
-    const intro = html.match(/<section class="page-section"[^>]*>\s*(?:<svg class="river-thread"[\s\S]*?<\/svg>\s*)?<p>[\s\S]*?<\/section>/)?.[0];
+    const intro = html.match(/[ \t]*<section class="page-section"[^>]*>\s*(?:<svg class="river-thread"[\s\S]*?<\/svg>\s*)?<p>[\s\S]*?<\/section>/)?.[0];
     if (intro && !intro.includes("<h2")) {
       html = html.replace(intro, "");
-      html = html.replace(/(<div class="cta">[\s\S]*?<\/div>)\s*/, `$1\n${intro}\n`);
+      html = html.replace(/(<div class="cta">[\s\S]*?<\/div>)\s*/, `$1\n${intro.trimStart()}\n`);
     }
   }
   if (isReadingPage) {
@@ -115,5 +109,5 @@ export function enhancePresentation(html, { lang, route, config, project, projec
       html = html.replace(sectionStart, `${nav}      $1`);
     }
   }
-  return enhanceRiverPresentation(html, lang);
+  return enhanceEditorialReading(enhanceRiverPresentation(html, lang), { lang, route, config, project, projectData });
 }

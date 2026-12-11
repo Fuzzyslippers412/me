@@ -6,9 +6,9 @@
   "@type": "SoftwareApplication",
   "name": "Door Notes",
   "url": "https://doornotes.org/",
-  "description": "Door Notes by Armel Tenkiang connects professional histories and public data with sources, explicit evidence limits and account-free reading tools.",
-  "dateModified": "2026-11-10",
-  "disambiguatingDescription": "Professional Entry Research",
+  "description": "Door Notes by Armel Tenkiang traces people and institutions that opened opportunities for Black workers, with documented sources and explicit gaps.",
+  "dateModified": "2026-12-11",
+  "disambiguatingDescription": "Black Professional History",
   "applicationCategory": "WebApplication",
   "operatingSystem": "Web",
   "creator": {

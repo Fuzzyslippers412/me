@@ -23,6 +23,8 @@ on:
       - "apple-touch-icon.png"
       - "og-image.png"
       - "style.css"
+      - "styles/**"
+      - "media/**"
       - "scripts/lib/**"
       - "tests/**"
   schedule:

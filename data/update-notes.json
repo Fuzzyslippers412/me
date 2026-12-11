@@ -224,8 +224,8 @@
       "seo_title": "Respometer: Article-shape checks | Armel Tenkiang",
       "date": "2026-04-23T03:55:57Z",
       "verified_commit": "4c3aed4",
-      "source_url": "https://github.com/Fuzzyslippers412/respometer/commit/4c3aed4c5d990a54cd451df6d54b42d79fa46136",
-      "source_label": "Inspect the published commit",
+      "source_url": "https://www.respometer.com/",
+      "source_label": "Open the live product",
       "summary": "Respometer strengthened article-shape detection so live blogs, opinion pieces, explainers, and thin briefs are not treated as discrete event reports.",
       "details": [
         "Source URLs and extracted text now help distinguish rolling coverage, opinion, analysis, features, and explainers before an event assessment is produced.",

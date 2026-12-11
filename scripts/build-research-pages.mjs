@@ -33,27 +33,27 @@ const locales = {
       {
         heading: "Stato local-first e recupero",
         paragraphs: ["Studio come mantenere un'applicazione utile offline, integrare modifiche ritardate senza nascondere i conflitti e conservare una cronologia leggibile da chi la usa.", "Gli strumenti principali sono CRDT, registri append-only, identificatori deterministici e percorsi di recupero che non dipendono dalla disponibilità permanente di un servizio."],
-        links: [["/projects/mycasapro/", "MyCasaPro"], ["/projects/au-jour-le-jour/", "Au Jour Le Jour"], ["/projects/theo-farm/", "Theo.farm"]]
+        topic: "local-state"
       },
       {
         heading: "Stato privato e verifica selettiva",
         paragraphs: ["Le prove a conoscenza zero e il settlement privato servono quando un sistema deve dimostrare che una condizione è stata soddisfatta senza esporre l'intero stato sottostante.", "Il lavoro attuale considera collegamenti di pagamento, divulgazione selettiva e registri di audit verificabili senza trasformare la privacy in opacità."],
-        links: [["/projects/ghostprotocol/", "GhostProtocol"], ["/research/galidima/", "Galidima"]]
+        topic: "private-state"
       },
       {
         heading: "Contesto vincolato per LLM",
         paragraphs: ["Il comportamento di un modello dipende da ciò che entra nel contesto, da ciò che viene escluso e da come la memoria viene compressa.", "Esploro vincoli, confini di retrieval, provenienza e memoria controllabile per flussi in cui una risposta non supportata costa più di un rifiuto esplicito."],
-        links: [["/projects/chattypatty/", "ChattyPatty"], ["/research/galidima/", "Galidima"]]
+        topic: "bounded-context"
       },
       {
         heading: "Inferenza locale ed evidenza",
         paragraphs: ["Un modello locale è utile solo se il sistema circostante controlla contesto, memoria, fonti e modalità di guasto.", "In Galidima, la cronologia ha budget espliciti, gli strumenti deterministici gestiscono calcoli e dati finanziari e le risposte contestate non vengono riutilizzate come fatti."],
-        links: [["/research/galidima/", "Galidima"]]
+        topic: "local-inference"
       },
       {
         heading: "Evidenza che cambia",
         paragraphs: ["Le analisi pubbliche e i sistemi operativi devono incorporare nuove prove senza riscrivere la storia. Mi interessano registri sensibili alle revisioni, variazioni di confidenza e code di revisione che separano le prove proposte dalle affermazioni pubblicate."],
-        links: [["/projects/respometer/", "Respometer"], ["/projects/soundcheck-ai/", "Soundcheck.AI"], ["/projects/liga-do-povo/", "Liga do Povo"]]
+        topic: "changing-evidence"
       },
       {
         heading: "Metodo",
@@ -83,27 +83,27 @@ const locales = {
       {
         heading: "Local-first state and recovery",
         paragraphs: ["I study how an application can remain useful offline, merge delayed changes without hiding conflicts, and preserve an operator-readable history.", "The main tools are CRDTs, append-only event records, deterministic identifiers, and recovery paths that do not depend on a service remaining available."],
-        links: [["/en/projects/mycasapro/", "MyCasaPro"], ["/en/projects/au-jour-le-jour/", "Au Jour Le Jour"], ["/en/projects/theo-farm/", "Theo.farm"]]
+        topic: "local-state"
       },
       {
         heading: "Private state and selective verification",
         paragraphs: ["Zero-knowledge proofs and private settlement are useful when a system needs to establish that a condition was met without exposing the complete underlying state.", "Current work considers payment linkage, selective disclosure, and audit records whose claims can be checked without turning privacy into opacity."],
-        links: [["/en/projects/ghostprotocol/", "GhostProtocol"], ["/en/research/galidima/", "Galidima"]]
+        topic: "private-state"
       },
       {
         heading: "Bounded context for LLM systems",
         paragraphs: ["A model's behaviour depends on what enters context, what is excluded, and how memory is compressed.", "I am exploring constraint design, retrieval boundaries, provenance, and controllable memory for workflows where unsupported output is more costly than an explicit refusal."],
-        links: [["/en/projects/chattypatty/", "ChattyPatty"], ["/en/research/galidima/", "Galidima"]]
+        topic: "bounded-context"
       },
       {
         heading: "Local inference and evidence",
         paragraphs: ["A local model is useful only when the surrounding system controls context, memory, sources, and failure modes.", "In Galidima, recent history has explicit budgets, deterministic tools handle calculations and financial data, and contested answers are not reused as facts."],
-        links: [["/en/research/galidima/", "Galidima"]]
+        topic: "local-inference"
       },
       {
         heading: "Verification under changing evidence",
         paragraphs: ["Public analyses and operational systems need to absorb new evidence without rewriting history. I am interested in revision-aware records, confidence changes, and review queues that separate proposed evidence from published claims."],
-        links: [["/en/projects/respometer/", "Respometer"], ["/en/projects/soundcheck-ai/", "Soundcheck.AI"], ["/en/projects/liga-do-povo/", "Liga do Povo"]]
+        topic: "changing-evidence"
       },
       {
         heading: "Method",
@@ -133,27 +133,27 @@ const locales = {
       {
         heading: "État local-first et reprise",
         paragraphs: ["J’étudie comment une application peut rester utile hors ligne, intégrer des modifications différées sans masquer les conflits et conserver un historique lisible par l’opérateur.", "Les principaux outils sont les CRDT, les journaux d’événements append-only, les identifiants déterministes et les procédures de reprise qui ne dépendent pas de la disponibilité permanente d’un service."],
-        links: [["/fr/projects/mycasapro/", "MyCasaPro"], ["/fr/projects/au-jour-le-jour/", "Au Jour Le Jour"], ["/fr/projects/theo-farm/", "Theo.farm"]]
+        topic: "local-state"
       },
       {
         heading: "État privé et vérification sélective",
         paragraphs: ["Les preuves à divulgation nulle de connaissance et le règlement privé sont utiles lorsqu’un système doit établir qu’une condition est remplie sans exposer tout l’état sous-jacent.", "Le travail actuel concerne les liens de paiement, la divulgation sélective et des journaux d’audit vérifiables sans transformer la confidentialité en opacité."],
-        links: [["/fr/projects/ghostprotocol/", "GhostProtocol"], ["/fr/research/galidima/", "Galidima"]]
+        topic: "private-state"
       },
       {
         heading: "Contexte contraint pour les LLM",
         paragraphs: ["Le comportement d’un modèle dépend de ce qui entre dans le contexte, de ce qui en est exclu et de la manière dont la mémoire est compressée.", "J’explore la conception de contraintes, les limites de récupération, la provenance et la mémoire contrôlable pour les flux où une sortie non étayée coûte plus qu’un refus explicite."],
-        links: [["/fr/projects/chattypatty/", "ChattyPatty"], ["/fr/research/galidima/", "Galidima"]]
+        topic: "bounded-context"
       },
       {
         heading: "Inférence locale et preuves",
         paragraphs: ["Un modèle local n’est utile que si le système qui l’entoure contrôle le contexte, la mémoire, les sources et les modes de panne.", "Dans Galidima, l’historique possède des budgets explicites, les outils déterministes traitent les calculs et les données financières, et les réponses contestées ne sont pas réutilisées comme des faits."],
-        links: [["/fr/research/galidima/", "Galidima"]]
+        topic: "local-inference"
       },
       {
         heading: "Vérification face aux preuves changeantes",
         paragraphs: ["Les analyses publiques et les systèmes opérationnels doivent intégrer de nouvelles preuves sans réécrire l’historique. Je m’intéresse aux enregistrements sensibles aux révisions, aux variations de confiance et aux files de revue qui séparent les preuves proposées des affirmations publiées."],
-        links: [["/fr/projects/respometer/", "Respometer"], ["/fr/projects/soundcheck-ai/", "Soundcheck.AI"], ["/fr/projects/liga-do-povo/", "Liga do Povo"]]
+        topic: "changing-evidence"
       },
       {
         heading: "Méthode",
@@ -183,27 +183,27 @@ const locales = {
       {
         heading: "Estado local-first e recuperação",
         paragraphs: ["Estudo como uma aplicação pode continuar útil offline, integrar alterações atrasadas sem esconder conflitos e preservar um histórico legível pelo operador.", "As ferramentas principais são CRDTs, registos de eventos append-only, identificadores determinísticos e percursos de recuperação que não dependem da disponibilidade permanente de um serviço."],
-        links: [["/pt/projects/mycasapro/", "MyCasaPro"], ["/pt/projects/au-jour-le-jour/", "Au Jour Le Jour"], ["/pt/projects/theo-farm/", "Theo.farm"]]
+        topic: "local-state"
       },
       {
         heading: "Estado privado e verificação seletiva",
         paragraphs: ["As provas de conhecimento zero e a liquidação privada são úteis quando um sistema precisa de demonstrar que uma condição foi cumprida sem expor todo o estado subjacente.", "O trabalho atual considera ligações de pagamento, divulgação seletiva e registos de auditoria verificáveis sem transformar privacidade em opacidade."],
-        links: [["/pt/projects/ghostprotocol/", "GhostProtocol"], ["/pt/research/galidima/", "Galidima"]]
+        topic: "private-state"
       },
       {
         heading: "Contexto limitado para sistemas LLM",
         paragraphs: ["O comportamento de um modelo depende do que entra no contexto, do que é excluído e de como a memória é comprimida.", "Exploro desenho de restrições, limites de recuperação, proveniência e memória controlável para fluxos em que uma saída sem suporte custa mais do que uma recusa explícita."],
-        links: [["/pt/projects/chattypatty/", "ChattyPatty"], ["/pt/research/galidima/", "Galidima"]]
+        topic: "bounded-context"
       },
       {
         heading: "Inferência local e evidência",
         paragraphs: ["Um modelo local só é útil quando o sistema envolvente controla contexto, memória, fontes e modos de falha.", "Em Galidima, o histórico tem limites explícitos, ferramentas determinísticas tratam cálculos e dados financeiros, e respostas contestadas não são reutilizadas como factos."],
-        links: [["/pt/research/galidima/", "Galidima"]]
+        topic: "local-inference"
       },
       {
         heading: "Verificação com provas em mudança",
         paragraphs: ["As análises públicas e os sistemas operacionais precisam de absorver novas provas sem reescrever o histórico. Interesso-me por registos sensíveis a revisões, alterações de confiança e filas de revisão que separam provas propostas de afirmações publicadas."],
-        links: [["/pt/projects/respometer/", "Respometer"], ["/pt/projects/soundcheck-ai/", "Soundcheck.AI"], ["/pt/projects/liga-do-povo/", "Liga do Povo"]]
+        topic: "changing-evidence"
       },
       {
         heading: "Método",
@@ -224,6 +224,95 @@ const alternates = {
   "x-default": `${siteUrl}/research/`
 };
 
+// The matrix and the reading sections share project associations and localized destinations.
+const topicProjects = {
+  "local-state": ["Home", "Au Jour Le Jour", "MyCasaPro"],
+  "private-state": ["GhostProtocol", "Galidima"],
+  "bounded-context": ["Galidima", "ChattyPatty"],
+  "local-inference": ["Galidima"],
+  "changing-evidence": ["Kinfolio", "Door Notes", "THEO", "Respometer", "Soundcheck.AI", "Liga do Povo"]
+};
+const projectSlugs = {
+  Home: "home", "Au Jour Le Jour": "au-jour-le-jour", MyCasaPro: "mycasapro", GhostProtocol: "ghostprotocol",
+  Galidima: "galidima", ChattyPatty: "chattypatty", Kinfolio: "kinfolio", "Door Notes": "door-notes",
+  THEO: "theo-farm", Respometer: "respometer", "Soundcheck.AI": "soundcheck-ai", "Liga do Povo": "liga-do-povo"
+};
+const matrixColumns = ["Kinfolio", "Door Notes", "Home", "Galidima"];
+const edition = {
+  en: {
+    feature: "Featured question", matrix: "Questions across projects", theme: "Theme", linked: "Linked project", empty: "No link shown",
+    contents: "On this page", notes: "Technical notes", areas: "Research questions", readNote: "Read the research note",
+    featureText: "Kinfolio and Door Notes both follow a lead back to its source. The researcher can inspect what the record supports and leave an uncertain connection open.",
+    topics: {
+      "changing-evidence": ["Changing evidence", "When does a lead become evidence?"],
+      "local-state": ["Local-first recovery", "What survives a disconnection?"],
+      "private-state": ["Selective verification", "What can a system prove while keeping a record private?"],
+      "bounded-context": ["Bounded context", "What should a model remember?"],
+      "local-inference": ["Local inference", "Which decisions belong outside the model?"]
+    }
+  },
+  it: {
+    feature: "Domanda in primo piano", matrix: "Le domande nei progetti", theme: "Tema", linked: "Progetto collegato", empty: "Nessun collegamento indicato",
+    contents: "In questa pagina", notes: "Note tecniche", areas: "Domande di ricerca", readNote: "Leggi la nota di ricerca",
+    featureText: "Kinfolio e Door Notes permettono di risalire da un indizio alla sua fonte. Chi fa ricerca può verificare che cosa documenta la fonte e lasciare aperto un collegamento incerto.",
+    topics: {
+      "changing-evidence": ["Prove in evoluzione", "Quando un indizio diventa una prova?"],
+      "local-state": ["Recupero locale", "Che cosa resta disponibile quando si perde la connessione?"],
+      "private-state": ["Verifica selettiva", "Che cosa può dimostrare un sistema mantenendo riservato un dato?"],
+      "bounded-context": ["Contesto limitato", "Che cosa dovrebbe ricordare un modello?"],
+      "local-inference": ["Inferenza locale", "Quali decisioni vanno prese fuori dal modello?"]
+    }
+  },
+  fr: {
+    feature: "Question à la une", matrix: "Les questions au fil des projets", theme: "Thème", linked: "Projet associé", empty: "Aucun lien indiqué",
+    contents: "Sur cette page", notes: "Notes techniques", areas: "Questions de recherche", readNote: "Lire la note de recherche",
+    featureText: "Kinfolio et Door Notes permettent de remonter d’une piste à sa source. On peut vérifier ce que le document établit et laisser ouverte une relation incertaine.",
+    topics: {
+      "changing-evidence": ["Preuves en évolution", "Quand une piste devient-elle une preuve ?"],
+      "local-state": ["Reprise locale", "Que reste-t-il disponible après une déconnexion ?"],
+      "private-state": ["Vérification sélective", "Que peut prouver un système tout en gardant des données confidentielles ?"],
+      "bounded-context": ["Contexte limité", "Que devrait retenir un modèle ?"],
+      "local-inference": ["Inférence locale", "Quelles décisions prendre en dehors du modèle ?"]
+    }
+  },
+  pt: {
+    feature: "Pergunta em destaque", matrix: "Perguntas por projeto", theme: "Tema", linked: "Projeto associado", empty: "Sem ligação indicada",
+    contents: "Nesta página", notes: "Notas técnicas", areas: "Perguntas de investigação", readNote: "Ler a nota de investigação",
+    featureText: "O Kinfolio e o Door Notes permitem seguir um indício até à sua fonte. Quem investiga pode verificar o que o documento sustenta e deixar em aberto uma ligação incerta.",
+    topics: {
+      "changing-evidence": ["Provas em evolução", "Quando é que um indício se torna uma prova?"],
+      "local-state": ["Recuperação local", "O que continua disponível quando se perde a ligação?"],
+      "private-state": ["Verificação seletiva", "O que pode um sistema provar sem divulgar um registo privado?"],
+      "bounded-context": ["Contexto limitado", "O que deve um modelo recordar?"],
+      "local-inference": ["Inferência local", "Que decisões devem ser tomadas fora do modelo?"]
+    }
+  }
+};
+
+function projectLink(name, page) {
+  const base = name === "Galidima" ? page.route : page.projects;
+  return [base + projectSlugs[name] + "/", name];
+}
+
+function renderMatrix(copy, page) {
+  const rows = Object.entries(copy.topics).map(([id, [title]]) => {
+    const cells = matrixColumns.map((name) => {
+      if (!topicProjects[id].includes(name)) {
+        return `<td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">${escapeHtml(copy.empty)}</span></td>`;
+      }
+      const [href] = projectLink(name, page);
+      return `<td><a class="research-relation" href="${href}" aria-label="${escapeHtml(title + " — " + name)}"><span aria-hidden="true">●</span></a></td>`;
+    }).join("");
+    return `<tr><th scope="row"><a href="#${id}">${escapeHtml(title)}</a></th>${cells}</tr>`;
+  }).join("\n");
+  return `<div class="research-matrix">
+        <table><caption>${escapeHtml(copy.matrix)}</caption>
+        <thead><tr><th scope="col">${escapeHtml(copy.theme)}</th>${matrixColumns.map((name) => `<th scope="col">${escapeHtml(name)}</th>`).join("")}</tr></thead>
+        <tbody>${rows}</tbody></table>
+        <p class="research-matrix-key"><span aria-hidden="true">●</span> ${escapeHtml(copy.linked)}</p>
+      </div>`;
+}
+
 const renderLinks = (links = []) => links.length
   ? `        <p class="research-links">${links.map(([href, label]) => {
       const external = href.startsWith("http");
@@ -239,10 +328,25 @@ const renderPage = (lang, page) => {
   const switchLinks = Object.entries({ en: "/en/research/", fr: "/fr/research/", pt: "/pt/research/", it: "/research/" })
     .map(([code, href]) => `    <a${code === lang ? ' class="active" aria-current="page"' : ""} href="${href}" lang="${code}">${code.toUpperCase()}</a>`)
     .join("\n");
-  const sections = page.sections.map((section) => `      <section class="page-section">
-        <h2>${escapeHtml(section.heading)}</h2>
-${section.paragraphs.map((paragraph) => `        <p>${escapeHtml(paragraph)}</p>`).join("\n")}
-${renderLinks(section.links)}      </section>`).join("\n\n");
+  const copy = edition[lang];
+  const [scope, ...details] = page.sections;
+  const feature = details.find((section) => section.topic === "changing-evidence");
+  const sections = details.map((section, index) => {
+    const topic = section.topic;
+    const title = topic ? copy.topics[topic][1] : section.heading;
+    const links = topic ? topicProjects[topic].map((name) => projectLink(name, page)) : section.links;
+    return `      <section class="research-item" id="${topic || "research-method"}">
+        <h3 id="section-${index + 2}">${escapeHtml(title)}</h3>
+        <div>${topic ? `<p class="research-label">${escapeHtml(section.heading)}</p>` : ""}
+${section.paragraphs.map((paragraph) => `          <p>${escapeHtml(paragraph)}</p>`).join("\n")}
+${renderLinks(links)}        </div>
+      </section>`;
+  }).join("\n\n");
+  const contents = [
+    ["#section-1", scope.heading],
+    ...details.map((section) => ["#" + (section.topic || "research-method"), section.heading]),
+    ["#technical-notes", copy.notes]
+  ];
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -300,13 +404,26 @@ ${switchLinks}
       </div>
     </header>
 
-    <main id="main-content" class="page research-page">
-      <span class="eyebrow">${escapeHtml(page.eyebrow)}</span>
-      <h1>${escapeHtml(page.heading)}</h1>
-      <div class="page-meta">
-${page.meta.map((item) => `        <span>${escapeHtml(item)}</span>`).join("\n")}
+    <main id="main-content" class="page research-page research-edition">
+      <div class="research-opening" id="section-1">
+        <h1>${escapeHtml(page.heading)}</h1>
+        <p>${escapeHtml(scope.paragraphs.join(" "))}</p>
       </div>
-
+      <div class="research-spread">
+        <section class="research-feature" aria-labelledby="research-feature-title">
+          <p class="research-kicker">${escapeHtml(copy.feature)}</p>
+          <h2 id="research-feature-title">${escapeHtml(copy.topics[feature.topic][1])}</h2>
+          <p class="research-feature-copy">${escapeHtml(copy.featureText)}</p>
+          <a class="research-note-link" href="${page.route}research-leads-and-evidence/">${escapeHtml(copy.readNote)} <span aria-hidden="true">→</span></a>
+        </section>
+${renderMatrix(copy, page)}
+      </div>
+      <header class="research-index-header">
+        <h2>${escapeHtml(copy.areas)}</h2>
+        <details class="research-contents"><summary>${escapeHtml(copy.contents)}</summary>
+          <nav aria-label="${escapeHtml(copy.contents)}"><ul>${contents.map(([href, text]) => `<li><a href="${href}">${escapeHtml(text)}</a></li>`).join("")}</ul></nav>
+        </details>
+      </header>
 ${sections}
     </main>
 

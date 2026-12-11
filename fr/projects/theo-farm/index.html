@@ -1,13 +1,41 @@
 <!doctype html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Theo.farm — Opérations agricoles hors ligne | Armel Tenkiang</title>
-    <meta name="description" content="Theo.farm est le système local-first d’Armel Tenkiang pour les petites exploitations : planning, tâches, stocks, notes de terrain et synchronisation différée." />
-    <meta name="robots" content="index, follow" />
+    <title>THEO — Intelligence agricole | Armel Tenkiang</title>
+    <meta name="description" content="THEO, par Armel Tenkiang, utilise registres, données de sol et sources officielles pour préparer des projets cités à faire réviser." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Armel Tenkiang" />
-    <meta name="theme-color" content="#F8F6F0" />
+    <meta name="theme-color" content="#F7F4EC" />
+    <link rel="canonical" href="https://armeltenkiang.com/fr/projects/theo-farm/" />
+    <link rel="author" href="/fr/about/" />
+    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/projects/theo-farm/" />
+    <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/projects/theo-farm/" />
+    <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/projects/theo-farm/" />
+    <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/projects/theo-farm/" />
+    <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/projects/theo-farm/" />
+    <meta property="og:site_name" content="Armel Tenkiang" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://armeltenkiang.com/fr/projects/theo-farm/" />
+    <meta property="og:title" content="THEO — Intelligence agricole | Armel Tenkiang" />
+    <meta property="og:description" content="THEO, par Armel Tenkiang, utilise registres, données de sol et sources officielles pour préparer des projets cités à faire réviser." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/projects/theo-washington-rulebook.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Exemple public THEO d’une ferme laitière de Washington avec résultats du Rulebook et parcours Construire mon plan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="THEO — Intelligence agricole | Armel Tenkiang" />
+    <meta name="twitter:description" content="THEO, par Armel Tenkiang, utilise registres, données de sol et sources officielles pour préparer des projets cités à faire réviser." />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/projects/theo-washington-rulebook.png" />
+    <meta name="twitter:image:alt" content="Exemple public THEO d’une ferme laitière de Washington avec résultats du Rulebook et parcours Construire mon plan" />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=43" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=1" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=1" />
+
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
@@ -15,43 +43,6 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
-    <link rel="canonical" href="https://armeltenkiang.com/fr/projects/theo-farm/" />
-    <link rel="author" href="/fr/about/" />
-    <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/projects/theo-farm/" />
-    <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/projects/theo-farm/" />
-    <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/projects/theo-farm/" />
-    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/projects/theo-farm/" />
-    <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/projects/theo-farm/" />
-    <link rel="me" href="https://github.com/Fuzzyslippers412" />
-    <link rel="me" href="https://soundcloud.com/armel-tenkiang" />
-
-    <meta property="og:title" content="Theo.farm — Opérations agricoles hors ligne | Armel Tenkiang" />
-    <meta property="og:description" content="Theo.farm est le système local-first d’Armel Tenkiang pour les petites exploitations : planning, tâches, stocks, notes de terrain et synchronisation différée." />
-
-    <meta property="og:locale" content="fr_FR" />
-
-    <meta property="og:locale:alternate" content="en_US" />
-
-    <meta property="og:locale:alternate" content="pt_PT" />
-
-    <meta property="og:locale:alternate" content="it_IT" />
-    <meta property="og:site_name" content="Armel Tenkiang" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://armeltenkiang.com/fr/projects/theo-farm/" />
-    <meta property="og:image" content="https://armeltenkiang.com/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Armel Tenkiang — systèmes, recherche et logiciels" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Theo.farm — Opérations agricoles hors ligne | Armel Tenkiang" />
-    <meta name="twitter:description" content="Theo.farm est le système local-first d’Armel Tenkiang pour les petites exploitations : planning, tâches, stocks, notes de terrain et synchronisation différée." />
-    <meta name="twitter:image" content="https://armeltenkiang.com/og-image.png" />
-    <meta name="twitter:image:alt" content="Armel Tenkiang — systèmes, recherche et logiciels" />
-
-    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=42" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -60,9 +51,9 @@
       "@type": "WebPage",
       "@id": "https://armeltenkiang.com/fr/projects/theo-farm/#webpage",
       "url": "https://armeltenkiang.com/fr/projects/theo-farm/",
-      "name": "Theo.farm — Opérations agricoles hors ligne | Armel Tenkiang",
-      "description": "Theo.farm est le système local-first d’Armel Tenkiang pour les petites exploitations : planning, tâches, stocks, notes de terrain et synchronisation différée.",
-      "dateModified": "2026-09-01",
+      "name": "THEO — Intelligence agricole | Armel Tenkiang",
+      "description": "THEO, par Armel Tenkiang, utilise registres, données de sol et sources officielles pour préparer des projets cités à faire réviser.",
+      "dateModified": "2026-12-11",
       "inLanguage": "fr",
       "isPartOf": {
         "@id": "https://armeltenkiang.com/#website"
@@ -75,18 +66,21 @@
       },
       "breadcrumb": {
         "@id": "https://armeltenkiang.com/fr/projects/theo-farm/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://armeltenkiang.com/fr/projects/theo-farm/#product-image"
       }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://armeltenkiang.com/#project-theo-farm",
-      "name": "Theo.farm",
-      "disambiguatingDescription": "Offline Farm Operations",
-      "url": "https://theo.farm",
+      "name": "THEO",
+      "disambiguatingDescription": "Agricultural Intelligence",
+      "url": "https://www.theo.farm/about",
       "applicationCategory": "SoftwareApplication",
       "operatingSystem": "Web",
-      "description": "Theo.farm est le système local-first d’Armel Tenkiang pour les petites exploitations : planning, tâches, stocks, notes de terrain et synchronisation différée.",
-      "dateModified": "2026-09-01",
+      "description": "THEO, par Armel Tenkiang, utilise registres, données de sol et sources officielles pour préparer des projets cités à faire réviser.",
+      "dateModified": "2026-12-11",
       "author": {
         "@id": "https://armeltenkiang.com/#person"
       },
@@ -96,7 +90,18 @@
       "mainEntityOfPage": {
         "@id": "https://armeltenkiang.com/fr/projects/theo-farm/#webpage"
       },
-      "sameAs": "https://theo.farm"
+      "screenshot": {
+        "@id": "https://armeltenkiang.com/fr/projects/theo-farm/#product-image"
+      },
+      "sameAs": "https://www.theo.farm/about"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://armeltenkiang.com/fr/projects/theo-farm/#product-image",
+      "contentUrl": "https://armeltenkiang.com/media/projects/theo-washington-rulebook.png",
+      "width": 1280,
+      "height": 800,
+      "caption": "L’exemple public relie les résultats cités du Rulebook au parcours Construire mon plan ; le projet obtenu exige une révision humaine."
     },
     {
       "@type": "Person",
@@ -107,7 +112,7 @@
       "alternateName": "Fuzzyslippers412",
       "url": "https://armeltenkiang.com/",
       "jobTitle": "Informaticien et chercheur",
-      "description": "Informaticien et chercheur travaillant sur les systèmes distribués, les logiciels local-first, l’inférence locale et les outils de vérification.",
+      "description": "Informaticien et chercheur créant des logiciels pratiques pour la généalogie assistée par l’IA, l’agriculture, les systèmes distribués et l’intérêt public.",
       "mainEntityOfPage": {
         "@id": "https://armeltenkiang.com/fr/about/#profilepage"
       },
@@ -116,6 +121,10 @@
         "https://soundcloud.com/armel-tenkiang"
       ],
       "knowsAbout": [
+        "AI-assisted research",
+        "Family history research",
+        "Agricultural intelligence",
+        "Public-interest technology",
         "Distributed systems",
         "Local-first software",
         "Zero-knowledge proofs",
@@ -152,7 +161,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Theo.farm",
+          "name": "THEO",
           "item": "https://armeltenkiang.com/fr/projects/theo-farm/"
         }
       ]
@@ -160,12 +169,11 @@
   ]
 }
     </script>
-</head>
+  </head>
   <body class="project-page project-theo-farm">
     <a class="skip-link" href="#main-content">Aller au contenu</a>
-
     <header class="site-header">
-      <a class="logo" href="/fr/" aria-label="Armel Tenkiang — Accueil"><img src="/favicon.svg" width="38" height="38" alt="" /></a>
+      <a class="logo" href="/fr/" aria-label="Armel Tenkiang — Accueil"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
       <!-- river:menu:start -->
 <details class="mobile-menu"><summary>Menu<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Navigation principale">
         <a href="/fr/">Accueil</a>
@@ -183,118 +191,97 @@
         <a href="/fr/about/">Profil</a>
       </nav>
       <div class="lang-switch" aria-label="Langue">
+        <a href="https://armeltenkiang.com/projects/theo-farm/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
         <a href="https://armeltenkiang.com/en/projects/theo-farm/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
         <a class="active" aria-current="page" href="https://armeltenkiang.com/fr/projects/theo-farm/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
         <a href="https://armeltenkiang.com/pt/projects/theo-farm/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
-        <a href="https://armeltenkiang.com/projects/theo-farm/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
       </div>
 <!-- river:control:start -->
 <div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Courant: Animation désactivée" data-motion-label="Courant" data-motion-on="Animation activée" data-motion-off="Animation désactivée" data-motion-reduced="Mouvements réduits" hidden>Courant</button></div>
 <!-- river:control:end -->
     </header>
-
     <main id="main-content" class="page">
-      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/fr/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/fr/projects/">Projets</a><span aria-hidden="true">/</span><span aria-current="page">Theo.farm</span></nav>
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/fr/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/fr/projects/">Projets</a><span aria-hidden="true">/</span><span aria-current="page">THEO</span></nav>
       <span class="eyebrow">Projet</span>
-      <h1>Theo.farm</h1>
-      <div class="page-meta">
-        <span>Opérations local-first</span>
-        <span>Coordination agricole</span>
-        <span>Actif</span>
-        <span class="page-updated">Mis à jour <time datetime="2026-09-01">1 sept. 2026</time></span>
-      </div>
+      <h1>THEO</h1>
+      <div class="page-meta"><span>En ligne</span>
+        <span class="page-updated">Mis à jour <time datetime="2026-12-11">11 déc. 2026</time></span></div>
       <p class="page-byline">Projet par <a href="/fr/about/" rel="author">Armel Tenkiang</a>.</p>
-
-      <div class="cta">
-        <a class="button" href="https://theo.farm" target="_blank" rel="noopener">Visiter Theo.farm</a>
-        <a class="link" href="/fr/projects/">Projets</a>
-      </div>
+      <div class="cta"><a class="link" href="https://www.theo.farm/about" target="_blank" rel="noopener">Exemple public et présentation</a><a class="link" href="/fr/projects/">Tous les projets</a></div>
 <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end -->
-        <p>Système d’exploitation de terrain pour petits producteurs : planification, flux de tâches, stock et notes avec stockage hors ligne et synchronisation différée.</p>
-      </section>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Une assistance IA propre à l’exploitation qui associe registres, données de sol et recherche réglementaire citée pour préparer un projet de plan de gestion des nutriments à revoir par un spécialiste.</p></section>
 <figure class="system-map" aria-labelledby="system-path-theo-farm">
-        <figcaption id="system-path-theo-farm"><span>Parcours du système</span><strong>Theo.farm</strong></figcaption>
+        <figcaption id="system-path-theo-farm"><span>Parcours du système</span><strong>THEO</strong></figcaption>
         <ol>
         <li>
           <span class="system-step">01</span>
-          <span>Plan de parcelle</span>
+          <span>Registres de l’exploitation</span>
         </li>
         <li>
           <span class="system-step">02</span>
-          <span>Tâches</span>
+          <span>Données sur les sols</span>
         </li>
         <li>
           <span class="system-step">03</span>
-          <span>Stock</span>
+          <span>Sources officielles</span>
         </li>
         <li>
           <span class="system-step">04</span>
-          <span>Notes locales</span>
+          <span>Projet de plan</span>
         </li>
         <li>
           <span class="system-step">05</span>
-          <span>Sync différée</span>
+          <span>Examen par un spécialiste</span>
         </li>
         </ol>
       </figure>
+
+      <figure class="project-media project-media--case-study" data-project-media="theo-farm"><a href="https://www.theo.farm/about" target="_blank" rel="noopener" aria-label="L’exemple public relie les résultats cités du Rulebook au parcours Construire mon plan ; le projet obtenu exige une révision humaine."><img src="/media/projects/theo-washington-rulebook.png" width="1280" height="800" alt="Exemple public THEO d’une ferme laitière de Washington avec résultats du Rulebook et parcours Construire mon plan" loading="lazy" decoding="async" /></a><figcaption>L’exemple public relie les résultats cités du Rulebook au parcours Construire mon plan ; le projet obtenu exige une révision humaine.</figcaption></figure>
 <!-- presentation:contents:start -->
       <details class="contents-disclosure"><summary>Sur cette page</summary><nav class="page-contents" aria-label="Sur cette page">
-        <ol><li><a href="#section-1">Usage</a></li><li><a href="#section-2">Cadre de conception</a></li><li><a href="#section-3">État actuel</a></li><li><a href="#section-4">Note</a></li><li><a href="#section-5">Recherche associée</a></li></ol>
+        <ol><li><a href="#section-1">Partir de l’exploitation</a></li><li><a href="#section-2">Recherche réglementaire avec citations</a></li><li><a href="#section-3">Des registres au projet de plan</a></li><li><a href="#section-4">Cadre technique</a></li><li><a href="#section-5">État actuel</a></li><li><a href="#section-6">Recherche associée</a></li></ol>
       </nav></details>
 <!-- presentation:contents:end -->
       <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-  <h2 id="section-1">Usage</h2>
-  <ul>
-  <li>Producteurs qui ont besoin d’un suivi opérationnel cohérent entre saisons.</li>
-  <li>Équipes coordonnant main‑d’œuvre, fournitures et calendriers de terrain.</li>
-  <li>Opérateurs qui exigent une propriété des données durable et respectueuse de la vie privée.</li>
-  </ul>
-</section>
-<!-- project-evidence:theo-farm:start -->
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-1">Partir de l’exploitation</h2><p>L’assistant utilise les registres, les données de sol et les objectifs déclarés de l’exploitation au lieu de répondre comme si toutes les fermes étaient identiques.</p>
+<p>Dans l’exemple public de la ferme laitière de Washington, les registres de l’exploitation deviennent des entrées de travail et les valeurs manquantes restent visibles.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-2">Recherche réglementaire avec citations</h2><p>Les questions de nutriments et de conformité suivent les sources officielles pertinentes pour la juridiction. Chaque étape conserve le lien vers la source utilisée.</p>
+<p>Lorsqu’une question à fort enjeu n’est pas étayée par les sources, le système signale la lacune et peut la confier à une révision spécialisée.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-3">Des registres au projet de plan</h2><p>Les données de l’exploitation sont organisées en projet de plan de gestion des nutriments qu’une personne peut examiner, corriger et compléter.</p>
+<p>Ce projet n’est pas un plan approuvé et ne remplace ni agronome, ni conseiller certifié, ni autorité responsable.</p></section>
+      <!-- project-evidence:theo-farm:start -->
       <section class="page-section project-evidence" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-2">Cadre de conception</h2>
+        <h2 id="section-4">Cadre technique</h2>
         <dl class="project-evidence-grid">
           <div>
             <dt>Contrainte</dt>
-            <dd>Le travail au champ continue lorsque la connexion est lente ou absente. Planning, tâches, stocks et notes doivent rester lisibles et modifiables sur l’appareil.</dd>
+            <dd>Une réponse agricole générale ne suffit pas : règles, sols, opérations et registres varient selon l’exploitation et la juridiction.</dd>
           </div>
           <div>
-            <dt>Frontière</dt>
-            <dd>L’état opérationnel naît localement ; la synchronisation vient ensuite et ne conditionne pas l’enregistrement du travail. Le système ne suppose pas une connexion continue.</dd>
+            <dt>Décision</dt>
+            <dd>Les faits de l’exploitation restent séparés de la recherche réglementaire. Les affirmations renvoient aux sources officielles et signalent les informations manquantes.</dd>
           </div>
           <div>
-            <dt>Reprise</dt>
-            <dd>Après une interruption, les modifications locales doivent conserver leur ordre et signaler toute divergence avant de remplacer l’état partagé.</dd>
+            <dt>Révision</dt>
+            <dd>THEO prépare un projet de plan de gestion des nutriments. Les questions à fort enjeu peuvent être confiées à un spécialiste humain et chaque projet exige une révision humaine.</dd>
           </div>
         </dl>
       </section>
 <!-- project-evidence:theo-farm:end -->
 <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-  <h2 id="section-3">État actuel</h2>
-  <p>Le travail actuel porte sur les opérations terrain hors ligne, le flux des tâches et l’intégrité du registre.</p>
-</section>
-
-      
-<section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-  <h2 id="section-4">Note</h2>
-  <p>Pour un contexte technique, envoyez un bref message.</p>
-  <a class="button" href="mailto:atenkiang2019@gmail.com">Contact</a>
-</section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-5">État actuel</h2><p>En ligne sur theo.farm. L’exemple public relie les résultats du Rulebook au parcours Construire mon plan et produit un projet cité qui exige une révision humaine.</p></section>
 <!-- presentation:related:start -->
       <section class="page-section related-research" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-5">Recherche associée</h2>
-        <p><a href="/fr/research/#local-state">État local-first et reprise</a></p>
+        <h2 id="section-6">Recherche associée</h2>
+        <p><a href="/fr/research/#changing-evidence">Vérification face aux preuves changeantes</a></p>
       </section>
 <!-- presentation:related:end -->
     </main>
-
     <footer class="site-footer">
       <div class="footer-signature">
         <a href="/fr/">Armel Tenkiang</a>

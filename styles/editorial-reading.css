@@ -1,0 +1,214 @@
+/* Secondary pages share the Edition's type and paper. Keep the compact
+   directory and archive distinct from the narrower, continuous reading pages. */
+.page {
+  --reading-clay: #80513c;
+  --reading-rule: #c8c9bc;
+  --reading-forest: #264238;
+  --reading-surface: #eae8dc;
+  padding-block: clamp(32px, 4.5vw, 74px) clamp(52px, 6.5vw, 100px);
+}
+.page .breadcrumbs { margin-bottom: clamp(20px, 2.7vw, 40px); }
+.page > .eyebrow,
+.page .update-date,
+.page .update-project,
+.page .project-evidence-grid dt,
+.page .directory-related,
+.page .project-programming-notes time {
+  color: var(--reading-clay);
+  font: 400 .73rem/1.55 var(--mono);
+}
+.page > .eyebrow { letter-spacing: .065em; text-transform: uppercase; }
+.page > h1 {
+  margin-block: 0 clamp(18px, 2.6vw, 34px);
+  color: var(--ink);
+  font: 400 clamp(3.3rem, 6.4vw, 6.6rem)/.99 var(--serif);
+  letter-spacing: -.053em;
+  overflow-wrap: anywhere;
+}
+.page .page-meta { align-items: baseline; line-height: 1.55; }
+.page .page-byline { margin-top: 10px; }
+.page :is(.page-meta, .page-byline, .breadcrumbs, .card-actions) a { text-underline-offset: .23em; }
+.page .heritage-mark[data-weave="confluence"] { width: 86px; height: 16px; margin-bottom: 15px; }
+.page .page-section > h2 {
+  color: var(--ink); font: 400 clamp(1.8rem, 3vw, 2.65rem)/1.1 var(--serif);
+  letter-spacing: -.034em; text-wrap: balance;
+}
+.page .contents-disclosure {
+  border-block: 1px solid var(--reading-rule);
+  margin-block: clamp(24px, 3vw, 38px);
+  padding-block: 3px;
+}
+.page .contents-disclosure summary { color: var(--reading-forest); }
+.page .contents-disclosure[open] { border-top-color: var(--reading-forest); }
+.page .contents-disclosure .page-contents { margin-block: 0 13px; }
+
+/* Group labels introduce the existing, linked case-study records. */
+.projects-index .page, .updates-view .page {
+  width: min(1180px, calc(100% - var(--gutter) * 2));
+  max-width: none; padding-inline: 0;
+}
+.projects-index .cards { display: block; margin-top: 0; }
+.directory-heading {
+  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px 24px; border-top: 1px solid var(--ink); padding-block: 19px 14px;
+}
+.directory-heading:not(:first-child) { margin-top: clamp(32px, 4vw, 64px); }
+.directory-heading h2 { font: 400 clamp(1.9rem, 3vw, 3rem)/1.12 var(--serif); letter-spacing: -.04em; }
+.page .directory-related { color: var(--muted); }
+.directory-related a { display: inline-block; padding-block: .3em; }
+.projects-index .cards > .card {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr);
+  grid-template-areas: "name description" "status actions"; gap: 4px clamp(22px, 4vw, 68px);
+  align-content: start; align-items: start; border-top: 1px solid var(--reading-rule);
+  margin: 0; padding-block: clamp(20px, 2.3vw, 34px);
+}
+.projects-index .card:has(.directory-thumbnail) {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr) minmax(100px, .55fr);
+  grid-template-areas: "name description art" "status actions art";
+}
+.projects-index .cards > .card h3 {
+  grid-area: name; margin: 0;
+  font: 400 clamp(1.65rem, 2.55vw, 2.7rem)/1.07 var(--serif); letter-spacing: -.035em;
+}
+.projects-index .cards > .card .tag { grid-area: status; align-self: start; margin: 0; }
+.projects-index .cards > .card > p { grid-area: description; margin: 0; }
+.projects-index .cards > .card .card-actions { grid-area: actions; gap: 3px 18px; margin: 6px 0 0; }
+.projects-index .directory-thumbnail {
+  grid-area: art; display: block; width: 100%; height: auto; border: 1px solid var(--reading-rule);
+}
+.projects-index .card-actions a, .projects-index .card h3 a {
+  max-width: 100%; overflow-wrap: anywhere;
+}
+
+/* Case studies use broad figures, compact metadata and a recurring left-hand
+   section title aligned with a single reading column on the right. */
+.project-page .page {
+  width: min(1100px, calc(100% - var(--gutter) * 2)); max-width: none; padding-inline: 0;
+}
+.project-page .page .cta { gap: 0 24px; margin-block: 18px 12px; }
+.project-page .page .page-section:first-of-type:not(:has(h2)) > p:first-of-type,
+.update-note .update-summary > p,
+.research-note-view .page-section:not(:has(h2)) > p:first-of-type {
+  max-width: 48ch; color: var(--ink); font: 400 clamp(1.45rem, 2.3vw, 2.1rem)/1.33 var(--serif);
+  letter-spacing: -.017em;
+}
+.project-page .page > .project-media {
+  width: min(940px, 100%); max-width: 100%; margin: 10px 0 clamp(30px, 4.5vw, 65px);
+  background: transparent; border: 0; overflow: visible;
+}
+.project-page .project-media img { border: 1px solid var(--reading-rule); }
+.project-page .project-media figcaption {
+  padding: 11px 0; border: 0;
+  color: var(--muted); font: 400 .78rem/1.55 var(--mono); max-width: 88ch;
+}
+.project-page .page > :is(.architecture-figure, .boundary-figure, .system-map) {
+  max-width: 100%; width: 100%; margin-inline: 0;
+}
+.project-page .page-section:has(> h2) { border-top: 1px solid var(--reading-rule); }
+.page .project-evidence-grid { row-gap: 24px; }
+.project-page .project-evidence-grid dt { margin-bottom: 5px; }
+.project-page .project-evidence-grid dd { line-height: 1.65; }
+.page .editorial-notes .technical-notes { margin-top: 0; }
+.page .technical-notes a { gap: 12px 18px; }
+.page .technical-notes a span { font: 400 1.3rem/1.25 var(--serif); }
+.page .technical-notes small { white-space: normal; }
+
+/* A long article keeps its prose measure while headings and figures have
+   enough width for translated titles and diagrams. */
+:is(.research-note-view, .update-note-view) .page {
+  width: min(860px, calc(100% - var(--gutter) * 2)); max-width: none; padding-inline: 0;
+}
+:is(.research-note-view, .update-note-view) .page > h1 {
+  font-size: clamp(3rem, 5.25vw, 5.9rem);
+  line-height: 1.02; max-width: 22ch;
+}
+:is(.research-note-view, .update-note-view) .page .page-section { padding-block: clamp(23px, 3vw, 42px); }
+:is(.research-note-view, .update-note-view) .page .page-section > :is(p, ul, ol) {
+  max-width: 65ch; font-size: 1.055rem; line-height: 1.73;
+}
+.research-note-view .page .page-section:not(:has(h2)) > p:first-of-type,
+.update-note-view .page .update-summary > p {
+  max-width: 48ch; font: 400 clamp(1.45rem, 2.3vw, 2.1rem)/1.33 var(--serif);
+}
+.page :is(.update-provenance, .evidence-scope) {
+  border-block: 1px solid var(--reading-rule);
+  margin-block: 20px; padding-inline: clamp(16px, 3vw, 34px); background: var(--reading-surface);
+}
+.page .update-provenance .cta { gap: 8px 22px; margin-bottom: 0; }
+
+/* The permanent writing archive leads with the authored headline. The
+   dynamically refreshed activity keeps its existing publication/check dates. */
+.updates-view .page-section { border-top: 1px solid var(--ink); margin-top: clamp(24px, 3.6vw, 48px); }
+.updates-view .update-archive-copy p { max-width: 62ch; }
+.updates-view .updates-list[data-update-archive] { margin-top: 24px; }
+.updates-view .updates-list[data-update-archive] a {
+  grid-template-columns: minmax(82px, .48fr) minmax(112px, .68fr) minmax(0, 2.25fr);
+  align-items: baseline; gap: 14px clamp(16px, 2vw, 32px); padding-block: 18px;
+}
+.updates-view .updates-list[data-update-archive] .update-date { grid-column: 1; grid-row: 1; }
+.updates-view .updates-list[data-update-archive] .update-project { grid-column: 2; grid-row: 1; color: var(--muted); }
+.updates-view .updates-list[data-update-archive] .update-title {
+  grid-column: 3; grid-row: 1; color: var(--ink);
+  font: 400 clamp(1.45rem, 2.15vw, 2.1rem)/1.18 var(--serif); letter-spacing: -.029em;
+}
+
+.edition-error { max-width: 840px; }
+.edition-error > h1 { font-size: clamp(5rem, 11vw, 9rem); margin-bottom: 22px; }
+.edition-error .recovery-languages, .recovery-links { display: flex; gap: 5px 22px; flex-wrap: wrap; }
+.recovery-languages { border-block: 1px solid var(--reading-rule); }
+.recovery-languages a, .recovery-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.recovery-panel { display: none; margin-block: clamp(26px, 5vw, 56px); }
+.recovery-panel:target, .edition-error:not(:has(.recovery-panel:target)) #recovery-en { display: block; }
+.recovery-panel > h2 { font: 400 clamp(2.25rem, 4.5vw, 4.5rem)/1.06 var(--serif); letter-spacing: -.04em; }
+.recovery-links { margin-top: 17px; }
+
+@media screen and (min-width: 901px) {
+  .page .page-section > .river-thread {
+    width: clamp(26px, 2.8vw, 42px); right: calc(-.64 * var(--gutter));
+  }
+  .project-page .page-section:has(> h2) {
+    display: grid; grid-template-columns: minmax(190px, .9fr) minmax(0, 1.85fr);
+    align-items: start; gap: 14px clamp(25px, 5vw, 70px);
+    padding-block: clamp(25px, 3.35vw, 44px);
+  }
+  .project-page .page-section:has(> h2) > h2 { grid-column: 1; grid-row: 1; margin: 0; }
+  .project-page .page-section:has(> h2) > :not(h2, .river-thread, .heritage-mark) { grid-column: 2; margin-top: 0; }
+  .project-page .page-section:has(> h2) > h2 + :not(.river-thread, .heritage-mark) { grid-row: 1; }
+  .project-page .page-section:has(> h2) > .heritage-mark { grid-column: 1; grid-row: 2; }
+}
+@media (max-width: 900px) {
+  .page .breadcrumbs { margin-bottom: 21px; }
+  .projects-index .card:has(.directory-thumbnail) {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.6fr) minmax(76px, .43fr); column-gap: 22px;
+  }
+}
+@media (max-width: 680px) {
+  .page { padding-block: 26px 50px; }
+  .page > h1, :is(.update-note-view, .research-note-view) .page > h1 { font-size: clamp(2.65rem, 10vw, 4.25rem); }
+  .page .page-section > h2 { font-size: clamp(1.72rem, 6.25vw, 2.5rem); margin-bottom: 14px; }
+  .page .page-section > :is(p, ul, ol) { overflow-wrap: break-word; }
+  .page .technical-notes a { display: block; }
+  .page .technical-notes small { display: block; margin-top: 4px; }
+  .projects-index .cards > .card, .projects-index .card:has(.directory-thumbnail) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "name art" "status art" "description description" "actions actions";
+    gap: 7px 12px;
+  }
+  .projects-index .cards > .card h3 { align-self: end; font-size: 1.95rem; }
+  .projects-index .cards > .card > p { margin-top: 6px; }
+  .projects-index .directory-thumbnail { width: clamp(70px, 21vw, 112px); }
+  .projects-index .cards > .card .card-actions { margin: 0; gap: 1px 16px; }
+  .project-page .page > .project-media { margin-top: 4px; }
+  .updates-view .updates-list[data-update-archive] a {
+    grid-template-columns: auto minmax(0, 1fr); gap: 8px 15px; padding-block: 17px;
+  }
+  .updates-view .updates-list[data-update-archive] .update-title { grid-column: 1 / -1; grid-row: 2; }
+  .updates-view .updates-list[data-update-archive] .update-date { white-space: normal; }
+}
+@media print {
+  .page { padding: 0; }
+  .directory-heading { break-after: avoid; }
+  .projects-index .cards > .card { break-inside: avoid; display: block; }
+  .projects-index .directory-thumbnail { width: 6em; }
+  .recovery-panel { display: block; }
+}

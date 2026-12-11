@@ -1,27 +1,29 @@
 {
   "selectedProjects": [
-    "home",
+    "kinfolio",
     "door-notes",
+    "theo-farm",
     "mudeca"
   ],
   "projectOrder": [
-    "home",
+    "kinfolio",
     "door-notes",
+    "theo-farm",
     "mudeca",
-    "mycasapro",
+    "home",
     "au-jour-le-jour",
+    "mycasapro",
     "liga-do-povo",
     "respometer",
     "chattypatty",
-    "theo-farm",
     "soundcheck-ai",
     "ghostprotocol"
   ],
   "locales": {
     "it": {
-      "intro": "Mi occupo di applicazioni native, sistemi di dati locali e strumenti di ricerca.",
+      "intro": "Costruisco software intelligente che aiuta le persone a indagare la propria storia, gestire sistemi complessi e prendere decisioni più informate.",
       "background": "Il mio percorso comprende biologia, biologia computazionale e ingegneria del software.",
-      "welcome": "Qui documento ciò che costruisco e le decisioni alla base del lavoro.",
+      "welcome": "Il mio lavoro esplora come l’intelligenza artificiale, i dati privati e le prove verificabili possano collaborare.",
       "work": "Lavori selezionati",
       "index": "Tutti i progetti",
       "site": "Sito del progetto",
@@ -69,7 +71,15 @@
         "Sistemi attuali"
       ],
       "role": "Informatico e ricercatore",
-      "orientation": "Interfacce native · Dati locali · Calcolo privato",
+      "orientation": "Intelligenza artificiale · Dati privati · Prove verificabili",
+      "engineering": "Ingegneria",
+      "engineeringTitle": "Sistemi costruiti per durare",
+      "engineeringIntro": "Tre progetti mostrano il lavoro più profondo su sistemi distribuiti, calcolo privato, funzionamento offline e recupero.",
+      "engineeringDetails": {
+        "home": "Applicazioni native per Android TV, infrastruttura locale, funzionamento offline, sincronizzazione e recupero.",
+        "galidima": "Inferenza IA privata, memoria controllata, verifica delle prove e calcoli deterministici.",
+        "auJourLeJour": "Software finanziario local-first con registri privati, backup leggibili e percorsi di recupero."
+      },
       "questionIntro": "Note sui confini di un sistema, sui tentativi ripetuti e su ciò che una fonte permette di affermare.",
       "galidimaTitle": "Galidima",
       "galidimaDescription": "Dove finisce il contesto del modello e iniziano i dati autorevoli.",
@@ -82,9 +92,9 @@
       "reviewLabel": "Ambito della nota"
     },
     "en": {
-      "intro": "My work spans native applications, local data systems and research tools.",
+      "intro": "I build intelligent software that helps people investigate their history, manage complex systems and make better-informed decisions.",
       "background": "My background is in biology, computational biology and software engineering.",
-      "welcome": "Here I document what I’m building and the decisions behind it.",
+      "welcome": "My work explores how AI, private data and verifiable evidence can work together.",
       "work": "Selected work",
       "index": "All projects",
       "site": "Project website",
@@ -132,7 +142,15 @@
         "Current Systems"
       ],
       "role": "Computer scientist and researcher",
-      "orientation": "Native interfaces · Local data · Private computation",
+      "orientation": "Artificial intelligence · Private data · Verifiable evidence",
+      "engineering": "Engineering",
+      "engineeringTitle": "Systems built to endure",
+      "engineeringIntro": "Three projects show the deeper work behind distributed systems, private computation, offline operation and recovery.",
+      "engineeringDetails": {
+        "home": "Native Android TV applications, local infrastructure, offline operation, synchronization and recovery.",
+        "galidima": "Private AI inference, controlled memory, evidence verification and deterministic calculations.",
+        "auJourLeJour": "Local-first financial software with private records, readable backups and recovery paths."
+      },
       "questionIntro": "Notes on system boundaries, repeated attempts and what a source actually establishes.",
       "galidimaTitle": "Galidima",
       "galidimaDescription": "Where model context ends and authoritative data begins.",
@@ -145,9 +163,9 @@
       "reviewLabel": "Scope of this note"
     },
     "fr": {
-      "intro": "Je travaille sur des applications natives, des systèmes de données locaux et des outils de recherche.",
+      "intro": "Je construis des logiciels intelligents qui aident les personnes à explorer leur histoire, gérer des systèmes complexes et prendre des décisions mieux informées.",
       "background": "Mon parcours se situe entre la biologie, la biologie computationnelle et le génie logiciel.",
-      "welcome": "Je documente ici ce que je construis et les décisions qui orientent ce travail.",
+      "welcome": "Mon travail explore la manière dont l’IA, les données privées et les preuves vérifiables peuvent fonctionner ensemble.",
       "work": "Travaux choisis",
       "index": "Tous les projets",
       "site": "Site du projet",
@@ -196,7 +214,15 @@
         "Travaux actuels"
       ],
       "role": "Informaticien et chercheur",
-      "orientation": "Interfaces natives · Données locales · Calcul privé",
+      "orientation": "Intelligence artificielle · Données privées · Preuves vérifiables",
+      "engineering": "Ingénierie",
+      "engineeringTitle": "Des systèmes conçus pour durer",
+      "engineeringIntro": "Trois projets montrent le travail de fond sur les systèmes distribués, le calcul privé, le fonctionnement hors ligne et la reprise.",
+      "engineeringDetails": {
+        "home": "Applications Android TV natives, infrastructure locale, fonctionnement hors ligne, synchronisation et reprise.",
+        "galidima": "Inférence IA privée, mémoire contrôlée, vérification des preuves et calculs déterministes.",
+        "auJourLeJour": "Logiciel financier local-first avec registres privés, sauvegardes lisibles et parcours de reprise."
+      },
       "questionIntro": "Notes sur les frontières d’un système, les tentatives répétées et ce qu’une source établit réellement.",
       "galidimaTitle": "Galidima",
       "galidimaDescription": "Où s’arrête le contexte du modèle et où commencent les données de référence.",
@@ -209,9 +235,9 @@
       "reviewLabel": "Portée de cette note"
     },
     "pt": {
-      "intro": "Trabalho em aplicações nativas, sistemas de dados locais e ferramentas de investigação.",
+      "intro": "Construo software inteligente que ajuda as pessoas a investigar a sua história, gerir sistemas complexos e tomar decisões mais informadas.",
       "background": "O meu percurso passa pela biologia, pela biologia computacional e pela engenharia de software.",
-      "welcome": "Documento aqui o que estou a construir e as decisões por trás desse trabalho.",
+      "welcome": "O meu trabalho explora como a IA, os dados privados e a evidência verificável podem funcionar em conjunto.",
       "work": "Trabalhos selecionados",
       "index": "Todos os projetos",
       "site": "Site do projeto",
@@ -259,7 +285,15 @@
         "Sistemas atuais"
       ],
       "role": "Cientista da computação e investigador",
-      "orientation": "Interfaces nativas · Dados locais · Computação privada",
+      "orientation": "Inteligência artificial · Dados privados · Evidência verificável",
+      "engineering": "Engenharia",
+      "engineeringTitle": "Sistemas construídos para durar",
+      "engineeringIntro": "Três projetos mostram o trabalho mais profundo em sistemas distribuídos, computação privada, funcionamento offline e recuperação.",
+      "engineeringDetails": {
+        "home": "Aplicações nativas para Android TV, infraestrutura local, funcionamento offline, sincronização e recuperação.",
+        "galidima": "Inferência de IA privada, memória controlada, verificação de evidência e cálculos determinísticos.",
+        "auJourLeJour": "Software financeiro local-first com registos privados, cópias legíveis e percursos de recuperação."
+      },
       "questionIntro": "Notas sobre os limites de um sistema, tentativas repetidas e o que uma fonte realmente demonstra.",
       "galidimaTitle": "Galidima",
       "galidimaDescription": "Onde termina o contexto do modelo e começam os dados de referência.",

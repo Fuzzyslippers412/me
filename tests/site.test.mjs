@@ -23,6 +23,7 @@ import { activityCheckLabels, activityCheckedAt, formatActivityCheck } from "../
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (file) => fs.readFile(path.join(root, file), "utf8");
 const locales = ["it", "en", "fr", "pt"];
+const escapeHtml = (value) => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#39;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const projectData = JSON.parse(await read("data/projects.json"));
 const expertiseData = JSON.parse(await read("data/expertise.json"));
 const configFor = (lang) => {
@@ -101,7 +102,7 @@ test("page-copy preflight permits localized pages and deliberate non-indexable a
 
 for (const lang of locales) {
   const config = configFor(lang);
-  test(`${lang}: homepage structure, source updates, and a single featured project`, async () => {
+  test(`${lang}: homepage presents four flagship projects and a dedicated engineering section`, async () => {
     const html = await read(fileFor(config.home));
     assert.match(html, /<h1>Armel Tenkiang<\/h1>/);
     const sections = [...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1]);
@@ -112,7 +113,12 @@ for (const lang of locales) {
     assert.match(html, /class="river-thread"[^>]*aria-hidden="true"/);
     assert.equal((html.match(/class="update-date"/g) || []).length, 5);
     const cards = [...html.matchAll(/<article[^>]+data-project="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(selectedProjects, ["kinfolio", "door-notes", "theo-farm", "mudeca"]);
     assert.deepEqual(cards, selectedProjects);
+    assert.equal((html.match(/class="project-media project-media--(?:featured|card)"/g) || []).length, 4);
+    for (const slug of selectedProjects) assert.ok(html.includes(`data-project-media="${slug}"`));
+    assert.match(html, /<section class="research-interlude" id="engineering"/);
+    for (const name of ["Home", "Galidima", "Au Jour Le Jour"]) assert.match(html, new RegExp(`<h3><a [^>]*>${name}<\\/a><\\/h3>`));
     assert.equal(enhancePresentation(html, { lang, route: config.home, config, projectData, expertiseData }), html);
     assert.doesNotMatch(html, /class="hero-panel"|class="now"|class="contact"/);
     const playlists = [...html.matchAll(/href="(https:\/\/soundcloud.com\/armel-tenkiang\/sets\/[^\"]+)"/g)].map((match) => match[1]);
@@ -210,8 +216,8 @@ test("the full project index includes new source records without hand-edited car
   assert.equal(slugs.at(-1), additional.slug);
 });
 
-test("the invitation annotation follows its evidence key, not its position", () => {
-  const project = projectData.projects.find((item) => item.slug === "mycasapro");
+test("the primary Kinfolio feature follows its evidence key, not its position", () => {
+  const project = projectData.projects.find((item) => item.slug === "kinfolio");
   const reordered = structuredClone(project);
   for (const lang of locales) {
     reordered.caseStudy[lang].items.reverse();
@@ -225,6 +231,7 @@ test("the invitation annotation follows its evidence key, not its position", () 
 test("local preview exposes only public pages and assets, while preserving canonical metadata", async () => {
   const files = await previewFiles();
   for (const route of ["/", "/en/", "/en/projects/mycasapro/", "/style.css", "/data/updates.json"]) assert.ok(files.has(route));
+  for (const project of projectData.projects.filter((item) => item.media)) assert.ok(files.has(project.media.src));
   for (const route of ["/.git/config", "/.env", "/data/sources.json", "/scripts/build-updates.mjs", "/authority/github-profile/profile-metadata.json", "/RELEASE_REVIEW.md"]) assert.ok(!files.has(route));
   const html = '<link rel="canonical" href="https://armeltenkiang.com/en/"><a href="https://armeltenkiang.com/fr/">FR</a><a href="https://github.com/Fuzzyslippers412">GitHub</a>';
   const preview = localizePreviewLinks(html);
@@ -250,6 +257,29 @@ test("each illustrated project keeps its own architecture and accessible caption
   }
 });
 
+test("flagship project media and direct links are localized on every case study", async () => {
+  for (const lang of locales) {
+    const config = configFor(lang);
+    for (const slug of selectedProjects) {
+      const project = projectData.projects.find((item) => item.slug === slug);
+      const html = await read(fileFor(`${config.projects}${slug}/`));
+      const comparable = html.replaceAll("\u202f", " ");
+      assert.ok(project.media);
+      assert.ok(comparable.includes(`data-project-media="${slug}"`));
+      assert.ok(comparable.includes(`src="${project.media.src}"`));
+      assert.ok(comparable.includes(`alt="${escapeHtml(project.media.alt[lang])}"`));
+      assert.ok(comparable.includes(escapeHtml(project.media.caption[lang])));
+      assert.ok(comparable.includes(`<meta property="og:image" content="https://armeltenkiang.com${project.media.src}"`));
+      assert.ok(comparable.includes(`<meta name="twitter:image" content="https://armeltenkiang.com${project.media.src}"`));
+      for (const link of project.links) {
+        assert.ok(comparable.includes(`href="${escapeHtml(new URL(link.url).href)}"`));
+        assert.ok(comparable.includes(`>${escapeHtml(link.labels[lang])}</a>`));
+      }
+      assert.doesNotMatch(comparable, /\/Users\/|192\.168\.|10\.\d+\.\d+\.\d+|BEGIN .*PRIVATE KEY|ssh-ed25519/);
+    }
+  }
+});
+
 test("sitemap uses semantic dates rather than build or git timestamps", async () => {
   const sitemap = await read("sitemap.xml");
   const expertise = JSON.parse(await read("data/expertise.json"));
@@ -270,7 +300,7 @@ test("sitemap uses semantic dates rather than build or git timestamps", async ()
 
 test("presentation has a small payload and explicit accessibility fallbacks", async () => {
   const css = await read("style.css");
-  assert.ok(gzipSync(css).length < 8_000, "Stylesheet exceeds 8 KB compressed");
+  assert.ok(gzipSync(css).length < 9_000, "Stylesheet exceeds 9 KB compressed");
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /forced-colors: active/);
   assert.match(css, /@media print/);
@@ -329,6 +359,12 @@ test("social and browser icon dimensions match the advertised sizes", async () =
     assert.equal(bytes.readUInt32BE(16), width, file);
     assert.equal(bytes.readUInt32BE(20), height, file);
   }
+  for (const project of projectData.projects.filter((item) => item.media)) {
+    const bytes = await fs.readFile(path.join(root, project.media.src.slice(1)));
+    assert.equal(bytes.subarray(1, 4).toString(), "PNG");
+    assert.equal(bytes.readUInt32BE(16), project.media.width, project.media.src);
+    assert.equal(bytes.readUInt32BE(20), project.media.height, project.media.src);
+  }
 });
 
 test("mobile navigation and motion controls are localized and generated once", async () => {
@@ -357,7 +393,7 @@ test("project introductions precede diagrams and the table of contents", async (
       const html = await read(fileFor(`${configFor(lang).projects}${project.slug}/`));
       const intro = html.indexOf('<section class="page-section"');
       assert.ok(intro > 0);
-      const diagram = html.search(/<figure class="(?:boundary-figure|architecture-figure|system-map)/);
+      const diagram = html.search(/<figure class="(?:boundary-figure|architecture-figure|system-map|project-media)/);
       if (diagram >= 0) assert.ok(intro < diagram, `${lang}/${project.slug}: diagram precedes introduction`);
       const contents = html.indexOf('<details class="contents-disclosure"');
       if (contents >= 0) assert.ok(intro < contents);

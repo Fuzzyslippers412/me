@@ -179,7 +179,7 @@
     "2026-04-respometer-article-shape": {
       "title": "L’acquisizione degli articoli separa i resoconti dal contesto",
       "seo_title": "Respometer: Verifica del tipo di articolo | Armel Tenkiang",
-      "source_label": "Esamina il commit pubblicato",
+      "source_label": "Apri il prodotto online",
       "summary": "Respometer ha rafforzato il riconoscimento del tipo di articolo: cronache in diretta, opinioni, testi esplicativi e brevi scarni non vengono trattati come resoconti di eventi distinti.",
       "details": [
         "Gli URL delle fonti e il testo estratto aiutano ora a distinguere copertura continua, opinioni, analisi, approfondimenti e spiegazioni prima di produrre una valutazione dell’evento.",
@@ -210,7 +210,7 @@
           ]
         }
       ],
-      "source_sha256": "6f23a470fd8505c4d3649a65ef8230cbf6d2acf350a2323f67a5a02472294157",
+      "source_sha256": "eafee7d34f173898f3ef30eaa54eee97c372fd91242281909e90d33554be776e",
       "seo_description": "Respometer distingue resoconti di eventi, dirette, opinioni e testi esplicativi prima di valutare ciò che una fonte sostiene."
     },
     "2026-03-chattypatty-receipt-bound-inference": {

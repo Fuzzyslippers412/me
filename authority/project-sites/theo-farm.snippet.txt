@@ -1,14 +1,14 @@
-<!-- Reciprocal project identity for Theo.farm. Keep the visible creator line. -->
+<!-- Reciprocal project identity for THEO. Keep the visible creator line. -->
 <p class="project-creator">Created by <a href="https://armeltenkiang.com/en/projects/theo-farm/" rel="author">Armel Tenkiang</a>.</p>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Theo.farm",
-  "url": "https://theo.farm",
-  "description": "Theo.farm is Armel Tenkiang’s local-first operations system for small growers, covering schedules, tasks, inventory, field notes, and delayed sync.",
-  "dateModified": "2026-09-01",
-  "disambiguatingDescription": "Offline Farm Operations",
+  "name": "THEO",
+  "url": "https://www.theo.farm/about",
+  "description": "THEO by Armel Tenkiang uses farm records, soil data and official sources to prepare cited draft nutrient plans for specialist review.",
+  "dateModified": "2026-12-11",
+  "disambiguatingDescription": "Agricultural Intelligence",
   "applicationCategory": "WebApplication",
   "operatingSystem": "Web",
   "creator": {
@@ -19,7 +19,7 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://theo.farm"
+    "@id": "https://www.theo.farm/about"
   },
   "subjectOf": {
     "@type": "WebPage",

@@ -5,11 +5,11 @@
   "profileReadmeRepository": "Fuzzyslippers412/Fuzzyslippers412",
   "pinnedRepositories": [
     "Fuzzyslippers412/me",
+    "Fuzzyslippers412/kinfolio-skill",
     "Fuzzyslippers412/pipeline-map-open",
     "Fuzzyslippers412/Mycasapro",
     "Fuzzyslippers412/AuJourLeJour",
-    "Fuzzyslippers412/respometer",
-    "Fuzzyslippers412/ChattyPatty"
+    "Fuzzyslippers412/respometer"
   ],
   "repositories": [
     {
@@ -19,8 +19,14 @@
       "personalProjectPage": "https://armeltenkiang.com/"
     },
     {
+      "repository": "Fuzzyslippers412/kinfolio-skill",
+      "description": "AI-assisted family history research with cited candidate records, source provenance and a human review gate.",
+      "homepage": "https://kinfolio.xyz/",
+      "personalProjectPage": "https://armeltenkiang.com/en/projects/kinfolio/"
+    },
+    {
       "repository": "Fuzzyslippers412/pipeline-map-open",
-      "description": "Professional Entry Research.",
+      "description": "Sourced Black professional history and career discovery with explicit evidence gaps.",
       "homepage": "https://doornotes.org/",
       "personalProjectPage": "https://armeltenkiang.com/en/projects/door-notes/"
     },
@@ -45,7 +51,7 @@
     {
       "repository": "Fuzzyslippers412/ChattyPatty",
       "description": "Distributed inference with lease scheduling, deterministic usage receipts, and provider attestations.",
-      "homepage": "https://chattpattyxyz.com",
+      "homepage": "https://armeltenkiang.com/en/projects/chattypatty/",
       "personalProjectPage": "https://armeltenkiang.com/en/projects/chattypatty/"
     }
   ]

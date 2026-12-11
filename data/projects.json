@@ -1,6 +1,283 @@
 {
   "projects": [
     {
+      "name": "Kinfolio",
+      "slug": "kinfolio",
+      "site": "https://kinfolio.xyz/",
+      "siteVerified": true,
+      "status": "Live",
+      "modified": "2026-12-11",
+      "identity": {
+        "descriptor": "AI-Assisted Family History Research",
+        "repositoryDescription": "AI-assisted family history research with cited candidate records, source provenance and a human review gate.",
+        "evidenceStatus": "source_reviewed",
+        "repository": "Fuzzyslippers412/kinfolio-skill"
+      },
+      "summary": {
+        "it": "Le famiglie possono usare Codex o Claude Code per cercare negli archivi. Ogni possibile riscontro rimanda a una fonte, così la famiglia può verificare nomi e legami di parentela prima di decidere cosa aggiungere al proprio quaderno.",
+        "en": "Families can use Codex or Claude Code to search historical archives. Each possible match comes with a source so the family can check names and relationships before deciding what to add to its notebook.",
+        "fr": "Les familles peuvent utiliser Codex ou Claude Code pour explorer les archives. Chaque piste renvoie à une source qui leur permet de vérifier les noms et les liens de parenté avant de décider ce qu’elles ajouteront à leur carnet.",
+        "pt": "As famílias podem usar o Codex ou o Claude Code para pesquisar arquivos históricos. Cada possível correspondência remete para uma fonte, permitindo à família verificar nomes e laços de parentesco antes de decidir o que acrescentar ao seu caderno."
+      },
+      "feature": {
+        "item": "approval-boundary",
+        "labels": {
+          "it": "Quando una pista diventa storia familiare?",
+          "en": "When does a lead become family history?",
+          "fr": "Quand une piste devient-elle histoire familiale ?",
+          "pt": "Quando é que uma pista se torna história familiar?"
+        }
+      },
+      "media": {
+        "src": "/media/projects/kinfolio-notebook.png",
+        "width": 1280,
+        "height": 800,
+        "href": "https://kinfolio.xyz/",
+        "alt": {
+          "it": "Schermata iniziale di Kinfolio con tre modalità: collegare ChatGPT o Claude, usare una chat ordinaria o fare ricerca indipendente",
+          "en": "Kinfolio landing screen with three modes: connect ChatGPT or Claude, use ordinary chat, or research independently",
+          "fr": "Écran d’accueil de Kinfolio avec trois modes : relier ChatGPT ou Claude, utiliser une conversation ordinaire ou chercher de façon autonome",
+          "pt": "Ecrã inicial do Kinfolio com três modos: ligar o ChatGPT ou Claude, usar uma conversa comum ou investigar de forma independente"
+        },
+        "caption": {
+          "it": "Il progetto pilota pubblico inizia da tre percorsi: collegare ChatGPT o Claude, continuare in una chat ordinaria o svolgere ricerca indipendente.",
+          "en": "The public pilot starts with three paths: connect ChatGPT or Claude, continue in ordinary chat, or conduct independent research.",
+          "fr": "Le projet pilote public propose trois voies : relier ChatGPT ou Claude, poursuivre dans une conversation ordinaire ou mener une recherche autonome.",
+          "pt": "O projeto-piloto público começa por três percursos: ligar o ChatGPT ou Claude, continuar numa conversa comum ou fazer investigação independente."
+        }
+      },
+      "links": [
+        {
+          "url": "https://kinfolio.xyz/help",
+          "labels": {
+            "it": "Guida a Kinfolio",
+            "en": "Kinfolio help",
+            "fr": "Guide de Kinfolio",
+            "pt": "Ajuda do Kinfolio"
+          }
+        },
+        {
+          "url": "https://github.com/Fuzzyslippers412/kinfolio-skill",
+          "labels": {
+            "it": "Repository pubblico",
+            "en": "Public repository",
+            "fr": "Dépôt public",
+            "pt": "Repositório público"
+          }
+        }
+      ],
+      "seo": {
+        "it": {
+          "title": "Kinfolio — Ricerca familiare con IA | Armel Tenkiang",
+          "description": "Kinfolio di Armel Tenkiang aiuta a cercare negli archivi e rivedere record candidati citati; le fonti servono a verificare identità e relazioni."
+        },
+        "en": {
+          "title": "Kinfolio — AI-Assisted Family History Research | Armel Tenkiang",
+          "description": "Kinfolio by Armel Tenkiang helps families research archives and review cited candidate records; sources remain necessary to verify identity and relationships."
+        },
+        "fr": {
+          "title": "Kinfolio — Recherche familiale avec IA | Armel Tenkiang",
+          "description": "Kinfolio, par Armel Tenkiang, aide les familles à explorer les archives et revoir des documents candidats cités ; les sources vérifient identités et liens."
+        },
+        "pt": {
+          "title": "Kinfolio — História familiar com IA | Armel Tenkiang",
+          "description": "Kinfolio, de Armel Tenkiang, ajuda famílias a pesquisar arquivos e rever registos candidatos citados; as fontes verificam identidades e relações."
+        }
+      },
+      "caseStudy": {
+        "it": {
+          "heading": "Quadro tecnico",
+          "items": [
+            {
+              "id": "constraint",
+              "term": "Vincolo",
+              "description": "Un nome simile o un suggerimento del modello non stabiliscono una relazione familiare. Ogni candidato deve conservare la fonte e il percorso che ha prodotto la pista."
+            },
+            {
+              "id": "approval-boundary",
+              "term": "Decisione",
+              "description": "Le integrazioni con Codex e Claude Code propongono ricerche e record candidati; la revisione personale ne controlla l’inclusione, ma solo le fonti possono verificare identità e relazioni."
+            },
+            {
+              "id": "privacy",
+              "term": "Controllo",
+              "description": "Il taccuino conserva citazioni e stato di revisione. Il monitoraggio da telefono mostra il lavoro in corso senza trasformare automaticamente i risultati in fatti."
+            }
+          ],
+          "noteLabel": "Note tecniche"
+        },
+        "en": {
+          "heading": "Engineering frame",
+          "items": [
+            {
+              "id": "constraint",
+              "term": "Constraint",
+              "description": "A similar name or model suggestion does not establish a family relationship. Every candidate needs to retain its source and the path that produced the lead."
+            },
+            {
+              "id": "approval-boundary",
+              "term": "Decision",
+              "description": "Codex and Claude Code integrations propose searches and candidate records; personal review controls inclusion, but only source evidence can verify identity and relationships."
+            },
+            {
+              "id": "privacy",
+              "term": "Control",
+              "description": "The notebook retains citations and review state. Phone monitoring shows work in progress without automatically turning its results into facts."
+            }
+          ],
+          "noteLabel": "Technical notes"
+        },
+        "fr": {
+          "heading": "Cadre technique",
+          "items": [
+            {
+              "id": "constraint",
+              "term": "Contrainte",
+              "description": "Un nom semblable ou une suggestion du modèle n’établit pas un lien familial. Chaque candidat doit conserver sa source et le parcours qui a produit la piste."
+            },
+            {
+              "id": "approval-boundary",
+              "term": "Décision",
+              "description": "Les intégrations avec Codex et Claude Code proposent des recherches et des documents candidats ; la révision humaine contrôle leur inclusion, mais seules les sources peuvent vérifier identités et liens."
+            },
+            {
+              "id": "privacy",
+              "term": "Contrôle",
+              "description": "Le carnet conserve les citations et l’état de révision. Le suivi sur téléphone montre le travail en cours sans transformer automatiquement ses résultats en faits."
+            }
+          ],
+          "noteLabel": "Notes techniques"
+        },
+        "pt": {
+          "heading": "Quadro técnico",
+          "items": [
+            {
+              "id": "constraint",
+              "term": "Restrição",
+              "description": "Um nome semelhante ou uma sugestão do modelo não estabelece uma relação familiar. Cada candidato deve conservar a fonte e o percurso que produziu a pista."
+            },
+            {
+              "id": "approval-boundary",
+              "term": "Decisão",
+              "description": "As integrações com Codex e Claude Code propõem pesquisas e registos candidatos; a revisão pessoal controla a inclusão, mas só as fontes podem verificar identidades e relações."
+            },
+            {
+              "id": "privacy",
+              "term": "Controlo",
+              "description": "O caderno conserva citações e estado de revisão. A monitorização pelo telefone mostra o trabalho em curso sem transformar automaticamente os resultados em factos."
+            }
+          ],
+          "noteLabel": "Notas técnicas"
+        }
+      },
+      "pageContent": {
+        "it": {
+          "sections": [
+            {
+              "heading": "Dalla domanda all’archivio",
+              "paragraphs": [
+                "Una famiglia può usare Kinfolio con Codex o Claude Code per organizzare persone, luoghi e domande, quindi cercare cataloghi e archivi storici pertinenti.",
+                "Ogni risultato candidato conserva una citazione e il contesto della ricerca. La presenza di un risultato non basta a confermare identità o parentela."
+              ]
+            },
+            {
+              "heading": "Revisione anche dal telefono",
+              "paragraphs": [
+                "Il monitor permette di seguire le ricerche in corso e rivedere i documenti candidati da un telefono senza esporre una storia familiare come feed pubblico.",
+                "La famiglia può includere, rifiutare o lasciare irrisolta una pista. L’inclusione supera il filtro di revisione, ma non verifica da sola identità o parentela."
+              ]
+            },
+            {
+              "heading": "Piste e storia verificata",
+              "paragraphs": [
+                "Il sistema separa i suggerimenti generati dall’IA dai record candidati già esaminati. Una narrazione plausibile o un’approvazione non sostituiscono un atto, un registro o un’altra fonte citabile.",
+                "Questa distinzione rende l’assistenza automatica utile senza affidarle l’autorità sulla storia della famiglia."
+              ]
+            }
+          ],
+          "status": "Progetto pilota pubblico online su kinfolio.xyz. La revisione personale controlla ciò che viene incluso; citazioni e fonti restano necessarie per verificare identità e relazioni."
+        },
+        "en": {
+          "sections": [
+            {
+              "heading": "From a question to an archive",
+              "paragraphs": [
+                "A family can use Kinfolio with Codex or Claude Code to organize people, places and questions, then search relevant catalogues and historical archives.",
+                "Each candidate result retains a citation and its research context. Finding a result is not enough to confirm identity or relationship."
+              ]
+            },
+            {
+              "heading": "Review from a phone",
+              "paragraphs": [
+                "The monitor lets a family follow searches in progress and review candidate records from a phone without publishing family history as a public feed.",
+                "A person can include, reject or leave a lead unresolved. Inclusion passes the review gate, but does not itself verify identity or relationship."
+              ]
+            },
+            {
+              "heading": "Leads and verified history",
+              "paragraphs": [
+                "The system separates AI-generated suggestions from reviewed candidate records. A plausible narrative or approval does not replace a certificate, register or other citable source.",
+                "That boundary makes automated assistance useful without giving it authority over a family’s history."
+              ]
+            }
+          ],
+          "status": "A live public pilot at kinfolio.xyz. Personal review controls what is included; citations and sources remain necessary to verify identity and relationships."
+        },
+        "fr": {
+          "sections": [
+            {
+              "heading": "De la question aux archives",
+              "paragraphs": [
+                "Une famille peut utiliser Kinfolio avec Codex ou Claude Code pour organiser personnes, lieux et questions, puis interroger les catalogues et archives historiques pertinents.",
+                "Chaque résultat candidat conserve une citation et le contexte de la recherche. Trouver un résultat ne suffit pas à confirmer une identité ou un lien."
+              ]
+            },
+            {
+              "heading": "Révision depuis un téléphone",
+              "paragraphs": [
+                "Le moniteur permet de suivre les recherches en cours et d’examiner les documents candidats depuis un téléphone sans publier l’histoire familiale dans un flux public.",
+                "Une personne peut inclure, refuser ou laisser une piste en suspens. L’inclusion franchit le contrôle humain, mais ne vérifie pas à elle seule une identité ou un lien."
+              ]
+            },
+            {
+              "heading": "Pistes et histoire vérifiée",
+              "paragraphs": [
+                "Le système sépare les suggestions générées par l’IA des documents candidats déjà examinés. Un récit plausible ou une approbation ne remplace pas un acte, un registre ou une autre source citable.",
+                "Cette frontière rend l’assistance automatique utile sans lui confier l’autorité sur l’histoire de la famille."
+              ]
+            }
+          ],
+          "status": "Projet pilote public en ligne sur kinfolio.xyz. La révision humaine contrôle l’inclusion ; citations et sources restent nécessaires pour vérifier identités et liens."
+        },
+        "pt": {
+          "sections": [
+            {
+              "heading": "Da pergunta ao arquivo",
+              "paragraphs": [
+                "Uma família pode usar o Kinfolio com Codex ou Claude Code para organizar pessoas, lugares e perguntas e depois pesquisar catálogos e arquivos históricos relevantes.",
+                "Cada resultado candidato conserva uma citação e o contexto da pesquisa. Encontrar um resultado não basta para confirmar identidade ou parentesco."
+              ]
+            },
+            {
+              "heading": "Revisão pelo telefone",
+              "paragraphs": [
+                "O monitor permite acompanhar pesquisas em curso e rever registos candidatos pelo telefone sem publicar a história familiar num feed público.",
+                "Uma pessoa pode incluir, rejeitar ou deixar uma pista por resolver. A inclusão passa pela revisão pessoal, mas não verifica por si só uma identidade ou relação."
+              ]
+            },
+            {
+              "heading": "Pistas e história verificada",
+              "paragraphs": [
+                "O sistema separa sugestões geradas por IA dos registos candidatos já revistos. Uma narrativa plausível ou aprovação não substitui uma certidão, um registo ou outra fonte citável.",
+                "Esta fronteira torna útil a assistência automática sem lhe dar autoridade sobre a história da família."
+              ]
+            }
+          ],
+          "status": "Projeto-piloto público online em kinfolio.xyz. A revisão pessoal controla a inclusão; citações e fontes continuam necessárias para verificar identidades e relações."
+        }
+      }
+    },
+    {
       "name": "Home",
       "slug": "home",
       "site": null,
@@ -244,35 +521,91 @@
       "site": "https://doornotes.org/",
       "siteVerified": true,
       "status": "Live",
-      "modified": "2026-11-10",
+      "modified": "2026-12-11",
       "identity": {
-        "descriptor": "Professional Entry Research",
-        "repositoryDescription": "Professional Entry Research.",
+        "descriptor": "Black Professional History",
+        "repositoryDescription": "Sourced Black professional history and career discovery with explicit evidence gaps.",
         "evidenceStatus": "source_reviewed",
         "repository": "Fuzzyslippers412/pipeline-map-open"
       },
       "summary": {
-        "it": "Uno strumento per studiare l’accesso alle professioni: collega storie documentate, luoghi di lavoro e dati pubblici, distinguendo le prove dalle piste da verificare.",
-        "en": "A research tool for professional entry: connecting sourced histories, workplaces and public data while distinguishing evidence from leads that still need review.",
-        "fr": "Un outil de recherche sur l’accès aux professions : histoires documentées, lieux de travail et données publiques, avec une distinction entre preuves et pistes à vérifier.",
-        "pt": "Uma ferramenta de investigação sobre o acesso às profissões: histórias documentadas, locais de trabalho e dados públicos, distinguindo evidência de pistas por verificar."
+        "it": "Uno strumento per seguire le persone, le istituzioni e le decisioni che hanno aperto opportunità professionali ai lavoratori neri, distinguendo la storia documentata dai collegamenti ancora irrisolti.",
+        "en": "A research tool for tracing the people, institutions and decisions that opened professional opportunities for Black workers, while separating documented history from unresolved connections.",
+        "fr": "Un outil pour suivre les personnes, institutions et décisions qui ont ouvert des possibilités professionnelles aux travailleurs noirs, en séparant l’histoire documentée des liens non résolus.",
+        "pt": "Uma ferramenta para seguir as pessoas, instituições e decisões que abriram oportunidades profissionais a trabalhadores negros, separando história documentada de ligações por resolver."
       },
+      "media": {
+        "src": "/media/projects/door-notes-atlanta-teacher.png",
+        "width": 1280,
+        "height": 800,
+        "href": "https://doornotes.org/p/k12-teacher/?example=1#path-preview",
+        "alt": {
+          "it": "Esempio di Door Notes per un insegnante di Atlanta con passaggi documentati e collegamenti irrisolti",
+          "en": "Door Notes Atlanta teacher example showing documented steps and unresolved connections",
+          "fr": "Exemple Door Notes d’un parcours enseignant à Atlanta avec étapes documentées et liens non résolus",
+          "pt": "Exemplo do Door Notes para um percurso docente em Atlanta com etapas documentadas e ligações por resolver"
+        },
+        "caption": {
+          "it": "Esempio pubblico dell’insegnante di Atlanta: le fonti documentate e le lacune restano visibilmente distinte.",
+          "en": "Public Atlanta teacher example: documented sources and remaining gaps stay visibly distinct.",
+          "fr": "Exemple public du parcours enseignant à Atlanta : les sources documentées et les lacunes restent distinctes.",
+          "pt": "Exemplo público do percurso docente em Atlanta: fontes documentadas e lacunas permanecem distintas."
+        }
+      },
+      "links": [
+        {
+          "url": "https://doornotes.org/career-map/",
+          "labels": {
+            "it": "Mappa delle carriere",
+            "en": "Career map",
+            "fr": "Carte des carrières",
+            "pt": "Mapa de carreiras"
+          }
+        },
+        {
+          "url": "https://doornotes.org/p/k12-teacher/?example=1#path-preview",
+          "labels": {
+            "it": "Esempio: insegnante di Atlanta",
+            "en": "Atlanta teacher example",
+            "fr": "Exemple : parcours enseignant à Atlanta",
+            "pt": "Exemplo: percurso docente em Atlanta"
+          }
+        },
+        {
+          "url": "https://doornotes.org/method/",
+          "labels": {
+            "it": "Metodo e fonti",
+            "en": "Method and sources",
+            "fr": "Méthode et sources",
+            "pt": "Método e fontes"
+          }
+        },
+        {
+          "url": "https://github.com/Fuzzyslippers412/pipeline-map-open",
+          "labels": {
+            "it": "Repository pubblico",
+            "en": "Public repository",
+            "fr": "Dépôt public",
+            "pt": "Repositório público"
+          }
+        }
+      ],
       "seo": {
         "it": {
-          "title": "Door Notes — Accesso alle professioni | Armel Tenkiang",
-          "description": "Door Notes di Armel Tenkiang collega storie professionali e dati pubblici, con fonti, limiti espliciti e percorsi di lettura senza account."
+          "title": "Door Notes — Storia professionale nera | Armel Tenkiang",
+          "description": "Door Notes di Armel Tenkiang segue persone e istituzioni che hanno aperto opportunità ai lavoratori neri, con fonti e lacune esplicite."
         },
         "en": {
-          "title": "Door Notes — Professional Entry Research | Armel Tenkiang",
-          "description": "Door Notes by Armel Tenkiang connects professional histories and public data with sources, explicit evidence limits and account-free reading tools."
+          "title": "Door Notes — Black Professional History | Armel Tenkiang",
+          "description": "Door Notes by Armel Tenkiang traces people and institutions that opened opportunities for Black workers, with documented sources and explicit gaps."
         },
         "fr": {
-          "title": "Door Notes — Accès aux professions | Armel Tenkiang",
-          "description": "Door Notes, par Armel Tenkiang : histoires professionnelles, données publiques et sources, avec des limites explicites et une lecture sans compte."
+          "title": "Door Notes — Histoire professionnelle noire | Armel Tenkiang",
+          "description": "Door Notes, par Armel Tenkiang, suit les personnes et institutions qui ont ouvert des possibilités aux travailleurs noirs, avec sources et lacunes."
         },
         "pt": {
-          "title": "Door Notes — Acesso às profissões | Armel Tenkiang",
-          "description": "Door Notes, de Armel Tenkiang: histórias profissionais, dados públicos e fontes, com limites explícitos e leitura sem conta."
+          "title": "Door Notes — História profissional negra | Armel Tenkiang",
+          "description": "Door Notes, de Armel Tenkiang, segue pessoas e instituições que abriram oportunidades a trabalhadores negros, com fontes e lacunas explícitas."
         }
       },
       "caseStudy": {
@@ -303,7 +636,7 @@
             },
             {
               "term": "Decision",
-              "description": "Records retain sources, dates, locators and limits. Research leads stay separate from documented relationships."
+              "description": "Records retain sources, dates, locators and limits. The career path keeps documented relationships separate from unresolved connections."
             },
             {
               "term": "Limit",
@@ -321,7 +654,7 @@
             },
             {
               "term": "Décision",
-              "description": "Les registres conservent sources, dates, repères précis et limites. Les pistes de recherche restent séparées des relations documentées."
+              "description": "Les registres conservent sources, dates, repères précis et limites. Le parcours sépare les relations documentées des liens non résolus."
             },
             {
               "term": "Limite",
@@ -339,7 +672,7 @@
             },
             {
               "term": "Decisão",
-              "description": "Os registos conservam fontes, datas, localizadores e limites. As pistas de investigação ficam separadas das relações documentadas."
+              "description": "Os registos conservam fontes, datas, localizadores e limites. O percurso separa relações documentadas de ligações por resolver."
             },
             {
               "term": "Limite",
@@ -353,10 +686,10 @@
         "it": {
           "sections": [
             {
-              "heading": "Dalla domanda alla fonte",
+              "heading": "Un percorso professionale documentato",
               "paragraphs": [
-                "Il lettore può esplorare una professione o specificare un ruolo e un luogo di lavoro. La risoluzione delle occupazioni conserva le ambiguità invece di imporre una corrispondenza arbitraria.",
-                "Le relazioni con un luogo di lavoro dipendono dal ruolo selezionato. Il contesto di un’università non diventa automaticamente prova di un incarico in ogni sua facoltà."
+                "Il lettore può seguire persone, istituzioni e decisioni che hanno ampliato l’accesso a una professione. Ogni passaggio conserva le fonti che lo sostengono.",
+                "L’esempio pubblico dell’insegnante di Atlanta mostra sia i passaggi documentati sia le connessioni che richiedono ancora una fonte, senza completare il racconto per plausibilità."
               ]
             },
             {
@@ -372,10 +705,10 @@
         "en": {
           "sections": [
             {
-              "heading": "From a question to a source",
+              "heading": "A documented career path",
               "paragraphs": [
-                "A reader can explore a profession or specify a role and workplace. Occupation matching retains ambiguity rather than forcing an arbitrary match.",
-                "Workplace relationships depend on the selected role. The history of a university does not automatically establish an appointment in every department."
+                "A reader can trace people, institutions and decisions that expanded access to a profession. Each step retains the sources that support it.",
+                "The public Atlanta teacher example shows both documented steps and connections that still need a source, without completing the story through plausibility."
               ]
             },
             {
@@ -391,10 +724,10 @@
         "fr": {
           "sections": [
             {
-              "heading": "De la question à la source",
+              "heading": "Un parcours professionnel documenté",
               "paragraphs": [
-                "Le lecteur peut explorer une profession ou préciser un rôle et un lieu de travail. La résolution des métiers conserve les ambiguïtés au lieu d’imposer une correspondance arbitraire.",
-                "Les relations avec un établissement dépendent du rôle choisi. L’histoire d’une université ne prouve pas automatiquement un poste dans chaque département."
+                "Le lecteur peut suivre les personnes, institutions et décisions qui ont élargi l’accès à une profession. Chaque étape conserve les sources qui l’étayent.",
+                "L’exemple public du parcours enseignant à Atlanta montre les étapes documentées et les liens qui demandent encore une source, sans compléter le récit par vraisemblance."
               ]
             },
             {
@@ -410,10 +743,10 @@
         "pt": {
           "sections": [
             {
-              "heading": "Da pergunta à fonte",
+              "heading": "Um percurso profissional documentado",
               "paragraphs": [
-                "O leitor pode explorar uma profissão ou indicar um cargo e um local de trabalho. A resolução das profissões conserva as ambiguidades em vez de impor uma correspondência arbitrária.",
-                "As relações com uma instituição dependem do cargo escolhido. A história de uma universidade não demonstra automaticamente uma nomeação em cada departamento."
+                "O leitor pode seguir pessoas, instituições e decisões que alargaram o acesso a uma profissão. Cada etapa conserva as fontes que a sustentam.",
+                "O exemplo público do percurso docente em Atlanta mostra etapas documentadas e ligações que ainda precisam de uma fonte, sem completar a história por plausibilidade."
               ]
             },
             {
@@ -429,39 +762,77 @@
       }
     },
     {
-      "name": "MUDECA",
+      "name": "MUDECA Tri-State",
       "slug": "mudeca",
-      "site": null,
-      "siteVerified": false,
-      "status": "In the lab",
-      "modified": "2026-11-10",
+      "site": "https://mudecatristate.org/",
+      "siteVerified": true,
+      "status": "Live",
+      "modified": "2026-12-11",
       "identity": {
-        "descriptor": "Community Resource Directory",
-        "repositoryDescription": "Community Resource Directory.",
+        "descriptor": "Bilingual Community Infrastructure",
+        "repositoryDescription": "Bilingual community infrastructure for practical guides, employment resources, community knowledge and language preservation.",
         "evidenceStatus": "source_reviewed"
       },
       "summary": {
-        "it": "Un portale comunitario bilingue con guide pratiche, risorse locali e una directory di attività e servizi.",
-        "en": "A bilingual community portal with practical guides, local resources and a directory of businesses and services.",
-        "fr": "Un portail communautaire bilingue réunissant guides pratiques, ressources locales et annuaire d’activités et de services.",
-        "pt": "Um portal comunitário bilingue com guias práticos, recursos locais e um diretório de negócios e serviços."
+        "it": "Una piattaforma bilingue per la comunità M’muock che riunisce guide pratiche, risorse per il lavoro, conoscenze comunitarie e conservazione linguistica.",
+        "en": "A bilingual platform for the M’muock community, bringing together practical guides, employment resources, community knowledge and language preservation.",
+        "fr": "Une plateforme bilingue pour la communauté M’muock, réunissant guides pratiques, ressources d’emploi, savoirs communautaires et préservation linguistique.",
+        "pt": "Uma plataforma bilingue para a comunidade M’muock, reunindo guias práticos, recursos de emprego, conhecimento comunitário e preservação linguística."
       },
+      "media": {
+        "src": "/media/projects/mudeca-school-enrollment.png",
+        "width": 1280,
+        "height": 800,
+        "href": "https://mudecatristate.org/guides/school-enrollment?lang=en",
+        "alt": {
+          "it": "Guida MUDECA Tri-State per l’iscrizione scolastica con passaggi e documenti richiesti",
+          "en": "MUDECA Tri-State school enrollment guide showing steps and required documents",
+          "fr": "Guide MUDECA Tri-State d’inscription scolaire présentant les étapes et documents requis",
+          "pt": "Guia MUDECA Tri-State de matrícula escolar com etapas e documentos necessários"
+        },
+        "caption": {
+          "it": "La guida all’iscrizione scolastica trasforma un processo locale in passaggi consultabili in inglese e francese.",
+          "en": "The school enrollment guide turns a local process into steps available in English and French.",
+          "fr": "Le guide d’inscription scolaire transforme une démarche locale en étapes disponibles en anglais et en français.",
+          "pt": "O guia de matrícula escolar transforma um processo local em etapas disponíveis em inglês e francês."
+        }
+      },
+      "links": [
+        {
+          "url": "https://mudecatristate.org/guides/school-enrollment?lang=en",
+          "labels": {
+            "it": "Guida all’iscrizione scolastica",
+            "en": "School enrollment guide",
+            "fr": "Guide d’inscription scolaire",
+            "pt": "Guia de matrícula escolar"
+          }
+        },
+        {
+          "url": "https://mudecatristate.org/guides/school-enrollment?lang=fr",
+          "labels": {
+            "it": "Edizione francese",
+            "en": "French edition",
+            "fr": "Édition française",
+            "pt": "Edição francesa"
+          }
+        }
+      ],
       "seo": {
         "it": {
-          "title": "MUDECA — Risorse per la comunità | Armel Tenkiang",
-          "description": "MUDECA: lavoro di Armel Tenkiang su guide comunitarie bilingui, risorse locali e navigazione coerente. Presentazione limitata alle funzioni pubblicabili."
+          "title": "MUDECA Tri-State — Infrastruttura comunitaria | Armel Tenkiang",
+          "description": "MUDECA Tri-State di Armel Tenkiang serve la comunità M’muock con guide bilingui, risorse per il lavoro, conoscenze e conservazione linguistica."
         },
         "en": {
-          "title": "MUDECA — Community Resource Directory | Armel Tenkiang",
-          "description": "MUDECA: Armel Tenkiang’s work on bilingual community guides, local resources and consistent navigation. This account covers publishable functionality only."
+          "title": "MUDECA Tri-State — Bilingual Community Infrastructure | Armel Tenkiang",
+          "description": "MUDECA Tri-State by Armel Tenkiang serves the M’muock community with bilingual guides, employment resources, community knowledge and language preservation."
         },
         "fr": {
-          "title": "MUDECA — Ressources communautaires | Armel Tenkiang",
-          "description": "MUDECA : le travail d’Armel Tenkiang sur des guides bilingues, des ressources locales et une navigation cohérente. Présentation des fonctions publiables."
+          "title": "MUDECA Tri-State — Infrastructure communautaire | Armel Tenkiang",
+          "description": "MUDECA Tri-State, par Armel Tenkiang, sert la communauté M’muock avec des guides bilingues, des ressources d’emploi, des savoirs et la préservation linguistique."
         },
         "pt": {
-          "title": "MUDECA — Recursos comunitários | Armel Tenkiang",
-          "description": "MUDECA: trabalho de Armel Tenkiang em guias comunitários bilingues, recursos locais e navegação coerente. Apenas funcionalidades publicáveis."
+          "title": "MUDECA Tri-State — Infraestrutura comunitária | Armel Tenkiang",
+          "description": "MUDECA Tri-State, de Armel Tenkiang, serve a comunidade M’muock com guias bilingues, recursos de emprego, conhecimento e preservação linguística."
         }
       },
       "caseStudy": {
@@ -478,7 +849,7 @@
             },
             {
               "term": "Limite",
-              "description": "La revisione riguarda il codice delle pagine e delle risorse. Non dimostra un rilascio pubblico e non comprende dati dei membri."
+              "description": "L’avanzamento della checklist resta nel browser del lettore. Le guide pubbliche non espongono dati dei membri."
             }
           ],
           "noteLabel": "Note tecniche"
@@ -496,7 +867,7 @@
             },
             {
               "term": "Limit",
-              "description": "This review covers page and resource code. It does not establish a public release and does not include member data."
+              "description": "Checklist progress stays in the reader’s browser. Public guides expose no member data."
             }
           ],
           "noteLabel": "Technical notes"
@@ -514,7 +885,7 @@
             },
             {
               "term": "Limite",
-              "description": "Cette revue porte sur le code des pages et des ressources. Elle ne démontre pas un lancement public et exclut les données des membres."
+              "description": "L’avancement de la liste reste dans le navigateur du lecteur. Les guides publics n’exposent aucune donnée de membre."
             }
           ],
           "noteLabel": "Notes techniques"
@@ -532,7 +903,7 @@
             },
             {
               "term": "Limite",
-              "description": "Esta revisão abrange o código das páginas e dos recursos. Não demonstra um lançamento público e exclui dados dos membros."
+              "description": "O progresso da lista fica no navegador do leitor. Os guias públicos não expõem dados dos membros."
             }
           ],
           "noteLabel": "Notas técnicas"
@@ -542,50 +913,78 @@
         "it": {
           "sections": [
             {
-              "heading": "Un ingresso comune",
+              "heading": "Un’infrastruttura comunitaria bilingue",
               "paragraphs": [
-                "Il portale riunisce una pagina di ingresso per la comunità e un catalogo di risorse. Le guide e le informazioni locali condividono uno stesso contesto di navigazione.",
-                "Il lavoro descritto riguarda l’organizzazione dei contenuti e il passaggio tra francese e inglese, non la pubblicazione dei dati di chi usa il servizio."
+                "Il portale riunisce guide pratiche, risorse per l’impiego, conoscenze della comunità M’muock e materiali per la conservazione linguistica.",
+                "Inglese e francese condividono lo stesso modello di contenuto, così il cambio di lingua conserva il contesto invece di riportare il lettore all’inizio."
+              ]
+            },
+            {
+              "heading": "Dalla procedura ai passaggi",
+              "paragraphs": [
+                "La guida all’iscrizione scolastica scompone una procedura locale in documenti, decisioni e passaggi consultabili nella lingua scelta.",
+                "Le guide restano informative: aiutano una famiglia a prepararsi, ma non sostituiscono la scuola o l’autorità responsabile."
               ]
             }
           ],
-          "status": "In laboratorio. Presentazione basata sul codice esaminato; nessun indirizzo pubblico verificato è indicato."
+          "status": "Online su mudecatristate.org in inglese e francese. L’avanzamento della checklist resta nel browser e le guide non espongono dati dei membri."
         },
         "en": {
           "sections": [
             {
-              "heading": "A shared entry point",
+              "heading": "Bilingual community infrastructure",
               "paragraphs": [
-                "The portal combines a community entry page with a resource catalog. Guides and local information share a navigation context.",
-                "The work described here concerns content organization and movement between French and English, not publishing the information of people using the service."
+                "The portal brings together practical guides, employment resources, M’muock community knowledge and material for language preservation.",
+                "English and French share one content model, so changing language retains context instead of sending a reader back to the beginning."
+              ]
+            },
+            {
+              "heading": "From a procedure to usable steps",
+              "paragraphs": [
+                "The school enrollment guide breaks a local process into documents, decisions and steps that can be read in the selected language.",
+                "Guides remain informational: they help a family prepare, but do not replace the school or responsible authority."
               ]
             }
           ],
-          "status": "In the lab. This account is based on reviewed source; no verified public address is listed."
+          "status": "Live at mudecatristate.org in English and French. Checklist progress stays in the browser and the guides expose no member data."
         },
         "fr": {
           "sections": [
             {
-              "heading": "Un point d’entrée commun",
+              "heading": "Une infrastructure communautaire bilingue",
               "paragraphs": [
-                "Le portail associe une entrée communautaire à un catalogue de ressources. Les guides et les informations locales partagent un même contexte de navigation.",
-                "Le travail présenté concerne l’organisation des contenus et le passage entre français et anglais, pas la publication des informations des utilisateurs."
+                "Le portail réunit des guides pratiques, des ressources d’emploi, des savoirs de la communauté M’muock et des contenus de préservation linguistique.",
+                "L’anglais et le français partagent un même modèle de contenu : changer de langue conserve le contexte au lieu de ramener le lecteur au départ."
+              ]
+            },
+            {
+              "heading": "D’une démarche à des étapes utiles",
+              "paragraphs": [
+                "Le guide d’inscription scolaire décompose une démarche locale en documents, décisions et étapes consultables dans la langue choisie.",
+                "Les guides restent informatifs : ils aident une famille à se préparer sans remplacer l’école ou l’autorité responsable."
               ]
             }
           ],
-          "status": "Au laboratoire. Cette présentation repose sur le code examiné ; aucune adresse publique vérifiée n’est indiquée."
+          "status": "En ligne sur mudecatristate.org en anglais et en français. L’avancement de la liste reste dans le navigateur et les guides n’exposent aucune donnée de membre."
         },
         "pt": {
           "sections": [
             {
-              "heading": "Um ponto de entrada comum",
+              "heading": "Uma infraestrutura comunitária bilingue",
               "paragraphs": [
-                "O portal reúne uma página de entrada comunitária e um catálogo de recursos. Os guias e as informações locais partilham o mesmo contexto de navegação.",
-                "O trabalho aqui descrito trata da organização dos conteúdos e da passagem entre francês e inglês, não da publicação dos dados de quem usa o serviço."
+                "O portal reúne guias práticos, recursos de emprego, conhecimento da comunidade M’muock e materiais de preservação linguística.",
+                "Inglês e francês partilham o mesmo modelo de conteúdo, por isso mudar de idioma conserva o contexto em vez de levar o leitor ao início."
+              ]
+            },
+            {
+              "heading": "Do procedimento aos passos úteis",
+              "paragraphs": [
+                "O guia de matrícula escolar divide um processo local em documentos, decisões e etapas consultáveis no idioma escolhido.",
+                "Os guias continuam informativos: ajudam uma família a preparar-se, mas não substituem a escola nem a autoridade responsável."
               ]
             }
           ],
-          "status": "Em laboratório. Esta descrição baseia-se no código examinado; não é indicado nenhum endereço público verificado."
+          "status": "Online em mudecatristate.org em inglês e francês. O progresso da lista fica no navegador e os guias não expõem dados dos membros."
         }
       }
     },
@@ -751,113 +1150,249 @@
       }
     },
     {
-      "name": "Theo.farm",
+      "name": "THEO",
       "slug": "theo-farm",
-      "site": "https://theo.farm",
-      "status": "Active",
-      "modified": "2026-09-01",
+      "site": "https://www.theo.farm/about",
+      "siteVerified": true,
+      "status": "Live",
+      "modified": "2026-12-11",
+      "identity": {
+        "descriptor": "Agricultural Intelligence",
+        "repositoryDescription": "Farm-specific agricultural intelligence with cited regulatory research, soil data and draft nutrient management planning.",
+        "evidenceStatus": "source_reviewed"
+      },
+      "summary": {
+        "it": "Assistenza IA specifica per l’azienda agricola che combina registri, dati del suolo e ricerca normativa citata per preparare una bozza di piano di gestione dei nutrienti da sottoporre a uno specialista.",
+        "en": "Farm-specific AI assistance that combines records, soil data and cited regulatory research to prepare a draft nutrient management plan for specialist review.",
+        "fr": "Une assistance IA propre à l’exploitation qui associe registres, données de sol et recherche réglementaire citée pour préparer un projet de plan de gestion des nutriments à revoir par un spécialiste.",
+        "pt": "Assistência de IA específica para a exploração que combina registos, dados do solo e investigação regulamentar citada para preparar um projeto de plano de gestão de nutrientes para revisão especializada."
+      },
+      "media": {
+        "src": "/media/projects/theo-washington-rulebook.png",
+        "width": 1280,
+        "height": 800,
+        "href": "https://www.theo.farm/about",
+        "alt": {
+          "it": "Esempio pubblico THEO per un caseificio di Washington con risultati del Rulebook e flusso Crea il mio piano",
+          "en": "THEO public Washington dairy example showing Rulebook findings and the Build my plan workflow",
+          "fr": "Exemple public THEO d’une ferme laitière de Washington avec résultats du Rulebook et parcours Construire mon plan",
+          "pt": "Exemplo público do THEO para uma exploração leiteira de Washington com resultados do Rulebook e fluxo Criar o meu plano"
+        },
+        "caption": {
+          "it": "L’esempio pubblico collega risultati citati del Rulebook al flusso Crea il mio piano; la bozza risultante richiede revisione umana.",
+          "en": "The public example connects cited Rulebook findings to the Build my plan workflow; the resulting draft requires human review.",
+          "fr": "L’exemple public relie les résultats cités du Rulebook au parcours Construire mon plan ; le projet obtenu exige une révision humaine.",
+          "pt": "O exemplo público liga resultados citados do Rulebook ao fluxo Criar o meu plano; o projeto resultante exige revisão humana."
+        }
+      },
+      "links": [
+        {
+          "url": "https://www.theo.farm/about",
+          "labels": {
+            "it": "Esempio pubblico e informazioni",
+            "en": "Public example and about",
+            "fr": "Exemple public et présentation",
+            "pt": "Exemplo público e apresentação"
+          }
+        }
+      ],
       "seo": {
         "it": {
-          "title": "Theo.farm — Operazioni agricole offline | Armel Tenkiang",
-          "description": "Theo.farm è il sistema local-first di Armel Tenkiang per piccoli coltivatori: pianificazione, attività, scorte, note di campo e sincronizzazione differita."
+          "title": "THEO — Intelligenza agricola | Armel Tenkiang",
+          "description": "THEO di Armel Tenkiang usa registri agricoli, suolo e fonti ufficiali per preparare bozze citate di piani dei nutrienti da rivedere."
         },
         "en": {
-          "title": "Theo.farm — Offline Farm Operations | Armel Tenkiang",
-          "description": "Theo.farm is Armel Tenkiang’s local-first operations system for small growers, covering schedules, tasks, inventory, field notes, and delayed sync."
+          "title": "THEO — Agricultural Intelligence | Armel Tenkiang",
+          "description": "THEO by Armel Tenkiang uses farm records, soil data and official sources to prepare cited draft nutrient plans for specialist review."
         },
         "fr": {
-          "title": "Theo.farm — Opérations agricoles hors ligne | Armel Tenkiang",
-          "description": "Theo.farm est le système local-first d’Armel Tenkiang pour les petites exploitations : planning, tâches, stocks, notes de terrain et synchronisation différée."
+          "title": "THEO — Intelligence agricole | Armel Tenkiang",
+          "description": "THEO, par Armel Tenkiang, utilise registres, données de sol et sources officielles pour préparer des projets cités à faire réviser."
         },
         "pt": {
-          "title": "Theo.farm — Operações agrícolas offline | Armel Tenkiang",
-          "description": "Theo.farm é o sistema local-first de Armel Tenkiang para pequenos produtores: planeamento, tarefas, inventário, notas de campo e sincronização diferida."
+          "title": "THEO — Inteligência agrícola | Armel Tenkiang",
+          "description": "THEO, de Armel Tenkiang, usa registos, dados do solo e fontes oficiais para preparar projetos citados de planos sujeitos a revisão."
         }
       },
       "caseStudy": {
         "it": {
-          "heading": "Quadro di progetto",
+          "heading": "Quadro tecnico",
           "items": [
             {
               "term": "Vincolo",
-              "description": "Il lavoro sul campo continua quando la rete è lenta o assente. Pianificazione, attività, scorte e note devono restare leggibili e modificabili sul dispositivo."
+              "description": "Una risposta agricola generale non basta: regole, suolo, attività e registri cambiano secondo azienda e giurisdizione."
             },
             {
-              "term": "Confine",
-              "description": "Lo stato operativo nasce localmente; la sincronizzazione è un percorso successivo, non un requisito per registrare il lavoro. Il sistema non presume connettività continua."
+              "term": "Decisione",
+              "description": "I fatti dell’azienda restano distinti dalla ricerca normativa. Le affermazioni regolamentari rimandano a fonti ufficiali e mostrano ciò che manca."
             },
             {
-              "term": "Recupero",
-              "description": "Dopo un’interruzione, le modifiche locali devono conservare il proprio ordine e rendere visibili eventuali divergenze prima di sostituire lo stato condiviso."
+              "term": "Revisione",
+              "description": "THEO prepara una bozza di piano di gestione dei nutrienti. Le domande ad alto impatto possono essere inoltrate a uno specialista umano e ogni bozza richiede revisione umana."
             }
           ],
-          "noteLabel": "Nota sulle operazioni offline"
+          "noteLabel": "Note tecniche"
         },
         "en": {
-          "heading": "Design frame",
+          "heading": "Engineering frame",
           "items": [
             {
               "term": "Constraint",
-              "description": "Field work continues when a connection is slow or absent. Schedules, tasks, stock, and notes must remain readable and writable on the device."
+              "description": "A generic agricultural answer is insufficient: rules, soil, operations and records vary by farm and jurisdiction."
             },
             {
-              "term": "Boundary",
-              "description": "Operational state begins locally; synchronization is a later path, not a prerequisite for recording work. The system does not assume continuous connectivity."
+              "term": "Decision",
+              "description": "Farm facts remain separate from regulatory research. Regulatory claims link to official sources and expose what information is still missing."
             },
             {
-              "term": "Recovery",
-              "description": "After an interruption, local changes must retain their order and expose any divergence before replacing shared state."
+              "term": "Review",
+              "description": "THEO prepares a draft nutrient management plan. High-stakes questions can be routed to a human specialist, and every draft requires human review."
             }
           ],
-          "noteLabel": "Offline operations note"
+          "noteLabel": "Technical notes"
         },
         "fr": {
-          "heading": "Cadre de conception",
+          "heading": "Cadre technique",
           "items": [
             {
               "term": "Contrainte",
-              "description": "Le travail au champ continue lorsque la connexion est lente ou absente. Planning, tâches, stocks et notes doivent rester lisibles et modifiables sur l’appareil."
+              "description": "Une réponse agricole générale ne suffit pas : règles, sols, opérations et registres varient selon l’exploitation et la juridiction."
             },
             {
-              "term": "Frontière",
-              "description": "L’état opérationnel naît localement ; la synchronisation vient ensuite et ne conditionne pas l’enregistrement du travail. Le système ne suppose pas une connexion continue."
+              "term": "Décision",
+              "description": "Les faits de l’exploitation restent séparés de la recherche réglementaire. Les affirmations renvoient aux sources officielles et signalent les informations manquantes."
             },
             {
-              "term": "Reprise",
-              "description": "Après une interruption, les modifications locales doivent conserver leur ordre et signaler toute divergence avant de remplacer l’état partagé."
+              "term": "Révision",
+              "description": "THEO prépare un projet de plan de gestion des nutriments. Les questions à fort enjeu peuvent être confiées à un spécialiste humain et chaque projet exige une révision humaine."
             }
           ],
-          "noteLabel": "Note sur les opérations hors ligne"
+          "noteLabel": "Notes techniques"
         },
         "pt": {
-          "heading": "Quadro de conceção",
+          "heading": "Quadro técnico",
           "items": [
             {
               "term": "Restrição",
-              "description": "O trabalho no campo continua quando a ligação é lenta ou inexistente. Planeamento, tarefas, inventário e notas têm de permanecer legíveis e editáveis no dispositivo."
+              "description": "Uma resposta agrícola genérica não basta: regras, solo, operações e registos variam conforme a exploração e a jurisdição."
             },
             {
-              "term": "Fronteira",
-              "description": "O estado operacional nasce localmente; a sincronização acontece depois e não é requisito para registar trabalho. O sistema não pressupõe conectividade contínua."
+              "term": "Decisão",
+              "description": "Os factos da exploração ficam separados da investigação regulamentar. As afirmações remetem para fontes oficiais e mostram a informação em falta."
             },
             {
-              "term": "Recuperação",
-              "description": "Depois de uma interrupção, as alterações locais devem preservar a sua ordem e expor qualquer divergência antes de substituir o estado partilhado."
+              "term": "Revisão",
+              "description": "O THEO prepara um projeto de plano de gestão de nutrientes. Perguntas de alto impacto podem ser encaminhadas para um especialista humano e cada projeto exige revisão humana."
             }
           ],
-          "noteLabel": "Nota sobre operações offline"
+          "noteLabel": "Notas técnicas"
         }
       },
-      "identity": {
-        "descriptor": "Offline Farm Operations",
-        "repositoryDescription": "Local-first farm operations for schedules, tasks, inventory, field notes, and delayed synchronization.",
-        "evidenceStatus": "requirements_only"
-      },
-      "summary": {
-        "it": "Sistema operativo di campo per piccoli coltivatori: pianificazione, flusso di lavoro, scorte e note con storage offline e sync differita.",
-        "en": "Field operations system for small growers: planning, task flow, stock, and notes with offline storage and delayed sync.",
-        "fr": "Système d’exploitation de terrain pour petits producteurs : planification, flux de tâches, stock et notes avec stockage hors ligne et synchronisation différée.",
-        "pt": "Sistema de operações de campo para pequenos produtores: planeamento, fluxo de tarefas, stock e notas com armazenamento offline e sincronização diferida."
+      "pageContent": {
+        "it": {
+          "sections": [
+            {
+              "heading": "Partire dall’azienda",
+              "paragraphs": [
+                "L’assistente usa i registri dell’azienda, i dati del suolo e gli obiettivi dichiarati invece di rispondere come se tutte le aziende fossero uguali.",
+                "Nell’esempio pubblico del caseificio di Washington, i record dell’azienda vengono organizzati come input di lavoro; i valori mancanti restano visibili."
+              ]
+            },
+            {
+              "heading": "Ricerca normativa con citazioni",
+              "paragraphs": [
+                "Le domande su nutrienti e conformità seguono fonti ufficiali pertinenti alla giurisdizione. Ogni passaggio conserva il collegamento alla fonte usata.",
+                "Se una domanda ad alto impatto non è sostenuta dalle fonti, il sistema segnala la lacuna e può indirizzarla a una revisione specialistica."
+              ]
+            },
+            {
+              "heading": "Dai registri a una bozza",
+              "paragraphs": [
+                "I dati dell’azienda vengono organizzati in una bozza di piano di gestione dei nutrienti che una persona può esaminare, correggere e completare.",
+                "La bozza non è un piano approvato e non sostituisce un agronomo, un consulente certificato o l’autorità competente."
+              ]
+            }
+          ],
+          "status": "Online su theo.farm. L’esempio pubblico collega i risultati del Rulebook al flusso Crea il mio piano e produce una bozza citata che richiede revisione umana."
+        },
+        "en": {
+          "sections": [
+            {
+              "heading": "Start with the farm",
+              "paragraphs": [
+                "The assistant uses the farm’s records, soil data and stated goals instead of answering as if every operation were the same.",
+                "In the public Washington dairy example, farm records become working inputs while missing values remain visible."
+              ]
+            },
+            {
+              "heading": "Regulatory research with citations",
+              "paragraphs": [
+                "Nutrient and compliance questions follow official sources relevant to the jurisdiction. Each step retains a link to the source used.",
+                "When a high-stakes question is not supported by the sources, the system exposes the gap and can route it for specialist review."
+              ]
+            },
+            {
+              "heading": "From records to a draft",
+              "paragraphs": [
+                "Farm data is organized into a draft nutrient management plan that a person can inspect, correct and complete.",
+                "The draft is not an approved plan and does not replace an agronomist, certified adviser or responsible authority."
+              ]
+            }
+          ],
+          "status": "Live at theo.farm. The public example connects Rulebook findings to the Build my plan workflow and produces a cited draft that requires human review."
+        },
+        "fr": {
+          "sections": [
+            {
+              "heading": "Partir de l’exploitation",
+              "paragraphs": [
+                "L’assistant utilise les registres, les données de sol et les objectifs déclarés de l’exploitation au lieu de répondre comme si toutes les fermes étaient identiques.",
+                "Dans l’exemple public de la ferme laitière de Washington, les registres de l’exploitation deviennent des entrées de travail et les valeurs manquantes restent visibles."
+              ]
+            },
+            {
+              "heading": "Recherche réglementaire avec citations",
+              "paragraphs": [
+                "Les questions de nutriments et de conformité suivent les sources officielles pertinentes pour la juridiction. Chaque étape conserve le lien vers la source utilisée.",
+                "Lorsqu’une question à fort enjeu n’est pas étayée par les sources, le système signale la lacune et peut la confier à une révision spécialisée."
+              ]
+            },
+            {
+              "heading": "Des registres au projet de plan",
+              "paragraphs": [
+                "Les données de l’exploitation sont organisées en projet de plan de gestion des nutriments qu’une personne peut examiner, corriger et compléter.",
+                "Ce projet n’est pas un plan approuvé et ne remplace ni agronome, ni conseiller certifié, ni autorité responsable."
+              ]
+            }
+          ],
+          "status": "En ligne sur theo.farm. L’exemple public relie les résultats du Rulebook au parcours Construire mon plan et produit un projet cité qui exige une révision humaine."
+        },
+        "pt": {
+          "sections": [
+            {
+              "heading": "Começar pela exploração",
+              "paragraphs": [
+                "O assistente usa os registos, os dados do solo e os objetivos declarados da exploração em vez de responder como se todas as operações fossem iguais.",
+                "No exemplo público da exploração leiteira de Washington, os registos da exploração tornam-se dados de trabalho e os valores em falta continuam visíveis."
+              ]
+            },
+            {
+              "heading": "Investigação regulamentar com citações",
+              "paragraphs": [
+                "As perguntas sobre nutrientes e conformidade seguem fontes oficiais relevantes para a jurisdição. Cada etapa conserva a ligação à fonte usada.",
+                "Quando uma pergunta de alto impacto não é sustentada pelas fontes, o sistema mostra a lacuna e pode encaminhá-la para revisão especializada."
+              ]
+            },
+            {
+              "heading": "Dos registos ao projeto",
+              "paragraphs": [
+                "Os dados da exploração são organizados num projeto de plano de gestão de nutrientes que uma pessoa pode examinar, corrigir e completar.",
+                "O projeto não é um plano aprovado e não substitui um agrónomo, consultor certificado ou autoridade responsável."
+              ]
+            }
+          ],
+          "status": "Online em theo.farm. O exemplo público liga resultados do Rulebook ao fluxo Criar o meu plano e produz um projeto citado que exige revisão humana."
+        }
       }
     },
     {
@@ -1197,6 +1732,7 @@
       "name": "ChattyPatty",
       "slug": "chattypatty",
       "site": "https://chattpattyxyz.com",
+      "siteVerified": false,
       "status": "In the lab",
       "modified": "2026-09-06",
       "seo": {

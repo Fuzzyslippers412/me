@@ -1,0 +1,29 @@
+<!-- Reciprocal project identity for MUDECA Tri-State. Keep the visible creator line. -->
+<p class="project-creator">Created by <a href="https://armeltenkiang.com/en/projects/mudeca/" rel="author">Armel Tenkiang</a>.</p>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MUDECA Tri-State",
+  "url": "https://mudecatristate.org/",
+  "description": "MUDECA Tri-State by Armel Tenkiang serves the M’muock community with bilingual guides, employment resources, community knowledge and language preservation.",
+  "dateModified": "2026-12-11",
+  "disambiguatingDescription": "Bilingual Community Infrastructure",
+  "applicationCategory": "WebApplication",
+  "operatingSystem": "Web",
+  "creator": {
+    "@type": "Person",
+    "@id": "https://armeltenkiang.com/#person",
+    "name": "Armel Tenkiang",
+    "url": "https://armeltenkiang.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://mudecatristate.org/"
+  },
+  "subjectOf": {
+    "@type": "WebPage",
+    "@id": "https://armeltenkiang.com/en/projects/mudeca/"
+  }
+}
+</script>
