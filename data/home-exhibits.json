@@ -3,7 +3,7 @@
     "heading": "Four projects",
     "select": "Select an exhibit",
     "choose": "Choose a project",
-    "deck": "I build software for tracing family histories, working with evidence and making decisions that people can stand behind.",
+    "deck": "I build archive search tools, farm planning software, and a bilingual site for my M’muock community.",
     "pilot": "Public pilot",
     "kinfolio": {
       "topic": "Family history",
@@ -40,7 +40,7 @@
     "heading": "Quattro progetti",
     "select": "Seleziona un progetto",
     "choose": "Scegli un progetto",
-    "deck": "Sviluppo software per ricostruire storie familiari, esaminare le fonti e prendere decisioni che si possono motivare.",
+    "deck": "Sviluppo strumenti per cercare negli archivi, software per la pianificazione agricola e un sito bilingue per la mia comunità M’muock.",
     "pilot": "Progetto pilota pubblico",
     "kinfolio": {
       "topic": "Storia familiare",
@@ -77,7 +77,7 @@
     "heading": "Quatre projets",
     "select": "Choisir un projet",
     "choose": "Choisir un projet",
-    "deck": "Je crée des logiciels pour retracer des histoires familiales, examiner les sources et prendre des décisions que l’on peut justifier.",
+    "deck": "Je développe des outils de recherche dans les archives, des logiciels de planification agricole et un site bilingue pour ma communauté M’muock.",
     "pilot": "Pilote public",
     "kinfolio": {
       "topic": "Histoire familiale",
@@ -114,7 +114,7 @@
     "heading": "Quatro projetos",
     "select": "Escolha um projeto",
     "choose": "Escolha um projeto",
-    "deck": "Crio software para reconstituir histórias familiares, analisar fontes e tomar decisões que se podem fundamentar.",
+    "deck": "Desenvolvo ferramentas de pesquisa em arquivos, software de planeamento agrícola e um site bilingue para a minha comunidade M’muock.",
     "pilot": "Projeto-piloto público",
     "kinfolio": {
       "topic": "História familiar",
