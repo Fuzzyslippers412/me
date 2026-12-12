@@ -21,7 +21,19 @@ for (const project of projects.filter((p) => p.pageContent)) {
     const content = project.pageContent[lang];
     const hasNotes = researchNotes.some((note) => note.project === project.slug);
     const status = project.status === "Private development" ? privateLabel : editorial.locales[lang].statuses[project.status];
-    const projectLinks = renderProjectLinks(project, lang, { className: "link" });
+    const sectionIds = new Set(content.sections.map(section => section.id).filter(Boolean));
+    const resources = project.links || [];
+    const projectLinks = renderProjectLinks(project, lang, {
+      className: "link", resources: resources.filter(link => !sectionIds.has(link.id))
+    });
+    const sections = content.sections.map(section => {
+      const paragraphs = section.paragraphs.map(p => `<p>${e(p)}</p>`).join("\n");
+      const resource = section.id && resources.find(link => link.id === section.id);
+      const action = resource ? `<p>${renderProjectLinks(project, lang, { className: "link", includeSite: false, resources: [resource] })}</p>` : "";
+      const illustration = project.sectionMedia?.[section.id];
+      const figure = illustration ? renderProjectMedia(project, lang, "section", illustration) : "";
+      return `<section class="page-section"><h2>${e(section.heading)}</h2>${paragraphs}${figure}${action}</section>`;
+    });
     const media = renderProjectMedia(project, lang, "case-study");
     const sourceStudy = project.slug === "kinfolio" ? `\n      ${renderKinfolioSource(lang)}` : "";
     const mediaHeading = project.slug === "kinfolio" ? `\n      ${kinfolioPlanHeading(lang)}` : "";
@@ -31,7 +43,7 @@ for (const project of projects.filter((p) => p.pageContent)) {
       <div class="cta">${projectLinks}<a class="link" href="${hasNotes ? "#technical-notes" : localizedPath(lang, "/projects/")}">${hasNotes ? editorial.locales[lang].notes : editorial.locales[lang].index}</a></div>
       <section class="page-section"><p>${e(project.summary[lang])}</p></section>${mediaHeading}
       ${media}
-      ${content.sections.map((section) => `<section class="page-section"><h2>${e(section.heading)}</h2>${section.paragraphs.map((p) => `<p>${e(p)}</p>`).join("\n")}</section>`).join("\n")}
+      ${sections.join("\n")}
       <section class="page-section"><h2>${state}</h2><p>${e(content.status)}</p></section>`;
     const route = `/projects/${project.slug}/`;
     const file = new URL(`..${localizedPath(lang, route)}index.html`, import.meta.url);

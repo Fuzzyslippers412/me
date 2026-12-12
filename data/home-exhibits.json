@@ -31,9 +31,9 @@
     },
     "mudeca": {
       "topic": "Community infrastructure",
-      "title": "Enrolling in school, in two languages.",
-      "detail": "Families can prepare school enrollment documents in English or French and switch languages at the same step.",
-      "art": "A folded guide with matching English and French pages for school enrollment."
+      "title": "A place for M’muock families.",
+      "detail": "Families can prepare for school enrollment, browse jobs or ask the association to connect them with a volunteer. Parents and children can practice M’muock greetings with voices recorded in the village.",
+      "art": "An illustrated community leaflet with a school, a briefcase, speech bubbles and a sound wave."
     }
   },
   "it": {
@@ -68,9 +68,9 @@
     },
     "mudeca": {
       "topic": "Infrastrutture per la comunità",
-      "title": "Iscriversi a scuola, in due lingue.",
-      "detail": "Le famiglie possono preparare i documenti per l’iscrizione in inglese o in francese e cambiare lingua restando sullo stesso passaggio.",
-      "art": "Guida pieghevole con pagine corrispondenti in inglese e francese sull’iscrizione scolastica."
+      "title": "Uno spazio per le famiglie M’muock.",
+      "detail": "Le famiglie possono preparare l’iscrizione a scuola, cercare lavoro o chiedere all’associazione il contatto di un volontario. Genitori e figli imparano i saluti in M’muock ascoltando le voci registrate nel villaggio.",
+      "art": "Pieghevole illustrato della comunità con una scuola, una valigetta, due fumetti e un’onda sonora."
     }
   },
   "fr": {
@@ -105,9 +105,9 @@
     },
     "mudeca": {
       "topic": "Services à la communauté",
-      "title": "S’inscrire à l’école, en deux langues.",
-      "detail": "Les familles peuvent préparer les documents d’inscription en anglais ou en français et changer de langue à la même étape.",
-      "art": "Dépliant d’inscription scolaire avec des pages correspondantes en anglais et en français."
+      "title": "Un lieu pour les familles M’muock.",
+      "detail": "Les familles peuvent préparer une inscription scolaire, chercher du travail ou demander à l’association de les mettre en contact avec un bénévole. Parents et enfants apprennent à se saluer en M’muock grâce aux voix enregistrées au village.",
+      "art": "Dépliant illustré de la communauté avec une école, une mallette, deux bulles de dialogue et une onde sonore."
     }
   },
   "pt": {
@@ -142,9 +142,9 @@
     },
     "mudeca": {
       "topic": "Infraestruturas comunitárias",
-      "title": "Matrículas escolares, em duas línguas.",
-      "detail": "As famílias podem preparar os documentos de matrícula em inglês ou francês e mudar de língua sem perder a etapa em que se encontram.",
-      "art": "Guia desdobrável da matrícula escolar com páginas correspondentes em inglês e francês."
+      "title": "Um espaço para as famílias M’muock.",
+      "detail": "As famílias podem preparar a matrícula escolar, procurar emprego ou pedir à associação o contacto de um voluntário. Pais e filhos praticam saudações em M’muock com vozes gravadas na aldeia.",
+      "art": "Desdobrável ilustrado da comunidade com uma escola, uma pasta de trabalho, dois balões de conversa e uma onda sonora."
     }
   }
 }

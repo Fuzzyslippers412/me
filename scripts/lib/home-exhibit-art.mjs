@@ -49,9 +49,27 @@ const illustrations = {
               <path d="m0 13 79-8 23 131-81 5z" fill="#fbebc3" stroke="#604b37" stroke-width="1.5"/>
               <path d="m79 5 68 12 30 128-75-9z" fill="#cdad82" stroke="#604b37" stroke-width="1.5"/>
               <path d="m147 17 78-21 29 124-77 25z" fill="#f5dfb0" stroke="#604b37" stroke-width="1.5"/>
-              <g transform="matrix(.94,-.06,.16,1,10,21)" fill="#614c3d"><text x="1" y="34" class="four-art-serif" font-size="43">En</text><path d="M1 45h53m-53 8h57m-57 7h43" fill="none" stroke="#8f7859"/><path d="m1 77 3 3 5-7m-8 18 3 3 5-7" fill="none" stroke="#99553d" stroke-width="1.8"/><path d="M15 77h32m-32 14h39" fill="none" stroke="#8f7859"/></g>
-              <g transform="matrix(1,.17,.22,.99,86,17)"><path d="M5 10v36h46V10z" fill="none" stroke="#705d44" stroke-width="1.4"/><path d="m3 20 24-19 25 19m-33 26V30h14v16m-21-21v6m30-6v6" fill="none" stroke="#705d44" stroke-width="1.4"/><path d="M5 61h42m-42 7h32m-32 8h39m-39 8h32" stroke="#8b7154"/></g>
-              <g transform="matrix(.94,-.28,.22,.96,159,26)" fill="#5e4839"><text x="0" y="32" class="four-art-serif" font-size="43">Fr</text><path d="M2 45h53m-53 8h48m-48 7h51" fill="none" stroke="#8f7859"/><path d="m2 77 3 3 5-7m-8 18 3 3 5-7" fill="none" stroke="#99553d" stroke-width="1.8"/><path d="M16 77h33m-33 14h40" fill="none" stroke="#8f7859"/></g>
+              <g transform="matrix(.94,-.06,.16,1,10,21)">
+                <g fill="none" stroke="#614c3d" stroke-width="2.2" stroke-linejoin="round">
+                  <path d="m2 27 23-18 23 18M8 23v23h35V23M21 46V33h9v13M13 29v5m24-5v5"/>
+                  <path d="M7 77h37v22H7zM17 77v-5h16v5M7 84q18 8 37 0"/><path d="M23 86h5v4h-5z" fill="#99553d"/>
+                </g>
+                <path d="M2 55h53m-53 6h36m-36 45h49" fill="none" stroke="#8f7859"/>
+              </g>
+              <g transform="matrix(1,.17,.22,.99,86,17)">
+                <g stroke="#654835" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M3 12h34v24H16l-10 8v-8H3z" fill="#f8e5b7"/>
+                  <path d="M19 28h33v22h-4v8l-11-8H19z" fill="#a96143"/>
+                </g>
+                <path d="M9 19h21m-21 6h13m4 10h17m-17 6h12" fill="none" stroke="#70513d"/>
+                <path d="M5 69h42m-42 7h32m-32 8h39m-39 8h32" fill="none" stroke="#8b7154"/>
+              </g>
+              <g transform="matrix(.94,-.28,.22,.96,159,26)">
+                <text x="0" y="22" class="four-art-serif" font-size="17" fill="#5e4839">M’muock</text>
+                <path d="M1 30h53" stroke="#8f7859"/>
+                <path d="M1 55h5m3-5v10m5-17v24m5-18v12m5-29v43m5-33v22m5-16v12m5-19v26m5-18v10m4-5h6" fill="none" stroke="#914a31" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M2 83h50m-50 7h40m-40 7h46" fill="none" stroke="#8f7859"/>
+              </g>
             </g>`
 };
 

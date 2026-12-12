@@ -69,7 +69,7 @@ test("flagship media and links fail closed and retain localized public copy", ()
       assert.ok(media.includes("<figcaption>"));
       const links = renderProjectLinks(project, lang);
       assert.ok(links.includes(publicProjectSite(project)));
-      for (const link of project.links) assert.ok(links.includes(new URL(link.url).href));
+      for (const link of project.links) assert.ok(links.includes(new URL(link.localizedUrls?.[lang] ?? link.url).href));
     }
     const unsafeMedia = structuredClone(project);
     unsafeMedia.media.src = "/private/screenshot.png";

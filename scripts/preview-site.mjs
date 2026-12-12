@@ -23,10 +23,10 @@ export async function previewFiles() {
   files.set("/it/", "it/index.html");
   files.set("/it/about/", "it/about/index.html");
   for (const project of projectData.projects || []) {
-    const source = project.media?.src;
-    if (!source) continue;
-    if (!/^\/media\/projects\/[a-z0-9][a-z0-9-]*\.png$/.test(source)) throw new Error(`Unsafe preview media path for ${project.slug}`);
-    files.set(source, source.slice(1));
+    for (const media of [project.media, ...Object.values(project.sectionMedia || {})].filter(Boolean)) {
+      if (!/^\/media\/projects\/[a-z0-9][a-z0-9-]*\.png$/.test(media.src)) throw new Error(`Unsafe preview media path for ${project.slug}`);
+      files.set(media.src, media.src.slice(1));
+    }
   }
   return files;
 }

@@ -97,6 +97,10 @@
   background: transparent; border: 0; overflow: visible;
 }
 .project-page .project-media img { border: 1px solid var(--reading-rule); }
+.project-page .page-section > .project-media--section {
+  width: 100%; max-width: 100%; margin: 18px 0 0; border: 0; background: transparent;
+}
+.project-page .project-media--section img { height: auto; aspect-ratio: auto; }
 .project-page .project-media figcaption {
   padding: 11px 0; border: 0;
   color: var(--muted); font: 400 .78rem/1.55 var(--mono); max-width: 88ch;

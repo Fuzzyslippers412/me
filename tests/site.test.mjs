@@ -234,7 +234,9 @@ test("the primary Kinfolio feature follows its evidence key, not its position", 
 test("local preview exposes only public pages and assets, while preserving canonical metadata", async () => {
   const files = await previewFiles();
   for (const route of ["/", "/en/", "/en/projects/mycasapro/", "/style.css", "/data/updates.json"]) assert.ok(files.has(route));
-  for (const project of projectData.projects.filter((item) => item.media)) assert.ok(files.has(project.media.src));
+  for (const project of projectData.projects) {
+    for (const media of [project.media, ...Object.values(project.sectionMedia || {})].filter(Boolean)) assert.ok(files.has(media.src));
+  }
   for (const route of ["/.git/config", "/.env", "/data/sources.json", "/scripts/build-updates.mjs", "/authority/github-profile/profile-metadata.json", "/RELEASE_REVIEW.md"]) assert.ok(!files.has(route));
   const html = '<link rel="canonical" href="https://armeltenkiang.com/en/"><a href="https://armeltenkiang.com/fr/">FR</a><a href="https://github.com/Fuzzyslippers412">GitHub</a>';
   const preview = localizePreviewLinks(html);
@@ -275,8 +277,16 @@ test("flagship project media and direct links are localized on every case study"
       assert.ok(comparable.includes(`<meta property="og:image" content="https://armeltenkiang.com${project.media.src}"`));
       assert.ok(comparable.includes(`<meta name="twitter:image" content="https://armeltenkiang.com${project.media.src}"`));
       for (const link of project.links) {
-        assert.ok(comparable.includes(`href="${escapeHtml(new URL(link.url).href)}"`));
-        assert.ok(comparable.includes(`>${escapeHtml(link.labels[lang])}</a>`));
+        const href = new URL(link.localizedUrls?.[lang] ?? link.url).href;
+        const anchor = `href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(link.labels[lang])}</a>`;
+        const section = project.pageContent[lang].sections.find(item => link.id && item.id === link.id);
+        const sectionHtml = section && comparable.split(`>${escapeHtml(section.heading)}</h2>`)[1]?.split("</section>")[0];
+        assert.ok((section ? sectionHtml : comparable)?.includes(anchor), `${slug}/${lang}: missing ${href}`);
+        const media = project.sectionMedia?.[link.id];
+        if (media) {
+          assert.ok(sectionHtml.includes(`src="${media.src}"`));
+          assert.ok(sectionHtml.includes(`alt="${escapeHtml(media.alt[lang])}"`));
+        }
       }
       assert.doesNotMatch(comparable, /\/Users\/|192\.168\.|10\.\d+\.\d+\.\d+|BEGIN .*PRIVATE KEY|ssh-ed25519/);
     }

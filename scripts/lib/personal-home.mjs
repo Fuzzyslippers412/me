@@ -17,15 +17,15 @@ const editionCopy = {
   pt: { about: "Sobre", education: "Formação e início de carreira", practice: "O meu trabalho atual", study: "Ler o estudo de caso", links: "Recursos do projeto" }
 };
 
-const projectMedia = (project, lang) => {
-  const media = project.media;
+const projectMedia = (project, lang, media) => {
   if (!media) return null;
   if (!/^\/media\/projects\/[a-z0-9][a-z0-9-]*\.png$/.test(media.src || "")) throw new Error(`Unsafe project media path for ${project.slug}`);
   if (!Number.isInteger(media.width) || media.width < 1 || !Number.isInteger(media.height) || media.height < 1) throw new Error(`Invalid project media dimensions for ${project.slug}`);
   if (!media.alt?.[lang]?.trim() || !media.caption?.[lang]?.trim()) throw new Error(`Missing localized project media copy for ${project.slug}/${lang}`);
-  if (media.href) {
+  const href = media.localizedUrls?.[lang] ?? media.href;
+  if (href) {
     try {
-      const target = new URL(media.href);
+      const target = new URL(href);
       if (target.protocol !== "https:" || target.username || target.password) throw new Error("unsafe URL");
     } catch {
       throw new Error(`Unsafe project media target for ${project.slug}`);
@@ -34,14 +34,14 @@ const projectMedia = (project, lang) => {
   return media;
 };
 
-const projectLinks = (project, lang, includeSite = true) => {
+const projectLinks = (project, lang, includeSite, resources) => {
   const links = [];
   const site = includeSite ? publicProjectSite(project) : null;
   if (site) links.push({ url: site, label: homeCopy(lang).site });
-  for (const link of project.links || []) {
+  for (const link of resources) {
     let url;
     try {
-      url = new URL(link.url);
+      url = new URL(link.localizedUrls?.[lang] ?? link.url);
       if (url.protocol !== "https:" || url.username || url.password) throw new Error("unsafe URL");
     } catch {
       throw new Error(`Unsafe project link for ${project.slug}`);
@@ -55,18 +55,19 @@ const projectLinks = (project, lang, includeSite = true) => {
   return links;
 };
 
-export function renderProjectMedia(project, lang, variant = "card") {
-  const media = projectMedia(project, lang);
+export function renderProjectMedia(project, lang, variant = "card", source = project.media) {
+  const media = projectMedia(project, lang, source);
   if (!media) return "";
   const image = `<img src="${escape(media.src)}" width="${media.width}" height="${media.height}" alt="${escape(media.alt[lang])}" loading="lazy" decoding="async" />`;
-  const visual = media.href
-    ? `<a href="${escape(media.href)}" target="_blank" rel="noopener" aria-label="${escape(media.caption[lang])}">${image}</a>`
+  const href = media.localizedUrls?.[lang] ?? media.href;
+  const visual = href
+    ? `<a href="${escape(href)}" target="_blank" rel="noopener" aria-label="${escape(media.caption[lang])}">${image}</a>`
     : image;
   return `<figure class="project-media project-media--${escape(variant)}" data-project-media="${escape(project.slug)}">${visual}<figcaption>${escape(media.caption[lang])}</figcaption></figure>`;
 }
 
-export function renderProjectLinks(project, lang, { className = "card-link", includeSite = true } = {}) {
-  return projectLinks(project, lang, includeSite)
+export function renderProjectLinks(project, lang, { className = "card-link", includeSite = true, resources = project.links || [] } = {}) {
+  return projectLinks(project, lang, includeSite, resources)
     .map(({ url, label }) => `<a class="${escape(className)}" href="${escape(url)}" target="_blank" rel="noopener">${escape(label)}</a>`)
     .join("\n          ");
 }

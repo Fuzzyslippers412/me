@@ -6,9 +6,9 @@
   "@type": "SoftwareApplication",
   "name": "MUDECA Tri-State",
   "url": "https://mudecatristate.org/",
-  "description": "MUDECA Tri-State by Armel Tenkiang serves the M’muock community with bilingual guides, employment resources, community knowledge and language preservation.",
+  "description": "Armel Tenkiang built the platform for MUDECA Tri-State, where M’muock families find school and job resources, reach volunteers and learn from village recordings.",
   "dateModified": "2026-12-11",
-  "disambiguatingDescription": "Bilingual Community Infrastructure",
+  "disambiguatingDescription": "M’muock Community Platform",
   "applicationCategory": "WebApplication",
   "operatingSystem": "Web",
   "creator": {

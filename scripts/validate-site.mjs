@@ -442,19 +442,20 @@ for (const project of projectData.projects || []) {
   if (isFlagship && !publicProjectSite(project)) errors.push(`data/projects.json: flagship ${project.name} needs a verified public site`);
   if (isFlagship && !(project.links || []).length) errors.push(`data/projects.json: flagship ${project.name} needs at least one supporting public link`);
   for (const [index, link] of (project.links || []).entries()) {
-    try {
-      const url = new URL(link.url);
-      if (url.protocol !== "https:" || url.username || url.password) throw new Error("unsafe URL");
-    } catch {
-      errors.push(`data/projects.json: ${project.name} link ${index + 1} needs a safe HTTPS URL`);
+    for (const href of [link.url, ...Object.values(link.localizedUrls || {})]) {
+      try {
+        const url = new URL(href);
+        if (url.protocol !== "https:" || url.username || url.password) throw new Error("unsafe URL");
+      } catch {
+        errors.push(`data/projects.json: ${project.name} link ${index + 1} needs a safe HTTPS URL`);
+      }
     }
     for (const language of ["it", "en", "fr", "pt"]) {
       if (!link.labels?.[language]?.trim()) errors.push(`data/projects.json: ${project.name} link ${index + 1} needs a ${language} label`);
     }
   }
   if (isFlagship && !project.media) errors.push(`data/projects.json: flagship ${project.name} needs authentic product media`);
-  if (project.media) {
-    const media = project.media;
+  for (const media of [project.media, ...Object.values(project.sectionMedia || {})].filter(Boolean)) {
     if (!/^\/media\/projects\/[a-z0-9][a-z0-9-]*\.png$/.test(media.src || "")) errors.push(`data/projects.json: ${project.name} needs a safe PNG media path`);
     if (!Number.isInteger(media.width) || media.width < 1 || !Number.isInteger(media.height) || media.height < 1) errors.push(`data/projects.json: ${project.name} needs positive integer media dimensions`);
     try {
@@ -947,7 +948,7 @@ for (const project of projectData.projects || []) {
       }
       for (const link of project.links || []) {
         let normalizedLink;
-        try { normalizedLink = new URL(link.url).href; } catch { continue; }
+        try { normalizedLink = new URL(link.localizedUrls?.[language] ?? link.url).href; } catch { continue; }
         if (!html.includes(`href="${escapeHtml(normalizedLink)}"`) || !html.includes(`>${escapeHtml(link.labels?.[language])}</a>`)) {
           errors.push(`${relative}: missing localized project link ${link.url}`);
         }

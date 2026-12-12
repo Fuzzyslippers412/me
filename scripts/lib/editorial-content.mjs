@@ -21,20 +21,25 @@ export function contentDigest(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
-export function assertReviewedContent(projects, editorial, review) {
-  const records = Object.fromEntries(projects.map((p) => [p.slug, {
+const mediaReviewSource = media => ({
+  src: media.src, width: media.width, height: media.height, href: media.href,
+  alt: media.alt?.en, caption: media.caption?.en, ...(media.localizedUrls && { localizedUrls: media.localizedUrls })
+});
+
+export function projectReviewSource(p) {
+  return {
     status: p.status, summary: p.summary.en, seo: p.seo.en,
     caseStudy: p.caseStudy?.en, pageContent: p.pageContent?.en, feature: p.feature?.labels.en,
-    ...(p.media ? { media: {
-      src: p.media.src,
-      width: p.media.width,
-      height: p.media.height,
-      href: p.media.href,
-      alt: p.media.alt?.en,
-      caption: p.media.caption?.en
-    } } : {}),
-    ...(p.links?.length ? { links: p.links.map((link) => ({ url: link.url, label: link.labels?.en })) } : {})
-  }]));
+    ...(p.media && { media: mediaReviewSource(p.media) }),
+    ...(p.sectionMedia && { sectionMedia: Object.fromEntries(Object.entries(p.sectionMedia).map(([id, media]) => [id, mediaReviewSource(media)])) }),
+    ...(p.links?.length ? { links: p.links.map(link => ({
+      url: link.url, label: link.labels?.en, ...(link.id && { id: link.id }), ...(link.localizedUrls && { localizedUrls: link.localizedUrls })
+    })) } : {})
+  };
+}
+
+export function assertReviewedContent(projects, editorial, review) {
+  const records = Object.fromEntries(projects.map(p => [p.slug, projectReviewSource(p)]));
   records.profile = editorial.locales.en;
   for (const [id, source] of Object.entries(records)) {
     for (const lang of languages.filter((l) => l !== "en")) {
@@ -46,7 +51,8 @@ export function assertReviewedContent(projects, editorial, review) {
       if (!p.summary?.[lang]?.trim() || !p.seo?.[lang]?.description?.trim() || (p.caseStudy && !p.caseStudy[lang]?.items?.length)) throw new Error(`${p.slug}/${lang}: incomplete project translation`);
       if (p.pageContent && (!p.pageContent[lang]?.status || p.pageContent[lang]?.sections?.length !== p.pageContent.en.sections.length)) throw new Error(`${p.slug}/${lang}: incomplete case study`);
       p.pageContent?.[lang]?.sections.forEach((section, i) => {
-        if (!section.heading || section.paragraphs?.length !== p.pageContent.en.sections[i].paragraphs.length || section.paragraphs.some((s) => !s.trim())) throw new Error(`${p.slug}/${lang}: incomplete case-study section`);
+        const source = p.pageContent.en.sections[i];
+        if (!section.heading || section.id !== source.id || section.paragraphs?.length !== source.paragraphs.length || section.paragraphs.some((s) => !s.trim())) throw new Error(`${p.slug}/${lang}: incomplete case-study section`);
       });
     }
   }

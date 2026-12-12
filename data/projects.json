@@ -769,15 +769,15 @@
       "status": "Live",
       "modified": "2026-12-11",
       "identity": {
-        "descriptor": "Bilingual Community Infrastructure",
-        "repositoryDescription": "Bilingual community infrastructure for practical guides, employment resources, community knowledge and language preservation.",
+        "descriptor": "M’muock Community Platform",
+        "repositoryDescription": "A platform for the M’muock community association, with a school enrollment guide, job listings, volunteer referrals and lessons with voices recorded in the village.",
         "evidenceStatus": "source_reviewed"
       },
       "summary": {
-        "it": "Una piattaforma bilingue per la comunità M’muock che riunisce guide pratiche, risorse per il lavoro, conoscenze comunitarie e conservazione linguistica.",
-        "en": "A bilingual platform for the M’muock community, bringing together practical guides, employment resources, community knowledge and language preservation.",
-        "fr": "Une plateforme bilingue pour la communauté M’muock, réunissant guides pratiques, ressources d’emploi, savoirs communautaires et préservation linguistique.",
-        "pt": "Uma plataforma bilingue para a comunidade M’muock, reunindo guias práticos, recursos de emprego, conhecimento comunitário e preservação linguística."
+        "it": "Ho creato questa piattaforma per MUDECA Tri-State, l’associazione della nostra comunità M’muock. Volevo che le famiglie che vivono negli Stati Uniti potessero contare su persone che conoscono e trasmettere la nostra lingua ai figli.",
+        "en": "I built this platform for MUDECA Tri-State, our M’muock community association. I wanted families living in the United States to be able to turn to people they know and pass our language on to their children.",
+        "fr": "J’ai créé cette plateforme pour MUDECA Tri-State, l’association de notre communauté M’muock. Je voulais que les familles qui vivent aux États-Unis puissent s’appuyer sur des personnes qu’elles connaissent et transmettre notre langue à leurs enfants.",
+        "pt": "Criei esta plataforma para a MUDECA Tri-State, a associação da nossa comunidade M’muock. Queria que as famílias que vivem nos Estados Unidos pudessem contar com pessoas que conhecem e transmitir a nossa língua aos filhos."
       },
       "media": {
         "src": "/media/projects/mudeca-school-enrollment.png",
@@ -785,54 +785,91 @@
         "height": 800,
         "href": "https://mudecatristate.org/guides/school-enrollment?lang=en",
         "alt": {
-          "it": "Guida MUDECA Tri-State per l’iscrizione scolastica con passaggi e documenti richiesti",
-          "en": "MUDECA Tri-State school enrollment guide showing steps and required documents",
-          "fr": "Guide MUDECA Tri-State d’inscription scolaire présentant les étapes et documents requis",
-          "pt": "Guia MUDECA Tri-State de matrícula escolar com etapas e documentos necessários"
+          "it": "Guida MUDECA all’iscrizione scolastica con l’invito a contattare il distretto e i comandi per salvare la guida o stampare l’elenco da spuntare",
+          "en": "MUDECA enrollment guide with a prompt to contact the school district and controls to save the guide or print the checklist",
+          "fr": "Guide d’inscription de MUDECA invitant à contacter le district scolaire, avec des commandes pour enregistrer le guide ou imprimer la liste de préparation",
+          "pt": "Guia de matrícula da MUDECA com indicação para contactar o distrito escolar e opções para guardar o guia ou imprimir a lista de preparação"
         },
         "caption": {
-          "it": "La guida all’iscrizione scolastica trasforma un processo locale in passaggi consultabili in inglese e francese.",
-          "en": "The school enrollment guide turns a local process into steps available in English and French.",
-          "fr": "Le guide d’inscription scolaire transforme une démarche locale en étapes disponibles en anglais et en français.",
-          "pt": "O guia de matrícula escolar transforma um processo local em etapas disponíveis em inglês e francês."
+          "it": "Il primo passo è chiamare l’ufficio iscrizioni del distretto e verificare quale scuola serve l’indirizzo della famiglia.",
+          "en": "The guide starts with a call to the district enrollment office to confirm which school serves the family’s address.",
+          "fr": "Le guide propose d’abord d’appeler le service des inscriptions du district pour confirmer quelle école dessert l’adresse de la famille.",
+          "pt": "O guia começa por sugerir uma chamada ao serviço de matrículas do distrito para confirmar qual é a escola que corresponde à morada da família."
+        },
+        "localizedUrls": {
+          "fr": "https://mudecatristate.org/guides/school-enrollment?lang=fr"
         }
       },
       "links": [
         {
+          "id": "school",
           "url": "https://mudecatristate.org/guides/school-enrollment?lang=en",
+          "localizedUrls": {
+            "fr": "https://mudecatristate.org/guides/school-enrollment?lang=fr"
+          },
           "labels": {
-            "it": "Guida all’iscrizione scolastica",
-            "en": "School enrollment guide",
-            "fr": "Guide d’inscription scolaire",
-            "pt": "Guia de matrícula escolar"
+            "it": "Apri la guida all’iscrizione",
+            "en": "Open the school guide",
+            "fr": "Ouvrir le guide d’inscription",
+            "pt": "Abrir o guia de matrícula"
           }
         },
         {
-          "url": "https://mudecatristate.org/guides/school-enrollment?lang=fr",
+          "id": "jobs",
+          "url": "https://mudecatristate.org/jobs?lang=en",
+          "localizedUrls": {
+            "fr": "https://mudecatristate.org/jobs?lang=fr"
+          },
           "labels": {
-            "it": "Edizione francese",
-            "en": "French edition",
-            "fr": "Édition française",
-            "pt": "Edição francesa"
+            "it": "Consulta le offerte di lavoro",
+            "en": "Browse job openings",
+            "fr": "Consulter les offres d’emploi",
+            "pt": "Consultar ofertas de emprego"
+          }
+        },
+        {
+          "id": "volunteers",
+          "url": "https://mudecatristate.org/help?lang=en",
+          "localizedUrls": {
+            "fr": "https://mudecatristate.org/help?lang=fr"
+          },
+          "labels": {
+            "it": "Chiedi aiuto a un volontario",
+            "en": "Ask a volunteer for help",
+            "fr": "Demander l’aide d’un bénévole",
+            "pt": "Pedir ajuda a um voluntário"
+          }
+        },
+        {
+          "id": "recordings",
+          "url": "https://mudecatristate.org/learn?lang=en",
+          "localizedUrls": {
+            "fr": "https://mudecatristate.org/learn?lang=fr"
+          },
+          "labels": {
+            "it": "Ascolta le lezioni in famiglia",
+            "en": "Listen to the family lessons",
+            "fr": "Écouter les leçons en famille",
+            "pt": "Ouvir as lições em família"
           }
         }
       ],
       "seo": {
         "it": {
-          "title": "MUDECA Tri-State — Infrastruttura comunitaria | Armel Tenkiang",
-          "description": "MUDECA Tri-State di Armel Tenkiang serve la comunità M’muock con guide bilingui, risorse per il lavoro, conoscenze e conservazione linguistica."
+          "title": "MUDECA Tri-State — Piattaforma comunitaria M’muock | Armel Tenkiang",
+          "description": "Armel Tenkiang ha creato la piattaforma di MUDECA Tri-State, dove le famiglie M’muock trovano guide scolastiche, offerte di lavoro, volontari e voci registrate nel villaggio."
         },
         "en": {
-          "title": "MUDECA Tri-State — Bilingual Community Infrastructure | Armel Tenkiang",
-          "description": "MUDECA Tri-State by Armel Tenkiang serves the M’muock community with bilingual guides, employment resources, community knowledge and language preservation."
+          "title": "MUDECA Tri-State — M’muock Community Platform | Armel Tenkiang",
+          "description": "Armel Tenkiang built the platform for MUDECA Tri-State, where M’muock families find school and job resources, reach volunteers and learn from village recordings."
         },
         "fr": {
-          "title": "MUDECA Tri-State — Infrastructure communautaire | Armel Tenkiang",
-          "description": "MUDECA Tri-State, par Armel Tenkiang, sert la communauté M’muock avec des guides bilingues, des ressources d’emploi, des savoirs et la préservation linguistique."
+          "title": "MUDECA Tri-State — Plateforme communautaire M’muock | Armel Tenkiang",
+          "description": "Armel Tenkiang a créé la plateforme de MUDECA Tri-State. Les familles M’muock y trouvent un guide scolaire, des offres d’emploi, des bénévoles et les voix du village."
         },
         "pt": {
-          "title": "MUDECA Tri-State — Infraestrutura comunitária | Armel Tenkiang",
-          "description": "MUDECA Tri-State, de Armel Tenkiang, serve a comunidade M’muock com guias bilingues, recursos de emprego, conhecimento e preservação linguística."
+          "title": "MUDECA Tri-State — Plataforma da comunidade M’muock | Armel Tenkiang",
+          "description": "Armel Tenkiang criou a plataforma da MUDECA Tri-State, onde as famílias M’muock encontram um guia escolar, ofertas de emprego, apoio de voluntários e vozes gravadas na aldeia."
         }
       },
       "caseStudy": {
@@ -841,15 +878,15 @@
           "items": [
             {
               "term": "Vincolo",
-              "description": "Guide, risorse e attività devono restare riconoscibili quando il lettore cambia lingua o segue un vecchio collegamento."
+              "description": "Un genitore può preparare una telefonata in inglese e rivedere lo stesso elenco con la famiglia in francese. Le voci già spuntate devono rimanere tali."
             },
             {
               "term": "Decisione",
-              "description": "La pagina iniziale usa uno stato di lingua esplicito e dati condivisi per il catalogo. I vecchi indirizzi vengono indirizzati al percorso corrispondente."
+              "description": "Salvo l’avanzamento nel browser usando l’identificativo della guida. Le versioni inglese e francese usano la stessa chiave per ogni voce, così le spunte si conservano quando si cambia lingua."
             },
             {
               "term": "Limite",
-              "description": "L’avanzamento della checklist resta nel browser del lettore. Le guide pubbliche non espongono dati dei membri."
+              "description": "L’avanzamento resta in quel browser. Cancellarne i dati elimina anche le spunte."
             }
           ],
           "noteLabel": "Note tecniche"
@@ -859,15 +896,15 @@
           "items": [
             {
               "term": "Constraint",
-              "description": "Guides, resources and businesses need to remain recognizable when a reader changes language or follows an older link."
+              "description": "A parent may prepare for a call in English and go through the same checklist with family in French. The steps they have already checked need to carry over."
             },
             {
               "term": "Decision",
-              "description": "The entry page uses explicit language state and shared catalog data. Legacy addresses are routed to the corresponding destination."
+              "description": "I store checklist progress in the browser under the guide’s identifier. The English and French versions use the same key for each item, so changing the display language preserves the checked steps."
             },
             {
               "term": "Limit",
-              "description": "Checklist progress stays in the reader’s browser. Public guides expose no member data."
+              "description": "Progress stays in that browser. Clearing its saved data also clears the checklist."
             }
           ],
           "noteLabel": "Technical notes"
@@ -877,15 +914,15 @@
           "items": [
             {
               "term": "Contrainte",
-              "description": "Guides, ressources et activités doivent rester identifiables lorsque le lecteur change de langue ou suit un ancien lien."
+              "description": "Un parent peut préparer un appel en anglais puis reprendre la même liste en français avec sa famille. Les étapes déjà cochées doivent le rester."
             },
             {
               "term": "Décision",
-              "description": "La page d’entrée utilise un état de langue explicite et des données de catalogue partagées. Les anciennes adresses sont redirigées vers la destination correspondante."
+              "description": "J’enregistre la progression dans le navigateur sous l’identifiant du guide. Les versions anglaise et française utilisent la même clé pour chaque élément, ce qui conserve les coches lors d’un changement de langue."
             },
             {
               "term": "Limite",
-              "description": "L’avancement de la liste reste dans le navigateur du lecteur. Les guides publics n’exposent aucune donnée de membre."
+              "description": "La progression reste dans ce navigateur. Effacer ses données efface aussi les coches."
             }
           ],
           "noteLabel": "Notes techniques"
@@ -895,15 +932,15 @@
           "items": [
             {
               "term": "Restrição",
-              "description": "Guias, recursos e negócios devem continuar identificáveis quando o leitor muda de idioma ou segue um link antigo."
+              "description": "Uma família pode preparar uma chamada em inglês e rever a mesma lista em francês. Os passos que já assinalou devem continuar marcados."
             },
             {
               "term": "Decisão",
-              "description": "A página inicial usa um estado de idioma explícito e dados partilhados do catálogo. Os endereços antigos são encaminhados para o destino correspondente."
+              "description": "Guardo o progresso no navegador com o identificador do guia. As versões inglesa e francesa usam a mesma chave para cada item, pelo que os passos continuam assinalados quando se muda de língua."
             },
             {
               "term": "Limite",
-              "description": "O progresso da lista fica no navegador do leitor. Os guias públicos não expõem dados dos membros."
+              "description": "O progresso fica nesse navegador. Ao apagar os dados guardados, as marcas da lista também são apagadas."
             }
           ],
           "noteLabel": "Notas técnicas"
@@ -913,78 +950,157 @@
         "it": {
           "sections": [
             {
-              "heading": "Un’infrastruttura comunitaria bilingue",
+              "id": "school",
+              "heading": "Preparare l’iscrizione di un figlio a scuola",
               "paragraphs": [
-                "Il portale riunisce guide pratiche, risorse per l’impiego, conoscenze della comunità M’muock e materiali per la conservazione linguistica.",
-                "Inglese e francese condividono lo stesso modello di contenuto, così il cambio di lingua conserva il contesto invece di riportare il lettore all’inizio."
+                "Qual è la scuola di zona per il nostro indirizzo? Un genitore può cercare il distretto nell’elenco pubblico, poi chiedere all’ufficio iscrizioni quali documenti accetta e come richiedere un interprete. La guida offre un messaggio da adattare e un elenco da spuntare per preparare la telefonata."
               ]
             },
             {
-              "heading": "Dalla procedura ai passaggi",
+              "id": "jobs",
+              "heading": "Trovare un’offerta di lavoro adatta",
               "paragraphs": [
-                "La guida all’iscrizione scolastica scompone una procedura locale in documenti, decisioni e passaggi consultabili nella lingua scelta.",
-                "Le guide restano informative: aiutano una famiglia a prepararsi, ma non sostituiscono la scuola o l’autorità responsabile."
+                "Chi cerca il primo impiego negli Stati Uniti può descrivere il lavoro che sa già fare e filtrare le offerte per luogo o orario. Può salvare sul proprio dispositivo un annuncio interessante, tornare a verificare i requisiti e candidarsi sul sito del datore di lavoro."
+              ]
+            },
+            {
+              "id": "volunteers",
+              "heading": "Chiedere aiuto alla comunità",
+              "paragraphs": [
+                "Se la guida lascia una domanda in sospeso, un familiare può spiegare di cosa ha bisogno e indicare come essere contattato. I responsabili dell’associazione leggono la richiesta e la affidano a un solo volontario. Il modulo chiede di omettere documenti e dettagli sulla propria situazione migratoria."
+              ]
+            },
+            {
+              "id": "recordings",
+              "heading": "Imparare il m’muock con un bambino",
+              "paragraphs": [
+                "Nella lezione sulla visita in famiglia, un genitore e un bambino ascoltano registrazioni delle persone del villaggio. Imparano ad accogliere un ospite e a chiedergli come si chiama in m’muock. Possono riascoltare un saluto, prestare attenzione alla pronuncia e ripeterlo a turno."
               ]
             }
           ],
-          "status": "Online su mudecatristate.org in inglese e francese. L’avanzamento della checklist resta nel browser e le guide non espongono dati dei membri."
+          "status": "Le guide, le offerte di lavoro e il modulo per chiedere aiuto sono online in inglese e in francese. Le famiglie possono seguire le lezioni di m’muock senza un account."
         },
         "en": {
           "sections": [
             {
-              "heading": "Bilingual community infrastructure",
+              "id": "school",
+              "heading": "Getting a child ready for school",
               "paragraphs": [
-                "The portal brings together practical guides, employment resources, M’muock community knowledge and material for language preservation.",
-                "English and French share one content model, so changing language retains context instead of sending a reader back to the beginning."
+                "Which school serves our address? A parent can start with that question, look up the district in the public directory, then ask its enrollment office which documents it accepts and how to request an interpreter. The guide includes a message the parent can adapt and a checklist to prepare for the call."
               ]
             },
             {
-              "heading": "From a procedure to usable steps",
+              "id": "jobs",
+              "heading": "Finding a job worth applying for",
               "paragraphs": [
-                "The school enrollment guide breaks a local process into documents, decisions and steps that can be read in the selected language.",
-                "Guides remain informational: they help a family prepare, but do not replace the school or responsible authority."
+                "Someone looking for a first job in the United States can describe the work they already know how to do and filter openings by location or schedule. They can save a promising opening on their device, return to its qualifications and apply on the employer’s own site."
+              ]
+            },
+            {
+              "id": "volunteers",
+              "heading": "Asking someone in the community",
+              "paragraphs": [
+                "When a guide leaves a question unanswered, a family member can describe what they need and choose how to be contacted. The association’s officers read the request and pass it to one volunteer. The form asks families to leave out documents and immigration details."
+              ]
+            },
+            {
+              "id": "recordings",
+              "heading": "Learning M’muock with a child",
+              "paragraphs": [
+                "In the family visit lesson, a parent and child listen to recordings made by speakers from the village. They practise welcoming a visitor and asking the visitor’s name in M’muock. They can replay a greeting, listen for its pronunciation and take turns saying it aloud."
               ]
             }
           ],
-          "status": "Live at mudecatristate.org in English and French. Checklist progress stays in the browser and the guides expose no member data."
+          "status": "The guides, job board and volunteer request form are live in English and French. Families can open the M’muock lessons without an account."
         },
         "fr": {
           "sections": [
             {
-              "heading": "Une infrastructure communautaire bilingue",
+              "id": "school",
+              "heading": "Préparer l’inscription d’un enfant à l’école",
               "paragraphs": [
-                "Le portail réunit des guides pratiques, des ressources d’emploi, des savoirs de la communauté M’muock et des contenus de préservation linguistique.",
-                "L’anglais et le français partagent un même modèle de contenu : changer de langue conserve le contexte au lieu de ramener le lecteur au départ."
+                "De quelle école dépend notre adresse ? Un parent peut rechercher le district dans l’annuaire public, puis demander au service des inscriptions quels documents sont acceptés et comment obtenir un interprète. Le guide propose un message à adapter et une liste à cocher pour préparer l’appel."
               ]
             },
             {
-              "heading": "D’une démarche à des étapes utiles",
+              "id": "jobs",
+              "heading": "Trouver une offre qui correspond à son expérience",
               "paragraphs": [
-                "Le guide d’inscription scolaire décompose une démarche locale en documents, décisions et étapes consultables dans la langue choisie.",
-                "Les guides restent informatifs : ils aident une famille à se préparer sans remplacer l’école ou l’autorité responsable."
+                "Pour chercher un premier emploi aux États-Unis, on peut décrire le travail que l’on sait déjà faire et filtrer les offres par lieu ou par horaires. On peut enregistrer une offre sur son appareil, relire les qualifications demandées et postuler sur le site de l’employeur."
+              ]
+            },
+            {
+              "id": "volunteers",
+              "heading": "Demander de l’aide dans la communauté",
+              "paragraphs": [
+                "Si une question reste sans réponse après la lecture d’un guide, un membre de la famille peut expliquer son besoin et indiquer comment le joindre. Les responsables de l’association lisent la demande et la transmettent à un seul bénévole. Le formulaire demande aux familles de garder pour elles leurs documents et les renseignements sur leur situation migratoire."
+              ]
+            },
+            {
+              "id": "recordings",
+              "heading": "Apprendre le m’muock avec un enfant",
+              "paragraphs": [
+                "Dans la leçon sur la visite en famille, un parent et son enfant écoutent des voix enregistrées au village. Ils s’exercent à accueillir quelqu’un et à lui demander son nom en m’muock. Ils peuvent réécouter une salutation pour en entendre la prononciation, puis la répéter chacun à son tour."
               ]
             }
           ],
-          "status": "En ligne sur mudecatristate.org en anglais et en français. L’avancement de la liste reste dans le navigateur et les guides n’exposent aucune donnée de membre."
+          "status": "Les guides, les offres d’emploi et le formulaire de demande d’aide sont en ligne en anglais et en français. Les familles peuvent suivre les leçons de m’muock sans compte."
         },
         "pt": {
           "sections": [
             {
-              "heading": "Uma infraestrutura comunitária bilingue",
+              "id": "school",
+              "heading": "Preparar a matrícula de um filho na escola",
               "paragraphs": [
-                "O portal reúne guias práticos, recursos de emprego, conhecimento da comunidade M’muock e materiais de preservação linguística.",
-                "Inglês e francês partilham o mesmo modelo de conteúdo, por isso mudar de idioma conserva o contexto em vez de levar o leitor ao início."
+                "Qual é a escola que corresponde à nossa morada? Um dos pais pode procurar o distrito no diretório público e perguntar ao serviço de matrículas que documentos aceita e como pedir um intérprete. O guia inclui uma mensagem que pode adaptar e uma lista para preparar a chamada."
               ]
             },
             {
-              "heading": "Do procedimento aos passos úteis",
+              "id": "jobs",
+              "heading": "Encontrar uma oferta de emprego adequada",
               "paragraphs": [
-                "O guia de matrícula escolar divide um processo local em documentos, decisões e etapas consultáveis no idioma escolhido.",
-                "Os guias continuam informativos: ajudam uma família a preparar-se, mas não substituem a escola nem a autoridade responsável."
+                "Quem procura o primeiro emprego nos Estados Unidos pode descrever o trabalho que já sabe fazer e filtrar as ofertas por local ou horário. Pode guardar uma oferta no seu dispositivo, voltar a consultar os requisitos e apresentar a candidatura no site do empregador."
+              ]
+            },
+            {
+              "id": "volunteers",
+              "heading": "Pedir ajuda na comunidade",
+              "paragraphs": [
+                "Se um guia deixar uma pergunta em aberto, alguém da família pode explicar o que precisa e indicar como prefere ser contactado. Os responsáveis da associação leem o pedido e encaminham-no para um único voluntário. O formulário pede que se omitam documentos e pormenores sobre a situação migratória."
+              ]
+            },
+            {
+              "id": "recordings",
+              "heading": "Aprender m’muock com uma criança",
+              "paragraphs": [
+                "Na lição sobre uma visita de família, pais e filhos ouvem gravações de pessoas da aldeia. Praticam como receber uma visita e perguntar-lhe o nome em m’muock. Podem voltar a ouvir uma saudação, prestar atenção à pronúncia e repeti-la à vez."
               ]
             }
           ],
-          "status": "Online em mudecatristate.org em inglês e francês. O progresso da lista fica no navegador e os guias não expõem dados dos membros."
+          "status": "Os guias, as ofertas de emprego e o formulário de pedido de ajuda estão disponíveis em inglês e francês. As famílias podem fazer as lições de m’muock sem criar uma conta."
+        }
+      },
+      "sectionMedia": {
+        "recordings": {
+          "src": "/media/projects/mudeca-market-day-lesson.png",
+          "width": 1280,
+          "height": 800,
+          "href": "https://mudecatristate.org/learn?lang=en&lesson=market-day",
+          "localizedUrls": {
+            "fr": "https://mudecatristate.org/learn?lang=fr&lesson=market-day"
+          },
+          "alt": {
+            "en": "MUDECA’s Market Day lesson shows a market stall, the word “Faah” and a button to hear it spoken.",
+            "fr": "Dans la leçon de MUDECA sur le jour de marché, un étal est illustré à côté du mot « Faah » et du bouton pour écouter sa prononciation.",
+            "it": "La lezione di MUDECA sul giorno di mercato mostra una bancarella, la parola «Faah» e il pulsante per ascoltarne la pronuncia.",
+            "pt": "A lição da MUDECA sobre o dia de mercado mostra uma banca, a palavra «Faah» e um botão para ouvir a pronúncia."
+          },
+          "caption": {
+            "en": "In the market lesson, a voice from the village says “Faah,” the name for the small market day. A child can replay the word and say it back.",
+            "fr": "Dans la leçon sur le marché, une voix du village prononce « Faah », le nom du jour du petit marché. L’enfant peut réécouter le mot et le répéter.",
+            "it": "Nella lezione sul mercato, una voce del villaggio pronuncia «Faah», il nome del giorno del piccolo mercato. Un bambino può riascoltare la parola e ripeterla.",
+            "pt": "Na lição sobre o mercado, uma voz da aldeia diz «Faah», o nome do dia do pequeno mercado. A criança pode voltar a ouvir a palavra e repeti-la."
+          }
         }
       }
     },
