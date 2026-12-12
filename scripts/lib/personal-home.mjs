@@ -1,7 +1,8 @@
-import { editorial, publicProjectSite } from "./editorial-content.mjs";
-import { renderArchitecture } from "./system-figures.mjs";
+import { editorial, publicProjectSite, readData } from "./editorial-content.mjs";
+import { renderExhibitArt } from "./home-exhibit-art.mjs";
 import { renderResearchNotes } from "./research-notes.mjs";
 export const selectedProjects = editorial.selectedProjects;
+const exhibitEditions = await readData("home-exhibits");
 
 export const homeCopy = (lang) => {
   if (!editorial.locales[lang]) throw new Error(`Missing homepage language: ${lang}`);
@@ -15,11 +16,6 @@ const editionCopy = {
   fr: { about: "À propos", education: "Formation et débuts professionnels", practice: "Ma pratique actuelle", study: "Lire l’étude de cas", links: "Ressources du projet" },
   pt: { about: "Sobre", education: "Formação e início de carreira", practice: "O meu trabalho atual", study: "Ler o estudo de caso", links: "Recursos do projeto" }
 };
-
-function editorialPlate(placement) {
-  const hero = placement === "hero";
-  return `<picture class="edition-plate edition-plate--${placement}"><source media="(max-width: 640px)" srcset="/media/editorial/paper-study-small.webp"><img src="/media/editorial/paper-study.webp" alt="" width="1536" height="1024" decoding="async"${hero ? ' fetchpriority="high"' : ""}></picture>`;
-}
 
 const projectMedia = (project, lang) => {
   const media = project.media;
@@ -112,8 +108,38 @@ export function renderProjectCard(project, lang, route, feature = false, landing
       </article>`;
 }
 
-export function renderPersonalHome(html, { lang, config, projectData, expertiseData }) {
+function renderExhibitTab(project, edition) {
+  const slug = project.slug;
+  const copy = edition[slug];
+  const name = slug === "mudeca" ? "MUDECA" : project.name;
+  return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}">
+        ${renderExhibitArt(slug, copy)}
+        <span class="four-tab-label"><span>${escape(name)}</span><span class="four-choice" aria-hidden="true">↓</span></span>
+        <span class="four-topic">${escape(copy.topic)}</span>
+      </a>`;
+}
+
+function renderExhibitPanel(project, lang, config) {
+  const edition = exhibitEditions[lang];
+  const copy = edition[project.slug];
+  const pilot = project.slug === "kinfolio" && project.status === "Live";
+  const status = pilot ? edition.pilot : homeCopy(lang).statuses[project.status] || project.status;
+  const url = `${config.projects}${project.slug}/`;
+  const aside = project.feature ? renderFeatureAside(project, lang) : "";
+  return `<article id="${project.slug}" class="four-panel" data-project="${project.slug}" data-state="${escape(project.status.toLowerCase())}" aria-labelledby="story-${project.slug}">
+        <div class="four-panel-copy">
+          <div class="four-rubric"><span class="four-swatch" aria-hidden="true"></span>${escape(project.name)} <span>· ${escape(status)}</span></div>
+          <h3 id="story-${project.slug}"><a href="${url}">${escape(copy.title)}</a></h3>
+          <p>${escape(project.summary[lang])}</p><p>${escape(copy.detail)}</p>
+          <div class="four-links"><a class="four-study" href="${url}">${editionCopy[lang].study}</a>${renderProjectLinks(project, lang, { className: "four-resource" })}</div>${aside ? `\n          ${aside}` : ""}
+        </div>
+        ${renderProjectMedia(project, lang, "exhibit")}
+      </article>`;
+}
+
+export function renderPersonalHome(html, { lang, config, projectData }) {
   const text = homeCopy(lang);
+  const edition = exhibitEditions[lang];
   const projects = selectedProjects.map((slug) => projectData.projects.find((project) => project.slug === slug));
   if (projects.some((project) => !project?.summary?.[lang])) throw new Error(`Missing selected-project content for ${lang}`);
   const updates = html.match(/<section class="updates"[\s\S]*?<\/section>/)?.[0];
@@ -126,24 +152,17 @@ export function renderPersonalHome(html, { lang, config, projectData, expertiseD
   const engineeringDetails = text.engineeringDetails || {};
   const main = `<main id="main-content">
       <section class="introduction" id="home">
-        <div class="edition-hero-copy"><span class="identity-label">${text.role}</span>
+        <div class="four-masthead"><span class="four-role">${escape(text.role)}</span>
           <h1>Armel Tenkiang</h1>
-          <div class="intro-copy"><p>${text.intro}</p><p>${text.welcome}</p></div>
         </div>
-        ${editorialPlate("hero")}
+        <p class="four-statement">${escape(edition.deck)}</p>
       </section>
 
       <section class="selected-work" id="projects" aria-labelledby="selected-work-title">
-        <div class="edition-section-heading"><h2 id="selected-work-title">${text.work}</h2><a href="${config.projects}">${text.index} <span aria-hidden="true">↗</span></a></div>
+        <div class="four-heading"><h2 id="selected-work-title">${escape(edition.heading)}</h2><span class="four-instruction">${escape(edition.select)} <span aria-hidden="true">↓</span></span></div>
         <div class="work-body">
-          <div class="featured-system">
-          ${renderProjectCard(projects[0], lang, config.projects, true, true)}
-          ${renderProjectMedia(projects[0], lang, "featured") || renderArchitecture(projects[0].slug, lang)}
-          </div>
-          ${renderFeatureAside(projects[0], lang, renderProjectLinks(projects[0], lang))}
-          <div class="supporting-work">
-          ${projects.slice(1).map((project) => `<div class="flagship-project">${renderProjectMedia(project, lang)}${renderProjectCard(project, lang, config.projects, false, true)}</div>`).join("\n          ")}
-          </div>
+          <div class="four-gallery" role="group" aria-label="${escape(edition.choose)}">${projects.map((project) => renderExhibitTab(project, edition)).join("\n")}</div>
+          <div class="four-details">${projects.map((project) => renderExhibitPanel(project, lang, config)).join("\n")}</div>
           <div class="work-index"><span>${text.more}</span><nav aria-label="${text.more}">${["mycasapro", "liga-do-povo"].map((slug) => { const p = projectData.projects.find((item) => item.slug === slug); return `<a href="${config.projects}${slug}/">${p.name}</a>`; }).join("")}<a href="${config.projects}">${text.index} <span aria-hidden="true">↗</span></a></nav></div>
         </div>
       </section>
@@ -195,7 +214,6 @@ export function refineAbout(html, lang) {
   const opening = `<section class="page-section about-intro">
         <div class="edition-identity"><p>${escape(identity)}</p></div>
         <div class="edition-biography">
-          ${editorialPlate("biography")}
           <div class="edition-bio-copy"><h2>${copy.education}</h2><p>${escape(education)}</p><p>${escape(experience)}</p><h2>${copy.practice}</h2><p>${escape(practice)}</p></div>
         </div>
       </section>`;

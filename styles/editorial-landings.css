@@ -113,12 +113,11 @@
   margin: 20px 0 30px; border-left: 2px solid var(--ed-clay,#80513c); padding: clamp(30px,3.8vw,58px) 3vw;
 }
 .profile-view .edition-identity p { max-width: 36ch; color: var(--ink); font: 400 clamp(39px,4.2vw,66px)/1.06 var(--serif); letter-spacing: -.038em; }
-.profile-view .edition-biography { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: 6vw; align-items: start; margin-top: 0; }
-.edition-plate--biography img { height: clamp(290px,28vw,410px); object-position: 67% 80%; }
-.edition-bio-copy h2 { padding-top: 15px; margin: 0 0 10px; border-top: 1px solid var(--ink); color: var(--ink); font: 400 clamp(29px,2.7vw,41px)/1.12 var(--serif); letter-spacing: -.035em; }
-.edition-bio-copy p { max-width: 56ch; font-size: 1.09rem; line-height: 1.55; }
-.edition-bio-copy p + p { margin-top: 9px; }
-.edition-bio-copy p + h2 { margin-top: 28px; }
+.profile-view .edition-biography { border-top: 1px solid var(--ink); padding-top: clamp(20px, 3vw, 42px); }
+.edition-bio-copy { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.3fr); column-gap: 7vw; row-gap: 10px; align-items: baseline; }
+.edition-bio-copy h2 { grid-column: 1; margin: 0; color: var(--ink); font: 400 clamp(29px,2.7vw,41px)/1.12 var(--serif); letter-spacing: -.035em; }
+.edition-bio-copy p { grid-column: 2; max-width: 58ch; margin: 0; font-size: 1.09rem; line-height: 1.55; }
+.edition-bio-copy p + h2, .edition-bio-copy p + h2 + p { margin-top: 18px; }
 .profile-view #main-content .page-section:not(.about-intro) {
   display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.3fr); gap: 9px 7vw; padding: 25px 0;
   border-top: 1px solid var(--line);
@@ -167,10 +166,8 @@
   .edition-about-name { margin-top: 13px; text-align: start; font-size: 21px; }
   .profile-view .edition-identity { margin: 20px 0; padding: 9px 0 9px 14px; }
   .profile-view .edition-identity p { font-size: clamp(31px,8.7vw,45px); line-height: 1.1; }
-  .profile-view .edition-biography { display: block; }
-  .edition-plate--biography { margin-bottom: 16px; }
-  .edition-plate--biography img { height: clamp(95px,27vw,155px); object-position: 80% 67%; }
-  .edition-bio-copy p { font-size: 1rem; }
+  .edition-bio-copy { display: block; }
+  .edition-bio-copy p, .edition-bio-copy p + h2 + p { margin-top: 10px; font-size: 1rem; }
   .profile-view #main-content .page-section:not(.about-intro) { display: block; padding: 22px 0; }
   .profile-view #main-content .page-section:not(.about-intro) > :not(h2,.river-thread,.heritage-mark) { margin-top: 12px; }
 }

@@ -868,11 +868,10 @@ for (const item of renderedUpdates.items || []) {
 
 const normalizeText = (value) => value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const extractProjectCards = (html) => new Map(
-  [...html.matchAll(/<article class="card(?: [^"]*)?"[^>]*>([\s\S]*?)<\/article>/g)].map((match) => {
-    const block = match[1];
-    const name = normalizeText(block.match(/<h3>([\s\S]*?)<\/h3>/)?.[1] || "");
+  [...html.matchAll(/<article\b[^>]*\bdata-project="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)].map((match) => {
+    const [, slug, block] = match;
     const description = normalizeText(block.match(/<p>([\s\S]*?)<\/p>/)?.[1] || "");
-    return [name, description];
+    return [slug, description];
   })
 );
 
@@ -887,13 +886,13 @@ for (const [homeFile, projectsFile] of [
   const projectCards = extractProjectCards(await readHtml(path.join(rootDir, projectsFile)));
   const language = homeFile.split("/").length === 1 ? "it" : homeFile.split("/")[0];
   for (const project of projectData.projects || []) {
-    if (selectedProjects.includes(project.slug) && !homeCards.has(project.name)) errors.push(`${homeFile}: missing selected project ${project.name}`);
+    if (selectedProjects.includes(project.slug) && !homeCards.has(project.slug)) errors.push(`${homeFile}: missing selected project ${project.name}`);
     if (selectedProjects.includes(project.slug) && !homeHtml.includes(`data-project-media="${project.slug}"`)) errors.push(`${homeFile}: missing ${project.name} product media`);
-    if (!projectCards.has(project.name)) errors.push(`${projectsFile}: missing project ${project.name}`);
-    if (projectCards.get(project.name) !== project.summary?.[language]) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
+    if (!projectCards.has(project.slug)) errors.push(`${projectsFile}: missing project ${project.name}`);
+    if (projectCards.get(project.slug) !== project.summary?.[language]) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
   }
   if (homeCards.size !== selectedProjects.length) errors.push(`${homeFile}: unexpected homepage selection count`);
-  if ((homeHtml.match(/class="project-media project-media--(?:featured|card)"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected four flagship product figures`);
+  if ((homeHtml.match(/class="project-media project-media--exhibit"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected four flagship product figures`);
   if (!homeHtml.includes('<section class="research-interlude" id="engineering"') || !homeHtml.includes(`${projectData.projects.find((project) => project.slug === "home")?.name}</a></h3>`) || !homeHtml.includes("Galidima</a></h3>") || !homeHtml.includes("Au Jour Le Jour</a></h3>")) {
     errors.push(`${homeFile}: missing dedicated engineering section`);
   }

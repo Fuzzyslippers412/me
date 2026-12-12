@@ -1,0 +1,219 @@
+/* The four illustrated exhibits share a spread with the project under review. */
+body.home {
+  --ground: #f8f5eb;
+  --ink: #242820;
+  --muted: #54584c;
+  --line: #b9b7a9;
+  --ed-clay: #98482f;
+  --width: 1460px;
+  --gutter: clamp(24px, 4.05vw, 70px);
+  background: var(--ground);
+}
+
+.home #main-content {
+  width: min(var(--width), calc(100% - var(--gutter) * 2));
+}
+
+.home #main-content .introduction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 25%);
+  align-items: end;
+  gap: 20px;
+  padding: clamp(36px, 3.45vw, 58px) 0 clamp(23px, 2.3vw, 40px);
+}
+
+.four-masthead { min-width: 0; }
+.four-role {
+  display: block;
+  margin-bottom: clamp(16px, 1.4vw, 24px);
+  font: 400 clamp(.66rem, .82vw, .82rem)/1.4 var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.home .introduction .four-masthead h1 {
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+  font: 480 clamp(68px, 8.9vw, 144px)/.86 var(--serif);
+  letter-spacing: -.068em;
+  word-spacing: .06em;
+}
+.four-statement {
+  max-width: 32ch;
+  margin-bottom: .36em;
+  color: var(--ink);
+  font: 400 clamp(1rem, 1.28vw, 1.3rem)/1.33 var(--sans);
+  letter-spacing: -.015em;
+}
+.home #main-content .selected-work { border-top: 2px solid var(--ink); }
+.four-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 15px;
+  padding: clamp(23px, 2.1vw, 35px) 0 clamp(10px, 1.24vw, 21px);
+}
+.four-heading h2 {
+  color: var(--ink);
+  font: 470 clamp(2rem, 3.4vw, 3.8rem)/1 var(--serif);
+  letter-spacing: -.045em;
+}
+.four-instruction {
+  color: var(--muted);
+  font: 400 clamp(.66rem, .76vw, .8rem)/1.4 var(--mono);
+  text-align: end;
+}
+.four-instruction span { margin-inline-start: .25em; color: var(--ink); }
+.four-gallery {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr 1fr 1fr;
+  gap: clamp(8px, 1.12vw, 18px);
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.four-tab {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+.four-art {
+  display: block;
+  width: 100%;
+  height: clamp(145px, 13.75vw, 224px);
+  overflow: hidden;
+}
+.four-art-mono { font-family: var(--mono); }
+.four-art-serif { font-family: var(--serif); }
+.four-tab-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 14px;
+  font: 470 clamp(1.68rem, 2.5vw, 2.85rem)/1 var(--serif);
+  letter-spacing: -.035em;
+}
+.four-topic {
+  margin-top: 4px;
+  color: var(--muted);
+  font: 400 clamp(.64rem, .74vw, .78rem)/1.25 var(--mono);
+}
+.four-choice {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  font: 500 1rem/1 var(--sans);
+}
+.four-tab[aria-selected=true] .four-choice { color: var(--ground); background: var(--ink); border-color: var(--ink); }
+.four-tab:hover { color: var(--ink); }
+.four-tab:hover .four-choice { border-color: var(--ink); }
+.four-tab:hover .four-tab-label > span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.four-tab:focus-visible, .four-panel:focus-visible { outline: 3px solid var(--ed-clay); outline-offset: 4px; }
+
+.four-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(35px, 5.7vw, 100px);
+  padding: clamp(28px, 3.2vw, 54px) 0;
+}
+.four-panel[hidden] { display: none; }
+.four-gallery:not([role=tablist]) + .four-details .four-panel + .four-panel { border-top: 1px solid var(--line); }
+.four-panel-copy { max-width: 620px; }
+.four-rubric {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 400 .72rem/1.4 var(--mono);
+}
+.four-rubric > span:last-child { color: var(--muted); }
+.four-swatch { display: inline-block; width: 10px; height: 10px; background: var(--ed-clay); }
+#door-notes .four-swatch { background: #344b58; }
+#theo-farm .four-swatch { background: #67794c; }
+#mudeca .four-swatch { background: #b9923c; }
+.four-panel h3 {
+  max-width: 19ch;
+  margin: 22px 0 16px;
+  color: var(--ink);
+  font: 470 clamp(2.4rem, 3.75vw, 4.15rem)/.98 var(--serif);
+  letter-spacing: -.04em;
+  text-wrap: pretty;
+}
+.four-panel h3 a { text-decoration: none; }
+.four-panel h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.four-panel-copy > p {
+  max-width: 53ch;
+  color: var(--ink);
+  font-size: clamp(1rem, 1.2vw, 1.22rem);
+  line-height: 1.5;
+}
+.four-panel-copy > p + p { margin-top: 8px; }
+.four-links { display: flex; flex-wrap: wrap; gap: 4px 19px; margin-top: 16px; }
+.four-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .91rem;
+  font-weight: 540;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.four-links a:hover { color: var(--ed-clay); }
+.home .four-panel .project-media { min-width: 0; margin: 0; overflow: visible; }
+.home .four-panel .project-media img { display: block; width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--line); }
+.home .four-panel .project-media figcaption { font: 400 .68rem/1.5 var(--mono); }
+.home .four-panel .project-aside { margin-top: 6px; }
+.home .four-panel .project-aside summary { min-height: 44px; align-content: center; }
+.home .four-details + .work-index { margin-top: 0; }
+
+@media (max-width: 850px) {
+  .home #main-content .introduction { grid-template-columns: minmax(0, 1fr) minmax(175px, 25%); }
+  .home .introduction .four-masthead h1 { font-size: 8.8vw; }
+  .four-statement { font-size: .92rem; }
+  .four-gallery { gap: 9px; }
+  .four-art { height: 13.5vw; }
+  .four-tab-label { font-size: 1.65rem; }
+  .four-topic { font-size: .63rem; }
+  .four-choice { width: 20px; height: 20px; }
+}
+@media (max-width: 650px) {
+  body.home { --gutter: clamp(14px, 4.5vw, 26px); }
+  .home #main-content .introduction { display: block; padding: 25px 0 18px; }
+  .four-role { margin-bottom: 12px; font-size: .62rem; letter-spacing: .085em; }
+  .home .introduction .four-masthead h1 { font-size: clamp(45px, 12.5vw, 80px); line-height: .9; letter-spacing: -.06em; }
+  .four-statement { max-width: 48ch; margin: 11px 0 0; font-size: clamp(.88rem, 3.7vw, 1rem); line-height: 1.35; }
+  .four-heading { padding: 18px 0 10px; }
+  .four-heading h2 { font-size: clamp(1.95rem, 7.4vw, 2.5rem); }
+  .four-instruction { font-size: .62rem; }
+  .four-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; padding-bottom: 18px; }
+  .four-art { height: auto; aspect-ratio: 1.62; }
+  .four-tab-label { margin-top: 8px; font-size: clamp(1.43rem, 5.6vw, 2rem); }
+  .four-topic { margin-top: 2px; font-size: clamp(.55rem, 2.4vw, .7rem); }
+  .four-choice { width: 18px; height: 18px; font-size: .75rem; }
+  .four-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 23px 0 25px; }
+  .four-rubric { font-size: .67rem; }
+  .four-panel h3 { margin: 13px 0 10px; font-size: clamp(2rem, 8vw, 2.7rem); }
+  .four-panel-copy > p { font-size: .96rem; line-height: 1.45; }
+  .four-links { margin-top: 6px; column-gap: 14px; }
+  .four-links a { font-size: .8rem; }
+  .home .four-panel .project-media figcaption { font-size: .62rem; }
+}
+@media (forced-colors: active) {
+  .four-tab[aria-selected=true] .four-choice { border: 3px solid SelectedItem; }
+  .four-swatch { border: 1px solid CanvasText; }
+  .four-tab[aria-selected=true] .four-tab-label { text-decoration: underline; }
+}
+@media print {
+  .home #main-content { width: 100%; }
+  .four-panel[hidden] { display: grid; }
+  .four-panel { break-inside: avoid; }
+  .four-instruction, .four-choice { display: none; }
+}

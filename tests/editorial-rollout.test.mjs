@@ -15,7 +15,8 @@ const socialSizes = new Map();
 const requiredAssets = [
   "style.css", "styles/editorial-shell.css", "styles/editorial-landings.css",
   "styles/editorial-research.css", "styles/editorial-reading.css",
-  "media/editorial/paper-study.webp", "media/editorial/paper-study-small.webp"
+  "styles/four-project-home.css", "styles/kinfolio-source.css",
+  "scripts/four-project-home.js", "scripts/kinfolio-source.js"
 ];
 
 // English programming notes have no prefix; the Italian edition owns the other root routes.
@@ -26,7 +27,10 @@ function routeLanguage(route) {
 function expectedStyles(route) {
   const path = route.replace(/^\/(en|it|fr|pt)\//, "/");
   const type = ["/", "/about/"].includes(path) ? "landings" : path === "/research/" ? "research" : "reading";
-  return ["/style.css", "/styles/editorial-shell.css", "/styles/editorial-" + type + ".css"];
+  const styles = ["/style.css", "/styles/editorial-shell.css", "/styles/editorial-" + type + ".css"];
+  if (path === "/") styles.push("/styles/four-project-home.css");
+  if (path === "/projects/kinfolio/") styles.push("/styles/kinfolio-source.css");
+  return styles;
 }
 
 function stylesIn(html) {
@@ -70,6 +74,27 @@ test("the editorial assets are public in preview and exist on disk", async () =>
 });
 
 for (const lang of ["it", "en", "fr", "pt"]) {
+  test(lang + ": static exhibits and source inspection are available before scripts run", async () => {
+    const prefix = lang === "it" ? "" : lang + "/";
+    const home = await read(prefix + "index.html", "utf8");
+    const selectors = [...home.matchAll(/class="four-tab"[^>]*href="#([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(selectors, ["kinfolio", "door-notes", "theo-farm", "mudeca"]);
+    for (const slug of selectors) {
+      assert.ok(home.includes(`<article id="${slug}" class="four-panel" data-project="${slug}"`));
+    }
+    assert.ok(!home.includes("data-kf-source"));
+    const study = await read(prefix + "projects/kinfolio/index.html", "utf8");
+    const exhibit = study.indexOf("data-kf-source");
+    assert.ok(exhibit > 0 && exhibit < study.indexOf('data-project-media="kinfolio"'));
+    const fallback = study.match(/<details class="kf-fallback">([\s\S]*?)<\/details>/)?.[1];
+    assert.ok(fallback, "No native source disclosure");
+    for (const marker of ["<summary", "Mara Vale", "Mill Lane", "Bellwick", "1912", 'data-kf-choice="lead"', 'data-kf-choice="rejected"']) {
+      assert.ok(fallback.includes(marker), marker);
+    }
+    assert.equal(fallback.includes('class="kf-translation"'), lang !== "en");
+    assert.ok(study.includes('src="/media/projects/kinfolio-review.png"'));
+  });
+
   test(lang + ": every canonical page uses its editorial layout and correct share image", async () => {
     const editionRoutes = routes.filter(route => routeLanguage(route) === lang);
     assert.ok(editionRoutes.length, "no canonical pages found");
@@ -81,6 +106,12 @@ for (const lang of ["it", "en", "fr", "pt"]) {
       assert.ok(html.includes('<link rel="canonical" href="' + origin + route + '"'), route + " canonical mismatch");
       const styles = stylesIn(html);
       assert.deepEqual(styles, expectedStyles(route), route + " styles and cascade order");
+      const path = route.replace(/^\/(en|it|fr|pt)\//, "/");
+      for (const [scriptPath, expectedRoute] of [["four-project-home", "/"], ["kinfolio-source", "/projects/kinfolio/"]]) {
+        const count = html.split('src="/scripts/' + scriptPath + '.js?').length - 1;
+        assert.equal(count, path === expectedRoute ? 1 : 0, route + " / " + scriptPath);
+      }
+      assert.ok(!html.includes("/media/editorial/paper-study"), route + " still uses the retired artwork");
       for (const path of styles) assert.equal(publicFiles.get(path), path.slice(1), route + ": " + path);
 
       const slug = route.match(/\/projects\/([^/]+)\/$/)?.[1];

@@ -4,7 +4,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { writeFileAtomically } from "./lib/write-atomically.mjs";
 import { enhancePresentation } from "./lib/presentation.mjs";
-import { editionSocialCovers, stylesForRoute } from "./lib/edition-assets.mjs";
+import { editionSocialCovers, scriptForRoute, stylesForRoute } from "./lib/edition-assets.mjs";
 import { resetRiverPresentation } from "./lib/river-presentation.mjs";
 import { notePath, getLocalizedNote, noteModified } from "./lib/update-locales.mjs";
 import { assertUniquePageCanonicals } from "./lib/check-page-copies.mjs";
@@ -888,10 +888,15 @@ const enhance = async (file) => {
   );
 
   html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=43");
-  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/editorial-[a-z]+\.css(?:\?v=\d+)?" \/>/g, "");
+  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source)\.css(?:\?v=\d+)?" \/>/g, "");
+  html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
-    const editionLinks = stylesForRoute(route, config).map(file => `    <link rel="stylesheet" href="/${file}?v=1" />`).join("\n");
+    const editionLinks = stylesForRoute(route, config).map(file =>
+      `    <link rel="stylesheet" href="/${file}?v=${file === "styles/editorial-landings.css" ? 2 : 1}" />`
+    ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
+    const editionScript = scriptForRoute(route, config);
+    if (editionScript) html = html.replace("</head>", `  <script src="/${editionScript}?v=1" defer></script>\n  </head>`);
   }
   if (!html.includes('rel="preload" href="/fonts/newsreader-latin.woff2"')) {
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, '<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />\n    $1');

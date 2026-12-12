@@ -21,20 +21,21 @@
     <meta property="og:title" content="Kinfolio — Recherche familiale avec IA | Armel Tenkiang" />
     <meta property="og:description" content="Kinfolio, par Armel Tenkiang, aide les familles à explorer les archives et revoir des documents candidats cités ; les sources vérifient identités et liens." />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:image" content="https://armeltenkiang.com/media/projects/kinfolio-notebook.png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="800" />
-    <meta property="og:image:alt" content="Écran d’accueil de Kinfolio avec trois modes : relier ChatGPT ou Claude, utiliser une conversation ordinaire ou chercher de façon autonome" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/projects/kinfolio-review.png" />
+    <meta property="og:image:width" content="1084" />
+    <meta property="og:image:height" content="682" />
+    <meta property="og:image:alt" content="Kinfolio affiche les trois étapes actuelles de la recherche sur Mara Example à côté des deux étapes proposées et permet de choisir le plan à conserver" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kinfolio — Recherche familiale avec IA | Armel Tenkiang" />
     <meta name="twitter:description" content="Kinfolio, par Armel Tenkiang, aide les familles à explorer les archives et revoir des documents candidats cités ; les sources vérifient identités et liens." />
-    <meta name="twitter:image" content="https://armeltenkiang.com/media/projects/kinfolio-notebook.png" />
-    <meta name="twitter:image:alt" content="Écran d’accueil de Kinfolio avec trois modes : relier ChatGPT ou Claude, utiliser une conversation ordinaire ou chercher de façon autonome" />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/projects/kinfolio-review.png" />
+    <meta name="twitter:image:alt" content="Kinfolio affiche les trois étapes actuelles de la recherche sur Mara Example à côté des deux étapes proposées et permet de choisir le plan à conserver" />
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=43" />
     <link rel="stylesheet" href="/styles/editorial-shell.css?v=1" />
     <link rel="stylesheet" href="/styles/editorial-reading.css?v=1" />
+    <link rel="stylesheet" href="/styles/kinfolio-source.css?v=1" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -43,6 +44,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
+    <script src="/scripts/kinfolio-source.js?v=1" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -98,10 +100,10 @@
     {
       "@type": "ImageObject",
       "@id": "https://armeltenkiang.com/fr/projects/kinfolio/#product-image",
-      "contentUrl": "https://armeltenkiang.com/media/projects/kinfolio-notebook.png",
-      "width": 1280,
-      "height": 800,
-      "caption": "Le projet pilote public propose trois voies : relier ChatGPT ou Claude, poursuivre dans une conversation ordinaire ou mener une recherche autonome."
+      "contentUrl": "https://armeltenkiang.com/media/projects/kinfolio-review.png",
+      "width": 1084,
+      "height": 682,
+      "caption": "Dans cet exemple fictif, la famille peut conserver son plan de recherche ou suivre la proposition de consulter un annuaire municipal et de comparer une entrée de recensement."
     },
     {
       "@type": "Person",
@@ -207,13 +209,97 @@
       <div class="page-meta"><span>En ligne</span>
         <span class="page-updated">Mis à jour <time datetime="2026-12-11">11 déc. 2026</time></span></div>
       <p class="page-byline">Projet par <a href="/fr/about/" rel="author">Armel Tenkiang</a>.</p>
+      <section class="kf-study" aria-labelledby="kf-title">
+    <div class="kf-intro"><h2 id="kf-title">Remonter à la source.</h2><p>Une famille se souvient de Mara Vale. Un registre mentionne M. Vale dans la même rue. Examinez cette ligne et décidez si le rapprochement mérite d’être conservé comme piste.</p></div>
+    <figure class="kf-exhibit" data-kf-source aria-labelledby="kf-comparison-label">
+      <div class="kf-head"><strong id="kf-comparison-label">Comparaison des sources</strong><span>Illustration du portfolio</span></div>
+      <div class="kf-graphic">
+        <svg class="kf-art" viewBox="0 0 650 280" role="img" aria-labelledby="kf-art-title kf-art-desc">
+    <title id="kf-art-title">Comparaison de deux noms</title>
+    <desc id="kf-art-desc">Des courbes entourent Mara et M. Le nom de famille et l’initiale suggèrent un rapprochement possible.</desc>
+    <defs>
+      <path id="kf-memory-contour" d="M108.3,0.0 106.9,7.6 104.6,15.0 101.5,22.1 97.9,28.8 94.2,35.1 90.4,41.3 86.7,47.3 83.0,53.3 79.3,59.4 75.5,65.4 71.5,71.5 67.0,77.3 62.0,82.8 56.5,87.8 50.3,92.1 43.7,95.6 36.6,98.2 29.3,99.8 21.9,100.6 14.5,100.6 7.2,100.1 0.0,99.2 -7.0,98.1 -13.9,96.8 -20.8,95.4 -27.6,93.9 -34.3,92.1 -41.1,89.9 -47.7,87.3 -54.0,84.0 -59.9,80.0 -65.2,75.2 -69.8,69.8 -73.6,63.8 -76.7,57.4 -79.0,50.8 -80.8,44.1 -82.2,37.6 -83.5,31.1 -84.9,24.9 -86.5,18.8 -88.5,12.7 -90.8,6.5 -93.5,0.0 -96.2,-6.9 -98.7,-14.2 -100.8,-21.9 -102.1,-30.0 -102.4,-38.2 -101.4,-46.3 -99.2,-54.2 -95.7,-61.5 -91.1,-68.2 -85.5,-74.0 -79.1,-79.1 -72.1,-83.3 -64.9,-86.7 -57.6,-89.6 -50.3,-92.0 -43.0,-94.1 -35.7,-95.8 -28.6,-97.3 -21.4,-98.5 -14.3,-99.2 -7.1,-99.4 -0.0,-98.9 7.0,-97.8 13.8,-95.8 20.3,-93.2 26.4,-89.9 32.1,-86.1 37.5,-82.1 42.5,-77.9 47.4,-73.8 52.3,-69.8 57.3,-66.1 62.5,-62.5 68.1,-59.0 73.9,-55.3 80.0,-51.4 86.1,-47.0 91.9,-42.0 97.3,-36.3 101.8,-29.9 105.3,-22.9 107.6,-15.5 108.6,-7.8Z" vector-effect="non-scaling-stroke"/>
+      <path id="kf-entry-contour" d="M106.3,0.0 106.7,7.6 106.1,15.3 104.7,22.8 102.6,30.1 100.0,37.3 97.0,44.3 93.7,51.2 90.1,57.9 86.0,64.4 81.6,70.7 76.6,76.6 71.0,82.0 64.9,86.7 58.2,90.5 51.0,93.4 43.5,95.3 35.9,96.2 28.2,96.1 20.7,95.4 13.5,94.1 6.6,92.6 0.0,91.1 -6.4,89.7 -12.7,88.6 -19.1,87.8 -25.6,87.2 -32.3,86.7 -39.3,86.0 -46.4,85.0 -53.5,83.2 -60.4,80.7 -67.0,77.3 -72.9,72.9 -78.0,67.6 -82.3,61.6 -85.6,55.0 -88.1,48.1 -89.9,41.1 -91.2,34.0 -92.1,27.0 -92.9,20.2 -93.7,13.5 -94.6,6.8 -95.5,0.0 -96.4,-6.9 -97.2,-14.0 -97.6,-21.2 -97.4,-28.6 -96.6,-36.0 -94.8,-43.3 -92.2,-50.3 -88.7,-57.0 -84.4,-63.2 -79.4,-68.8 -73.9,-73.9 -68.1,-78.6 -62.1,-82.9 -55.9,-86.9 -49.6,-90.8 -43.1,-94.4 -36.5,-97.8 -29.6,-101.0 -22.6,-103.7 -15.2,-105.7 -7.6,-106.9 -0.0,-107.1 7.6,-106.2 15.0,-104.1 21.9,-100.8 28.3,-96.5 34.1,-91.5 39.3,-86.0 43.8,-80.2 47.9,-74.5 51.7,-69.1 55.5,-64.1 59.4,-59.4 63.7,-55.2 68.4,-51.2 73.4,-47.2 78.8,-43.0 84.3,-38.5 89.6,-33.4 94.6,-27.8 98.9,-21.5 102.4,-14.7 104.9,-7.5Z" vector-effect="non-scaling-stroke"/>
+      <pattern id="kf-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".72" fill="#dbe1ff" opacity=".4"/></pattern>
+    </defs>
+    <rect width="650" height="280" fill="url(#kf-dots)"/>
+    <g fill="none" stroke-width="1.1" color="#d3dcff">
+      <use href="#kf-memory-contour" transform="translate(209 141) rotate(-22.0) scale(0.5800)" stroke="currentColor" opacity="0.8"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-21.4) scale(0.6175)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-20.8) scale(0.6550)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-20.2) scale(0.6925)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-19.6) scale(0.7300)" stroke="currentColor" opacity="0.8"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-19.0) scale(0.7675)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-18.4) scale(0.8050)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-17.8) scale(0.8425)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-17.2) scale(0.8800)" stroke="currentColor" opacity="0.8"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-16.6) scale(0.9175)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-16.0) scale(0.9550)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-15.4) scale(0.9925)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-14.8) scale(1.0300)" stroke="currentColor" opacity="0.8"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-14.2) scale(1.0675)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-13.6) scale(1.1050)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-13.0) scale(1.1425)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-memory-contour" transform="translate(209 141) rotate(-12.4) scale(1.1800)" stroke="currentColor" opacity="0.8"/>
+      <use href="#kf-entry-contour" transform="translate(440 141) rotate(22.0) scale(0.5800)" stroke="currentColor" opacity="0.8"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(21.4) scale(0.6175)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(20.8) scale(0.6550)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(20.2) scale(0.6925)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(19.6) scale(0.7300)" stroke="currentColor" opacity="0.8"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(19.0) scale(0.7675)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(18.4) scale(0.8050)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(17.8) scale(0.8425)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(17.2) scale(0.8800)" stroke="currentColor" opacity="0.8"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(16.6) scale(0.9175)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(16.0) scale(0.9550)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(15.4) scale(0.9925)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(14.8) scale(1.0300)" stroke="#dfed8b" opacity="0.8"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(14.2) scale(1.0675)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(13.6) scale(1.1050)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(13.0) scale(1.1425)" stroke="currentColor" opacity="0.43"/>
+<use href="#kf-entry-contour" transform="translate(440 141) rotate(12.4) scale(1.1800)" stroke="currentColor" opacity="0.8"/>
+    </g>
+    <g fill="none" stroke-width="1.5">
+      <g class="kf-thread" stroke="#e4ef95"><path d="M281 141H382" stroke-dasharray="3 5"/><circle cx="327" cy="141" r="6" fill="#e4ef95"/><circle cx="327" cy="141" r="10" opacity=".65"/></g>
+      <circle class="kf-lead-mark" cx="327" cy="141" r="17" stroke="#e4ef95" stroke-dasharray="16 5"/>
+      <g class="kf-reject-mark" stroke="#fff"><path d="M281 141h27m38 0h36" stroke-dasharray="3 5"/><path d="m318 132 18 18m0-18-18 18" stroke-width="3"/></g>
+    </g>
+    <g fill="none" stroke="#d9e5fa" stroke-width="1" opacity=".8"><path d="M69 35h11m-5-5v10M562 229h11m-5-5v10M70 238h10m-5-5v10M577 34h10m-5-5v10"/></g>
+    <g class="kf-engraved" text-anchor="middle" fill="#f3f4ff"><text x="209" y="165" font-size="68">Mara</text><text x="440" y="169" font-size="80">M.</text></g>
+  </svg>
+        <div class="kf-keys"><span>Souvenir familial<b>Mara Vale</b></span><span>Ligne du registre<b>M. Vale</b></span></div>
+      </div>
+      <details class="kf-fallback">
+        <summary class="kf-toolbar"><span class="kf-key"><small>Source fictive</small><strong>Registre de Bellwick, 1912</strong></span><span class="kf-action"><span class="kf-trigger-label" data-reopen="Revoir la source">Examiner la source</span><span aria-hidden="true">+</span></span></summary>
+        <div class="kf-panel">
+          <div class="kf-panel-bar"><strong>Source fictive</strong><button class="kf-close" type="button" aria-label="Fermer l’examen de la source" hidden>×</button></div>
+          <div class="kf-panel-body">
+            <h3 id="kf-record-title">Registre de Bellwick, 1912</h3><p id="kf-description">Comparez un souvenir familial avec une ligne du registre.</p>
+            <dl class="kf-source-facts">
+              <div><dt>Souvenir familial</dt><dd><q>Mara Vale vivait en pension dans Mill Lane.</q></dd></div>
+              <div><dt>Transcription</dt><dd><q class="kf-quote" lang="en">Vale, M. — boarder, 4 Mill Lane.</q><small class="kf-translation">Traduction · <q>Vale, M. — en pension, 4 Mill Lane.</q></small></dd></div>
+              <div><dt>Référence précise</dt><dd>Registre des ménages de Bellwick, 1912, folio 18, ligne 7. Collection fictive créée pour cet exemple.</dd></div>
+            </dl>
+            <p class="kf-uncertainty"><strong>Ce qui reste à établir</strong>Le nom, l’initiale et la rue concordent. Le registre ne donne ni le prénom complet ni un proche qui permettrait d’identifier la personne. Une deuxième source pourrait révéler qu’il s’agit d’un autre M. Vale.</p>
+            <div class="kf-review" hidden>
+              <div class="kf-choices"><button type="button" data-kf-choice="lead">Garder cette piste</button><button type="button" data-kf-choice="rejected">Écarter ce rapprochement</button></div>
+              <button type="button" class="kf-clear" hidden>Annuler ma décision</button>
+              <p class="kf-note">Votre choix s’applique à cet exemple jusqu’au rechargement de la page.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+      <figcaption class="kf-status" aria-live="polite" data-lead="Piste conservée · Identité encore incertaine" data-rejected="Rapprochement écarté · Source toujours disponible">Rapprochement possible · À examiner</figcaption>
+    </figure>
+  </section>
       <div class="cta"><a class="link" href="https://kinfolio.xyz/" target="_blank" rel="noopener">Site du projet</a>
           <a class="link" href="https://kinfolio.xyz/help" target="_blank" rel="noopener">Guide de Kinfolio</a>
           <a class="link" href="https://github.com/Fuzzyslippers412/kinfolio-skill" target="_blank" rel="noopener">Dépôt public</a><a class="link" href="/fr/projects/">Tous les projets</a></div>
 <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Les familles peuvent utiliser Codex ou Claude Code pour explorer les archives. Chaque piste renvoie à une source qui leur permet de vérifier les noms et les liens de parenté avant de décider ce qu’elles ajouteront à leur carnet.</p></section>
-<figure class="project-media project-media--case-study" data-project-media="kinfolio"><a href="https://kinfolio.xyz/" target="_blank" rel="noopener" aria-label="Le projet pilote public propose trois voies : relier ChatGPT ou Claude, poursuivre dans une conversation ordinaire ou mener une recherche autonome."><img src="/media/projects/kinfolio-notebook.png" width="1280" height="800" alt="Écran d’accueil de Kinfolio avec trois modes : relier ChatGPT ou Claude, utiliser une conversation ordinaire ou chercher de façon autonome" loading="lazy" decoding="async" /></a><figcaption>Le projet pilote public propose trois voies : relier ChatGPT ou Claude, poursuivre dans une conversation ordinaire ou mener une recherche autonome.</figcaption></figure>
+<h2 class="kf-plan-heading">Examiner un plan de recherche dans Kinfolio</h2>
+      <figure class="project-media project-media--case-study" data-project-media="kinfolio"><a href="https://kinfolio.xyz/" target="_blank" rel="noopener" aria-label="Dans cet exemple fictif, la famille peut conserver son plan de recherche ou suivre la proposition de consulter un annuaire municipal et de comparer une entrée de recensement."><img src="/media/projects/kinfolio-review.png" width="1084" height="682" alt="Kinfolio affiche les trois étapes actuelles de la recherche sur Mara Example à côté des deux étapes proposées et permet de choisir le plan à conserver" loading="lazy" decoding="async" /></a><figcaption>Dans cet exemple fictif, la famille peut conserver son plan de recherche ou suivre la proposition de consulter un annuaire municipal et de comparer une entrée de recensement.</figcaption></figure>
 <!-- presentation:contents:start -->
       <details class="contents-disclosure"><summary>Sur cette page</summary><nav class="page-contents" aria-label="Sur cette page">
         <ol><li><a href="#section-1">De la question aux archives</a></li><li><a href="#section-2">Révision depuis un téléphone</a></li><li><a href="#section-3">Pistes et histoire vérifiée</a></li><li><a href="#section-4">Cadre technique</a></li><li><a href="#section-5">État actuel</a></li><li><a href="#section-6">Recherche associée</a></li></ol>

@@ -29,21 +29,21 @@
         }
       },
       "media": {
-        "src": "/media/projects/kinfolio-notebook.png",
-        "width": 1280,
-        "height": 800,
+        "src": "/media/projects/kinfolio-review.png",
+        "width": 1084,
+        "height": 682,
         "href": "https://kinfolio.xyz/",
         "alt": {
-          "it": "Schermata iniziale di Kinfolio con tre modalità: collegare ChatGPT o Claude, usare una chat ordinaria o fare ricerca indipendente",
-          "en": "Kinfolio landing screen with three modes: connect ChatGPT or Claude, use ordinary chat, or research independently",
-          "fr": "Écran d’accueil de Kinfolio avec trois modes : relier ChatGPT ou Claude, utiliser une conversation ordinaire ou chercher de façon autonome",
-          "pt": "Ecrã inicial do Kinfolio com três modos: ligar o ChatGPT ou Claude, usar uma conversa comum ou investigar de forma independente"
+          "it": "Kinfolio affianca le tre tappe del piano attuale per Mara Example alle due tappe proposte e permette di scegliere quale piano conservare",
+          "en": "Kinfolio shows three current research steps for Mara Example beside two suggested steps, with buttons to choose which plan to keep",
+          "fr": "Kinfolio affiche les trois étapes actuelles de la recherche sur Mara Example à côté des deux étapes proposées et permet de choisir le plan à conserver",
+          "pt": "O Kinfolio mostra as três etapas atuais da pesquisa sobre Mara Example ao lado de duas propostas e permite escolher qual plano manter"
         },
         "caption": {
-          "it": "Il progetto pilota pubblico inizia da tre percorsi: collegare ChatGPT o Claude, continuare in una chat ordinaria o svolgere ricerca indipendente.",
-          "en": "The public pilot starts with three paths: connect ChatGPT or Claude, continue in ordinary chat, or conduct independent research.",
-          "fr": "Le projet pilote public propose trois voies : relier ChatGPT ou Claude, poursuivre dans une conversation ordinaire ou mener une recherche autonome.",
-          "pt": "O projeto-piloto público começa por três percursos: ligar o ChatGPT ou Claude, continuar numa conversa comum ou fazer investigação independente."
+          "it": "In questa dimostrazione con dati fittizi, la famiglia può mantenere il piano attuale o accogliere il suggerimento di consultare un annuario cittadino e confrontare una voce del censimento.",
+          "en": "In this fictional example, the family can keep its current plan or adopt the suggestion to search a city directory and compare a census entry.",
+          "fr": "Dans cet exemple fictif, la famille peut conserver son plan de recherche ou suivre la proposition de consulter un annuaire municipal et de comparer une entrée de recensement.",
+          "pt": "Neste exemplo fictício, a família pode manter o plano atual ou seguir a sugestão de consultar um anuário da cidade e comparar um registo do censo."
         }
       },
       "links": [

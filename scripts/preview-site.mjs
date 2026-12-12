@@ -2,7 +2,7 @@ import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { editionStyles, editionArtwork, editionSocialCovers } from "./lib/edition-assets.mjs";
+import { editionStyles, editionScripts, editionSocialCovers } from "./lib/edition-assets.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".xml": "application/xml", ".webmanifest": "application/manifest+json" };
@@ -19,7 +19,7 @@ export async function previewFiles() {
   for (const file of ["404.html", "style.css", "site.webmanifest", "sitemap.xml", "feed.xml", "favicon.svg", "favicon.ico", "favicon.png", "favicon-48.png", "apple-touch-icon.png", "og-image.png", "scripts/updates.js", "scripts/profile-stats.js", "data/updates.json", "data/profile.json", "fonts/hanken-grotesk-latin.woff2", "fonts/fragment-mono-latin.woff2"]) files.set(`/${file}`, file);
   files.set("/fonts/newsreader-latin.woff2", "fonts/newsreader-latin.woff2");
   files.set("/scripts/river.js", "scripts/river.js");
-  for (const file of [...editionStyles, ...editionArtwork, ...Object.values(editionSocialCovers)]) files.set(`/${file}`, file);
+  for (const file of [...editionStyles, ...editionScripts, ...Object.values(editionSocialCovers)]) files.set(`/${file}`, file);
   files.set("/it/", "it/index.html");
   files.set("/it/about/", "it/about/index.html");
   for (const project of projectData.projects || []) {

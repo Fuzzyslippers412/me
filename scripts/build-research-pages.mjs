@@ -306,7 +306,7 @@ function renderMatrix(copy, page) {
     return `<tr><th scope="row"><a href="#${id}">${escapeHtml(title)}</a></th>${cells}</tr>`;
   }).join("\n");
   return `<div class="research-matrix">
-        <table><caption>${escapeHtml(copy.matrix)}</caption>
+        <table id="atlas-matrix"><caption>${escapeHtml(copy.matrix)}</caption>
         <thead><tr><th scope="col">${escapeHtml(copy.theme)}</th>${matrixColumns.map((name) => `<th scope="col">${escapeHtml(name)}</th>`).join("")}</tr></thead>
         <tbody>${rows}</tbody></table>
         <p class="research-matrix-key"><span aria-hidden="true">●</span> ${escapeHtml(copy.linked)}</p>

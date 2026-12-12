@@ -1,0 +1,150 @@
+{
+  "en": {
+    "heading": "Four projects",
+    "select": "Select an exhibit",
+    "choose": "Choose a project",
+    "deck": "I build software for tracing family histories, working with evidence and making decisions that people can stand behind.",
+    "pilot": "Public pilot",
+    "kinfolio": {
+      "topic": "Family history",
+      "title": "Who gets to write a family history?",
+      "detail": "Families can follow searches on their phones. A person reviews each lead before it enters the notebook.",
+      "art": "An illustrated archive citation slip marked for review.",
+      "source": "SOURCE NOTE",
+      "lead": "Archive lead",
+      "review": "IN REVIEW"
+    },
+    "door-notes": {
+      "topic": "Black professional history",
+      "title": "Who opened the door?",
+      "detail": "In the Atlanta teacher example, readers can follow the sources for each step and see where a connection still needs evidence.",
+      "art": "An illustrated doorway with solid and dotted segments in a teacher’s career path.",
+      "city": "ATLANTA",
+      "teacher": "TEACHER"
+    },
+    "theo-farm": {
+      "topic": "Agricultural intelligence",
+      "title": "From soil records to a draft plan.",
+      "detail": "The Washington dairy example keeps missing inputs visible as the grower works from farm records to a draft.",
+      "art": "Illustrated Washington dairy field plan with contour lines and a draft label.",
+      "draft": "DRAFT FIELD PLAN"
+    },
+    "mudeca": {
+      "topic": "Community infrastructure",
+      "title": "Enrolling in school, in two languages.",
+      "detail": "Families can prepare school enrollment documents in English or French and switch languages at the same step.",
+      "art": "A folded guide with matching English and French pages for school enrollment."
+    }
+  },
+  "it": {
+    "heading": "Quattro progetti",
+    "select": "Seleziona un progetto",
+    "choose": "Scegli un progetto",
+    "deck": "Sviluppo software per ricostruire storie familiari, esaminare le fonti e prendere decisioni che si possono motivare.",
+    "pilot": "Progetto pilota pubblico",
+    "kinfolio": {
+      "topic": "Storia familiare",
+      "title": "Chi scrive la storia di una famiglia?",
+      "detail": "Le famiglie possono seguire le ricerche dal telefono. Ogni pista viene esaminata da una persona prima di entrare nel quaderno.",
+      "art": "Scheda illustrata con una fonte d’archivio in attesa di esame.",
+      "source": "NOTA SULLA FONTE",
+      "lead": "Pista d’archivio",
+      "review": "IN ESAME"
+    },
+    "door-notes": {
+      "topic": "Storia del lavoro delle persone nere",
+      "title": "Chi ha aperto la porta?",
+      "detail": "Nel percorso di un insegnante di Atlanta si possono consultare le fonti di ogni passaggio e individuare i legami ancora da documentare.",
+      "art": "Una porta illustrata e un percorso professionale con tratti continui e tratteggiati.",
+      "city": "ATLANTA",
+      "teacher": "DOCENTE"
+    },
+    "theo-farm": {
+      "topic": "Informatica per l’agricoltura",
+      "title": "Dai dati del suolo alla bozza del piano.",
+      "detail": "Nell’esempio dell’azienda lattiera dello Stato di Washington, i dati mancanti restano visibili mentre si passa dai registri aziendali alla bozza.",
+      "art": "Schema illustrativo di un appezzamento di un’azienda lattiera dello Stato di Washington, con curve di livello e dicitura «bozza».",
+      "draft": "BOZZA DEL PIANO"
+    },
+    "mudeca": {
+      "topic": "Infrastrutture per la comunità",
+      "title": "Iscriversi a scuola, in due lingue.",
+      "detail": "Le famiglie possono preparare i documenti per l’iscrizione in inglese o in francese e cambiare lingua restando sullo stesso passaggio.",
+      "art": "Guida pieghevole con pagine corrispondenti in inglese e francese sull’iscrizione scolastica."
+    }
+  },
+  "fr": {
+    "heading": "Quatre projets",
+    "select": "Choisir un projet",
+    "choose": "Choisir un projet",
+    "deck": "Je crée des logiciels pour retracer des histoires familiales, examiner les sources et prendre des décisions que l’on peut justifier.",
+    "pilot": "Pilote public",
+    "kinfolio": {
+      "topic": "Histoire familiale",
+      "title": "Qui écrit l’histoire d’une famille ?",
+      "detail": "Les familles peuvent suivre les recherches depuis leur téléphone. Chaque piste est examinée par une personne avant d’entrer dans le carnet.",
+      "art": "Fiche illustrée citant une source d’archives en cours d’examen.",
+      "source": "NOTE DE SOURCE",
+      "lead": "Piste d’archives",
+      "review": "À EXAMINER"
+    },
+    "door-notes": {
+      "topic": "Histoire professionnelle des personnes noires",
+      "title": "Qui a ouvert la porte ?",
+      "detail": "Le parcours d’un enseignant à Atlanta permet de consulter les sources de chaque étape et de repérer les liens qui restent à documenter.",
+      "art": "Porte illustrée et parcours professionnel d’un enseignant en traits pleins et pointillés.",
+      "city": "ATLANTA",
+      "teacher": "ENSEIGNANT"
+    },
+    "theo-farm": {
+      "topic": "Informatique agricole",
+      "title": "Des données du sol à l’ébauche d’un plan.",
+      "detail": "Dans l’exemple d’une exploitation laitière de l’État de Washington, les données manquantes restent visibles pendant la rédaction du plan.",
+      "art": "Schéma illustré d’une parcelle laitière de l’État de Washington, avec courbes de niveau et mention « ébauche ».",
+      "draft": "ÉBAUCHE DU PLAN"
+    },
+    "mudeca": {
+      "topic": "Services à la communauté",
+      "title": "S’inscrire à l’école, en deux langues.",
+      "detail": "Les familles peuvent préparer les documents d’inscription en anglais ou en français et changer de langue à la même étape.",
+      "art": "Dépliant d’inscription scolaire avec des pages correspondantes en anglais et en français."
+    }
+  },
+  "pt": {
+    "heading": "Quatro projetos",
+    "select": "Escolha um projeto",
+    "choose": "Escolha um projeto",
+    "deck": "Crio software para reconstituir histórias familiares, analisar fontes e tomar decisões que se podem fundamentar.",
+    "pilot": "Projeto-piloto público",
+    "kinfolio": {
+      "topic": "História familiar",
+      "title": "Quem escreve a história de uma família?",
+      "detail": "As famílias podem acompanhar as pesquisas pelo telemóvel. Cada pista passa pela análise de uma pessoa antes de entrar no caderno.",
+      "art": "Ficha ilustrada com referência a uma fonte de arquivo em análise.",
+      "source": "NOTA DA FONTE",
+      "lead": "Pista de arquivo",
+      "review": "EM ANÁLISE"
+    },
+    "door-notes": {
+      "topic": "História profissional das pessoas negras",
+      "title": "Quem abriu a porta?",
+      "detail": "No percurso de um docente de Atlanta, é possível consultar as fontes de cada etapa e identificar as ligações ainda por documentar.",
+      "art": "Porta ilustrada e percurso profissional de um docente com segmentos contínuos e tracejados.",
+      "city": "ATLANTA",
+      "teacher": "DOCENTE"
+    },
+    "theo-farm": {
+      "topic": "Inteligência agrícola",
+      "title": "Dos dados do solo ao esboço de um plano.",
+      "detail": "No exemplo de uma exploração leiteira do estado de Washington, os dados em falta ficam visíveis durante a elaboração do plano.",
+      "art": "Esquema ilustrativo de uma parcela leiteira do estado de Washington com curvas de nível e indicação de esboço.",
+      "draft": "ESBOÇO DO PLANO"
+    },
+    "mudeca": {
+      "topic": "Infraestruturas comunitárias",
+      "title": "Matrículas escolares, em duas línguas.",
+      "detail": "As famílias podem preparar os documentos de matrícula em inglês ou francês e mudar de língua sem perder a etapa em que se encontram.",
+      "art": "Guia desdobrável da matrícula escolar com páginas correspondentes em inglês e francês."
+    }
+  }
+}

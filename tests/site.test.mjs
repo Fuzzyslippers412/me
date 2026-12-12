@@ -115,7 +115,7 @@ for (const lang of locales) {
     const cards = [...html.matchAll(/<article[^>]+data-project="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(selectedProjects, ["kinfolio", "door-notes", "theo-farm", "mudeca"]);
     assert.deepEqual(cards, selectedProjects);
-    assert.equal((html.match(/class="project-media project-media--(?:featured|card)"/g) || []).length, 4);
+    assert.equal((html.match(/class="project-media project-media--exhibit"/g) || []).length, 4);
     for (const slug of selectedProjects) assert.ok(html.includes(`data-project-media="${slug}"`));
     assert.match(html, /<section class="research-interlude" id="engineering"/);
     for (const name of ["Home", "Galidima", "Au Jour Le Jour"]) assert.match(html, new RegExp(`<h3><a [^>]*>${name}<\\/a><\\/h3>`));
@@ -134,7 +134,10 @@ for (const lang of locales) {
       const route = `${config.projects}${project.slug}/`;
       const html = await read(fileFor(route));
       const anchor = `<h3><a href="${route}">${project.name}</a></h3>`;
-      if (selectedProjects.includes(project.slug)) assert.ok(homepage.includes(anchor), `Missing selected title: ${project.name}`);
+      if (selectedProjects.includes(project.slug)) {
+        assert.ok(homepage.includes(`<h3 id="story-${project.slug}"><a href="${route}">`), `Missing linked exhibit title: ${project.name}`);
+        assert.ok(homepage.includes(`href="#${project.slug}"`), `Missing project selector: ${project.name}`);
+      }
       assert.ok(projectIndex.includes(anchor), `Missing linked index title: ${project.name}`);
       const description = (source) => source.match(new RegExp(`<article[^>]+data-project="${project.slug}"[^>]*>[\\s\\S]*?<p>([\\s\\S]*?)<\\/p>`))?.[1].trim();
       if (selectedProjects.includes(project.slug)) assert.equal(description(homepage), description(projectIndex));

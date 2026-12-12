@@ -12,6 +12,8 @@ for (const lang of ["it", "en", "fr", "pt"]) {
     const html = await fs.readFile(new URL("." + prefix + "research/index.html", root), "utf8");
     const matrix = html.match(/<div class="research-matrix">([\s\S]*?)<\/table>/)?.[1];
     assert.ok(matrix, "Missing research matrix");
+    assert.equal((html.match(/id="atlas-matrix"/g) || []).length, 1, "Stable matrix link");
+    assert.ok(matrix.includes('<table id="atlas-matrix">'));
     assert.match(matrix, /<caption>[^<]+<\/caption>/);
     assert.equal((matrix.match(/<th scope="row">/g) || []).length, topics.length);
     for (const topic of topics) {
