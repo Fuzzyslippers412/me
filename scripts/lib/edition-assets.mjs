@@ -6,10 +6,11 @@ export const editionStyles = [
   "styles/four-project-home.css",
   "styles/kinfolio-source.css",
   "styles/field-writing.css",
-  "styles/aradu-zero.css"
+  "styles/aradu-zero.css",
+  "styles/illustrated-index.css"
 ];
 
-export const editionScripts = ["scripts/four-project-home.js", "scripts/kinfolio-source.js", "scripts/field-research.js", "scripts/field-writing.js", "scripts/field-recovery.js", "scripts/aradu-zero.js"];
+export const editionScripts = ["scripts/four-project-home.js", "scripts/kinfolio-source.js", "scripts/field-research.js", "scripts/field-writing.js", "scripts/field-recovery.js", "scripts/aradu-zero.js", "scripts/illustrated-index.js"];
 
 export const atlasImages = ["landscape", "journal-about", "journal-kinfolio", "journal-updates"]
   .map(name => `media/atlas/${name}.svg`);
@@ -19,7 +20,8 @@ export const editionSocialCovers = Object.fromEntries(
 );
 
 export function stylesForRoute(route, config) {
-  const [shell, landings, research, reading, home, kinfolio, writing, aradu] = editionStyles;
+  const [shell, landings, research, reading, home, kinfolio, writing, aradu, directory] = editionStyles;
+  if (route === config.projects) return [shell, directory];
   if (route === config.home) return [shell, landings, home, aradu];
   if (route === config.projects + "aradu-zero/") return [shell, reading, aradu];
   if (route === config.about) return [shell, landings, writing];
@@ -29,7 +31,8 @@ export function stylesForRoute(route, config) {
 }
 
 export function scriptsForRoute(route, config) {
-  const [home, kinfolio, research, writing, recovery, aradu] = editionScripts;
+  const [home, kinfolio, research, writing, recovery, aradu, directory] = editionScripts;
+  if (route === config.projects) return [directory];
   if (route === config.home) return [home, aradu];
   if (route === config.projects + "kinfolio/") return [kinfolio];
   if (route === config.projects + "aradu-zero/") return [aradu];

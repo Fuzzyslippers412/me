@@ -118,7 +118,7 @@ function renderExhibitTab(project, edition) {
       </a>`;
 }
 
-function renderExhibitPanel(project, lang, config) {
+export function exhibitInfo(project, lang, config) {
   const edition = exhibitEditions[lang];
   const { slug } = project;
   const copy = edition[slug];
@@ -128,6 +128,12 @@ function renderExhibitPanel(project, lang, config) {
   const media = projectMedia(project, lang, slug === "mudeca" ? project.sectionMedia.recordings : project.media);
   const action = slug === "kinfolio" ? `${url}#source` : media.localizedUrls?.[lang] ?? media.href;
   if (!action || !copy.action || !copy.detail || !copy.topic) throw new Error(`Missing Field Atlas exhibit for ${slug}/${lang}`);
+  return { copy, status, url, media, action };
+}
+
+function renderExhibitPanel(project, lang, config) {
+  const { slug } = project;
+  const { copy, status, url, media, action } = exhibitInfo(project, lang, config);
   const resources = renderProjectLinks(project, lang, { className: "four-resource" });
   const aside = project.feature ? renderFeatureAside(project, lang) : "";
   return `<article id="${slug}" class="four-panel" data-project="${slug}" data-state="${escape(project.status.toLowerCase())}" aria-labelledby="story-${slug}">

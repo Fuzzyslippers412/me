@@ -4,6 +4,7 @@ import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 import { writeFileAtomically } from "./lib/write-atomically.mjs";
+import { illustratedFooter } from "./lib/illustrated-index.mjs";
 import { enhancePresentation } from "./lib/presentation.mjs";
 import { editionSocialCovers, scriptsForRoute, stylesForRoute } from "./lib/edition-assets.mjs";
 import { resetRiverPresentation } from "./lib/river-presentation.mjs";
@@ -889,8 +890,8 @@ const enhance = async (file) => {
   );
 
   html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=44");
-  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source|field-writing|aradu-zero)\.css(?:\?v=\d+)?" \/>/g, "");
-  html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero)\.js\?v=\d+" defer><\/script>/g, "");
+  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source|field-writing|aradu-zero|illustrated-index)\.css(?:\?v=\d+)?" \/>/g, "");
+  html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
       `    <link rel="stylesheet" href="/${file}?v=4" />`
@@ -997,7 +998,7 @@ const enhance = async (file) => {
   html = injectSchema(html, schema, replaceExisting);
 
   if (!isRedirect) {
-    html = html.replace(/^[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>/im, renderFooter(config));
+    html = html.replace(/^[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>/im, route === config.projects ? illustratedFooter(lang, config) : renderFooter(config));
   }
 
   if (route === "/404.html") {

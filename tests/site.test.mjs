@@ -1,3 +1,4 @@
+import { illustratedCopy } from "../scripts/lib/illustrated-copy.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -140,12 +141,36 @@ for (const lang of locales) {
       }
       assert.ok(projectIndex.includes(anchor), `Missing linked index title: ${project.name}`);
       const description = (source) => source.match(new RegExp(`<article[^>]+data-project="${project.slug}"[^>]*>[\\s\\S]*?<p>([\\s\\S]*?)<\\/p>`))?.[1].trim();
-      if (selectedProjects.includes(project.slug)) assert.equal(description(homepage), description(projectIndex));
+      const localized = text => lang === "fr" ? frenchTypography(escapeHtml(text)) : escapeHtml(text);
+      if (selectedProjects.includes(project.slug)) assert.equal(description(homepage), localized(project.summary[lang]));
+      assert.equal(description(projectIndex), localized(illustratedCopy[lang].summaries[project.slug] ?? project.summary[lang]));
       const topic = html.match(/class="page-section related-research"[\s\S]*?href="([^"#]+)#([^"]+)"/);
       assert.equal(topic?.[1], config.research);
       assert.ok(research.includes(`id="${topic[2]}"`));
       assert.equal(enhancePresentation(html, { lang, route, config, project, projectData, expertiseData }), html);
     }
+  });
+
+  test(lang + ": the illustrated directory works as three static groups before enhancement", async () => {
+    const html = await read(fileFor(config.projects));
+    const panels = [...html.matchAll(/<section class="index-group" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+    const ids = ["flagship-projects", "engineering-projects", "further-projects"];
+    assert.deepEqual(panels.map(match => match[1]), ids);
+    const paths = panels.map(([, id, body], i) => {
+      const label = illustratedCopy[lang].groups[i];
+      assert.ok(html.includes('href="#' + id + '" id="show-' + id + '">' + label + '</a>'));
+      assert.ok(body.includes('<h2 id="title-' + id + '">' + label + '</h2>'));
+      assert.doesNotMatch(body, /\shidden\b(?!="true")/);
+      return [...body.matchAll(/<h3><a href="([^"]+)">/g)].map(m => m[1]);
+    });
+    assert.deepEqual(paths[0], selectedProjects.map(slug => config.projects + slug + "/"));
+    assert.deepEqual(paths[1], [config.projects + "home/", config.research + "galidima/", config.projects + "au-jour-le-jour/"]);
+    assert.equal(paths[2][0], config.projects + "aradu-zero/");
+    assert.equal(new Set(paths.flat()).size, projectData.projects.length + 1);
+    assert.equal(paths.flat().length, projectData.projects.length + 1);
+    assert.equal((html.match(/class="index-status"/g) || []).length, 4);
+    assert.ok(html.includes('href="' + config.research + '#atlas-matrix"'));
+    assert.equal(enhancePresentation(html, { lang, route: config.projects, config, projectData, expertiseData }), html);
   });
 
   test(`${lang}: About has one stable introduction and retains biography and research`, async () => {

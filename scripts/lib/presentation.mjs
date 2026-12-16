@@ -1,4 +1,5 @@
-import { renderPersonalHome, renderProjectCard, renderInvitationBoundary, refineAbout } from "./personal-home.mjs";
+import { renderIllustratedIndex } from "./illustrated-index.mjs";
+import { renderPersonalHome, renderInvitationBoundary, refineAbout } from "./personal-home.mjs";
 import { renderArchitecture } from "./system-figures.mjs";
 import { enhanceRiverPresentation, resetRiverPresentation } from "./river-presentation.mjs";
 import { editorial } from "./editorial-content.mjs";
@@ -30,7 +31,6 @@ const projectTopics = {
   mycasapro: 0, "au-jour-le-jour": 0, "theo-farm": 4, ghostprotocol: 1,
   chattypatty: 3, respometer: 4, "soundcheck-ai": 4, "liga-do-povo": 4
 };
-const projectOrder = editorial.projectOrder;
 const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 const plain = (value) => value.replace(/<[^>]+>/g, "").trim();
 
@@ -41,6 +41,9 @@ export function enhancePresentation(html, { lang, route, config, project, projec
   html = resetRiverPresentation(html);
   html = html.replace(/\s*<!-- presentation:[^:]+:start -->[\s\S]*?<!-- presentation:[^:]+:end -->/g, "");
   html = html.replace(/\s*<div class="bg">\s*<div class="orb orb-a"><\/div>\s*<div class="orb orb-b"><\/div>\s*<div class="grid"><\/div>\s*<\/div>/g, "");
+  if (route === config.projects) {
+    return enhanceRiverPresentation(renderIllustratedIndex(html, { lang, config, projectData }), lang);
+  }
   html = html.replace(/<article class="card[^>]*>[\s\S]*?<\/article>/g, (card) => {
     const url = card.match(/<a class="card-link card-note" href="([^"]+)">/)?.[1];
     if (!url) return card;
@@ -48,13 +51,6 @@ export function enhancePresentation(html, { lang, route, config, project, projec
       .replace(/(<a class="card-link card-note"[^>]*>)[^<]*/, `$1${text.note}`);
   });
 
-  if (route === config.projects) {
-    const matches = [...html.matchAll(/<article class="card[^>]*>[\s\S]*?<\/article>/g)];
-    if (!matches.length) throw new Error(`Missing project index region: ${route}`);
-    const rank = (slug) => projectOrder.includes(slug) ? projectOrder.indexOf(slug) : projectOrder.length;
-    const cards = [...projectData.projects].sort((a, b) => rank(a.slug) - rank(b.slug));
-    html = html.slice(0, matches[0].index) + cards.map((item) => renderProjectCard(item, lang, config.projects)).join("\n\n") + html.slice(matches.at(-1).index + matches.at(-1)[0].length);
-  }
   if (route === config.home) html = renderPersonalHome(html, { lang, config, projectData, expertiseData });
   if (route === config.about) html = refineAbout(html, lang);
   if (route === config.about || project) {

@@ -49,7 +49,7 @@
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=44" />
     <link rel="stylesheet" href="/styles/editorial-shell.css?v=4" />
-    <link rel="stylesheet" href="/styles/editorial-reading.css?v=4" />
+    <link rel="stylesheet" href="/styles/illustrated-index.css?v=4" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -385,6 +385,7 @@
   ]
 }
     </script>
+    <script src="/scripts/illustrated-index.js?v=2" defer></script>
   </head>
   <body class="projects-index">
     <a class="skip-link" href="#main-content">Vai al contenuto</a>
@@ -420,23 +421,12 @@
 
     <main id="main-content" class="page">
       <nav class="breadcrumbs" aria-label="Percorso"><a href="/">Armel Tenkiang</a><span aria-hidden="true">/</span><span aria-current="page">Progetti</span></nav>
-      <h1>Progetti</h1><!-- presentation:index-jumps:start --><nav class="index-jumps" aria-label="Progetti"><a href="#flagship-projects">In evidenza</a><a href="#engineering-projects">Ingegneria</a><a href="#further-projects">Altri progetti</a></nav><!-- presentation:index-jumps:end -->
-      <div class="page-meta">
-        <span>Sistemi selezionati</span>
-        <span>Produzione, laboratorio, ricerca</span>
-      </div>
-
-      <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end -->
-        <div class="cards">
-<div class="directory-heading"><h2 id="flagship-projects">Lavori selezionati</h2></div>
-<article class="card card--live" data-project="kinfolio" data-state="live">
-        <div class="tag tag-active">Progetto pilota pubblico</div>
-        <h3><a href="/projects/kinfolio/">Kinfolio</a></h3>
-        <p>Le famiglie possono usare Codex o Claude Code per cercare negli archivi. Ogni possibile riscontro rimanda a una fonte, così la famiglia può verificare nomi e legami di parentela prima di decidere cosa aggiungere al proprio quaderno.</p>
-        <div class="card-actions"><a class="card-link try-source" href="/projects/kinfolio/#source">Confronta i nomi</a><a class="card-link card-note" href="/projects/kinfolio/">Caso di studio <span aria-hidden="true">→</span></a></div>
-      <a class="directory-thumbnail" href="/projects/kinfolio/" aria-label="Caso di studio · Kinfolio"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Scheda illustrata con una fonte d’archivio in attesa di esame." preserveAspectRatio="xMidYMid slice"><defs><pattern id="kin-ruled" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#f9d59e" opacity=".44"/></pattern></defs>
+      <h1>Progetti</h1>
+      <div class="index-jumps" role="group" aria-label="Progetti"><a href="#flagship-projects" id="show-flagship-projects">In evidenza</a><a href="#engineering-projects" id="show-engineering-projects">Ingegneria</a><a href="#further-projects" id="show-further-projects">Altri progetti</a></div>
+      <section class="index-group" id="flagship-projects" aria-labelledby="title-flagship-projects">
+        <h2 id="title-flagship-projects">In evidenza</h2>
+        <article class="index-feature" data-project="kinfolio">
+          <div class="directory-thumbnail"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Scheda illustrata con una fonte d’archivio in attesa di esame." preserveAspectRatio="xMidYMid slice"><defs><pattern id="kin-ruled" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#f9d59e" opacity=".44"/></pattern></defs>
             <rect width="320" height="206" fill="#b95131"/><rect width="320" height="206" fill="url(#kin-ruled)"/>
             <g transform="translate(35 24) rotate(-12 116 84)">
               <path d="M-8 35h48l8-12h152l10 121H0z" fill="#743721" stroke="#47281d"/>
@@ -453,13 +443,18 @@
               <g stroke="#927859" fill="none"><path d="M18 74h139m-139 8h109m-109 8h125m-125 8h78"/></g>
             </g>
             <g transform="translate(217 91) rotate(13)"><path d="M9 4v39a8 8 0 0 1-16 0V5A11 11 0 0 1 15 5v35" fill="none" stroke="#532e20" stroke-width="3"/><path d="M9 4v39a8 8 0 0 1-16 0V5A11 11 0 0 1 15 5v35" fill="none" stroke="#e0c498" stroke-width="1.2"/></g>
-            <g transform="translate(139 146) rotate(-8)"><path fill="#f6d8ad" stroke="#893b2b" stroke-width="2.5" d="M0 0h119v27H0z"/><path fill="none" stroke="#a34c35" d="M4 4h111v19H4z"/><text x="60" y="18" text-anchor="middle" font-size="11" letter-spacing="1.7" class="four-art-mono" fill="#873823">IN ESAME</text></g></svg></a></article>
-<article class="card card--live" data-project="door-notes" data-state="live">
-        <div class="tag tag-active">Online</div>
-        <h3><a href="/projects/door-notes/">Door Notes</a></h3>
-        <p>Uno strumento per seguire le persone, le istituzioni e le decisioni che hanno aperto opportunità professionali ai lavoratori neri, distinguendo la storia documentata dai collegamenti ancora irrisolti.</p>
-        <div class="card-actions"><a class="card-link try-source" href="https://doornotes.org/p/k12-teacher/?example=1#path-preview">Segui il percorso di un docente</a><a class="card-link card-note" href="/projects/door-notes/">Caso di studio <span aria-hidden="true">→</span></a></div>
-      <a class="directory-thumbnail" href="/projects/door-notes/" aria-label="Caso di studio · Door Notes"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Una porta illustrata e un percorso professionale con tratti continui e tratteggiati." preserveAspectRatio="xMidYMid slice"><defs><pattern id="door-lines" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#6d8488" stroke-width="1"/></pattern></defs>
+            <g transform="translate(139 146) rotate(-8)"><path fill="#f6d8ad" stroke="#893b2b" stroke-width="2.5" d="M0 0h119v27H0z"/><path fill="none" stroke="#a34c35" d="M4 4h111v19H4z"/><text x="60" y="18" text-anchor="middle" font-size="11" letter-spacing="1.7" class="four-art-mono" fill="#873823">IN ESAME</text></g></svg></div>
+          <div class="index-copy">
+            <div class="index-name"><h3><a href="/projects/kinfolio/">Kinfolio</a></h3><span class="index-status">Progetto pilota pubblico</span></div>
+            <p>L’IA ha trovato la persona giusta? Confronta Mara Vale con «M. Vale» in un registro di fantasia.</p>
+          </div>
+          <div class="index-actions">
+            <a class="card-link try-source" href="/projects/kinfolio/#source">Confronta i nomi</a>
+            <a class="card-link card-note" href="/projects/kinfolio/" aria-label="Caso di studio · Kinfolio">Caso di studio <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="index-feature" data-project="door-notes">
+          <div class="directory-thumbnail"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Una porta illustrata e un percorso professionale con tratti continui e tratteggiati." preserveAspectRatio="xMidYMid slice"><defs><pattern id="door-lines" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#6d8488" stroke-width="1"/></pattern></defs>
             <rect width="320" height="206" fill="#344b58"/>
             <path d="M5 188H99v-80a65 65 0 0 1 130 0v80h85" fill="none" stroke="#69818a" stroke-width=".9"/>
             <path d="M40 187v-76a78 78 0 0 1 156 0v76h-30v-76a48 48 0 0 0-96 0v76z" fill="#d7cba4" stroke="#182e3c" stroke-width="1.5"/>
@@ -470,26 +465,36 @@
             <path d="M6 170h78c26 0 31-13 50-13h48" fill="none" stroke="#e9ab64" stroke-width="3"/>
             <path d="M181 157c25 0 32-33 54-33h40" fill="none" stroke="#e9ab64" stroke-width="3" stroke-dasharray="5 5"/>
             <circle cx="84" cy="170" r="6" fill="#e9ab64" stroke="#344b58" stroke-width="2"/><circle cx="181" cy="157" r="6" fill="#e9ab64" stroke="#344b58" stroke-width="2"/><circle cx="275" cy="124" r="6" fill="#344b58" stroke="#e9ab64" stroke-width="2"/>
-            <g fill="#f2deb1" class="four-art-mono" letter-spacing="1"><text x="226" y="76" font-size="10">ATLANTA</text><text x="226" y="91" font-size="10">DOCENTE</text></g><path d="M226 98h48" stroke="#91a3a5"/></svg></a></article>
-<article class="card card--live" data-project="theo-farm" data-state="live">
-        <div class="tag tag-active">Online</div>
-        <h3><a href="/projects/theo-farm/">THEO</a></h3>
-        <p>Assistenza IA specifica per l’azienda agricola che combina registri, dati del suolo e ricerca normativa citata per preparare una bozza di piano di gestione dei nutrienti da sottoporre a uno specialista.</p>
-        <div class="card-actions"><a class="card-link try-source" href="https://www.theo.farm/about">Scopri l’azienda lattiera</a><a class="card-link card-note" href="/projects/theo-farm/">Caso di studio <span aria-hidden="true">→</span></a></div>
-      <a class="directory-thumbnail" href="/projects/theo-farm/" aria-label="Caso di studio · THEO"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Schema illustrativo di un appezzamento di un’azienda lattiera dello Stato di Washington, con curve di livello e dicitura «bozza»." preserveAspectRatio="xMidYMid slice"><defs><pattern id="theo-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0h18" stroke="#9eaa76" fill="none" stroke-width=".8"/></pattern><pattern id="theo-furrows" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M2 0v9" stroke="#4c613d" stroke-width="3"/></pattern><path id="theo-contour" d="M-31 49C46 26 25-17 107-13s69 52 129 49 60-12 124 23"/><path id="theo-field" d="m74 69 69-25 54 12 26 30-24 35-85 14-47-20z"/></defs>
+            <g fill="#f2deb1" class="four-art-mono" letter-spacing="1"><text x="226" y="76" font-size="10">ATLANTA</text><text x="226" y="91" font-size="10">DOCENTE</text></g><path d="M226 98h48" stroke="#91a3a5"/></svg></div>
+          <div class="index-copy">
+            <div class="index-name"><h3><a href="/projects/door-notes/">Door Notes</a></h3><span class="index-status">Online</span></div>
+            <p>Ripercorri la storia degli insegnanti neri di Atlanta. Quali legami con questa scuola restano da documentare?</p>
+          </div>
+          <div class="index-actions">
+            <a class="card-link try-source" href="https://doornotes.org/p/k12-teacher/?example=1#path-preview">Segui il percorso di un docente</a>
+            <a class="card-link card-note" href="/projects/door-notes/" aria-label="Caso di studio · Door Notes">Caso di studio <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="index-feature" data-project="theo-farm">
+          <div class="directory-thumbnail"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Schema illustrativo di un appezzamento di un’azienda lattiera dello Stato di Washington, con curve di livello e dicitura «bozza»." preserveAspectRatio="xMidYMid slice"><defs><pattern id="theo-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18V0h18" stroke="#9eaa76" fill="none" stroke-width=".8"/></pattern><pattern id="theo-furrows" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M2 0v9" stroke="#4c613d" stroke-width="3"/></pattern><path id="theo-contour" d="M-31 49C46 26 25-17 107-13s69 52 129 49 60-12 124 23"/><path id="theo-field" d="m74 69 69-25 54 12 26 30-24 35-85 14-47-20z"/></defs>
             <rect width="320" height="206" fill="#ccd09d"/><rect width="320" height="206" fill="url(#theo-grid)"/>
             <g fill="none" stroke="#819065" stroke-width="1.25"><use href="#theo-contour" y="5"/><use href="#theo-contour" y="14"/><use href="#theo-contour" y="24"/><use href="#theo-contour" y="34"/><use href="#theo-contour" y="45"/><use href="#theo-contour" y="58"/><use href="#theo-contour" y="71"/><use href="#theo-contour" y="85"/><use href="#theo-contour" y="101"/><use href="#theo-contour" y="118"/><use href="#theo-contour" y="137"/><use href="#theo-contour" y="154"/><use href="#theo-contour" y="174"/></g>
             <g transform="translate(0 7)"><use href="#theo-field" fill="#b0bb84" stroke="#3f563c" stroke-width="2.1"/><use href="#theo-field" fill="url(#theo-furrows)" stroke="#3f563c" stroke-width="1.3"/>
             <path d="m188 133 39-44 15 13-13 37-47 23-49-12 7-7z" fill="#738454" stroke="#364f38" stroke-width="1.6"/>
             <path d="M-7 178c49-28 67-6 115-27s40-4 92-21 52-58 130-56" fill="none" stroke="#eee3b6" stroke-width="5"/><path d="M-7 178c49-28 67-6 115-27s40-4 92-21 52-58 130-56" fill="none" stroke="#667956" stroke-width="1.1"/></g>
             <g transform="translate(247 21)" fill="#354d36"><path d="M11 30V8m0-5-5 12 5-4 5 4z" stroke="#354d36" fill="none" stroke-width="1.4"/><text x="21" y="13" font-size="10" class="four-art-mono">N</text></g>
-            <g transform="translate(35 162)"><rect width="122" height="21" fill="#ede7c5" stroke="#526247"/><text x="61" y="14" text-anchor="middle" fill="#374a34" font-size="10" letter-spacing="1.3" class="four-art-mono">BOZZA DEL PIANO</text></g></svg></a></article>
-<article class="card card--live" data-project="mudeca" data-state="live">
-        <div class="tag tag-active">Online</div>
-        <h3><a href="/projects/mudeca/">MUDECA Tri-State</a></h3>
-        <p>Ho creato questa piattaforma per MUDECA Tri-State, l’associazione della nostra comunità M’muock. Volevo che le famiglie che vivono negli Stati Uniti potessero contare su persone che conoscono e trasmettere la nostra lingua ai figli.</p>
-        <div class="card-actions"><a class="card-link try-source" href="https://mudecatristate.org/learn?lang=en&amp;lesson=market-day">Ascolta la parola «Faah»</a><a class="card-link card-note" href="/projects/mudeca/">Caso di studio <span aria-hidden="true">→</span></a></div>
-      <a class="directory-thumbnail" href="/projects/mudeca/" aria-label="Caso di studio · MUDECA"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Pieghevole illustrato della comunità con una scuola, una valigetta, due fumetti e un’onda sonora." preserveAspectRatio="xMidYMid slice"><defs><pattern id="mu-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b09d60"/></pattern></defs>
+            <g transform="translate(35 162)"><rect width="122" height="21" fill="#ede7c5" stroke="#526247"/><text x="61" y="14" text-anchor="middle" fill="#374a34" font-size="10" letter-spacing="1.3" class="four-art-mono">BOZZA DEL PIANO</text></g></svg></div>
+          <div class="index-copy">
+            <div class="index-name"><h3><a href="/projects/theo-farm/">THEO</a></h3><span class="index-status">Online</span></div>
+            <p>In un’azienda lattiera di Washington, i dati del suolo aiutano a preparare un piano di concimazione per lo specialista.</p>
+          </div>
+          <div class="index-actions">
+            <a class="card-link try-source" href="https://www.theo.farm/about">Scopri l’azienda lattiera</a>
+            <a class="card-link card-note" href="/projects/theo-farm/" aria-label="Caso di studio · THEO">Caso di studio <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="index-feature" data-project="mudeca">
+          <div class="directory-thumbnail"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Pieghevole illustrato della comunità con una scuola, una valigetta, due fumetti e un’onda sonora." preserveAspectRatio="xMidYMid slice"><defs><pattern id="mu-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b09d60"/></pattern></defs>
             <rect width="320" height="206" fill="#e8c872"/><path d="M0 185 320 119v87H0z" fill="url(#mu-dots)"/>
             <g transform="translate(33 35) rotate(-4 126 71)">
               <path d="m7 20 82-6 66 4 78-20 26 123-75 28-72-8-81 6z" fill="#a68552" opacity=".65"/>
@@ -517,80 +522,68 @@
                 <path d="M1 55h5m3-5v10m5-17v24m5-18v12m5-29v43m5-33v22m5-16v12m5-19v26m5-18v10m4-5h6" fill="none" stroke="#914a31" stroke-width="2.1" stroke-linecap="round"/>
                 <path d="M2 83h50m-50 7h40m-40 7h46" fill="none" stroke="#8f7859"/>
               </g>
-            </g></svg></a></article>
-<div class="directory-heading"><h2 id="engineering-projects">Ingegneria dei sistemi</h2><p class="directory-related">Nota tecnica collegata · <a href="/research/galidima/">Galidima</a></p></div>
-<article class="card card--private-development" data-project="home" data-state="private-development">
-        <div class="tag">Sviluppo privato</div>
-        <h3><a href="/projects/home/">Home</a></h3>
-        <p>Una piattaforma domestica locale con interfaccia nativa per la TV. Un hub conserva i registri; i dispositivi mantengono una cache e una coda delle modifiche consentite.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/home/">Leggi la nota</a></div>
-      </article>
-<article class="card card--live" data-project="au-jour-le-jour" data-state="live">
-        <div class="tag tag-active">Online</div>
-        <h3><a href="/projects/au-jour-le-jour/">Au Jour Le Jour</a></h3>
-        <p>Tracker privato per spese ricorrenti ed essenziali, con pianificazione mensile, scadenze, backup leggibili e condivisione facoltativa. Non si collega alle banche e non sposta denaro.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/au-jour-le-jour/">Leggi la nota</a><a class="card-link" href="https://aujourlejour.xyz/" target="_blank" rel="noopener">Sito del progetto</a></div>
-      </article>
-<div class="directory-heading"><h2 id="further-projects">Altri progetti</h2></div>
-<article class="card card--active" data-project="aradu-zero" data-state="active">
-        <div class="tag tag-active">Attivo</div>
-        <h3><a href="/projects/aradu-zero/">ARADU ZERO</a></h3>
-        <p>Nella mia serie animata, Issa insegue il suo doppio. Nel picchiaduro che sto sviluppando con Unreal Engine, il giocatore può vestire i panni di Issa o di Dean.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/aradu-zero/">Leggi la nota</a><a class="card-link" href="https://quietcircuitsecurity.com/aradu-zero/" target="_blank" rel="noopener">Sito del progetto</a></div>
-      </article>
-<article class="card card--in-the-lab" data-project="mycasapro" data-state="in-the-lab">
-        <div class="tag">In laboratorio</div>
-        <h3><a href="/projects/mycasapro/">MyCasaPro</a></h3>
-        <p>Sistema privato per riparazioni domestiche: richieste, allegati protetti, preventivi, appuntamenti, fatture e inviti a scadenza per i fornitori.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/mycasapro/">Leggi la nota</a><a class="card-link" href="https://mycasapro.com/" target="_blank" rel="noopener">Sito del progetto</a></div>
-      </article>
-<article class="card card--live" data-project="liga-do-povo" data-state="live">
-        <div class="tag tag-active">Online</div>
-        <h3><a href="/projects/liga-do-povo/">Liga do Povo</a></h3>
-        <p>Directory per il calcio spontaneo: campi pubblici e partite reali per luogo, orario, intensità e disponibilità, con appuntamenti ricorrenti, RSVP, attrezzatura e segnalazioni sul campo.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/liga-do-povo/">Leggi la nota</a><a class="card-link" href="https://ligadopovo.com/" target="_blank" rel="noopener">Sito del progetto</a></div>
-      </article>
-<article class="card card--live" data-project="respometer" data-state="live">
-        <div class="tag tag-active">Online</div>
-        <h3><a href="/projects/respometer/">Respometer</a></h3>
-        <p>Sistema di analisi di eventi pubblici con valutazione del danno, scoring degli attori, aggiornamenti delle evidenze, confronto e pagine pubbliche con revisioni tracciate.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/respometer/">Leggi la nota</a><a class="card-link" href="https://www.respometer.com/" target="_blank" rel="noopener">Sito del progetto</a></div>
-      </article>
-<article class="card card--in-the-lab" data-project="chattypatty" data-state="in-the-lab">
-        <div class="tag">In laboratorio</div>
-        <h3><a href="/projects/chattypatty/">ChattyPatty</a></h3>
-        <p>Mercato di inferenza distribuita con instradamento gateway, assegnazione dei lease, ricevute d’uso e attestazioni dei provider.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/chattypatty/">Leggi la nota</a></div>
-      </article>
-<article class="card card--active" data-project="soundcheck-ai" data-state="active">
-        <div class="tag tag-active">Attivo</div>
-        <h3><a href="/projects/soundcheck-ai/">Soundcheck.AI</a></h3>
-        <p>Sistema di analisi di filing per nonprofit e scuole, pensato per confrontare spesa e dichiarazioni pubbliche.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/soundcheck-ai/">Leggi la nota</a><a class="card-link" href="https://sound-check.ai/" target="_blank" rel="noopener">Sito del progetto</a></div>
-      </article>
-<article class="card card--exploration" data-project="ghostprotocol" data-state="exploration">
-        <div class="tag">Ricerca</div>
-        <h3><a href="/projects/ghostprotocol/">GhostProtocol</a></h3>
-        <p>Interfaccia per transazioni private con shielding, trasferimento, unshielding e collegamento di pagamento sulle chain supportate.</p>
-        <div class="card-actions"><a class="card-link card-note" href="/projects/ghostprotocol/">Leggi la nota</a></div>
-      </article>
-</div>
+            </g></svg></div>
+          <div class="index-copy">
+            <div class="index-name"><h3><a href="/projects/mudeca/">MUDECA Tri-State</a></h3><span class="index-status">Online</span></div>
+            <p>Le famiglie M’muock possono preparare l’iscrizione a scuola, cercare lavoro, contattare un volontario e ascoltare le voci del villaggio.</p>
+          </div>
+          <div class="index-actions">
+            <a class="card-link try-source" href="https://mudecatristate.org/learn?lang=en&amp;lesson=market-day">Ascolta la parola «Faah»</a>
+            <a class="card-link card-note" href="/projects/mudeca/" aria-label="Caso di studio · MUDECA Tri-State">Caso di studio <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </section>
+      <section class="index-group" id="engineering-projects" aria-labelledby="title-engineering-projects">
+        <h2 id="title-engineering-projects">Ingegneria</h2>
+        <article class="index-row" data-project="home">
+          <h3><a href="/projects/home/">Home</a></h3>
+          <p>Cosa può fare l’app per Android TV quando l’hub di casa è offline?</p>
+        </article>
+        <article class="index-row">
+          <h3><a href="/research/galidima/">Galidima</a></h3>
+          <p>Cosa dovrebbe ricordare un’IA privata? Quali calcoli vanno eseguiti fuori dal modello?</p>
+        </article>
+        <article class="index-row" data-project="au-jour-le-jour">
+          <h3><a href="/projects/au-jour-le-jour/">Au Jour Le Jour</a></h3>
+          <p>Come tenere traccia delle bollette e recuperare i dati senza collegare un conto bancario?</p>
+        </article>
+      </section>
+      <section class="index-group" id="further-projects" aria-labelledby="title-further-projects">
+        <h2 id="title-further-projects">Altri progetti</h2>
+        <article class="index-row" data-project="aradu-zero">
+          <h3><a href="/projects/aradu-zero/">ARADU ZERO</a></h3>
+          <p>Segui Issa dalla serie animata al picchiaduro. Come impara l’avversario a riconoscere le sue mosse?</p>
+        </article>
+        <article class="index-row" data-project="mycasapro">
+          <h3><a href="/projects/mycasapro/">MyCasaPro</a></h3>
+          <p>Condividi richieste di riparazione, preventivi e fatture con un artigiano.</p>
+        </article>
+        <article class="index-row" data-project="liga-do-povo">
+          <h3><a href="/projects/liga-do-povo/">Liga do Povo</a></h3>
+          <p>Trova un campo vicino e unisciti a una partita di calcio.</p>
+        </article>
+        <article class="index-row" data-project="respometer">
+          <h3><a href="/projects/respometer/">Respometer</a></h3>
+          <p>Segui come cambia la valutazione di un evento quando emergono nuove fonti.</p>
+        </article>
+        <article class="index-row" data-project="chattypatty">
+          <h3><a href="/projects/chattypatty/">ChattyPatty</a></h3>
+          <p>Cosa permette di verificare la ricevuta di un processo di inferenza distribuita?</p>
+        </article>
+        <article class="index-row" data-project="soundcheck-ai">
+          <h3><a href="/projects/soundcheck-ai/">Soundcheck.AI</a></h3>
+          <p>Confronta le dichiarazioni pubbliche di enti non profit e scuole con i loro bilanci.</p>
+        </article>
+        <article class="index-row" data-project="ghostprotocol">
+          <h3><a href="/projects/ghostprotocol/">GhostProtocol</a></h3>
+          <p>Esplora i trasferimenti privati e la scelta dei dati da condividere per ogni transazione.</p>
+        </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-signature">
-        <a href="/">Armel Tenkiang</a>
-        <span>Sistemi, ricerca e note di progetto.</span>
-      </div>
-      <nav class="footer-nav" aria-label="Piè di pagina">
-        <a href="/projects/">Progetti</a>
-        <a href="/research/">Ricerca</a>
-        <a href="/it/updates/">Aggiornamenti</a>
-        <a href="/about/">Profilo</a>
-        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-      <p class="footer-meta">© 2026 Armel Tenkiang</p>
+      <a href="/">Armel Tenkiang</a>
+      <a href="/research/#atlas-matrix">Ricerche comuni ai progetti <span aria-hidden="true">↗</span></a>
     </footer>
 <!-- river:script:start -->
     <script src="/scripts/river.js?v=6" defer></script>

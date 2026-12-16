@@ -1,3 +1,4 @@
+import { illustratedCopy } from "./lib/illustrated-copy.mjs";
 import { publicProjectSite, editorial, escapeHtml } from "./lib/editorial-content.mjs";
 import { notePath, getLocalizedNote, noteModified } from "./lib/update-locales.mjs";
 import fs from "fs/promises";
@@ -890,7 +891,11 @@ for (const [homeFile, projectsFile] of [
     if (selectedProjects.includes(project.slug) && !homeCards.has(project.slug)) errors.push(`${homeFile}: missing selected project ${project.name}`);
     if (selectedProjects.includes(project.slug) && !homeHtml.includes(`data-project-media="${project.slug}"`)) errors.push(`${homeFile}: missing ${project.name} product media`);
     if (!projectCards.has(project.slug)) errors.push(`${projectsFile}: missing project ${project.name}`);
-    if (projectCards.get(project.slug) !== project.summary?.[language]) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
+    const indexCopy = illustratedCopy[language].summaries[project.slug] ?? project.summary?.[language];
+    if (selectedProjects.includes(project.slug) && homeCards.get(project.slug) !== normalizeText(escapeHtml(project.summary?.[language]))) {
+      errors.push(homeFile + ": homepage summary differs from the project record for " + project.name);
+    }
+    if (projectCards.get(project.slug) !== normalizeText(escapeHtml(indexCopy))) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
   }
   if (homeCards.size !== selectedProjects.length) errors.push(`${homeFile}: unexpected homepage selection count`);
   if ((homeHtml.match(/class="project-media project-media--exhibit"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected four flagship product figures`);
@@ -898,10 +903,7 @@ for (const [homeFile, projectsFile] of [
     errors.push(`${homeFile}: missing dedicated engineering section`);
   }
   if (/\/Users\/|(?:^|\D)(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)|BEGIN [A-Z ]*PRIVATE KEY|ssh-(?:rsa|ed25519)/i.test(homeHtml)) errors.push(`${homeFile}: homepage exposes private information`);
-  for (const [name, description] of homeCards) {
-    if (!projectCards.has(name)) errors.push(`${projectsFile}: missing ${name} from homepage`);
-    if (projectCards.get(name) !== description) errors.push(`${projectsFile}: ${name} description differs from homepage`);
-  }
+  if (projectCards.size !== projectData.projects.length) errors.push(projectsFile + ": unexpected project count");
 }
 
 for (const project of projectData.projects || []) {

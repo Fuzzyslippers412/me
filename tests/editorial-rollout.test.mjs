@@ -14,6 +14,7 @@ const { locales } = JSON.parse(await read("data/editorial.json", "utf8"));
 const publicFiles = await previewFiles();
 const socialSizes = new Map();
 const requiredAssets = [
+  "styles/illustrated-index.css", "scripts/illustrated-index.js",
   "style.css", "styles/editorial-shell.css", "styles/editorial-landings.css",
   "styles/editorial-research.css", "styles/editorial-reading.css",
   "styles/four-project-home.css", "styles/kinfolio-source.css",
@@ -30,6 +31,7 @@ function routeLanguage(route) {
 
 function expectedStyles(route) {
   const path = route.replace(/^\/(en|it|fr|pt)\//, "/");
+  if (path === "/projects/") return ["/style.css", "/styles/editorial-shell.css", "/styles/illustrated-index.css"];
   const type = ["/", "/about/"].includes(path) ? "landings" : path === "/research/" ? "research" : "reading";
   const styles = ["/style.css", "/styles/editorial-shell.css", "/styles/editorial-" + type + ".css"];
   if (path === "/") styles.push("/styles/four-project-home.css");
@@ -137,7 +139,7 @@ for (const lang of ["it", "en", "fr", "pt"]) {
       const styles = stylesIn(html);
       assert.deepEqual(styles, expectedStyles(route), route + " styles and cascade order");
       const path = route.replace(/^\/(en|it|fr|pt)\//, "/");
-      for (const [scriptPath, expectedRoute] of [["four-project-home", "/"], ["kinfolio-source", "/projects/kinfolio/"], ["field-research", "/research/"], ["field-writing", "/updates/"]]) {
+      for (const [scriptPath, expectedRoute] of [["illustrated-index", "/projects/"], ["four-project-home", "/"], ["kinfolio-source", "/projects/kinfolio/"], ["field-research", "/research/"], ["field-writing", "/updates/"]]) {
         const count = html.split('src="/scripts/' + scriptPath + '.js?').length - 1;
         assert.equal(count, path === expectedRoute ? 1 : 0, route + " / " + scriptPath);
       }

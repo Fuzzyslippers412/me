@@ -100,7 +100,7 @@ for (const lang of languages) {
       assert.ok(about.includes(`href="https://armeltenkiang.com${localizedPath(code, "/about/")}"`));
     }
   });
-  test(`${lang}: every project introduction uses the same approved summary as its index`, async () => {
+  test(`${lang}: each project introduction uses the approved project summary`, async () => {
     for (const project of projects) {
       const html = await readPage(localizedPath(lang, `/projects/${project.slug}/`));
       const expected = `<p>${escapeHtml(project.summary[lang])}</p>`;

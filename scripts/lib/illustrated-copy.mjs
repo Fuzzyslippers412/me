@@ -1,0 +1,90 @@
+export const illustratedCopy = {
+  en: {
+    groups: ["Featured", "Engineering", "More work"],
+    study: "Case study",
+    compare: "Compare the names",
+    research: "Research across projects",
+    summaries: {
+      kinfolio: "Can a family verify an AI match? Compare Mara Vale with “M. Vale” in a fictional register.",
+      "door-notes": "Trace the history of Black teachers in Atlanta. Which links to one high school still need a source?",
+      "theo-farm": "Follow a Washington dairy’s records and soil tests into a draft nutrient plan for specialist review.",
+      mudeca: "M’muock families can prepare for school enrollment, find jobs, reach a volunteer and hear voices from the village.",
+      home: "What can an Android TV client do when the household hub goes offline?",
+      galidima: "Which facts should a private AI remember, and which calculations should run outside the model?",
+      "au-jour-le-jour": "How can a household track bills and restore its records without connecting a bank account?",
+      "aradu-zero": "Follow Issa from the animated series into the fighting game. How does a rival learn his moves?",
+      mycasapro: "Share repair requests, estimates and invoices with a contractor.",
+      "liga-do-povo": "Find a nearby pitch and join a pickup football game.",
+      respometer: "Follow how a judgment about an event changes as new sources appear.",
+      chattypatty: "Check what a receipt can establish about a distributed inference job.",
+      "soundcheck-ai": "Compare public claims from nonprofits and schools with their financial filings.",
+      ghostprotocol: "Explore private transfers and selective disclosure of transaction records."
+    }
+  },
+  fr: {
+    groups: ["Sélection", "Ingénierie", "Autres projets"],
+    study: "Étude de cas",
+    compare: "Comparer les noms",
+    research: "Recherches communes aux projets",
+    summaries: {
+      kinfolio: "L’IA a-t-elle trouvé la bonne personne ? Comparez Mara Vale et « M. Vale » dans un registre fictif.",
+      "door-notes": "Retracez l’histoire des enseignants noirs d’Atlanta. Quels liens avec ce lycée restent à documenter ?",
+      "theo-farm": "Dans une ferme laitière de l’État de Washington, les analyses de sol servent à préparer un plan de fertilisation à faire valider.",
+      mudeca: "Les familles M’muock peuvent préparer l’inscription scolaire, chercher un emploi, joindre un bénévole et écouter les voix du village.",
+      home: "Que peut faire l’application Android TV quand le serveur de la maison est hors ligne ?",
+      galidima: "Que doit retenir une IA privée ? Quels calculs faut-il confier à un outil externe ?",
+      "au-jour-le-jour": "Comment suivre ses factures et restaurer ses données sans connecter son compte bancaire ?",
+      "aradu-zero": "Suivez Issa de la série animée au jeu de combat. Comment son adversaire apprend-il à lire ses gestes ?",
+      mycasapro: "Partagez demandes de réparation, devis et factures avec un artisan.",
+      "liga-do-povo": "Trouvez un terrain près de chez vous et rejoignez une partie de foot.",
+      respometer: "Suivez l’évolution de l’analyse d’un événement à mesure que de nouvelles sources apparaissent.",
+      chattypatty: "Que permet de vérifier le reçu d’une tâche d’inférence distribuée ?",
+      "soundcheck-ai": "Comparez les déclarations publiques des associations et des écoles à leurs comptes.",
+      ghostprotocol: "Explorez les transferts privés et le choix des informations à divulguer sur une transaction."
+    }
+  },
+  it: {
+    groups: ["In evidenza", "Ingegneria", "Altri progetti"],
+    study: "Caso di studio",
+    compare: "Confronta i nomi",
+    research: "Ricerche comuni ai progetti",
+    summaries: {
+      kinfolio: "L’IA ha trovato la persona giusta? Confronta Mara Vale con «M. Vale» in un registro di fantasia.",
+      "door-notes": "Ripercorri la storia degli insegnanti neri di Atlanta. Quali legami con questa scuola restano da documentare?",
+      "theo-farm": "In un’azienda lattiera di Washington, i dati del suolo aiutano a preparare un piano di concimazione per lo specialista.",
+      mudeca: "Le famiglie M’muock possono preparare l’iscrizione a scuola, cercare lavoro, contattare un volontario e ascoltare le voci del villaggio.",
+      home: "Cosa può fare l’app per Android TV quando l’hub di casa è offline?",
+      galidima: "Cosa dovrebbe ricordare un’IA privata? Quali calcoli vanno eseguiti fuori dal modello?",
+      "au-jour-le-jour": "Come tenere traccia delle bollette e recuperare i dati senza collegare un conto bancario?",
+      "aradu-zero": "Segui Issa dalla serie animata al picchiaduro. Come impara l’avversario a riconoscere le sue mosse?",
+      mycasapro: "Condividi richieste di riparazione, preventivi e fatture con un artigiano.",
+      "liga-do-povo": "Trova un campo vicino e unisciti a una partita di calcio.",
+      respometer: "Segui come cambia la valutazione di un evento quando emergono nuove fonti.",
+      chattypatty: "Cosa permette di verificare la ricevuta di un processo di inferenza distribuita?",
+      "soundcheck-ai": "Confronta le dichiarazioni pubbliche di enti non profit e scuole con i loro bilanci.",
+      ghostprotocol: "Esplora i trasferimenti privati e la scelta dei dati da condividere per ogni transazione."
+    }
+  },
+  pt: {
+    groups: ["Em destaque", "Engenharia", "Outros projetos"],
+    study: "Estudo de caso",
+    compare: "Comparar os nomes",
+    research: "Investigação comum aos projetos",
+    summaries: {
+      kinfolio: "Terá a IA encontrado a pessoa certa? Compare Mara Vale com «M. Vale» num registo fictício.",
+      "door-notes": "Siga a história dos professores negros de Atlanta. Que ligações a esta escola secundária falta documentar?",
+      "theo-farm": "Numa exploração leiteira de Washington, as análises do solo ajudam a preparar um plano de fertilização para revisão técnica.",
+      mudeca: "As famílias M’muock podem preparar a matrícula escolar, procurar emprego, contactar um voluntário e ouvir as vozes da aldeia.",
+      home: "O que pode fazer a aplicação para Android TV quando o servidor da casa fica indisponível?",
+      galidima: "O que deve uma IA privada recordar? Que cálculos devem ser feitos fora do modelo?",
+      "au-jour-le-jour": "Como acompanhar as despesas e recuperar os registos sem associar uma conta bancária?",
+      "aradu-zero": "Siga Issa da série de animação ao jogo de luta. Como aprende o adversário a reconhecer os seus movimentos?",
+      mycasapro: "Partilhe pedidos de reparação, orçamentos e faturas com um empreiteiro.",
+      "liga-do-povo": "Encontre um campo perto de si e junte-se a um jogo de futebol.",
+      respometer: "Acompanhe a evolução da análise de um acontecimento à medida que surgem novas fontes.",
+      chattypatty: "O que permite verificar o recibo de uma tarefa de inferência distribuída?",
+      "soundcheck-ai": "Compare as declarações públicas de associações e escolas com as contas que apresentam.",
+      ghostprotocol: "Explore as transferências privadas e a escolha dos dados a revelar em cada transação."
+    }
+  }
+};
