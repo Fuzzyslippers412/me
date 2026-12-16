@@ -2079,27 +2079,27 @@
         "evidenceStatus": "source_reviewed"
       },
       "summary": {
-        "it": "Nella mia serie animata, Issa insegue il suo doppio. Nel picchiaduro che sto sviluppando con Unreal Engine, il giocatore può vestire i panni di Issa o di Dean.",
-        "en": "In my animated series, Issa chases his double. In the fighting game I’m building in Unreal Engine, players can step into the arena as Issa or Dean.",
-        "fr": "Dans ma série animée, Issa poursuit son double. Dans le jeu de combat que je développe avec Unreal Engine, on peut incarner Issa ou Dean dans l’arène.",
-        "pt": "Na minha série de animação, Issa persegue o seu duplo. No jogo de luta que estou a desenvolver com o Unreal Engine, cada jogador pode entrar na arena como Issa ou Dean."
+        "it": "In entrambe le prove ho rilasciato il tasto a 201 millisecondi. Il gioco ha registrato una pressione breve in un caso e ha attivato la mira nell’altro. A fare la differenza è stato l’istante dell’ultima lettura del tasto.",
+        "en": "I released the button at 201 milliseconds in both tests. The game registered a tap in one and started aiming in the other. What mattered was when the game last checked the button.",
+        "fr": "J’ai relâché la touche à 201 millisecondes dans les deux essais. Le jeu a enregistré un appui bref dans un cas et déclenché la visée dans l’autre. Tout dépendait de l’instant où le jeu avait vérifié l’état de la touche.",
+        "pt": "Soltei o botão aos 201 milissegundos nos dois ensaios. Num deles, o jogo registou um toque breve. No outro, ativou a mira. A diferença estava no momento da última leitura do botão."
       },
       "seo": {
         "it": {
           "title": "ARADU ZERO — Serie animata e picchiaduro | Armel Tenkiang",
-          "description": "Armel Tenkiang racconta come ha portato Issa dalla serie animata ARADU ZERO a un prototipo in Unreal Engine, dagli avversari alla telecamera di gioco."
+          "description": "Armel Tenkiang studia i tempi dei comandi, la ripetibilità dei combattimenti e la durata dei fotogrammi in ARADU ZERO. La serie animata è in cinque parti."
         },
         "en": {
           "title": "ARADU ZERO — Animated Series and Fighting Game | Armel Tenkiang",
-          "description": "Armel Tenkiang brings Issa from the ARADU ZERO animated series into an Unreal Engine prototype, with opponents that spot patterns and a camera that adapts to the arena."
+          "description": "Armel Tenkiang examines input timing, replay and frame times in the ARADU ZERO Unreal Engine prototype, alongside five parts of the animated series."
         },
         "fr": {
           "title": "ARADU ZERO — Série animée et jeu de combat | Armel Tenkiang",
-          "description": "Armel Tenkiang raconte le passage d’Issa de la série animée ARADU ZERO au jeu de combat sous Unreal Engine, du comportement des adversaires au cadrage des duels."
+          "description": "Armel Tenkiang étudie les commandes, la répétition des combats et le temps de rendu du prototype ARADU ZERO sous Unreal Engine. La série compte cinq parties."
         },
         "pt": {
           "title": "ARADU ZERO — Série de animação e jogo de luta | Armel Tenkiang",
-          "description": "Armel Tenkiang leva Issa da série de animação ARADU ZERO para um protótipo em Unreal Engine. Explica como os adversários reagem e como a câmara acompanha o duelo."
+          "description": "Armel Tenkiang estuda a leitura dos comandos, a repetição de combates e o tempo por fotograma em ARADU ZERO. A série de animação tem cinco partes."
         }
       },
       "caseStudy": {
@@ -2180,19 +2180,28 @@
         "it": {
           "sections": [
             {
-              "id": "aradu-zero-harbor",
-              "heading": "Un solo ordine al porto di Tangeri",
+              "id": "input",
+              "heading": "Come il gioco riconosce una pressione breve",
               "paragraphs": [
-                "Ho ripetuto l’inizio dello stesso scontro. Issa e Dean avevano di fronte la stessa formazione. Ho cambiato un solo ordine per la squadra Flock, passando da Finta ad Attacco. Dopo poco più di cinque secondi, uno dei nemici in volo si trovava a 16,33 metri dal punto che occupava allo stesso istante nella prima prova.",
-                "È una differenza che vale la pena conservare. Cercando di rendere più fluido lo scontro, ho scoperto che il gioco continuava ad animare una fontana in un cortile a un chilometro di distanza."
+                "Ho fissato a 200 millisecondi la soglia per prendere la mira. In due prove isolate l’ultima lettura del tasto premuto è avvenuta a 199 e a 200 millisecondi. Nel primo caso il gioco ha registrato una pressione breve, anche se avevo rilasciato il tasto nello stesso istante in entrambe le prove.",
+                "Nella demo 29 il gioco ricontrolla la durata al rilascio. Ho simulato pressioni brevi, pressioni prolungate e annullamenti con Issa e Dean a 30, 60 e 120 Hz. La versione Mac ha distinto i tre gesti a ogni frequenza. Resta da valutare la risposta con il controller in mano."
               ]
             },
             {
-              "id": "two-taps",
-              "heading": "Chi decide il tempo?",
+              "id": "aradu-zero-harbor",
+              "heading": "Due ordini al porto di Tangeri",
               "paragraphs": [
-                "In Two Taps, Maya fa ascoltare quattro battute della sua canzone a un’IA sul telefono. L’IA le suggerisce di accelerare. Quando Kamile le chiede cosa le dice l’orecchio, Maya preferisce rallentare.",
-                "Il gioco pone una domanda simile. Fino a che punto il software può anticipare le mosse del giocatore prima di iniziare a scegliere al suo posto?"
+                "Nella demo 28 ho ripetuto due volte l’apertura dello stesso combattimento. Alla squadra in volo ho ordinato prima una finta e nella seconda prova un attacco. A 5,33 secondi le posizioni dello stesso avversario nelle due prove distavano 16,33 metri.",
+                "Ho usato le due traiettorie per controllare la demo 29. Per ciascun ordine le posizioni registrate dei nemici coincidevano con quelle della versione precedente. Il confronto verifica la sequenza iniziale del combattimento. La durata dei fotogrammi richiede una misura a parte."
+              ]
+            },
+            {
+              "id": "rendering",
+              "heading": "Meno calcoli, fotogrammi più veloci?",
+              "paragraphs": [
+                "Al porto ho evitato di inviare al motore di rendering 464 aggiornamenti relativi a un cortile lontano. I petali continuano a muoversi perché siano al posto giusto al ritorno del giocatore. Calcolo anche una volta sola l’orientamento di ciascuno dei 17 segmenti dell’armatura del Colosso e lo riuso per le 762 piastre.",
+                "Ho confrontato le demo 28 e 29 in tre coppie di prove per scena, alternando l’ordine delle versioni. Ho usato il rendering fuori schermo a 2304 × 1296 con scala fissa all’84%. Dopo cinque secondi di riscaldamento ho misurato venti secondi di gioco.",
+                "Al porto il tempo medio per fotogramma è sceso di 0,22 ms e il 95º percentile è salito di 0,14 ms. Contro il Colosso i due valori sono saliti rispettivamente di 0,59 ms e 1,37 ms. Sono le mediane delle differenze fra prove appaiate. La pressione sulla memoria è rimasta elevata. Con tre coppie e più modifiche insieme non posso isolare il costo della fontana o dell’armatura."
               ]
             },
             {
@@ -2210,26 +2219,43 @@
                 "Quando Issa arretra fino al muro del cortile, la telecamera esaurisce lo spazio di manovra. Alzarla aiuta finché Issa non passa sotto un arco.",
                 "La telecamera verifica quanto spazio ha sopra di sé, regola l’altezza e amplia il campo visivo per inquadrare entrambi i combattenti. Il giocatore può continuare a orientarla con la levetta destra."
               ]
+            },
+            {
+              "id": "series",
+              "heading": "Chi ha risposto al telefono?",
+              "paragraphs": [
+                "In Put Me Through, Dean chiede a una testimone se ha sentito Dre rispondere. Lei ricorda di aver sentito il telefono di Tasha annunciare che la chiamata era stata connessa. La distinzione cambia ciò che Dean può dedurre dalla registrazione.",
+                "Ho ripreso la questione nei tre capitoli di New York. Un’impiegata del Comune risulta presente mentre la figlia affigge volantini per ritrovarla. L’albergo ha già registrato l’arrivo di Issa prima che si presenti. In Shutdown è in discussione il valore di una firma."
+              ]
             }
           ],
-          "status": "Gli episodi animati e i filmati di gioco sono disponibili al pubblico. Il picchiaduro è in fase di sviluppo."
+          "status": "Le cinque parti della serie sono disponibili in inglese. La quinta comprende tre capitoli. Il prototipo in Unreal Engine è in sviluppo. Le misure provengono dalla versione per Mac."
         },
         "en": {
           "sections": [
             {
-              "id": "aradu-zero-harbor",
-              "heading": "One order at Tangier Harbor",
+              "id": "input",
+              "heading": "How the game reads a tap",
               "paragraphs": [
-                "I ran the opening of a fight twice. Issa and Dean faced the same formation. I changed one order for the Flock, from Feint to Attack. Just over five seconds in, the same flying enemy was 16.33 metres from where it had been at that instant in the first run.",
-                "That difference is worth keeping. When I went looking for ways to make the fight run more smoothly, I found the game was still animating a fountain in a courtyard a kilometre away."
+                "I set the threshold for aiming at 200 milliseconds. In two isolated tests the last sample with the button down came at 199 and 200 milliseconds respectively. The earlier sample left the game with a tap, even though I released the button at the same time in both tests.",
+                "In Demo 29 the game checks the duration again on release. I replayed taps, holds and cancellations for Issa and Dean at 30, 60 and 120 Hz. The packaged Mac build distinguished the three actions at each rate. These were scripted inputs. I still need to test how the timing feels on a controller."
               ]
             },
             {
-              "id": "two-taps",
-              "heading": "Who sets the tempo?",
+              "id": "aradu-zero-harbor",
+              "heading": "Two orders at Tangier Harbor",
               "paragraphs": [
-                "In Two Taps, Maya plays four bars of her song for an AI on her phone. It suggests a faster tempo. When Kamile asks what Maya hears, she wants to slow it down.",
-                "The game raises a similar question. How much should the software anticipate before it starts making choices for the player?"
+                "I replayed the opening of the same fight twice in Demo 28. In the first run I told the flying squad to feint. In the second I told it to attack. At 5.33 seconds the same flyer was 16.33 metres from its position in the other run.",
+                "I used those two paths as a check on Demo 29. For each order, the recorded enemy positions matched the earlier build. That comparison tells me whether the opening changed. It says little about how quickly each frame reached the screen."
+              ]
+            },
+            {
+              "id": "rendering",
+              "heading": "Did less work mean faster frames?",
+              "paragraphs": [
+                "At the harbor, I stopped sending the renderer 464 updates for objects in a distant courtyard. I kept the petals drifting so they would be in the right place when the player returned. I also calculated the orientation of each of the Colossus’s 17 armour segments once and reused it across 762 plates.",
+                "I compared Demos 28 and 29 in three pairs of runs per scene, alternating the order of the builds. Each run rendered offscreen at 2304 × 1296 with the render scale fixed at 84%. After a five-second warm-up I measured 20 seconds of play.",
+                "At the harbor, mean frame time fell by 0.22 ms while the 95th percentile rose by 0.14 ms. In the Colossus fight they rose by 0.59 ms and 1.37 ms respectively. These are medians of the paired changes. Memory pressure stayed high throughout. With three pairs and several changes in the same build, I can’t isolate the cost of the fountain or the armour."
               ]
             },
             {
@@ -2247,26 +2273,43 @@
                 "Back Issa up against the courtyard wall and the camera runs out of room. Raising it helps until he slips under an arch.",
                 "The camera checks the space overhead, adjusts its height and widens the view to fit both fighters. The player can still steer it with the right stick."
               ]
+            },
+            {
+              "id": "series",
+              "heading": "Who answered the phone?",
+              "paragraphs": [
+                "In Put Me Through, Dean asks a witness whether she heard Dre answer. She remembers hearing Tasha’s phone announce a connection. The distinction changes what Dean can infer from the recording.",
+                "I returned to that distinction in the three New York chapters. A clerk appears on a city attendance register while her daughter puts up missing-person posters. The hotel has checked Issa in before he arrives. By Shutdown, the disputed evidence is a signature."
+              ]
             }
           ],
-          "status": "The animated episodes and gameplay clips are public. The fighting game is in development."
+          "status": "The five parts of the series are available in English. Part 5 has three chapters. The Unreal Engine prototype remains in development. The measurements here come from the Mac build."
         },
         "fr": {
           "sections": [
             {
-              "id": "aradu-zero-harbor",
-              "heading": "Un seul ordre change au port de Tanger",
+              "id": "input",
+              "heading": "Comment le jeu reconnaît un appui bref",
               "paragraphs": [
-                "J’ai joué deux fois les premières secondes d’un même combat. Face à Issa et Dean, les ennemis étaient disposés de la même façon. Je n’ai changé qu’un ordre donné à l’escouade Flock, en remplaçant « Feinte » par « Attaque ». Au bout d’un peu plus de cinq secondes, le même ennemi volant se trouvait à 16,33 mètres de la position qu’il occupait au même instant lors du premier essai.",
-                "Je tiens à préserver cet écart. En cherchant à rendre le combat plus fluide, j’ai découvert que le jeu continuait d’animer une fontaine dans une cour à un kilomètre de là."
+                "J’ai fixé à 200 millisecondes le seuil de déclenchement de la visée. Lors de deux essais isolés, le dernier relevé de la touche enfoncée est intervenu à 199 puis à 200 millisecondes. Dans le premier cas, le jeu a retenu un appui bref, alors que j’avais relâché la touche au même instant dans les deux essais.",
+                "Dans la démo 29, le jeu vérifie à nouveau la durée au moment du relâchement. J’ai simulé des appuis brefs, des appuis prolongés et des annulations avec Issa et Dean à 30, 60 et 120 Hz. La version Mac a distingué les trois gestes à chaque fréquence. Il reste à apprécier le délai manette en main."
               ]
             },
             {
-              "id": "two-taps",
-              "heading": "Qui donne le tempo ?",
+              "id": "aradu-zero-harbor",
+              "heading": "Deux ordres au port de Tanger",
               "paragraphs": [
-                "Dans Two Taps, Maya fait écouter quatre mesures de sa chanson à une IA sur son téléphone. L’IA lui propose d’accélérer. Quand Kamile lui demande ce que son oreille lui dicte, Maya a envie de ralentir.",
-                "Le jeu pose une question voisine. Jusqu’où le logiciel peut-il anticiper les gestes du joueur avant de décider à sa place ?"
+                "Dans la démo 28, j’ai rejoué deux fois le début du même combat. J’ai demandé à l’escadrille de feinter, puis d’attaquer lors du second essai. Au bout de 5,33 secondes, les deux positions du même adversaire en vol étaient distantes de 16,33 mètres.",
+                "J’ai repris ces deux trajectoires comme référence pour la démo 29. Pour chaque ordre, les positions enregistrées des adversaires coïncidaient avec celles de la version précédente. Ce contrôle porte sur le déroulement du combat. La durée de chaque image demande une autre mesure."
+              ]
+            },
+            {
+              "id": "rendering",
+              "heading": "Moins de calculs, des images plus rapides ?",
+              "paragraphs": [
+                "Au port, j’ai supprimé l’envoi au moteur de rendu de 464 mises à jour concernant une cour éloignée. Les pétales continuent de dériver pour se retrouver au bon endroit au retour du joueur. Je calcule aussi une seule fois l’orientation de chacun des 17 segments de l’armure du Colosse pour positionner ses 762 plaques.",
+                "Pour chaque scène, j’ai comparé les démos 28 et 29 sur trois paires d’essais en alternant l’ordre des versions. Le rendu hors écran était réglé sur 2 304 × 1 296, à une échelle fixe de 84 %. Après cinq secondes de mise en route, j’ai mesuré vingt secondes de jeu.",
+                "Au port, le temps moyen par image a baissé de 0,22 ms et le 95ᵉ centile a augmenté de 0,14 ms. Face au Colosse, les deux valeurs ont augmenté de 0,59 ms et de 1,37 ms. Ces chiffres sont les médianes des écarts par paire. La pression sur la mémoire est restée forte. Avec trois paires et plusieurs modifications à la fois, je ne peux pas isoler le coût de la fontaine ou de l’armure."
               ]
             },
             {
@@ -2284,26 +2327,43 @@
                 "Quand Issa recule jusqu’au mur de la cour, la caméra manque de place. La faire monter aide, jusqu’au moment où Issa passe sous une arche.",
                 "La caméra mesure l’espace disponible au-dessus d’elle, ajuste sa hauteur et élargit le champ pour cadrer les deux combattants. Le joueur garde la main sur l’orientation avec le stick droit."
               ]
+            },
+            {
+              "id": "series",
+              "heading": "Qui a décroché ?",
+              "paragraphs": [
+                "Dans Put Me Through, Dean demande à une témoin si elle a entendu Dre répondre. Elle se souvient que le téléphone de Tasha a annoncé que la communication était établie. Cette nuance change ce que Dean peut déduire de l’enregistrement.",
+                "J’ai repris cette distinction dans les trois chapitres new-yorkais. Une employée de la ville est inscrite comme présente alors que sa fille placarde des avis de disparition. L’hôtel a enregistré l’arrivée d’Issa avant qu’il ne se présente. Dans Shutdown, c’est la valeur d’une signature qui est en jeu."
+              ]
             }
           ],
-          "status": "Les épisodes et les extraits du jeu sont accessibles au public. Le jeu de combat est en cours de développement."
+          "status": "Les cinq parties de la série sont disponibles en anglais. La cinquième comprend trois chapitres. Le prototype sous Unreal Engine est en développement. Les mesures proviennent de la version Mac."
         },
         "pt": {
           "sections": [
             {
-              "id": "aradu-zero-harbor",
-              "heading": "Uma ordem no porto de Tânger",
+              "id": "input",
+              "heading": "Como o jogo reconhece um toque breve",
               "paragraphs": [
-                "Repeti o início do mesmo combate. Nas duas vezes, Issa e Dean enfrentaram a mesma formação. Mudei apenas a ordem dada ao grupo Flock, de Finta para Ataque. Pouco mais de cinco segundos depois do início do combate, um dos inimigos voadores estava a 16,33 metros de onde se encontrava no mesmo instante da primeira vez.",
-                "É uma diferença que vale a pena preservar. Quando procurei formas de tornar o combate mais fluido, descobri que o jogo continuava a animar uma fonte num pátio a um quilómetro dali."
+                "Fixei em 200 milissegundos o limiar para começar a apontar. Em dois ensaios isolados, a última leitura do botão premido ocorreu aos 199 e aos 200 milissegundos. No primeiro caso, o jogo registou um toque breve, embora eu tenha soltado o botão no mesmo instante em ambos os ensaios.",
+                "Na demonstração 29, o jogo volta a verificar a duração quando se solta o botão. Simulei toques breves, pressões prolongadas e cancelamentos com Issa e Dean a 30, 60 e 120 Hz. A versão para Mac distinguiu os três gestos em todas as frequências. Falta avaliar o tempo de resposta com o comando na mão."
               ]
             },
             {
-              "id": "two-taps",
-              "heading": "Quem decide o andamento?",
+              "id": "aradu-zero-harbor",
+              "heading": "Duas ordens no porto de Tânger",
               "paragraphs": [
-                "Em Two Taps, Maya toca quatro compassos da sua canção para uma IA no telemóvel. A IA sugere um andamento mais rápido. Quando Kamile lhe pergunta o que lhe diz o ouvido, Maya prefere abrandar.",
-                "O jogo levanta uma questão semelhante. Até onde pode o software antecipar os movimentos de quem joga antes de começar a decidir por essa pessoa?"
+                "Na demonstração 28, repeti duas vezes o início do mesmo combate. Dei à esquadrilha a ordem de simular um ataque no primeiro ensaio e de atacar no segundo. Aos 5,33 segundos, as posições do mesmo adversário no ar distavam 16,33 metros entre os ensaios.",
+                "Usei as duas trajetórias como referência para a demonstração 29. Para cada ordem, as posições registadas dos adversários coincidiram com as da versão anterior. Esta comparação permite verificar a sequência inicial do combate. A duração de cada fotograma exige outra medição."
+              ]
+            },
+            {
+              "id": "rendering",
+              "heading": "Menos cálculos, fotogramas mais rápidos?",
+              "paragraphs": [
+                "No porto, deixei de enviar ao motor de renderização 464 atualizações de objetos num pátio distante. As pétalas continuam a mover-se para estarem no sítio certo quando o jogador regressar. Também passei a calcular uma só vez a orientação de cada um dos 17 segmentos da armadura do Colosso e a reutilizá-la nas 762 placas.",
+                "Comparei as demonstrações 28 e 29 em três pares de ensaios por cena, alternando a ordem das versões. A renderização decorreu fora do ecrã, com saída de 2304 × 1296 e escala fixa de 84%. Após cinco segundos de aquecimento, medi vinte segundos de jogo.",
+                "No porto, o tempo médio por fotograma diminuiu 0,22 ms e o percentil 95 subiu 0,14 ms. No combate com o Colosso, os dois valores subiram, respetivamente, 0,59 ms e 1,37 ms. Os valores são as medianas das diferenças entre os ensaios de cada par. A pressão sobre a memória manteve-se elevada. Com três pares e várias alterações em simultâneo, não consigo isolar o custo da fonte ou da armadura."
               ]
             },
             {
@@ -2321,9 +2381,17 @@
                 "Quando Issa recua até à parede do pátio, a câmara fica sem espaço. Subir a câmara ajuda até Issa passar por baixo de um arco.",
                 "A câmara mede o espaço livre por cima, ajusta a altura e alarga o campo de visão para enquadrar os dois lutadores. Quem joga continua a orientar a câmara com o manípulo direito."
               ]
+            },
+            {
+              "id": "series",
+              "heading": "Quem atendeu o telefone?",
+              "paragraphs": [
+                "Em Put Me Through, Dean pergunta a uma testemunha se ouviu Dre atender. Ela lembra-se de ouvir o telefone de Tasha anunciar que a ligação tinha sido estabelecida. A distinção muda o que Dean pode deduzir da gravação.",
+                "Retomei a questão nos três capítulos de Nova Iorque. Uma funcionária municipal consta do registo de presenças enquanto a filha afixa cartazes à sua procura. O hotel já registou a entrada de Issa antes de ele chegar. Em Shutdown, está em causa o valor de uma assinatura."
+              ]
             }
           ],
-          "status": "Os episódios de animação e os vídeos de demonstração do jogo estão disponíveis ao público. O jogo de luta está em desenvolvimento."
+          "status": "As cinco partes da série estão disponíveis em inglês. A quinta tem três capítulos. O protótipo em Unreal Engine está em desenvolvimento. As medições foram feitas na versão para Mac."
         }
       }
     }

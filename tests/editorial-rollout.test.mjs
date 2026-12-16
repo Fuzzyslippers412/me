@@ -183,7 +183,7 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.equal(home.split('id="aradu-zero"').length - 1, 1);
     assert.match(home, /id="engineering"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero"/);
     assert.ok(home.includes(`href="${route}#gameplay"`));
-    assert.ok(home.includes(`href="${project.site}watch/you-picked-up/"`));
+    assert.ok(home.includes(`href="${project.site}watch/accounted-for/"`));
     assert.ok(article.includes('id="gameplay"'));
     assert.ok(article.includes('"applicationCategory": "GameApplication"'));
     assert.ok(!article.includes('"operatingSystem": "Web"'));
@@ -193,6 +193,14 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.equal(article.split('href="https://araduzero.com/game/#roblox-').length - 1, 4);
     assert.ok(article.includes('you-picked-up.jpg'));
     assert.ok(article.includes('04:33'));
+    assert.equal(article.split('href="https://araduzero.com/watch/').length - 1, 7);
+    assert.ok(article.includes('href="#episodes"') && article.includes('id="episodes"'));
+    assert.ok(article.includes('05:00') && article.includes('03:12'));
+    assert.ok(article.includes(lang === "en" ? "1.37 ms" : "1,37 ms"));
+    assert.ok(article.includes('120 Hz'));
+    for (const path of ["watch/put-me-through/", "watch/accounted-for/", "watch/already-checked-in/", "watch/shutdown/", "cast/noor/", "cast/fadi/", "cast/loic/"]) {
+      assert.ok(article.includes(`href="${project.site}${path}"`), path);
+    }
     assert.equal(project.site, "https://araduzero.com/");
     for (const part of ["watch/the-last-human-things/", "watch/two-taps/", "watch/you-picked-up/", "shorts/you-were-already-here/", "game/#teleport", "game/#roblox-dean", "merch/", "cast/", "cast/issa/", "cast/dean-owens/", "cast/hugh/", "cast/tony/", "cast/harlem/", "game/#issa-vs-colossus", "game/#game-trailer"]) {
       assert.ok(article.includes(`href="${project.site}${part}"`), part);

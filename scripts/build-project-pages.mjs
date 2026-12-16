@@ -37,7 +37,7 @@ for (const project of projects.filter((p) => p.pageContent)) {
       const figure = illustration ? renderProjectMedia(project, lang, "section", illustration) : "";
       const note = researchNotes.find(n => n.project === project.slug && n.slug === section.id);
       const noteLink = note ? `<p><a class="link" href="${researchNotePath(note.slug, lang)}">${e(note.locales[lang].title)} <span aria-hidden="true">→</span></a></p>` : "";
-      const series = aradu && section.id === "two-taps";
+      const series = aradu && section.id === "series";
       return `<section class="page-section"${note ? ` id="${e(note.slug)}"` : ""}><h2>${e(section.heading)}</h2>${paragraphs}${figure}${action}${noteLink}${series ? araduFilms(lang) : ""}</section>${series ? araduCast(lang) : ""}`;
     });
     const media = renderProjectMedia(project, lang, "case-study");
