@@ -52,7 +52,7 @@ const editions = {
 };
 const playIcon = '<svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M2 1 14 8 2 15Z"/></svg>';
 const out = '<span aria-hidden="true">↗</span>';
-const hub = "https://quietcircuitsecurity.com/aradu-zero/";
+const hub = "https://araduzero.com/";
 const img = (name, width, height, eager = false) =>
   `<img src="${base}${name}" width="${width}" height="${height}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" />`;
 
@@ -63,7 +63,7 @@ export function araduCover(lang) {
 function player(lang) {
   return `<video controls playsinline preload="none" width="1280" height="720" poster="${base}gameplay-teaser.webp" aria-label="ARADU ZERO · ${editions[lang].trailer}" src="${base}gameplay-teaser-720.mp4">
       ${Object.entries(tracks).map(([code, language]) => `<track kind="captions" srclang="${code}" label="${language}" src="${base}gameplay-teaser.${code}.vtt"${lang === code ? " default" : ""} />`).join("\n      ")}
-      <a href="${hub}#gameplay-teaser">${editions[lang].trailer}</a>
+      <a href="${hub}game/#game-trailer">${editions[lang].trailer}</a>
     </video>`;
 }
 
@@ -78,7 +78,7 @@ export function araduFeature(lang, projects) {
             <h2 id="aradu-title"><a href="${route}">ARADU <em>ZERO</em></a></h2>
             <p class="az-pitch">${copy.pitch}</p>
             <div class="az-choices">
-              <a class="az-watch" href="${hub}#part-2">${playIcon}${copy.watch}</a>
+              <a class="az-watch" href="${hub}watch/two-taps/">${playIcon}${copy.watch}</a>
               <a class="az-read" href="${route}">${copy.study} <span aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -111,14 +111,14 @@ export function araduGame(lang) {
   const t = editions[lang];
   return `<div id="gameplay" class="az-player">
       ${player(lang)}
-      <div class="az-caption"><span>${t.trailer} · 00:24</span><a href="${hub}#issa-vs-colossus">${t.match} ${out}</a></div>
+      <div class="az-caption"><span>${t.trailer} · 00:24</span><a href="${hub}game/#issa-vs-colossus">${t.match} ${out}</a></div>
       <details><summary>${t.transcript}</summary><p>${t.action}</p></details>
     </div>`;
 }
 
 export function araduFilms(lang) {
   const t = editions[lang];
-  const episode = (part, title, file, width, height, length) => `<a href="${hub}#part-${part}">
+  const episode = (part, title, file, width, height, length) => `<a href="${hub}watch/${file.replace(/\.jpg$/, "")}/">
       <span class="az-frame">${img(file,width,height)}${playIcon}<small>${length}</small></span>
       <span class="az-part">${t.part} ${part}</span>
       <strong lang="en">${title}</strong> ${out}
@@ -132,10 +132,10 @@ export function araduFilms(lang) {
 
 export function araduCast(lang) {
   const t = editions[lang];
-  const cards = Object.entries(cast).map(([id,name]) => `<a href="${hub}#cast-${id}">${img("cast/"+id+".webp",760,760)}<span>${name} ${out}</span></a>`);
+  const cards = Object.entries(cast).map(([id,name]) => `<a href="${hub}cast/${id}/">${img("cast/"+id+".webp",760,760)}<span>${name} ${out}</span></a>`);
   return `<aside class="az-cast" aria-labelledby="cast-title">
       <h2 id="cast-title">${t.cast}</h2>
-      <a href="${hub}#cast">${t.profiles} ${out}</a>
+      <a href="${hub}cast/">${t.profiles} ${out}</a>
       <div>${cards.join("\n        ")}</div>
     </aside>`;
 }

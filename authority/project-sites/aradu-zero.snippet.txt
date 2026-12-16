@@ -5,7 +5,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "ARADU ZERO",
-  "url": "https://quietcircuitsecurity.com/aradu-zero/",
+  "url": "https://araduzero.com/",
   "description": "Armel Tenkiang brings Issa from the ARADU ZERO animated series into an Unreal Engine prototype, with opponents that spot patterns and a camera that adapts to the arena.",
   "dateModified": "2026-12-15",
   "disambiguatingDescription": "Animated Series and Fighting Game",
@@ -18,7 +18,7 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://quietcircuitsecurity.com/aradu-zero/"
+    "@id": "https://araduzero.com/"
   },
   "subjectOf": {
     "@type": "WebPage",

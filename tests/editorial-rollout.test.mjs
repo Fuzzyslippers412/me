@@ -183,13 +183,14 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.equal(home.split('id="aradu-zero"').length - 1, 1);
     assert.match(home, /id="engineering"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero"/);
     assert.ok(home.includes(`href="${route}#gameplay"`));
-    assert.ok(home.includes(`href="${project.site}#part-2"`));
+    assert.ok(home.includes(`href="${project.site}watch/two-taps/"`));
     assert.ok(article.includes('id="gameplay"'));
     assert.ok(article.includes('"applicationCategory": "GameApplication"'));
     assert.ok(!article.includes('"operatingSystem": "Web"'));
     assert.ok(article.includes('id="cast-title"'));
-    for (const part of ["part-1","part-2","cast-issa","cast-dean-owens","cast-hugh","cast-tony","cast-harlem","issa-vs-colossus"]) {
-      assert.ok(article.includes(`href="${project.site}#${part}"`), part);
+    assert.equal(project.site, "https://araduzero.com/");
+    for (const part of ["watch/the-last-human-things/", "watch/two-taps/", "cast/", "cast/issa/", "cast/dean-owens/", "cast/hugh/", "cast/tony/", "cast/harlem/", "game/#issa-vs-colossus", "game/#game-trailer"]) {
+      assert.ok(article.includes(`href="${project.site}${part}"`), part);
     }
     for (const document of [home, article]) {
       assert.equal(document.split('src="/scripts/aradu-zero.js?').length - 1, 1);

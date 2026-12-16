@@ -25,6 +25,6 @@ These files are deployment patches for profiles and project sites outside the pe
 | GhostProtocol | blocked | No verified public destination; no external authorship patch is generated. |
 | ChattyPatty | blocked | No verified public destination; no external authorship patch is generated. |
 | Soundcheck.AI | ready | Install the visible creator line and matching JSON-LD on https://sound-check.ai. |
-| ARADU ZERO | ready | Install the visible creator line and matching JSON-LD on https://quietcircuitsecurity.com/aradu-zero/. |
+| ARADU ZERO | ready | Install the visible creator line and matching JSON-LD on https://araduzero.com/. |
 
 Do not deploy a snippet onto a parked, repurposed, or mismatched domain. Verify the canonical HTTPS page first.
