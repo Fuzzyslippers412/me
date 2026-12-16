@@ -35,16 +35,20 @@ function row(project, lang, config) {
         </article>`;
 }
 
-export function renderIllustratedIndex(html, { lang, config, projectData }) {
-  const text = illustratedCopy[lang];
+export function directoryGroups(projectData) {
   const records = new Map(projectData.projects.map(p => [p.slug, p]));
-  const featuredRows = editorial.selectedProjects.map(slug => featured(records.get(slug), lang, config));
   const systems = [records.get("home"), { slug: "galidima", name: "Galidima" }, records.get("au-jour-le-jour")];
   const listed = new Set([...editorial.selectedProjects, ...systems.map(p => p.slug)]);
   // Newly registered projects follow the curated order, even before an index blurb is added.
   const order = new Set([...editorial.projectOrder, ...records.keys()]);
   const more = [...order].filter(slug => records.has(slug) && !listed.has(slug));
-  const sections = [featuredRows, systems.map(p => row(p, lang, config)), more.map(slug => row(records.get(slug), lang, config))];
+  return [editorial.selectedProjects.map(slug => records.get(slug)), systems, more.map(slug => records.get(slug))];
+}
+
+export function renderIllustratedIndex(html, { lang, config, projectData }) {
+  const text = illustratedCopy[lang];
+  const sections = directoryGroups(projectData).map((projects, i) =>
+    projects.map(project => (i === 0 ? featured : row)(project, lang, config)));
   const links = groups.map((id, i) => `<a href="#${id}" id="show-${id}">${e(text.groups[i])}</a>`);
   const panels = groups.map((id, i) => `<section class="index-group" id="${id}" aria-labelledby="title-${id}">
         <h2 id="title-${id}">${e(text.groups[i])}</h2>

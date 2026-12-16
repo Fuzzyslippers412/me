@@ -7,7 +7,9 @@ export const editionStyles = [
   "styles/kinfolio-source.css",
   "styles/field-writing.css",
   "styles/aradu-zero.css",
-  "styles/illustrated-index.css"
+  "styles/illustrated-index.css",
+  "styles/illustrated-shell.css",
+  "styles/illustrated-studies.css"
 ];
 
 export const editionScripts = ["scripts/four-project-home.js", "scripts/kinfolio-source.js", "scripts/field-research.js", "scripts/field-writing.js", "scripts/field-recovery.js", "scripts/aradu-zero.js", "scripts/illustrated-index.js"];
@@ -19,14 +21,22 @@ export const editionSocialCovers = Object.fromEntries(
   ["it", "en", "fr", "pt"].map(lang => [lang, `media/editorial/social-${lang}.png`])
 );
 
+export function isStudy(route, config) {
+  return (route.startsWith(config.projects) && route !== config.projects) || route === config.research + "galidima/";
+}
+
 export function stylesForRoute(route, config) {
-  const [shell, landings, research, reading, home, kinfolio, writing, aradu, directory] = editionStyles;
-  if (route === config.projects) return [shell, directory];
+  const [shell, landings, research, reading, home, kinfolio, writing, aradu, directory, paper, studies] = editionStyles;
+  if (route === config.projects) return [shell, paper, directory];
+  if (isStudy(route, config)) {
+    const styles = [shell];
+    if (route === config.projects + "aradu-zero/") styles.push(aradu);
+    if (route === config.projects + "kinfolio/") styles.push(kinfolio);
+    return [...styles, paper, studies];
+  }
   if (route === config.home) return [shell, landings, home, aradu];
-  if (route === config.projects + "aradu-zero/") return [shell, reading, aradu];
   if (route === config.about) return [shell, landings, writing];
   if (route === config.updates) return [shell, reading, writing];
-  if (route === config.projects + "kinfolio/") return [shell, reading, kinfolio];
   return [shell, route === config.research ? research : reading];
 }
 

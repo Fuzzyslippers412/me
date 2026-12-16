@@ -34,7 +34,8 @@
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=44" />
     <link rel="stylesheet" href="/styles/editorial-shell.css?v=4" />
-    <link rel="stylesheet" href="/styles/editorial-reading.css?v=4" />
+    <link rel="stylesheet" href="/styles/illustrated-shell.css?v=4" />
+    <link rel="stylesheet" href="/styles/illustrated-studies.css?v=4" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
@@ -185,14 +186,80 @@
 <div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Fluxo: Animação desativada" data-motion-label="Fluxo" data-motion-on="Animação ativada" data-motion-off="Animação desativada" data-motion-reduced="Movimento reduzido" hidden>Fluxo</button></div>
 <!-- river:control:end -->
     </header>
-    <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading"><!-- presentation:cover-open:end -->
+    <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading" data-study="home"><!-- presentation:cover-open:end -->
       <nav class="breadcrumbs" aria-label="Navegação estrutural"><a href="/pt/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/pt/projects/">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">Home</span></nav>
       <span class="eyebrow">Projeto</span>
-      <h1>Home</h1>
+      <h1>Home</h1><!-- presentation:cover-title:start --><p class="atlas-intro">O que pode fazer no Android TV quando o servidor de casa fica indisponível?</p><!-- presentation:cover-title:end -->
       <div class="page-meta"><span>Desenvolvimento privado</span>
         <span class="page-updated">Atualizado <time datetime="2026-11-10">10 de nov. de 2026</time></span></div>
       <p class="page-byline">Projeto de <a href="/pt/about/" rel="author">Armel Tenkiang</a>.</p>
-      <div class="cta"><a class="link" href="#technical-notes">Notas sobre o sistema</a></div><!-- presentation:cover-close:start --></div></div><!-- presentation:cover-close:end -->
+      <div class="cta"><a class="link" href="#technical-notes">Notas sobre o sistema</a></div><!-- presentation:cover-close:start --></div><div class="atlas-visual"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+  <pattern id="home-dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a2c1a7"/></pattern>
+  <pattern id="home-grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><path d="M1 0v5" stroke="#743f2a"/></pattern>
+  <pattern id="home-scan" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><path d="M1 0v4" stroke="#fff3c5"/></pattern>
+  <path id="home-glass" d="M111 95Q201 87 281 95Q292 97 294 110Q301 156 294 197Q292 212 280 214Q196 221 111 214Q98 212 96 200Q89 149 96 107Q98 97 111 95Z"/>
+  <clipPath id="home-window"><use href="#home-glass"/></clipPath>
+  <path id="home-pine" d="m0 0 8 20-3-1 9 17-5-2 10 19-6-2 9 18h-44l9-18-6 2 10-19-5 2 9-17-3 1Z" fill="#1c413d"/>
+  <g id="home-dial">
+    <circle r="20" fill="#3a3027" stroke="#251f1e" stroke-width="2"/>
+    <circle r="16.5" fill="#f1d59d" stroke="#9b704d" stroke-width="2"/>
+    <circle r="11.5" fill="#c28955" stroke="#352721"/>
+    <rect x="-3" y="-14" width="6" height="26" rx="2" fill="#37322a"/>
+    <path d="M0-15v6" stroke="#f4dfb4" stroke-width="2"/>
+  </g>
+</defs>
+<rect width="480" height="300" fill="#39726d"/>
+<rect width="480" height="217" fill="url(#home-dot)" opacity=".48"/>
+<path d="M0 218h480v82H0Z" fill="#284e4c"/>
+<path d="M0 218h480M20 241h130m238-7h92M0 270h192m66 14h189m-30-38h63" stroke="#7ca08c" fill="none"/>
+<path d="m24 248 139-23 219 10 25 18-125 11H49Z" fill="#192f30"/>
+<g fill="none" stroke-linecap="round">
+  <path d="m130 12 78 61 102-53" stroke="#1f3530" stroke-width="6"/>
+  <path d="m130 11 78 61 102-53" stroke="#edd8ac" stroke-width="3"/>
+</g>
+<g stroke="#352820" stroke-width="2" stroke-linejoin="round">
+  <path d="M182 67q3-16 23-16t24 16m-132 162 1 20h21l6-20m185 0 5 20h21l3-20" fill="#794127"/>
+  <path d="M97 63h263q12 0 18 9l6 10v141q0 8-9 9l-30 5H87z" fill="#713924"/>
+  <path d="M370 75h10v149h-10z" fill="url(#home-grain)" stroke="none"/>
+  <rect x="61" y="63" width="309" height="176" rx="13" fill="#c06a38"/>
+  <rect x="66" y="67" width="299" height="167" rx="10" fill="none" stroke="#e69f62"/>
+  <rect x="76" y="77" width="287" height="149" rx="6" fill="#523328"/>
+  <rect x="80" y="81" width="229" height="141" rx="6" fill="#ead19f"/>
+  <rect x="84" y="85" width="221" height="133" rx="8" fill="#977652" stroke-width="1"/>
+  <rect x="315" y="81" width="44" height="141" rx="3" fill="#c88b53"/>
+</g>
+<g clip-path="url(#home-window)">
+  <path fill="#edaf5d" d="M90 88h211v136H90z"/>
+  <circle cx="221" cy="138" r="32" fill="#fff2c6"/>
+  <path d="M74 149Q113 119 171 145T248 143q39-28 69-14v95H74Z" fill="#b95738"/>
+  <path d="m77 170 50-30 42 8 63 27 34-21 49-15v87H77Z" fill="#51816b"/>
+  <path d="M94 190Q128 159 227 170q30 3 84-26v82H94Z" fill="#a6ad67"/>
+  <g stroke="#243c30" stroke-width="2" stroke-linejoin="round">
+    <path d="M168 150h39v21h-39zm29 21v-20l12-13 12 13v20Z" fill="#fff0c7"/>
+    <path d="m163 152 12-15h34l-12 15Z" fill="#8a3d26"/>
+    <path d="M183 136v-7h5v7m16 35v-12h7v12m-37-15v6m9-6v6" fill="#274c40"/>
+  </g>
+  <path d="M70 155q25-10 83 15t91 0l58-24v83H70Z" fill="#27514a"/>
+  <use href="#home-pine" x="125" y="116"/>
+  <use href="#home-pine" transform="translate(258 132) scale(.69)"/>
+  <use href="#home-pine" transform="translate(282 113) scale(.9)"/>
+  <path d="M200 175q-49 11 1 17t-16 30h42q45-27-5-32t-14-15Z" fill="#edd68b"/>
+  <path fill="url(#home-scan)" d="M83 87h227v142H83z" opacity=".25"/>
+</g>
+<use href="#home-glass" fill="none" stroke="#2c2b24" stroke-width="3"/>
+<path d="M102 130q0-27 12-28l51-3" fill="none" stroke="#ffefcb" stroke-width="3" opacity=".72"/>
+<use href="#home-dial" transform="translate(337 106) rotate(40)"/>
+<use href="#home-dial" transform="translate(337 151) rotate(-65)"/>
+<rect x="321" y="178" width="32" height="38" rx="2" fill="url(#home-grain)" stroke="#483026"/>
+<path d="M350 268l46-103 35 12-27 82-25 16Z" fill="#172f2e"/>
+<g transform="translate(415 149) rotate(20)" stroke="#202424" stroke-width="2">
+  <rect x="-20" width="42" height="123" rx="7" fill="#1c2b2a"/>
+  <rect x="-24" width="42" height="119" rx="7" fill="#464840"/>
+  <circle cx="-12" cy="12" r="5" fill="#e46d46"/>
+  <circle cx="-3" cy="40" r="15" fill="#ebcb93"/>
+  <circle cx="-3" cy="40" r="7" fill="#434a42"/>
+  <path d="M-15 68h8m7 0h8m-23 12h8m7 0h8m-23 12h8m7 0h8" stroke="#e6dcb7" stroke-width="5" stroke-linecap="round"/>
+</g></svg></div></div><!-- presentation:cover-close:end -->
 <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Uma plataforma doméstica local com interface nativa para televisão. Um hub mantém os registos; os dispositivos guardam uma cache e uma fila de alterações permitidas.</p></section>
@@ -249,21 +316,94 @@
         <h2 id="section-7">Investigação relacionada</h2>
         <p><a href="/pt/research/#local-state">Estado local-first e recuperação</a></p>
       </section>
-<!-- presentation:related:end -->
+<!-- presentation:related:end --><!-- presentation:study-nav:start --><nav class="study-nav" aria-label="Todos os projetos">
+        <a href="/pt/projects/mudeca/" rel="prev">
+          <span aria-hidden="true"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Desdobrável ilustrado da comunidade com uma escola, uma pasta de trabalho, dois balões de conversa e uma onda sonora." preserveAspectRatio="xMidYMid slice"><defs><pattern id="mu-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#b09d60"/></pattern></defs>
+            <rect width="320" height="206" fill="#e8c872"/><path d="M0 185 320 119v87H0z" fill="url(#mu-dots)"/>
+            <g transform="translate(33 35) rotate(-4 126 71)">
+              <path d="m7 20 82-6 66 4 78-20 26 123-75 28-72-8-81 6z" fill="#a68552" opacity=".65"/>
+              <path d="m0 13 79-8 23 131-81 5z" fill="#fbebc3" stroke="#604b37" stroke-width="1.5"/>
+              <path d="m79 5 68 12 30 128-75-9z" fill="#cdad82" stroke="#604b37" stroke-width="1.5"/>
+              <path d="m147 17 78-21 29 124-77 25z" fill="#f5dfb0" stroke="#604b37" stroke-width="1.5"/>
+              <g transform="matrix(.94,-.06,.16,1,10,21)">
+                <g fill="none" stroke="#614c3d" stroke-width="2.2" stroke-linejoin="round">
+                  <path d="m2 27 23-18 23 18M8 23v23h35V23M21 46V33h9v13M13 29v5m24-5v5"/>
+                  <path d="M7 77h37v22H7zM17 77v-5h16v5M7 84q18 8 37 0"/><path d="M23 86h5v4h-5z" fill="#99553d"/>
+                </g>
+                <path d="M2 55h53m-53 6h36m-36 45h49" fill="none" stroke="#8f7859"/>
+              </g>
+              <g transform="matrix(1,.17,.22,.99,86,17)">
+                <g stroke="#654835" stroke-width="1.8" stroke-linejoin="round">
+                  <path d="M3 12h34v24H16l-10 8v-8H3z" fill="#f8e5b7"/>
+                  <path d="M19 28h33v22h-4v8l-11-8H19z" fill="#a96143"/>
+                </g>
+                <path d="M9 19h21m-21 6h13m4 10h17m-17 6h12" fill="none" stroke="#70513d"/>
+                <path d="M5 69h42m-42 7h32m-32 8h39m-39 8h32" fill="none" stroke="#8b7154"/>
+              </g>
+              <g transform="matrix(.94,-.28,.22,.96,159,26)">
+                <text x="0" y="22" class="four-art-serif" font-size="17" fill="#5e4839">M’muock</text>
+                <path d="M1 30h53" stroke="#8f7859"/>
+                <path d="M1 55h5m3-5v10m5-17v24m5-18v12m5-29v43m5-33v22m5-16v12m5-19v26m5-18v10m4-5h6" fill="none" stroke="#914a31" stroke-width="2.1" stroke-linecap="round"/>
+                <path d="M2 83h50m-50 7h40m-40 7h46" fill="none" stroke="#8f7859"/>
+              </g>
+            </g></svg></span>
+          <span><small>Projeto anterior</small>MUDECA Tri-State</span>
+        </a>
+        <a href="/pt/projects/">Todos os projetos</a>
+        <a href="/pt/research/galidima/" rel="next">
+          <span aria-hidden="true"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+  <pattern id="galidima-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a5c1c4"/></pattern>
+  <pattern id="galidima-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0v5" stroke="#86a7a1"/></pattern>
+  <pattern id="galidima-grid" width="29" height="29" patternUnits="userSpaceOnUse">
+    <path d="M0 29V0h29" stroke="#779195" stroke-width=".85" fill="none"/>
+  </pattern>
+  <clipPath id="galidima-glass"><circle r="96"/></clipPath>
+  <circle id="galidima-node" r="4.5" stroke-width="1.6"/>
+  <g id="galidima-graph">
+    <path d="M-161-51h57l53-37 41 52 53-19 31 44 41-51 45 4M-168 4l64-55 46 56 48-41 27 58 57-33 47 45 76 8M-135 77l23-42 54-30 20 60 55-43 23 60 23-46 58-2 50-43M-112 35l-56-31m64-55-8 86m61-123-7 93m75 17 46 14 11-47m-112 76 78 17m3-137 72-7" fill="none" stroke-width="1.25"/>
+    <use href="#galidima-node" x="-161" y="-51"/><use href="#galidima-node" x="-104" y="-51"/><use href="#galidima-node" x="-51" y="-88"/><use href="#galidima-node" x="-10" y="-36"/><use href="#galidima-node" x="43" y="-55"/><use href="#galidima-node" x="74" y="-11"/><use href="#galidima-node" x="115" y="-62"/><use href="#galidima-node" x="160" y="-58"/><use href="#galidima-node" x="-168" y="4"/><use href="#galidima-node" x="-58" y="5"/><use href="#galidima-node" x="17" y="22"/><use href="#galidima-node" x="121" y="34"/><use href="#galidima-node" x="-135" y="77"/><use href="#galidima-node" x="-112" y="35"/><use href="#galidima-node" x="-38" y="65"/><use href="#galidima-node" x="197" y="42"/><use href="#galidima-node" x="40" y="82"/><use href="#galidima-node" x="63" y="36"/><use href="#galidima-node" x="171" y="-9"/>
+  </g>
+</defs>
+<rect width="480" height="300" fill="#2e4053"/>
+<rect width="480" height="300" fill="url(#galidima-grid)" opacity=".72"/>
+<path d="M0 174 242 0H0zm183 126L480 83v217Z" fill="url(#galidima-dot)" opacity=".32"/>
+<use href="#galidima-graph" transform="translate(195 145)" stroke="#a4b9af" fill="#293844"/>
+<g transform="translate(193 146)" stroke="#1c2d35" stroke-width="2">
+  <g transform="rotate(24)">
+    <path d="M91 15h45l16-7h111q24 0 24 16t-24 16H152l-16-7H91Z" fill="#172632" opacity=".65"/>
+    <rect x="96" y="-13" width="71" height="26" rx="3" fill="#bf8b55"/>
+    <path d="M137-13q42 0 104-8 32-3 32 21t-32 21q-62-8-104-8Z" fill="#bc5b3b"/>
+    <path d="M139 2q104 2 132-10 5 28-26 28L139 13Z" fill="#903b30" stroke="none"/>
+    <path d="M158-7q49 0 92-7" stroke="#e29c6c" stroke-width="3"/>
+    <rect x="132" y="-17" width="21" height="34" rx="3" fill="#edbf77"/>
+    <path d="M138-16v32m8-32v32M111-5h20" stroke="#9c6c47"/>
+    <circle cx="249" r="6.5" fill="#e3ba73"/>
+  </g>
+  <circle cx="-4" cy="10" r="117" fill="#152330" stroke="none" opacity=".6"/>
+  <circle r="116" fill="#d3a163" stroke-width="3"/>
+  <circle r="111" fill="#f9d992" stroke="#7d5a3f"/>
+  <circle r="103" fill="#8e684c"/>
+  <circle r="99" fill="#daede1" stroke-width="4"/>
+  <g clip-path="url(#galidima-glass)" stroke-width="1.5">
+    <path d="M-108 41Q-43 84 64-55l35-34v189h-207Z" fill="url(#galidima-hatch)" stroke="none" opacity=".7"/>
+    <g transform="translate(6 5) scale(1.44)">
+      <use href="#galidima-graph" stroke="#284751" fill="#fff0c0"/>
+      <path d="m-112 35 54-30 48-41 27 58 57-33" fill="none" stroke="#b4422b" stroke-width="3.5"/>
+      <g fill="#d6623f" stroke="#682b21">
+        <circle cx="-58" cy="5" r="7"/><circle cx="-10" cy="-36" r="7"/><circle cx="17" cy="22" r="7"/>
+        <circle cx="17" cy="22" r="13" fill="none" stroke-width="1.25"/>
+      </g>
+    </g>
+    <path d="M-85-15a86 86 0 0 1 63-68" stroke="#fffcee" fill="none" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</g></svg></span>
+          <span><small>Projeto seguinte</small>Galidima</span>
+        </a>
+      </nav><!-- presentation:study-nav:end -->
     </main>
     <footer class="site-footer">
-      <div class="footer-signature">
-        <a href="/pt/">Armel Tenkiang</a>
-        <span>Sistemas, investigação e notas de projeto.</span>
-      </div>
-      <nav class="footer-nav" aria-label="Rodapé">
-        <a href="/pt/projects/">Projetos</a>
-        <a href="/pt/research/">Investigação</a>
-        <a href="/pt/updates/">Atualizações</a>
-        <a href="/pt/about/">Perfil</a>
-        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-      <p class="footer-meta">© 2026 Armel Tenkiang</p>
+      <a href="/pt/">Armel Tenkiang</a>
+      <a href="/pt/research/#atlas-matrix">Investigação comum aos projetos <span aria-hidden="true">↗</span></a>
     </footer>
 <!-- river:script:start -->
     <script src="/scripts/river.js?v=6" defer></script>

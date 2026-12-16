@@ -42,11 +42,12 @@ for (const project of projects.filter((p) => p.pageContent)) {
     const sourceStudy = project.slug === "kinfolio" ? `\n      ${renderKinfolioSource(lang)}` : "";
     const mediaHeading = project.slug === "kinfolio" ? `\n      ${kinfolioPlanHeading(lang)}` : "";
     const actions = aradu?.links ?? `${projectLinks}<a class="link" href="${hasNotes ? "#technical-notes" : localizedPath(lang, "/projects/")}">${hasNotes ? editorial.locales[lang].notes : editorial.locales[lang].index}</a>`;
+    const introduction = `<section class="page-section"><p>${e(project.summary[lang])}</p>${aradu ? araduGame(lang) : ""}</section>`;
     const main = `<span class="eyebrow">${kind}</span>
       <h1>${e(project.name)}</h1>
       <div class="page-meta"><span>${e(aradu?.status ?? status)}</span></div>
       <div class="${sourceStudy || aradu ? "atlas-actions" : "cta"}">${actions}</div>${sourceStudy}
-      <section class="page-section"><p>${e(project.summary[lang])}</p>${aradu ? araduGame(lang) : ""}</section>${mediaHeading}
+      ${mediaHeading ? `<div class="study-intro">${mediaHeading}${introduction}</div>` : introduction}
       ${media}
       ${sections.join("\n")}
       <section class="page-section"><h2>${state}</h2><p>${e(content.status)}</p></section>`;

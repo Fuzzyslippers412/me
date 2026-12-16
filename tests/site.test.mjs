@@ -1,4 +1,6 @@
 import { illustratedCopy } from "../scripts/lib/illustrated-copy.mjs";
+import { studyCopy } from "../scripts/lib/study-copy.mjs";
+import { araduCaseHeader } from "../scripts/lib/aradu-zero.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -171,6 +173,50 @@ for (const lang of locales) {
     assert.equal((html.match(/class="index-status"/g) || []).length, 4);
     assert.ok(html.includes('href="' + config.research + '#atlas-matrix"'));
     assert.equal(enhancePresentation(html, { lang, route: config.projects, config, projectData, expertiseData }), html);
+  });
+
+  test(`${lang}: illustrated studies follow the directory order and keep their localized covers`, async () => {
+    const directory = await read(fileFor(config.projects));
+    const copy = studyCopy[lang];
+    const plain = text => text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    const entries = [...directory.matchAll(/<h3>\s*<a\b[^>]*\shref="([^"]+)"[^>]*>([^<]+)<\/a>\s*<\/h3>/g)]
+      .map(([, route, name]) => ({ route, name: plain(name), slug: route.split("/").at(-2) }));
+    assert.equal(entries.length, projectData.projects.length + 1);
+    assert.deepEqual(new Set(entries.map(item => item.slug)), new Set([...projectData.projects.map(p => p.slug), "galidima"]));
+
+    for (const [i, { route, name, slug }] of entries.entries()) {
+      const research = slug === "galidima";
+      assert.equal(route, (research ? config.research : config.projects) + slug + "/");
+      const html = await read(fileFor(route));
+      const body = html.match(/<body\b[^>]*\sclass="([^"]+)"/)?.[1].split(/\s+/);
+      assert.ok(body?.includes(research ? "research-note-view" : "project-page"), route);
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+      assert.ok(main, route);
+      const ids = [...main.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+      assert.equal(new Set(ids).size, ids.length, route + " duplicate illustration or section ID");
+      for (const [, id] of main.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id), route + " missing #" + id);
+
+      const headings = [...main.matchAll(/<div\b[^>]*\sclass="atlas-heading"[^>]*>/g)];
+      assert.deepEqual(headings.map(m => m[0].match(/\sdata-study="([^"]+)"/)?.[1]), [slug], route);
+      assert.deepEqual([...main.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map(m => plain(m[1])), [name], route);
+      const intro = slug === "aradu-zero" ? araduCaseHeader(lang).title : escapeHtml(copy.titles[slug]);
+      assert.deepEqual([...main.matchAll(/<p\s+class="atlas-intro">([\s\S]*?)<\/p>/g)].map(m => plain(m[1])), [plain(intro)], route);
+      const art = main.match(/<div\s+class="atlas-visual">\s*(<[^>]+>)/)?.[1];
+      assert.ok(art, route + " missing cover");
+      if (slug === "aradu-zero") assert.match(art, /<img\b[^>]*src="\/media\/aradu-zero\//, route);
+      else assert.ok(art.includes(selectedProjects.includes(slug) ? 'class="four-art"' : 'class="study-print"'), route);
+
+      const nav = main.match(/<nav\s+class="study-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+      assert.ok(nav, route + " missing project navigation");
+      const links = [...nav.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+      const previous = entries.at(i - 1);
+      const next = entries[(i + 1) % entries.length];
+      assert.deepEqual(links.map(m => m[1].match(/\shref="([^"]+)"/)?.[1]), [previous.route, config.projects, next.route], route);
+      for (const [link, rel, label, target] of [[links[0], "prev", copy.previous, previous], [links[2], "next", copy.next, next]]) {
+        assert.ok(link[1].includes(`rel="${rel}"`), route);
+        assert.equal(plain(link[2].replace(/<svg\b[\s\S]*?<\/svg>/g, "")), label + " " + target.name, route);
+      }
+    }
   });
 
   test(`${lang}: About has one stable introduction and retains biography and research`, async () => {

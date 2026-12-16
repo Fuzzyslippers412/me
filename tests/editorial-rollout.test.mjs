@@ -15,6 +15,7 @@ const publicFiles = await previewFiles();
 const socialSizes = new Map();
 const requiredAssets = [
   "styles/illustrated-index.css", "scripts/illustrated-index.js",
+  "styles/illustrated-shell.css", "styles/illustrated-studies.css",
   "style.css", "styles/editorial-shell.css", "styles/editorial-landings.css",
   "styles/editorial-research.css", "styles/editorial-reading.css",
   "styles/four-project-home.css", "styles/kinfolio-source.css",
@@ -31,13 +32,18 @@ function routeLanguage(route) {
 
 function expectedStyles(route) {
   const path = route.replace(/^\/(en|it|fr|pt)\//, "/");
-  if (path === "/projects/") return ["/style.css", "/styles/editorial-shell.css", "/styles/illustrated-index.css"];
+  const base = ["/style.css", "/styles/editorial-shell.css"];
+  if (path === "/projects/") return [...base, "/styles/illustrated-shell.css", "/styles/illustrated-index.css"];
+  if (path.startsWith("/projects/") || path === "/research/galidima/") {
+    if (path === "/projects/kinfolio/") base.push("/styles/kinfolio-source.css");
+    if (path === "/projects/aradu-zero/") base.push("/styles/aradu-zero.css");
+    return [...base, "/styles/illustrated-shell.css", "/styles/illustrated-studies.css"];
+  }
   const type = ["/", "/about/"].includes(path) ? "landings" : path === "/research/" ? "research" : "reading";
   const styles = ["/style.css", "/styles/editorial-shell.css", "/styles/editorial-" + type + ".css"];
   if (path === "/") styles.push("/styles/four-project-home.css");
-  if (path === "/projects/kinfolio/") styles.push("/styles/kinfolio-source.css");
   if (path === "/updates/" || path === "/about/") styles.push("/styles/field-writing.css");
-  if (path === "/" || path === "/projects/aradu-zero/") styles.push("/styles/aradu-zero.css");
+  if (path === "/") styles.push("/styles/aradu-zero.css");
   return styles;
 }
 

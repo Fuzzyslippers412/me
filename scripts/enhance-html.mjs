@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 import { writeFileAtomically } from "./lib/write-atomically.mjs";
 import { illustratedFooter } from "./lib/illustrated-index.mjs";
 import { enhancePresentation } from "./lib/presentation.mjs";
-import { editionSocialCovers, scriptsForRoute, stylesForRoute } from "./lib/edition-assets.mjs";
+import { editionSocialCovers, isStudy, scriptsForRoute, stylesForRoute } from "./lib/edition-assets.mjs";
 import { resetRiverPresentation } from "./lib/river-presentation.mjs";
 import { notePath, getLocalizedNote, noteModified } from "./lib/update-locales.mjs";
 import { assertUniquePageCanonicals } from "./lib/check-page-copies.mjs";
@@ -890,11 +890,11 @@ const enhance = async (file) => {
   );
 
   html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=44");
-  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source|field-writing|aradu-zero|illustrated-index)\.css(?:\?v=\d+)?" \/>/g, "");
+  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source|field-writing|aradu-zero|illustrated-(?:index|shell|studies))\.css(?:\?v=\d+)?" \/>/g, "");
   html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=4" />`
+      `    <link rel="stylesheet" href="/${file}?v=${file === "styles/illustrated-index.css" ? 5 : 4}" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
     for (const file of scriptsForRoute(route, config)) {
@@ -959,7 +959,8 @@ const enhance = async (file) => {
   if (!isRedirect && project) {
     const systemPath = renderSystemPath(project, config, lang);
     if (systemPath) {
-      html = html.replace(/(<div class="cta">[\s\S]*?<\/div>)/i, `$1\n${systemPath}`);
+      const after = project.media ? /(<figure class="project-media project-media--case-study"[\s\S]*?<\/figure>)/i : /(<div class="cta">[\s\S]*?<\/div>)/i;
+      html = html.replace(after, `$1\n${systemPath}`);
     }
   }
 
@@ -998,7 +999,7 @@ const enhance = async (file) => {
   html = injectSchema(html, schema, replaceExisting);
 
   if (!isRedirect) {
-    html = html.replace(/^[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>/im, route === config.projects ? illustratedFooter(lang, config) : renderFooter(config));
+    html = html.replace(/^[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>/im, (route === config.projects || isStudy(route, config)) ? illustratedFooter(lang, config) : renderFooter(config));
   }
 
   if (route === "/404.html") {

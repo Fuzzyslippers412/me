@@ -1,32 +1,47 @@
 import { araduCaseHeader } from "./aradu-zero.mjs";
-import { escapeHtml as e, readData } from "./editorial-content.mjs";
-import { renderExhibitArt } from "./home-exhibit-art.mjs";
-
-const exhibits = await readData("home-exhibits");
-const kinfolioTitles = {
-  en: "A family decides what goes into its history.",
-  fr: "Chaque famille choisit ce qui entre dans son histoire.",
-  it: "Ogni famiglia decide cosa entra nella sua storia.",
-  pt: "Cada família decide o que faz parte da sua história."
-};
+import { editorial, escapeHtml as e } from "./editorial-content.mjs";
+import { directoryGroups } from "./illustrated-index.mjs";
+import { studyArt } from "./study-art.mjs";
+import { studyCopy } from "./study-copy.mjs";
 
 const region = (key, content) => `<!-- presentation:${key}:start -->${content}<!-- presentation:${key}:end -->`;
-export function frameReading(html, { lang, route, config, project }) {
+
+function studyNav(slug, { lang, config, projectData }) {
+  const groups = directoryGroups(projectData);
+  const projects = groups.flat();
+  const index = projects.findIndex(p => p.slug === slug);
+  if (index < 0) throw new Error("Unlisted project " + slug);
+  const label = e(editorial.locales[lang].index);
+  const link = (offset, direction, caption) => {
+    const item = projects[(index + offset + projects.length) % projects.length];
+    const root = item.slug === "galidima" ? config.research : config.projects;
+    const art = studyArt(item.slug, lang).replace('loading="eager"', 'loading="lazy"');
+    return `<a href="${root}${item.slug}/" rel="${direction}">
+          <span aria-hidden="true">${art}</span>
+          <span><small>${e(caption)}</small>${e(item.name)}</span>
+        </a>`;
+  };
+  return `<nav class="study-nav" aria-label="${label}">
+        ${link(-1, "prev", studyCopy[lang].previous)}
+        <a href="${config.projects}">${label}</a>
+        ${link(1, "next", studyCopy[lang].next)}
+      </nav>`;
+}
+
+export function frameReading(html, context) {
+  const { lang, route, config, project } = context;
   if (!project && !(route !== config.research && route.startsWith(config.research)) && !html.includes('class="update-note-view"')) return html;
-  const item = exhibits[lang][project?.slug];
-  const kinfolio = project?.slug === "kinfolio";
-  const aradu = project?.slug === "aradu-zero" ? araduCaseHeader(lang) : null;
-  const graphic = aradu ? aradu.art : kinfolio
-    ? '<img class="atlas-engraving" src="/media/atlas/journal-kinfolio.svg" width="800" height="540" alt="" />'
-    : item ? renderExhibitArt(project.slug, item) : "";
-  // Use the same wrappers for project, research and programming notes. Build
-  // these last so the original title, byline and actions remain source data.
-  const open = region("cover-open", '<div class="atlas-cover"><div class="atlas-heading">');
-  const close = region("cover-close", `</div>${graphic ? `<div class="atlas-visual">${graphic}</div>` : ""}</div>`);
-  if (aradu) html = html.replace("</h1>", "</h1>" + region("cover-title", aradu.title));
-  if (item) {
-    const intro = kinfolio ? kinfolioTitles[lang] : item.title;
-    html = html.replace("</h1>", "</h1>" + region("cover-title", `<p class="atlas-intro">${e(intro)}</p>`));
+  const slug = project?.slug || (route === config.research + "galidima/" ? "galidima" : "");
+  // Build the wrappers last so the original byline, links and headings remain source data.
+  const attribute = slug ? ` data-study="${e(slug)}"` : "";
+  const open = region("cover-open", `<div class="atlas-cover"><div class="atlas-heading"${attribute}>`);
+  const graphic = slug ? `<div class="atlas-visual">${studyArt(slug, lang)}</div>` : "";
+  const close = region("cover-close", `</div>${graphic}</div>`);
+  if (slug) {
+    const intro = slug === "aradu-zero" ? araduCaseHeader(lang).title
+      : `<p class="atlas-intro">${e(studyCopy[lang].titles[slug])}</p>`;
+    html = html.replace("</h1>", "</h1>" + region("cover-title", intro));
+    html = html.replace(/\s*<\/main>/, end => region("study-nav", studyNav(slug, context)) + end);
   }
   const end = /<p class="page-byline">[\s\S]*?<\/p>(?:\s*<div class="(?:cta|atlas-actions)">[\s\S]*?<\/div>)?/;
   if (!end.test(html)) throw new Error(`Missing article byline for ${route}`);
