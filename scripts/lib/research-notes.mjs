@@ -1,4 +1,10 @@
 import { readData, localizedPath, escapeHtml as e, contentDigest, languages } from "./editorial-content.mjs";
+const projectNames = new Map((await readData("projects")).projects.map(p => [p.slug, p.name]));
+export function researchProjectName(note) {
+  if (!projectNames.has(note.project)) throw new Error("Unknown research project " + note.project);
+  return projectNames.get(note.project);
+}
+
 export const researchNotes = (await readData("research-notes")).notes;
 export const researchNotePath = (slug, lang) => localizedPath(lang, `/research/${slug}/`);
 
@@ -10,7 +16,9 @@ export function validateResearchNotes(notes, review) {
     for (const lang of languages) {
       const copy = note.locales[lang];
       if (!copy?.title || !copy.summary || copy.sections?.length !== note.locales.en.sections.length) throw new Error(`${note.slug}/${lang}: missing research translation`);
+      if (note.locales.en.scope && !copy.scope?.trim()) throw new Error(`${note.slug}/${lang}: missing evidence scope`);
       copy.sections.forEach((section, i) => {
+        if (note.locales.en.sections[i].caption && !section.caption?.trim()) throw new Error(`${note.slug}/${lang}: missing figure caption`);
         if (!section.heading || section.paragraphs?.length !== note.locales.en.sections[i].paragraphs.length || section.paragraphs.some((p) => !p.trim())) throw new Error(`${note.slug}/${lang}: incomplete research section`);
       });
       if (lang !== "en" && review[`note:${note.slug}`]?.[lang] !== contentDigest({ ...note, locales: note.locales.en })) throw new Error(`${note.slug}/${lang}: stale research translation`);
@@ -21,7 +29,7 @@ export function validateResearchNotes(notes, review) {
 export function renderResearchNotes(lang, project) {
   const items = researchNotes.filter((note) => !project || note.project === project);
   if (!items.length) return "";
-  return `<ol class="technical-notes">${items.map((note) => `<li><a href="${researchNotePath(note.slug, lang)}"><span>${e(note.locales[lang].title)}</span><small>${note.project === "home" ? "Home" : "Door Notes"}</small></a></li>`).join("")}</ol>`;
+  return `<ol class="technical-notes">${items.map((note) => `<li><a href="${researchNotePath(note.slug, lang)}"><span>${e(note.locales[lang].title)}</span><small>${e(researchProjectName(note))}</small></a></li>`).join("")}</ol>`;
 }
 
 export const scopeCopy = {

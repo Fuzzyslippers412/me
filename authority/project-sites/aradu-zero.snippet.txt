@@ -7,7 +7,7 @@
   "name": "ARADU ZERO",
   "url": "https://araduzero.com/",
   "description": "Armel Tenkiang brings Issa from the ARADU ZERO animated series into an Unreal Engine prototype, with opponents that spot patterns and a camera that adapts to the arena.",
-  "dateModified": "2026-12-15",
+  "dateModified": "2026-12-16",
   "disambiguatingDescription": "Animated Series and Fighting Game",
   "applicationCategory": "GameApplication",
   "creator": {

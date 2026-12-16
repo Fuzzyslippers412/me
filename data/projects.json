@@ -2072,7 +2072,7 @@
       "site": "https://araduzero.com/",
       "siteVerified": true,
       "status": "Active",
-      "modified": "2026-12-15",
+      "modified": "2026-12-16",
       "identity": {
         "descriptor": "Animated Series and Fighting Game",
         "repositoryDescription": "An original animated series and an Unreal Engine fighting game prototype with reactive opponents and a camera that adapts to arena geometry.",
@@ -2180,6 +2180,14 @@
         "it": {
           "sections": [
             {
+              "id": "aradu-zero-harbor",
+              "heading": "Un solo ordine al porto di Tangeri",
+              "paragraphs": [
+                "Ho ripetuto l’inizio dello stesso scontro. Issa e Dean avevano di fronte la stessa formazione. Ho cambiato un solo ordine per la squadra Flock, passando da Finta ad Attacco. Dopo poco più di cinque secondi, uno dei nemici in volo si trovava a 16,33 metri dal punto che occupava allo stesso istante nella prima prova.",
+                "È una differenza che vale la pena conservare. Cercando di rendere più fluido lo scontro, ho scoperto che il gioco continuava ad animare una fontana in un cortile a un chilometro di distanza."
+              ]
+            },
+            {
               "id": "two-taps",
               "heading": "Chi decide il tempo?",
               "paragraphs": [
@@ -2208,6 +2216,14 @@
         },
         "en": {
           "sections": [
+            {
+              "id": "aradu-zero-harbor",
+              "heading": "One order at Tangier Harbor",
+              "paragraphs": [
+                "I ran the opening of a fight twice. Issa and Dean faced the same formation. I changed one order for the Flock, from Feint to Attack. Just over five seconds in, the same flying enemy was 16.33 metres from where it had been at that instant in the first run.",
+                "That difference is worth keeping. When I went looking for ways to make the fight run more smoothly, I found the game was still animating a fountain in a courtyard a kilometre away."
+              ]
+            },
             {
               "id": "two-taps",
               "heading": "Who sets the tempo?",
@@ -2238,6 +2254,14 @@
         "fr": {
           "sections": [
             {
+              "id": "aradu-zero-harbor",
+              "heading": "Un seul ordre change au port de Tanger",
+              "paragraphs": [
+                "J’ai joué deux fois les premières secondes d’un même combat. Face à Issa et Dean, les ennemis étaient disposés de la même façon. Je n’ai changé qu’un ordre donné à l’escouade Flock, en remplaçant « Feinte » par « Attaque ». Au bout d’un peu plus de cinq secondes, le même ennemi volant se trouvait à 16,33 mètres de la position qu’il occupait au même instant lors du premier essai.",
+                "Je tiens à préserver cet écart. En cherchant à rendre le combat plus fluide, j’ai découvert que le jeu continuait d’animer une fontaine dans une cour à un kilomètre de là."
+              ]
+            },
+            {
               "id": "two-taps",
               "heading": "Qui donne le tempo ?",
               "paragraphs": [
@@ -2266,6 +2290,14 @@
         },
         "pt": {
           "sections": [
+            {
+              "id": "aradu-zero-harbor",
+              "heading": "Uma ordem no porto de Tânger",
+              "paragraphs": [
+                "Repeti o início do mesmo combate. Nas duas vezes, Issa e Dean enfrentaram a mesma formação. Mudei apenas a ordem dada ao grupo Flock, de Finta para Ataque. Pouco mais de cinco segundos depois do início do combate, um dos inimigos voadores estava a 16,33 metros de onde se encontrava no mesmo instante da primeira vez.",
+                "É uma diferença que vale a pena preservar. Quando procurei formas de tornar o combate mais fluido, descobri que o jogo continuava a animar uma fonte num pátio a um quilómetro dali."
+              ]
+            },
             {
               "id": "two-taps",
               "heading": "Quem decide o andamento?",

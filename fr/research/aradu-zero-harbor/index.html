@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La fontaine à un kilomètre du combat | Armel Tenkiang</title>
+    <meta name="description" content="Combien de calculs puis-je éviter en plein combat dans ARADU ZERO sans que le joueur s’en aperçoive ? Une image a tardé à s’afficher. J’ai fini par compter les gouttes d’eau." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Armel Tenkiang" />
+    <meta name="theme-color" content="#113E35" />
+    <link rel="canonical" href="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" />
+    <link rel="author" href="/fr/about/" />
+    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <meta property="og:site_name" content="Armel Tenkiang" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" />
+    <meta property="og:title" content="La fontaine à un kilomètre du combat | Armel Tenkiang" />
+    <meta property="og:description" content="Combien de calculs puis-je éviter en plein combat dans ARADU ZERO sans que le joueur s’en aperçoive ? Une image a tardé à s’afficher. J’ai fini par compter les gouttes d’eau." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/editorial/social-fr.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Armel Tenkiang — Informaticien et chercheur" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="La fontaine à un kilomètre du combat | Armel Tenkiang" />
+    <meta name="twitter:description" content="Combien de calculs puis-je éviter en plein combat dans ARADU ZERO sans que le joueur s’en aperçoive ? Une image a tardé à s’afficher. J’ai fini par compter les gouttes d’eau." />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/editorial/social-fr.png" />
+    <meta name="twitter:image:alt" content="Armel Tenkiang — Informaticien et chercheur" />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=44" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=4" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=4" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/#article",
+      "url": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/",
+      "headline": "La fontaine à un kilomètre du combat",
+      "description": "Combien de calculs puis-je éviter en plein combat dans ARADU ZERO sans que le joueur s’en aperçoive ? Une image a tardé à s’afficher. J’ai fini par compter les gouttes d’eau.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@id": "https://armeltenkiang.com/#person"
+      },
+      "about": {
+        "@id": "https://armeltenkiang.com/#project-aradu-zero"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/#webpage"
+      },
+      "articleBody": "Combien de calculs puis-je éviter en plein combat dans ARADU ZERO sans que le joueur s’en aperçoive ? Une image a tardé à s’afficher. J’ai fini par compter les gouttes d’eau.\n\nÀ 60 images par seconde, le jeu dispose d’environ 16,7 millisecondes pour afficher l’image suivante. En 33 minutes de jeu sur la démo 27, j’ai relevé 226 images dont l’affichage a pris plus de 25 millisecondes. J’ai écarté celles où le menu était ouvert ou bien où il ne restait aucun ennemi vivant dans la zone. Il en restait 139.\n\nPour ces 139 images, le temps médian par image était de 3,3 millisecondes sur le thread chargé de la logique du jeu et de 29,5 millisecondes sur le thread de rendu. Les deux peuvent travailler en parallèle et chacun peut passer du temps à attendre. Additionner ces durées donnerait donc un résultat trompeur. Je voulais maintenant savoir ce que le jeu demandait au moteur de rendu.\n\nDans la démo 28, Issa et Dean peuvent se battre au port de Tanger. À un kilomètre de là, la cour est hors de vue. Le code qui l’anime continue pourtant de s’exécuter. J’ai compté 36 lanternes, 72 papillons de nuit, 220 pétales et 136 gouttes d’eau dans la fontaine. Quand tout est en place, cela fait 464 éléments dont il faut mettre à jour la position et l’orientation à chaque passage.\n\nIl se peut que la carte graphique évite déjà de dessiner toute cette scène. J’aimerais mesurer ce que coûte l’envoi de ces mises à jour. Les pétales posent une difficulté particulière. Pour savoir où va chaque pétale, le jeu repart de sa dernière position. Si je suspends leur mouvement en l’absence d’Issa, il risque de retrouver à son retour la même poignée de pétales suspendus dans les airs.\n\nLe Colosse m’a donné une autre idée. Son armure compte 762 plaques. Chacune peut se détacher sous l’effet d’un coup, je tiens donc à les garder indépendantes. Mais elles se répartissent sur seulement 17 segments du squelette. Pour chaque plaque, le jeu recalcule l’orientation du segment qui la porte. Un seul calcul par segment à chaque changement de pose devrait suffire.\n\nFlock est une escouade d’ennemis volants. Sur deux débuts de combat identiques, je n’ai changé que l’ordre donné à cette escouade. Lors du premier essai, les ennemis ont feint d’attaquer. Lors du second, ils ont attaqué. À 5,33 secondes, les deux positions du même ennemi volant étaient distantes de 16,33 mètres.\n\nJ’ai là un bon test pour une version plus rapide du jeu. Je pourrai rejouer chaque scénario et vérifier où va l’ennemi volant, à quel moment l’avertissement apparaît et quand le coup porte. Deux victoires me diraient bien peu de chose sur ce que le joueur a eu le temps de voir.\n\nÉcart entre les positions de l’ennemi volant dans les deux essais. Chaque point compare deux mesures prises au même instant du combat. Le calcul tient compte de la hauteur.\n\nJ’ai fait un essai plus simple avec la téléportation d’Issa. Maintenez L2 et appuyez sur Carré. Une pression brève peut ramener Issa à son repère. En maintenant le bouton un peu plus longtemps, vous pouvez viser.\n\nDans deux essais isolés, j’ai relâché les boutons au bout de 201 millisecondes. Quand la dernière lecture du bouton Carré encore enfoncé a eu lieu à 199 millisecondes, le jeu a reconnu une pression brève. À 200, la visée s’est activée et le relâchement a déclenché la demande de téléportation. J’avais relâché les boutons au même instant. Seul le moment de la lecture avait changé.\n\nC’est pour ça que je veux rejouer les mêmes commandes à différentes cadences d’affichage. Si une image calculée plus vite change la destination d’Issa, j’ai changé les commandes.\n\nIssa peut poser un repère pour s’y téléporter ensuite. Deux combattants et trois lieux donnent six combinaisons. Pour chacune, j’ai comparé les noms de fichiers de sauvegarde obtenus en test et en partie. La règle des essais automatisés a produit six noms distincts. Celle du jeu n’en a produit que quatre.\n\nTanger et le port ont chacun leur repère en mémoire, mais chaque combattant n’a qu’un seul fichier pour les deux lieux. Si vous enregistrez un nouveau repère au port, l’ancien peut continuer à fonctionner jusqu’à ce que vous quittiez le jeu. Au lancement suivant, le jeu peut rejeter les coordonnées du port quand vous revenez à Tanger. Vous vous retrouvez alors sans repère à Tanger.\n\nPour le prochain test, je veux enregistrer un repère dans chaque lieu, fermer le jeu puis recharger les deux lieux dans l’ordre inverse. J’utiliserai le même code que chez le joueur pour nommer les fichiers, dans un dossier vide réservé au test. C’est le test lui-même qui masquait l’écart entre quatre et six.\n\nJe me suis appuyé sur les données enregistrées pendant une partie de la démo 27, deux débuts de combat scriptés dans la démo 28 et des vérifications isolées des commandes et du code de sauvegarde. Je n’ai pas encore mesuré les performances d’une version où les mises à jour de la cour seraient suspendues. Le temps que prend l’animation de la fontaine à chaque image reste à déterminer.",
+      "translationOfWork": {
+        "@type": "TechArticle",
+        "@id": "https://armeltenkiang.com/en/research/aradu-zero-harbor/#article",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/#webpage",
+      "url": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/",
+      "name": "La fontaine à un kilomètre du combat | Armel Tenkiang",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://armeltenkiang.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Armel Tenkiang",
+          "item": "https://armeltenkiang.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Note technique",
+          "item": "https://armeltenkiang.com/fr/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "La fontaine à un kilomètre du combat",
+          "item": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
+  </head>
+  <body class="research-note-view">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <header class="site-header">
+      <a class="logo" href="/fr/" aria-label="Armel Tenkiang — Accueil"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
+      <!-- river:menu:start -->
+<details class="mobile-menu"><summary>Menu<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Navigation principale">
+        <a href="/fr/">Accueil</a>
+        <a href="/fr/projects/">Projets</a>
+        <a href="/fr/research/" aria-current="location">Recherche</a>
+        <a href="/fr/updates/">Notes</a>
+        <a href="/fr/about/">Profil</a>
+      </nav></details>
+<!-- river:menu:end -->
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="/fr/">Accueil</a>
+        <a href="/fr/projects/">Projets</a>
+        <a href="/fr/research/" aria-current="location">Recherche</a>
+        <a href="/fr/updates/">Notes</a>
+        <a href="/fr/about/">Profil</a>
+      </nav>
+      <details class="atlas-locales"><summary aria-label="Langue">FR</summary><div class="lang-switch" aria-label="Langue">
+        <a href="https://armeltenkiang.com/research/aradu-zero-harbor/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
+        <a href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
+        <a class="active" aria-current="page" href="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
+        <a href="https://armeltenkiang.com/pt/research/aradu-zero-harbor/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
+      </div></details>
+<!-- river:control:start -->
+<div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Courant: Animation désactivée" data-motion-label="Courant" data-motion-on="Animation activée" data-motion-off="Animation désactivée" data-motion-reduced="Mouvements réduits" hidden>Courant</button></div>
+<!-- river:control:end -->
+    </header>
+    <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading"><!-- presentation:cover-open:end -->
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/fr/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/fr/research/">Recherche</a><span aria-hidden="true">/</span><span aria-current="page">La fontaine à un kilomètre du combat</span></nav>
+      <span class="eyebrow">Note technique</span><h1>La fontaine à un kilomètre du combat</h1>
+      <div class="page-meta"><time datetime="2026-12-16">16 décembre 2026</time></div>
+      <p class="page-byline">Note de <a href="/fr/about/" rel="author">Armel Tenkiang</a>.</p><!-- presentation:cover-close:start --></div></div><!-- presentation:cover-close:end -->
+<!-- presentation:contents:start -->
+      <details class="contents-disclosure"><summary>Sur cette page</summary><nav class="page-contents" aria-label="Sur cette page">
+        <ol><li><a href="#section-1">Où passe le temps ?</a></li><li><a href="#section-2">Retour dans la cour</a></li><li><a href="#section-3">Comment savoir si le combat reste le même ?</a></li><li><a href="#section-4">Une milliseconde sur la manette</a></li><li><a href="#section-5">Six repères, quatre noms de fichiers</a></li><li><a href="#section-6">Portée de cette note</a></li></ol>
+      </nav></details>
+<!-- presentation:contents:end -->
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Combien de calculs puis-je éviter en plein combat dans ARADU ZERO sans que le joueur s’en aperçoive ? Une image a tardé à s’afficher. J’ai fini par compter les gouttes d’eau.</p></section>
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-1">Où passe le temps ?</h2><p>À 60 images par seconde, le jeu dispose d’environ 16,7 millisecondes pour afficher l’image suivante. En 33 minutes de jeu sur la démo 27, j’ai relevé 226 images dont l’affichage a pris plus de 25 millisecondes. J’ai écarté celles où le menu était ouvert ou bien où il ne restait aucun ennemi vivant dans la zone. Il en restait 139.</p>
+<p>Pour ces 139 images, le temps médian par image était de 3,3 millisecondes sur le thread chargé de la logique du jeu et de 29,5 millisecondes sur le thread de rendu. Les deux peuvent travailler en parallèle et chacun peut passer du temps à attendre. Additionner ces durées donnerait donc un résultat trompeur. Je voulais maintenant savoir ce que le jeu demandait au moteur de rendu.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-2">Retour dans la cour</h2><p>Dans la démo 28, Issa et Dean peuvent se battre au port de Tanger. À un kilomètre de là, la cour est hors de vue. Le code qui l’anime continue pourtant de s’exécuter. J’ai compté 36 lanternes, 72 papillons de nuit, 220 pétales et 136 gouttes d’eau dans la fontaine. Quand tout est en place, cela fait 464 éléments dont il faut mettre à jour la position et l’orientation à chaque passage.</p>
+<p>Il se peut que la carte graphique évite déjà de dessiner toute cette scène. J’aimerais mesurer ce que coûte l’envoi de ces mises à jour. Les pétales posent une difficulté particulière. Pour savoir où va chaque pétale, le jeu repart de sa dernière position. Si je suspends leur mouvement en l’absence d’Issa, il risque de retrouver à son retour la même poignée de pétales suspendus dans les airs.</p>
+<p>Le Colosse m’a donné une autre idée. Son armure compte 762 plaques. Chacune peut se détacher sous l’effet d’un coup, je tiens donc à les garder indépendantes. Mais elles se répartissent sur seulement 17 segments du squelette. Pour chaque plaque, le jeu recalcule l’orientation du segment qui la porte. Un seul calcul par segment à chaque changement de pose devrait suffire.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-3">Comment savoir si le combat reste le même ?</h2><p>Flock est une escouade d’ennemis volants. Sur deux débuts de combat identiques, je n’ai changé que l’ordre donné à cette escouade. Lors du premier essai, les ennemis ont feint d’attaquer. Lors du second, ils ont attaqué. À 5,33 secondes, les deux positions du même ennemi volant étaient distantes de 16,33 mètres.</p>
+<p>J’ai là un bon test pour une version plus rapide du jeu. Je pourrai rejouer chaque scénario et vérifier où va l’ennemi volant, à quel moment l’avertissement apparaît et quand le coup porte. Deux victoires me diraient bien peu de chose sur ce que le joueur a eu le temps de voir.</p><figure>
+    <svg viewBox="0 0 390 207" width="100%" role="img" aria-labelledby="harbor-peak" aria-describedby="harbor-caption"
+         xmlns="http://www.w3.org/2000/svg" font-family="var(--mono)" font-size="12" fill="currentColor">
+      <title id="harbor-peak">16,33 m · 5,33 s</title>
+      <path d="M44 173H377" stroke="currentColor" opacity=".2"/><text x="37" y="177" text-anchor="end">0 m</text><path d="M44 133H377" stroke="currentColor" opacity=".2"/><text x="37" y="137" text-anchor="end">5 m</text><path d="M44 93H377" stroke="currentColor" opacity=".2"/><text x="37" y="97" text-anchor="end">10 m</text><path d="M44 53H377" stroke="currentColor" opacity=".2"/><text x="37" y="57" text-anchor="end">15 m</text>
+      <text x="89" y="194" text-anchor="middle">2 s</text><text x="179" y="194" text-anchor="middle">4 s</text><text x="269" y="194" text-anchor="middle">6 s</text><text x="359" y="194" text-anchor="middle">8 s</text>
+      <polyline points="65,171 87,156 108,140 130,128 152,127 174,148 196,70 217,44 239,42 261,78 283,97 304,89 326,76 348,105 369,114" fill="none" stroke="var(--pine)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="65" cy="171" r="2.7" fill="var(--pine)"/><circle cx="87" cy="156" r="2.7" fill="var(--pine)"/><circle cx="108" cy="140" r="2.7" fill="var(--pine)"/><circle cx="130" cy="128" r="2.7" fill="var(--pine)"/><circle cx="152" cy="127" r="2.7" fill="var(--pine)"/><circle cx="174" cy="148" r="2.7" fill="var(--pine)"/><circle cx="196" cy="70" r="2.7" fill="var(--pine)"/><circle cx="217" cy="44" r="2.7" fill="var(--pine)"/><circle cx="239" cy="42" r="2.7" fill="var(--pine)"/><circle cx="261" cy="78" r="2.7" fill="var(--pine)"/><circle cx="283" cy="97" r="2.7" fill="var(--pine)"/><circle cx="304" cy="89" r="2.7" fill="var(--pine)"/><circle cx="326" cy="76" r="2.7" fill="var(--pine)"/><circle cx="348" cy="105" r="2.7" fill="var(--pine)"/><circle cx="369" cy="114" r="2.7" fill="var(--pine)"/>
+      <path d="M239 42V173" stroke="var(--rust)" stroke-dasharray="3 4"/>
+      <circle cx="239" cy="42" r="5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/>
+      <text x="239" y="24" text-anchor="middle" fill="var(--rust)" font-size="14">16,33 m · 5,33 s</text>
+    </svg>
+    <figcaption id="harbor-caption">Écart entre les positions de l’ennemi volant dans les deux essais. Chaque point compare deux mesures prises au même instant du combat. Le calcul tient compte de la hauteur.</figcaption>
+  </figure></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-4">Une milliseconde sur la manette</h2><p>J’ai fait un essai plus simple avec la téléportation d’Issa. Maintenez L2 et appuyez sur Carré. Une pression brève peut ramener Issa à son repère. En maintenant le bouton un peu plus longtemps, vous pouvez viser.</p>
+<p>Dans deux essais isolés, j’ai relâché les boutons au bout de 201 millisecondes. Quand la dernière lecture du bouton Carré encore enfoncé a eu lieu à 199 millisecondes, le jeu a reconnu une pression brève. À 200, la visée s’est activée et le relâchement a déclenché la demande de téléportation. J’avais relâché les boutons au même instant. Seul le moment de la lecture avait changé.</p>
+<p>C’est pour ça que je veux rejouer les mêmes commandes à différentes cadences d’affichage. Si une image calculée plus vite change la destination d’Issa, j’ai changé les commandes.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-5">Six repères, quatre noms de fichiers</h2><p>Issa peut poser un repère pour s’y téléporter ensuite. Deux combattants et trois lieux donnent six combinaisons. Pour chacune, j’ai comparé les noms de fichiers de sauvegarde obtenus en test et en partie. La règle des essais automatisés a produit six noms distincts. Celle du jeu n’en a produit que quatre.</p>
+<p>Tanger et le port ont chacun leur repère en mémoire, mais chaque combattant n’a qu’un seul fichier pour les deux lieux. Si vous enregistrez un nouveau repère au port, l’ancien peut continuer à fonctionner jusqu’à ce que vous quittiez le jeu. Au lancement suivant, le jeu peut rejeter les coordonnées du port quand vous revenez à Tanger. Vous vous retrouvez alors sans repère à Tanger.</p>
+<p>Pour le prochain test, je veux enregistrer un repère dans chaque lieu, fermer le jeu puis recharger les deux lieux dans l’ordre inverse. J’utiliserai le même code que chez le joueur pour nommer les fichiers, dans un dossier vide réservé au test. C’est le test lui-même qui masquait l’écart entre quatre et six.</p></section>
+      <section class="page-section evidence-scope" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-6">Portée de cette note</h2><p>Je me suis appuyé sur les données enregistrées pendant une partie de la démo 27, deux débuts de combat scriptés dans la démo 28 et des vérifications isolées des commandes et du code de sauvegarde. Je n’ai pas encore mesuré les performances d’une version où les mises à jour de la cour seraient suspendues. Le temps que prend l’animation de la fontaine à chaque image reste à déterminer.</p><p><a href="/fr/projects/aradu-zero/">Contexte du projet: ARADU ZERO</a></p></section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-signature">
+        <a href="/fr/">Armel Tenkiang</a>
+        <span>Systèmes, recherche et notes de projet.</span>
+      </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="/fr/projects/">Projets</a>
+        <a href="/fr/research/">Recherche</a>
+        <a href="/fr/updates/">Notes</a>
+        <a href="/fr/about/">Profil</a>
+        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-meta">© 2026 Armel Tenkiang</p>
+    </footer>
+<!-- river:script:start -->
+    <script src="/scripts/river.js?v=6" defer></script>
+<!-- river:script:end -->
+  </body>
+</html>

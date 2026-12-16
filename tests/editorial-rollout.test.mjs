@@ -215,3 +215,30 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.deepEqual(timing, await cues("en"));
   }
 });
+
+test("ARADU ZERO links to the measured Harbor comparison and back in each language", async () => {
+  const { notes } = JSON.parse(await read("data/research-notes.json", "utf8"));
+  const note = notes.find(n => n.slug === "aradu-zero-harbor");
+  assert.equal(note.project, "aradu-zero");
+  for (const lang of ["it", "en", "fr", "pt"]) {
+    const prefix = lang === "it" ? "/" : `/${lang}/`;
+    const project = prefix + "projects/aradu-zero/";
+    const article = prefix + "research/aradu-zero-harbor/";
+    const page = await read(project.slice(1) + "index.html", "utf8");
+    const html = await read(article.slice(1) + "index.html", "utf8");
+    const index = await read(prefix.slice(1) + "research/index.html", "utf8");
+    assert.ok(routes.includes(article));
+    const excerpt = page.split('id="aradu-zero-harbor"')[1]?.split("</section>")[0];
+    assert.ok(excerpt?.includes(`href="${article}"`), lang);
+    assert.ok(index.includes(`href="${article}"><small>ARADU ZERO</small>`), lang);
+    assert.ok(html.includes(`href="${project}"`));
+    assert.ok(html.includes(`"@id": "${origin}/#project-aradu-zero"`));
+    const scope = html.split('class="page-section evidence-scope"')[1].split("</section>")[0];
+    assert.ok(scope.includes(note.locales[lang].scope) && scope.includes("ARADU ZERO"));
+    assert.equal(html.split('id="harbor-caption"').length - 1, 1);
+    const peak = lang === "en" ? "16.33 m · 5.33 s" : "16,33 m · 5,33 s";
+    assert.ok(html.includes(`<title id="harbor-peak">${peak}</title>`));
+    assert.equal(html.match(/<polyline points="([^"]+)"/)[1].split(" ").length, 15);
+    assert.doesNotMatch(html, /\/Users\/|pkg-port|\.cpp\b|\.log\b/);
+  }
+});

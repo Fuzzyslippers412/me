@@ -1,9 +1,9 @@
 {
-  "content_modified": "2026-12-15",
+  "content_modified": "2026-12-16",
   "projects_modified": "2026-12-15",
-  "research_modified": "2026-12-12",
+  "research_modified": "2026-12-16",
   "profile_created": "2026-02-21",
-  "profile_modified": "2026-12-12",
+  "profile_modified": "2026-12-16",
   "priority_urls": [
     "https://armeltenkiang.com/",
     "https://armeltenkiang.com/en/",
@@ -24,6 +24,7 @@
     "https://armeltenkiang.com/updates/2026-07-mycasapro-durable-invitations/",
     "https://armeltenkiang.com/updates/2026-08-au-jour-localized-year-review/",
     "https://armeltenkiang.com/en/projects/home/",
-    "https://armeltenkiang.com/en/projects/aradu-zero/"
+    "https://armeltenkiang.com/en/projects/aradu-zero/",
+    "https://armeltenkiang.com/en/research/aradu-zero-harbor/"
   ]
 }

@@ -1,6 +1,199 @@
 {
   "notes": [
     {
+      "slug": "aradu-zero-harbor",
+      "project": "aradu-zero",
+      "published": "2026-12-16",
+      "modified": "2026-12-16",
+      "reviewed_source_date": "2026-12-16",
+      "locales": {
+        "it": {
+          "title": "La fontana a un chilometro dallo scontro",
+          "summary": "Quanto lavoro posso risparmiare al motore di ARADU ZERO senza che chi gioca se ne accorga? Sono partito da un fotogramma in ritardo e ho finito per contare le gocce d’acqua.",
+          "sections": [
+            {
+              "heading": "Dove finiva il tempo",
+              "paragraphs": [
+                "A 60 fotogrammi al secondo, il gioco ha circa 16,7 millisecondi per mostrare sullo schermo il fotogramma successivo. In 33 minuti di gioco con la Demo 27 ho registrato 226 fotogrammi che hanno richiesto più di 25 millisecondi. Ho escluso quelli in cui il menu era aperto o non c’erano nemici vivi nella zona. Ne sono rimasti 139.",
+                "Per quei 139 fotogrammi, il tempo mediano sul thread di gioco era di 3,3 millisecondi. Sul thread di rendering era di 29,5. I due thread possono lavorare in parallelo ed entrambi possono passare parte del tempo in attesa. Sommare i due valori darebbe un risultato fuorviante. A quel punto volevo capire quale lavoro il gioco affidasse al motore di rendering."
+              ]
+            },
+            {
+              "heading": "Di nuovo nel cortile",
+              "paragraphs": [
+                "Nella Demo 28 Issa e Dean possono combattere al porto di Tangeri. Il cortile è a un chilometro di distanza, del tutto fuori vista. Il codice che lo anima continua a girare. Ho contato 36 lanterne, 72 falene, 220 petali e 136 gocce d’acqua nella fontana. Quando ci sono tutti, in un solo passaggio il gioco aggiorna la posizione e l’orientamento di 464 oggetti.",
+                "È possibile che la scheda grafica eviti già di disegnare l’intera scena. Vorrei misurare quanto costa continuare a inviarle quegli aggiornamenti. Con i petali c’è una complicazione. Ogni petalo si sposta a partire dall’ultima posizione che ha occupato. Se li fermassi mentre Issa è lontano, al ritorno potrebbe ritrovare la stessa manciata di petali sospesi a mezz’aria.",
+                "Il Colosso mi ha dato un’altra idea. La sua armatura ha 762 placche. Ciascuna può staccarsi quando viene colpita, quindi voglio mantenerle indipendenti. Ma le placche sono distribuite su appena 17 segmenti dello scheletro. Il gioco ricalcola l’orientamento di un segmento per ogni placca che vi è fissata. Dovrebbe bastare calcolarlo una sola volta per segmento a ogni cambio di posa."
+              ]
+            },
+            {
+              "heading": "Come capisco se lo scontro è lo stesso?",
+              "paragraphs": [
+                "Ho dato a Flock, una squadra di nemici volanti, due ordini diversi, lasciando invariate le altre condizioni iniziali. Nella prima prova i nemici hanno eseguito una finta. Nella seconda hanno attaccato. A 5,33 secondi dall’inizio, le posizioni dello stesso nemico in volo nelle due prove distavano 16,33 metri.",
+                "Ora ho un criterio per verificare una versione più veloce del gioco. Posso ripetere la prova con ciascun ordine e controllare dove va il nemico in volo, quando compare l’avviso e quando il colpo va a segno. Vincere entrambe le volte mi direbbe ben poco su quanto il giocatore abbia avuto il tempo di vedere."
+              ],
+              "caption": "Distanza tra le posizioni del nemico in volo nelle due prove. Ogni punto mette a confronto le due posizioni nello stesso istante dello scontro. Il calcolo tiene conto anche della quota."
+            },
+            {
+              "heading": "Un millisecondo sul controller",
+              "paragraphs": [
+                "Ho fatto una prova più semplice con il teletrasporto di Issa. Tieni premuto L2 e premi Quadrato. Un tocco può riportare Issa al punto segnato. Se tieni premuto un po’ più a lungo, puoi scegliere dove andare.",
+                "In due prove isolate ho rilasciato i tasti dopo 201 millisecondi. Quando l’ultima lettura con Quadrato ancora premuto è avvenuta a 199 millisecondi, il gioco ha riconosciuto un tocco. Quando è avvenuta a 200, si è attivata la mira e il rilascio ha dato il comando di teletrasporto. Ho rilasciato i tasti nello stesso istante. È cambiato il momento in cui il gioco ne ha letto lo stato.",
+                "Ecco perché voglio ripetere gli stessi comandi a diverse frequenze di fotogrammi. Se un fotogramma più veloce cambia la destinazione di Issa, ho cambiato i comandi."
+              ]
+            },
+            {
+              "heading": "Sei segni, quattro nomi di file",
+              "paragraphs": [
+                "Issa può segnare un punto e tornarci con il teletrasporto. Con due combattenti e tre luoghi ci sono sei combinazioni. Ho provato ciascuna con le due regole che assegnano i nomi ai file di salvataggio. Quella usata nelle prove automatiche ha prodotto sei nomi distinti. Quella usata in partita ne ha prodotti quattro.",
+                "Tangeri e il porto conservano in memoria due segni distinti, ma ciascun combattente ha un solo file per entrambi i luoghi. Se salvi un nuovo segno al porto, quello di Tangeri può continuare a funzionare finché non esci dal gioco. Al successivo avvio, Tangeri può rifiutare le coordinate del porto e lasciarti senza un segno in città.",
+                "Per il prossimo test voglio salvare un segno in entrambi i luoghi, chiudere il gioco e ricaricare i segni in ordine inverso. Userò lo stesso codice che assegna i nomi ai file durante una partita, in una cartella vuota riservata alla prova. La differenza tra quattro e sei si nascondeva nel test stesso."
+              ]
+            }
+          ],
+          "scope": "Ho usato i dati registrati durante una partita con la Demo 27, due sequenze iniziali di combattimento programmate nella Demo 28 e verifiche isolate dei comandi e della logica di salvataggio. Non ho ancora misurato i tempi di una versione del gioco con gli aggiornamenti del cortile sospesi. Resta da capire quanto incida la fontana sul tempo necessario per ogni fotogramma."
+        },
+        "en": {
+          "title": "The fountain a kilometre from the fight",
+          "summary": "How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water.",
+          "sections": [
+            {
+              "heading": "Where the time went",
+              "paragraphs": [
+                "At 60 frames a second, the game has about 16.7 milliseconds to put the next frame on screen. During 33 minutes of play in Demo 27, I logged 226 frames that took longer than 25 milliseconds. I set aside the ones where the menu was open or there were no living enemies in the area. That left 139.",
+                "For those 139 frames, the median time on the game thread was 3.3 milliseconds. On the render thread it was 29.5. The threads can work in parallel, and either can spend time waiting, so I can’t just add those numbers together. I went looking for work the game was handing to the renderer."
+              ]
+            },
+            {
+              "heading": "Back in the courtyard",
+              "paragraphs": [
+                "In Demo 28, Issa and Dean can fight at Tangier Harbor. The courtyard is a kilometre away, well out of sight. Its animation code still runs. I counted 36 lanterns, 72 moths, 220 petals and 136 drops of water in the fountain. With everything in place, that’s 464 positions and orientations to update in a single pass.",
+                "The graphics card may already skip drawing all of it. I’d like to measure what it costs to keep sending those updates. There’s a catch with the petals. Each one drifts from its last position. Freeze them while Issa is away and he could come back to the same handful of petals hanging in the air.",
+                "The Colossus gave me a second place to look. Its armour has 762 plates. Each can fly off on impact, so I want to keep them independent. But the plates sit on just 17 sections of the skeleton. The game works out which way a section is pointing again for every plate on it. Once per section, each time the pose changes, should be enough."
+              ]
+            },
+            {
+              "heading": "What makes it the same fight?",
+              "paragraphs": [
+                "I ran the opening of a fight twice, changing one order for the Flock, a squad of flying enemies. In one run they feinted. In the other they attacked. At 5.33 seconds the same flyer’s positions were 16.33 metres apart.",
+                "That gives me a useful test for a faster build. Replay each order and check where the flyer goes, when the warning appears and when the hit lands. A win at the end of both runs would tell me very little about what the player had time to see."
+              ],
+              "caption": "Distance between the flyer’s positions in the two runs. Each dot pairs measurements taken at the same moment in the fight. The distance includes height."
+            },
+            {
+              "heading": "One millisecond on the controller",
+              "paragraphs": [
+                "I tried a smaller experiment with Issa’s teleport. Hold L2 and press Square. A tap can take Issa back to his mark. Hold it a little longer and you get to aim.",
+                "In two isolated tests I released the buttons at 201 milliseconds. When the last check found Square held at 199 milliseconds, the game read a tap. When that check fell at 200, it began aiming and the release requested travel. The release time was identical. What changed was when the game looked.",
+                "That’s why I want to replay the same inputs at different frame rates. If a faster frame changes where Issa goes, I’ve changed the controls."
+              ]
+            },
+            {
+              "heading": "Six marks, four filenames",
+              "paragraphs": [
+                "Issa can mark a spot and teleport back to it. I ran the six combinations of two fighters and three locations through two versions of the rule that names the save file. The version used by automated replays gave me six different names. The version players get gave me four.",
+                "Tangier and the harbor keep separate marks in memory, but each fighter has just one file for the two locations. Save a new mark at the harbor and the old one can still work until you quit. The next time the game starts, Tangier can reject the harbor coordinates and leave you with no mark there.",
+                "Next time I’ll save in both places, close the game and load them in reverse order. I want the test to use the same naming rule a player gets. The only thing I need to change is the folder where the files go."
+              ]
+            }
+          ],
+          "scope": "I used recorded play from Demo 27, two scripted openings from Demo 28 and isolated checks of the controls and save logic. I haven’t timed a build with the courtyard updates paused. The frame cost of the fountain is still an open question."
+        },
+        "fr": {
+          "title": "La fontaine à un kilomètre du combat",
+          "summary": "Combien de calculs puis-je éviter en plein combat dans ARADU ZERO sans que le joueur s’en aperçoive ? Une image a tardé à s’afficher. J’ai fini par compter les gouttes d’eau.",
+          "sections": [
+            {
+              "heading": "Où passe le temps ?",
+              "paragraphs": [
+                "À 60 images par seconde, le jeu dispose d’environ 16,7 millisecondes pour afficher l’image suivante. En 33 minutes de jeu sur la démo 27, j’ai relevé 226 images dont l’affichage a pris plus de 25 millisecondes. J’ai écarté celles où le menu était ouvert ou bien où il ne restait aucun ennemi vivant dans la zone. Il en restait 139.",
+                "Pour ces 139 images, le temps médian par image était de 3,3 millisecondes sur le thread chargé de la logique du jeu et de 29,5 millisecondes sur le thread de rendu. Les deux peuvent travailler en parallèle et chacun peut passer du temps à attendre. Additionner ces durées donnerait donc un résultat trompeur. Je voulais maintenant savoir ce que le jeu demandait au moteur de rendu."
+              ]
+            },
+            {
+              "heading": "Retour dans la cour",
+              "paragraphs": [
+                "Dans la démo 28, Issa et Dean peuvent se battre au port de Tanger. À un kilomètre de là, la cour est hors de vue. Le code qui l’anime continue pourtant de s’exécuter. J’ai compté 36 lanternes, 72 papillons de nuit, 220 pétales et 136 gouttes d’eau dans la fontaine. Quand tout est en place, cela fait 464 éléments dont il faut mettre à jour la position et l’orientation à chaque passage.",
+                "Il se peut que la carte graphique évite déjà de dessiner toute cette scène. J’aimerais mesurer ce que coûte l’envoi de ces mises à jour. Les pétales posent une difficulté particulière. Pour savoir où va chaque pétale, le jeu repart de sa dernière position. Si je suspends leur mouvement en l’absence d’Issa, il risque de retrouver à son retour la même poignée de pétales suspendus dans les airs.",
+                "Le Colosse m’a donné une autre idée. Son armure compte 762 plaques. Chacune peut se détacher sous l’effet d’un coup, je tiens donc à les garder indépendantes. Mais elles se répartissent sur seulement 17 segments du squelette. Pour chaque plaque, le jeu recalcule l’orientation du segment qui la porte. Un seul calcul par segment à chaque changement de pose devrait suffire."
+              ]
+            },
+            {
+              "heading": "Comment savoir si le combat reste le même ?",
+              "paragraphs": [
+                "Flock est une escouade d’ennemis volants. Sur deux débuts de combat identiques, je n’ai changé que l’ordre donné à cette escouade. Lors du premier essai, les ennemis ont feint d’attaquer. Lors du second, ils ont attaqué. À 5,33 secondes, les deux positions du même ennemi volant étaient distantes de 16,33 mètres.",
+                "J’ai là un bon test pour une version plus rapide du jeu. Je pourrai rejouer chaque scénario et vérifier où va l’ennemi volant, à quel moment l’avertissement apparaît et quand le coup porte. Deux victoires me diraient bien peu de chose sur ce que le joueur a eu le temps de voir."
+              ],
+              "caption": "Écart entre les positions de l’ennemi volant dans les deux essais. Chaque point compare deux mesures prises au même instant du combat. Le calcul tient compte de la hauteur."
+            },
+            {
+              "heading": "Une milliseconde sur la manette",
+              "paragraphs": [
+                "J’ai fait un essai plus simple avec la téléportation d’Issa. Maintenez L2 et appuyez sur Carré. Une pression brève peut ramener Issa à son repère. En maintenant le bouton un peu plus longtemps, vous pouvez viser.",
+                "Dans deux essais isolés, j’ai relâché les boutons au bout de 201 millisecondes. Quand la dernière lecture du bouton Carré encore enfoncé a eu lieu à 199 millisecondes, le jeu a reconnu une pression brève. À 200, la visée s’est activée et le relâchement a déclenché la demande de téléportation. J’avais relâché les boutons au même instant. Seul le moment de la lecture avait changé.",
+                "C’est pour ça que je veux rejouer les mêmes commandes à différentes cadences d’affichage. Si une image calculée plus vite change la destination d’Issa, j’ai changé les commandes."
+              ]
+            },
+            {
+              "heading": "Six repères, quatre noms de fichiers",
+              "paragraphs": [
+                "Issa peut poser un repère pour s’y téléporter ensuite. Deux combattants et trois lieux donnent six combinaisons. Pour chacune, j’ai comparé les noms de fichiers de sauvegarde obtenus en test et en partie. La règle des essais automatisés a produit six noms distincts. Celle du jeu n’en a produit que quatre.",
+                "Tanger et le port ont chacun leur repère en mémoire, mais chaque combattant n’a qu’un seul fichier pour les deux lieux. Si vous enregistrez un nouveau repère au port, l’ancien peut continuer à fonctionner jusqu’à ce que vous quittiez le jeu. Au lancement suivant, le jeu peut rejeter les coordonnées du port quand vous revenez à Tanger. Vous vous retrouvez alors sans repère à Tanger.",
+                "Pour le prochain test, je veux enregistrer un repère dans chaque lieu, fermer le jeu puis recharger les deux lieux dans l’ordre inverse. J’utiliserai le même code que chez le joueur pour nommer les fichiers, dans un dossier vide réservé au test. C’est le test lui-même qui masquait l’écart entre quatre et six."
+              ]
+            }
+          ],
+          "scope": "Je me suis appuyé sur les données enregistrées pendant une partie de la démo 27, deux débuts de combat scriptés dans la démo 28 et des vérifications isolées des commandes et du code de sauvegarde. Je n’ai pas encore mesuré les performances d’une version où les mises à jour de la cour seraient suspendues. Le temps que prend l’animation de la fontaine à chaque image reste à déterminer."
+        },
+        "pt": {
+          "title": "A fonte a um quilómetro do combate",
+          "summary": "Quanto processamento posso poupar num combate de ARADU ZERO sem que o jogador dê por isso? Comecei por um fotograma que demorou a aparecer e acabei a contar gotas de água.",
+          "sections": [
+            {
+              "heading": "Onde se gastava o tempo",
+              "paragraphs": [
+                "A 60 fotogramas por segundo, o jogo tem cerca de 16,7 milissegundos para apresentar o fotograma seguinte no ecrã. Em 33 minutos de jogo na Demo 27, registei 226 fotogramas que demoraram mais de 25 milissegundos. Excluí aqueles em que o menu estava aberto ou já não havia inimigos vivos na zona. Sobraram 139.",
+                "Nesses 139 fotogramas, a mediana do tempo de execução na thread do jogo foi de 3,3 milissegundos. Na thread de renderização foi de 29,5. As duas podem trabalhar em simultâneo e qualquer delas pode passar parte do tempo à espera. Somar os dois valores daria uma ideia errada. Quis então perceber o que o jogo estava a pedir ao motor de renderização."
+              ]
+            },
+            {
+              "heading": "De volta ao pátio",
+              "paragraphs": [
+                "Na Demo 28, Issa e Dean podem combater no porto de Tânger. O pátio fica a um quilómetro dali, bem longe da vista. O código que o anima continua a ser executado. Contei 36 lanternas, 72 borboletas noturnas, 220 pétalas e 136 gotas de água na fonte. Com todos estes elementos em cena, há 464 posições e respetivas orientações para atualizar numa só passagem pelo código.",
+                "É possível que a placa gráfica já não desenhe nada disto. Gostava de medir o custo de continuar a enviar essas atualizações. Com as pétalas há um pormenor a ter em conta. O movimento de cada uma depende da posição anterior. Se as deixar paradas enquanto Issa estiver longe, quando ele voltar poderá encontrar as mesmas pétalas suspensas no ar.",
+                "O Colosso deu-me outra ideia. A armadura tem 762 placas. Cada uma pode soltar-se com um golpe, por isso quero mantê-las independentes. Mas as placas distribuem-se por apenas 17 segmentos do esqueleto. Para cada placa, o jogo volta a calcular a orientação do segmento a que está presa. Um cálculo por segmento de cada vez que a pose muda deverá bastar."
+              ]
+            },
+            {
+              "heading": "O que faz deste o mesmo combate?",
+              "paragraphs": [
+                "Dei duas ordens diferentes ao Flock, um esquadrão de inimigos voadores. De resto, as condições iniciais eram idênticas. Da primeira vez fizeram uma finta. Da segunda atacaram. Aos 5,33 segundos, havia 16,33 metros de diferença entre as posições do mesmo inimigo voador nos dois ensaios.",
+                "Fiquei assim com um teste útil para avaliar uma versão mais rápida do jogo. Quero repetir cada ordem e verificar para onde vai o inimigo voador, quando aparece o aviso e em que momento o golpe atinge o alvo. Ganhar os dois combates dir-me-ia muito pouco sobre o que o jogador teve tempo de ver."
+              ],
+              "caption": "Distância entre as posições do inimigo voador nos dois ensaios. Cada ponto compara duas medições feitas no mesmo instante do combate. O cálculo inclui a diferença de altura."
+            },
+            {
+              "heading": "Um milissegundo no comando",
+              "paragraphs": [
+                "Fiz uma experiência mais simples com o teletransporte do Issa. Mantém o L2 premido e carrega no Quadrado. Um toque pode levar o Issa de volta à marca. Se mantiveres o botão premido um pouco mais, podes apontar.",
+                "Em dois ensaios isolados soltei os botões aos 201 milissegundos. Quando a última leitura com o Quadrado ainda premido ocorreu aos 199 milissegundos, o jogo interpretou um toque. Quando ocorreu aos 200, a mira foi ativada e ao soltar os botões dei a ordem de teletransporte. Soltei os botões no mesmo instante. Só mudou o momento em que o jogo leu o estado do comando.",
+                "É por isso que quero repetir os mesmos comandos a diferentes ritmos de apresentação dos fotogramas. Se um fotograma mais rápido muda o destino do Issa, mudei os controlos."
+              ]
+            },
+            {
+              "heading": "Seis marcas, quatro nomes de ficheiro",
+              "paragraphs": [
+                "Issa pode marcar um ponto e teletransportar-se de volta para lá. Dois lutadores e três locais dão seis combinações. Experimentei cada uma delas com as duas regras que dão nome aos ficheiros de gravação. A regra dos testes automáticos deu-me seis nomes diferentes. A que o jogo usa durante uma partida deu-me quatro.",
+                "O jogo mantém na memória marcas distintas para Tânger e para o porto, mas cada lutador tem um único ficheiro para os dois locais. Depois de guardar uma nova marca no porto, a antiga pode continuar a funcionar até sair do jogo. Quando voltar a abrir o jogo e carregar Tânger, as coordenadas do porto podem ser rejeitadas e posso ficar sem marca na cidade.",
+                "No próximo teste quero guardar uma marca em cada local, fechar o jogo e carregar os dois locais pela ordem inversa. Vou usar uma pasta vazia para o teste e o mesmo código que dá nome aos ficheiros quando alguém joga. A diferença entre quatro e seis estava escondida no próprio teste."
+              ]
+            }
+          ],
+          "scope": "Usei registos de uma sessão de jogo na Demo 27, dois inícios de combate programados na Demo 28 e verificações isoladas dos controlos e da lógica de gravação. Ainda não medi o desempenho de uma versão com as atualizações do pátio suspensas. Ainda não sei quanto tempo se gasta com a fonte em cada fotograma."
+        }
+      }
+    },
+    {
       "slug": "retry-identity",
       "project": "home",
       "published": "2026-11-10",

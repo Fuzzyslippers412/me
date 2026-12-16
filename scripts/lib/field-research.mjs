@@ -1,5 +1,5 @@
 import { escapeHtml as e } from "./editorial-content.mjs";
-import { researchNotes, researchNotePath } from "./research-notes.mjs";
+import { researchNotes, researchNotePath, researchProjectName } from "./research-notes.mjs";
 
 // The short question and its linked research area are rendered from the same copy.
 // A vertical bar marks where the italic phrase begins in each language.
@@ -101,7 +101,7 @@ export function renderAtlasQuestions(lang) {
 export function renderAtlasNotes(lang, updatesUrl) {
   const copy = atlasEditions[lang];
   const items = researchNotes.toSorted((a, b) => Number(b.project === "door-notes") - Number(a.project === "door-notes"));
-  const entries = items.map(note => `<li><a href="${researchNotePath(note.slug, lang)}"><small>${note.project === "home" ? "Home" : "Door Notes"}</small><span>${e(note.locales[lang].title)}</span><span aria-hidden="true">↗</span></a></li>`).join("\n          ");
+  const entries = items.map(note => `<li><a href="${researchNotePath(note.slug, lang)}"><small>${e(researchProjectName(note))}</small><span>${e(note.locales[lang].title)}</span><span aria-hidden="true">↗</span></a></li>`).join("\n          ");
   return `<section class="atlas-notes" id="technical-notes" aria-labelledby="section-8">
         <div>
           <h2 class="atlas-notes-title" id="section-8">${e(copy.notes)}</h2>

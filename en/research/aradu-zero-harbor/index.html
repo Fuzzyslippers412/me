@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The fountain a kilometre from the fight | Armel Tenkiang</title>
+    <meta name="description" content="How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Armel Tenkiang" />
+    <meta name="theme-color" content="#113E35" />
+    <link rel="canonical" href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" />
+    <link rel="author" href="/en/about/" />
+    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <meta property="og:site_name" content="Armel Tenkiang" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://armeltenkiang.com/en/research/aradu-zero-harbor/" />
+    <meta property="og:title" content="The fountain a kilometre from the fight | Armel Tenkiang" />
+    <meta property="og:description" content="How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/editorial/social-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Armel Tenkiang — Computer scientist and researcher" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The fountain a kilometre from the fight | Armel Tenkiang" />
+    <meta name="twitter:description" content="How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water." />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/editorial/social-en.png" />
+    <meta name="twitter:image:alt" content="Armel Tenkiang — Computer scientist and researcher" />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=44" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=4" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=4" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://armeltenkiang.com/en/research/aradu-zero-harbor/#article",
+      "url": "https://armeltenkiang.com/en/research/aradu-zero-harbor/",
+      "headline": "The fountain a kilometre from the fight",
+      "description": "How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@id": "https://armeltenkiang.com/#person"
+      },
+      "about": {
+        "@id": "https://armeltenkiang.com/#project-aradu-zero"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://armeltenkiang.com/en/research/aradu-zero-harbor/#webpage"
+      },
+      "articleBody": "How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water.\n\nAt 60 frames a second, the game has about 16.7 milliseconds to put the next frame on screen. During 33 minutes of play in Demo 27, I logged 226 frames that took longer than 25 milliseconds. I set aside the ones where the menu was open or there were no living enemies in the area. That left 139.\n\nFor those 139 frames, the median time on the game thread was 3.3 milliseconds. On the render thread it was 29.5. The threads can work in parallel, and either can spend time waiting, so I can’t just add those numbers together. I went looking for work the game was handing to the renderer.\n\nIn Demo 28, Issa and Dean can fight at Tangier Harbor. The courtyard is a kilometre away, well out of sight. Its animation code still runs. I counted 36 lanterns, 72 moths, 220 petals and 136 drops of water in the fountain. With everything in place, that’s 464 positions and orientations to update in a single pass.\n\nThe graphics card may already skip drawing all of it. I’d like to measure what it costs to keep sending those updates. There’s a catch with the petals. Each one drifts from its last position. Freeze them while Issa is away and he could come back to the same handful of petals hanging in the air.\n\nThe Colossus gave me a second place to look. Its armour has 762 plates. Each can fly off on impact, so I want to keep them independent. But the plates sit on just 17 sections of the skeleton. The game works out which way a section is pointing again for every plate on it. Once per section, each time the pose changes, should be enough.\n\nI ran the opening of a fight twice, changing one order for the Flock, a squad of flying enemies. In one run they feinted. In the other they attacked. At 5.33 seconds the same flyer’s positions were 16.33 metres apart.\n\nThat gives me a useful test for a faster build. Replay each order and check where the flyer goes, when the warning appears and when the hit lands. A win at the end of both runs would tell me very little about what the player had time to see.\n\nDistance between the flyer’s positions in the two runs. Each dot pairs measurements taken at the same moment in the fight. The distance includes height.\n\nI tried a smaller experiment with Issa’s teleport. Hold L2 and press Square. A tap can take Issa back to his mark. Hold it a little longer and you get to aim.\n\nIn two isolated tests I released the buttons at 201 milliseconds. When the last check found Square held at 199 milliseconds, the game read a tap. When that check fell at 200, it began aiming and the release requested travel. The release time was identical. What changed was when the game looked.\n\nThat’s why I want to replay the same inputs at different frame rates. If a faster frame changes where Issa goes, I’ve changed the controls.\n\nIssa can mark a spot and teleport back to it. I ran the six combinations of two fighters and three locations through two versions of the rule that names the save file. The version used by automated replays gave me six different names. The version players get gave me four.\n\nTangier and the harbor keep separate marks in memory, but each fighter has just one file for the two locations. Save a new mark at the harbor and the old one can still work until you quit. The next time the game starts, Tangier can reject the harbor coordinates and leave you with no mark there.\n\nNext time I’ll save in both places, close the game and load them in reverse order. I want the test to use the same naming rule a player gets. The only thing I need to change is the folder where the files go.\n\nI used recorded play from Demo 27, two scripted openings from Demo 28 and isolated checks of the controls and save logic. I haven’t timed a build with the courtyard updates paused. The frame cost of the fountain is still an open question.",
+      "workTranslation": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://armeltenkiang.com/research/aradu-zero-harbor/#article",
+          "inLanguage": "it"
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://armeltenkiang.com/fr/research/aradu-zero-harbor/#article",
+          "inLanguage": "fr"
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://armeltenkiang.com/pt/research/aradu-zero-harbor/#article",
+          "inLanguage": "pt"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://armeltenkiang.com/en/research/aradu-zero-harbor/#webpage",
+      "url": "https://armeltenkiang.com/en/research/aradu-zero-harbor/",
+      "name": "The fountain a kilometre from the fight | Armel Tenkiang",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://armeltenkiang.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://armeltenkiang.com/en/research/aradu-zero-harbor/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://armeltenkiang.com/en/research/aradu-zero-harbor/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Armel Tenkiang",
+          "item": "https://armeltenkiang.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Technical note",
+          "item": "https://armeltenkiang.com/en/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The fountain a kilometre from the fight",
+          "item": "https://armeltenkiang.com/en/research/aradu-zero-harbor/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
+  </head>
+  <body class="research-note-view">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="logo" href="/en/" aria-label="Armel Tenkiang — Home"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
+      <!-- river:menu:start -->
+<details class="mobile-menu"><summary>Menu<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Primary navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/projects/">Projects</a>
+        <a href="/en/research/" aria-current="location">Research</a>
+        <a href="/updates/">Updates</a>
+        <a href="/en/about/">About</a>
+      </nav></details>
+<!-- river:menu:end -->
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/projects/">Projects</a>
+        <a href="/en/research/" aria-current="location">Research</a>
+        <a href="/updates/">Updates</a>
+        <a href="/en/about/">About</a>
+      </nav>
+      <details class="atlas-locales"><summary aria-label="Language">EN</summary><div class="lang-switch" aria-label="Language">
+        <a href="https://armeltenkiang.com/research/aradu-zero-harbor/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
+        <a class="active" aria-current="page" href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
+        <a href="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
+        <a href="https://armeltenkiang.com/pt/research/aradu-zero-harbor/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
+      </div></details>
+<!-- river:control:start -->
+<div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Flow: Motion off" data-motion-label="Flow" data-motion-on="Motion on" data-motion-off="Motion off" data-motion-reduced="Reduced motion" hidden>Flow</button></div>
+<!-- river:control:end -->
+    </header>
+    <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading"><!-- presentation:cover-open:end -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/en/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">The fountain a kilometre from the fight</span></nav>
+      <span class="eyebrow">Technical note</span><h1>The fountain a kilometre from the fight</h1>
+      <div class="page-meta"><time datetime="2026-12-16">December 16, 2026</time></div>
+      <p class="page-byline">Note by <a href="/en/about/" rel="author">Armel Tenkiang</a>.</p><!-- presentation:cover-close:start --></div></div><!-- presentation:cover-close:end -->
+<!-- presentation:contents:start -->
+      <details class="contents-disclosure"><summary>On this page</summary><nav class="page-contents" aria-label="On this page">
+        <ol><li><a href="#section-1">Where the time went</a></li><li><a href="#section-2">Back in the courtyard</a></li><li><a href="#section-3">What makes it the same fight?</a></li><li><a href="#section-4">One millisecond on the controller</a></li><li><a href="#section-5">Six marks, four filenames</a></li><li><a href="#section-6">Scope of this note</a></li></ol>
+      </nav></details>
+<!-- presentation:contents:end -->
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water.</p></section>
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-1">Where the time went</h2><p>At 60 frames a second, the game has about 16.7 milliseconds to put the next frame on screen. During 33 minutes of play in Demo 27, I logged 226 frames that took longer than 25 milliseconds. I set aside the ones where the menu was open or there were no living enemies in the area. That left 139.</p>
+<p>For those 139 frames, the median time on the game thread was 3.3 milliseconds. On the render thread it was 29.5. The threads can work in parallel, and either can spend time waiting, so I can’t just add those numbers together. I went looking for work the game was handing to the renderer.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-2">Back in the courtyard</h2><p>In Demo 28, Issa and Dean can fight at Tangier Harbor. The courtyard is a kilometre away, well out of sight. Its animation code still runs. I counted 36 lanterns, 72 moths, 220 petals and 136 drops of water in the fountain. With everything in place, that’s 464 positions and orientations to update in a single pass.</p>
+<p>The graphics card may already skip drawing all of it. I’d like to measure what it costs to keep sending those updates. There’s a catch with the petals. Each one drifts from its last position. Freeze them while Issa is away and he could come back to the same handful of petals hanging in the air.</p>
+<p>The Colossus gave me a second place to look. Its armour has 762 plates. Each can fly off on impact, so I want to keep them independent. But the plates sit on just 17 sections of the skeleton. The game works out which way a section is pointing again for every plate on it. Once per section, each time the pose changes, should be enough.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-3">What makes it the same fight?</h2><p>I ran the opening of a fight twice, changing one order for the Flock, a squad of flying enemies. In one run they feinted. In the other they attacked. At 5.33 seconds the same flyer’s positions were 16.33 metres apart.</p>
+<p>That gives me a useful test for a faster build. Replay each order and check where the flyer goes, when the warning appears and when the hit lands. A win at the end of both runs would tell me very little about what the player had time to see.</p><figure>
+    <svg viewBox="0 0 390 207" width="100%" role="img" aria-labelledby="harbor-peak" aria-describedby="harbor-caption"
+         xmlns="http://www.w3.org/2000/svg" font-family="var(--mono)" font-size="12" fill="currentColor">
+      <title id="harbor-peak">16.33 m · 5.33 s</title>
+      <path d="M44 173H377" stroke="currentColor" opacity=".2"/><text x="37" y="177" text-anchor="end">0 m</text><path d="M44 133H377" stroke="currentColor" opacity=".2"/><text x="37" y="137" text-anchor="end">5 m</text><path d="M44 93H377" stroke="currentColor" opacity=".2"/><text x="37" y="97" text-anchor="end">10 m</text><path d="M44 53H377" stroke="currentColor" opacity=".2"/><text x="37" y="57" text-anchor="end">15 m</text>
+      <text x="89" y="194" text-anchor="middle">2 s</text><text x="179" y="194" text-anchor="middle">4 s</text><text x="269" y="194" text-anchor="middle">6 s</text><text x="359" y="194" text-anchor="middle">8 s</text>
+      <polyline points="65,171 87,156 108,140 130,128 152,127 174,148 196,70 217,44 239,42 261,78 283,97 304,89 326,76 348,105 369,114" fill="none" stroke="var(--pine)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="65" cy="171" r="2.7" fill="var(--pine)"/><circle cx="87" cy="156" r="2.7" fill="var(--pine)"/><circle cx="108" cy="140" r="2.7" fill="var(--pine)"/><circle cx="130" cy="128" r="2.7" fill="var(--pine)"/><circle cx="152" cy="127" r="2.7" fill="var(--pine)"/><circle cx="174" cy="148" r="2.7" fill="var(--pine)"/><circle cx="196" cy="70" r="2.7" fill="var(--pine)"/><circle cx="217" cy="44" r="2.7" fill="var(--pine)"/><circle cx="239" cy="42" r="2.7" fill="var(--pine)"/><circle cx="261" cy="78" r="2.7" fill="var(--pine)"/><circle cx="283" cy="97" r="2.7" fill="var(--pine)"/><circle cx="304" cy="89" r="2.7" fill="var(--pine)"/><circle cx="326" cy="76" r="2.7" fill="var(--pine)"/><circle cx="348" cy="105" r="2.7" fill="var(--pine)"/><circle cx="369" cy="114" r="2.7" fill="var(--pine)"/>
+      <path d="M239 42V173" stroke="var(--rust)" stroke-dasharray="3 4"/>
+      <circle cx="239" cy="42" r="5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/>
+      <text x="239" y="24" text-anchor="middle" fill="var(--rust)" font-size="14">16.33 m · 5.33 s</text>
+    </svg>
+    <figcaption id="harbor-caption">Distance between the flyer’s positions in the two runs. Each dot pairs measurements taken at the same moment in the fight. The distance includes height.</figcaption>
+  </figure></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-4">One millisecond on the controller</h2><p>I tried a smaller experiment with Issa’s teleport. Hold L2 and press Square. A tap can take Issa back to his mark. Hold it a little longer and you get to aim.</p>
+<p>In two isolated tests I released the buttons at 201 milliseconds. When the last check found Square held at 199 milliseconds, the game read a tap. When that check fell at 200, it began aiming and the release requested travel. The release time was identical. What changed was when the game looked.</p>
+<p>That’s why I want to replay the same inputs at different frame rates. If a faster frame changes where Issa goes, I’ve changed the controls.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-5">Six marks, four filenames</h2><p>Issa can mark a spot and teleport back to it. I ran the six combinations of two fighters and three locations through two versions of the rule that names the save file. The version used by automated replays gave me six different names. The version players get gave me four.</p>
+<p>Tangier and the harbor keep separate marks in memory, but each fighter has just one file for the two locations. Save a new mark at the harbor and the old one can still work until you quit. The next time the game starts, Tangier can reject the harbor coordinates and leave you with no mark there.</p>
+<p>Next time I’ll save in both places, close the game and load them in reverse order. I want the test to use the same naming rule a player gets. The only thing I need to change is the folder where the files go.</p></section>
+      <section class="page-section evidence-scope" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-6">Scope of this note</h2><p>I used recorded play from Demo 27, two scripted openings from Demo 28 and isolated checks of the controls and save logic. I haven’t timed a build with the courtyard updates paused. The frame cost of the fountain is still an open question.</p><p><a href="/en/projects/aradu-zero/">Project context: ARADU ZERO</a></p></section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-signature">
+        <a href="/en/">Armel Tenkiang</a>
+        <span>Systems, research, and project notes.</span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/en/projects/">Projects</a>
+        <a href="/en/research/">Research</a>
+        <a href="/updates/">Updates</a>
+        <a href="/en/about/">About</a>
+        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-meta">© 2026 Armel Tenkiang</p>
+    </footer>
+<!-- river:script:start -->
+    <script src="/scripts/river.js?v=6" defer></script>
+<!-- river:script:end -->
+  </body>
+</html>

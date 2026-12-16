@@ -60,9 +60,9 @@
     "pt": "2c82e5babe8822010a82059481a2d3e0cd6432f9fe88a792404113230a598bd0"
   },
   "aradu-zero": {
-    "it": "4cb1d16b5cda4b0e9bea7d8c280b2e47ec8554d5071f9eeec8dafce7a99907c3",
-    "fr": "4cb1d16b5cda4b0e9bea7d8c280b2e47ec8554d5071f9eeec8dafce7a99907c3",
-    "pt": "4cb1d16b5cda4b0e9bea7d8c280b2e47ec8554d5071f9eeec8dafce7a99907c3"
+    "it": "134c3a08f9b537257847ac889af81730eb5da723f7dc5d61e95a6938a2641920",
+    "fr": "134c3a08f9b537257847ac889af81730eb5da723f7dc5d61e95a6938a2641920",
+    "pt": "134c3a08f9b537257847ac889af81730eb5da723f7dc5d61e95a6938a2641920"
   },
   "profile": {
     "it": "c57533ee4301dedbf9c3e85519f7c292a4711f54e239e34ee66da51d7b2fb136",
@@ -88,5 +88,10 @@
     "it": "69b7cd0e89b51d1151bfc4bf5ff096c3e4d6ec857eab41a0b2c2779d50aa8e28",
     "fr": "69b7cd0e89b51d1151bfc4bf5ff096c3e4d6ec857eab41a0b2c2779d50aa8e28",
     "pt": "69b7cd0e89b51d1151bfc4bf5ff096c3e4d6ec857eab41a0b2c2779d50aa8e28"
+  },
+  "note:aradu-zero-harbor": {
+    "it": "bdd2703c6fe8126290b2989d742c55defa5d8fd07b03ccc49ad444d44390aaed",
+    "fr": "bdd2703c6fe8126290b2989d742c55defa5d8fd07b03ccc49ad444d44390aaed",
+    "pt": "bdd2703c6fe8126290b2989d742c55defa5d8fd07b03ccc49ad444d44390aaed"
   }
 }

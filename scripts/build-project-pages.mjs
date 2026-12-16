@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { pageShell } from "./lib/page-shell.mjs";
 import { languages, localizedPath, readData, editorial, assertReviewedContent, escapeHtml as e } from "./lib/editorial-content.mjs";
 import { writeFileAtomically } from "./lib/write-atomically.mjs";
-import { researchNotes } from "./lib/research-notes.mjs";
+import { researchNotes, researchNotePath } from "./lib/research-notes.mjs";
 import { renderProjectLinks, renderProjectMedia } from "./lib/personal-home.mjs";
 import { kinfolioPlanHeading, renderKinfolioSource } from "./lib/kinfolio-source.mjs";
 
@@ -35,8 +35,10 @@ for (const project of projects.filter((p) => p.pageContent)) {
       const action = resource ? `<p>${renderProjectLinks(project, lang, { className: "link", includeSite: false, resources: [resource] })}</p>` : "";
       const illustration = project.sectionMedia?.[section.id];
       const figure = illustration ? renderProjectMedia(project, lang, "section", illustration) : "";
+      const note = researchNotes.find(n => n.project === project.slug && n.slug === section.id);
+      const noteLink = note ? `<p><a class="link" href="${researchNotePath(note.slug, lang)}">${e(note.locales[lang].title)} <span aria-hidden="true">→</span></a></p>` : "";
       const series = aradu && section.id === "two-taps";
-      return `<section class="page-section"><h2>${e(section.heading)}</h2>${paragraphs}${figure}${action}${series ? araduFilms(lang) : ""}</section>${series ? araduCast(lang) : ""}`;
+      return `<section class="page-section"${note ? ` id="${e(note.slug)}"` : ""}><h2>${e(section.heading)}</h2>${paragraphs}${figure}${action}${noteLink}${series ? araduFilms(lang) : ""}</section>${series ? araduCast(lang) : ""}`;
     });
     const media = renderProjectMedia(project, lang, "case-study");
     const sourceStudy = project.slug === "kinfolio" ? `\n      ${renderKinfolioSource(lang)}` : "";

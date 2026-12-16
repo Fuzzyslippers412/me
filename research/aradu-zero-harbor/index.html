@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La fontana a un chilometro dallo scontro | Armel Tenkiang</title>
+    <meta name="description" content="Quanto lavoro posso risparmiare al motore di ARADU ZERO senza che chi gioca se ne accorga? Sono partito da un fotogramma in ritardo e ho finito per contare le gocce d’acqua." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Armel Tenkiang" />
+    <meta name="theme-color" content="#113E35" />
+    <link rel="canonical" href="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <link rel="author" href="/about/" />
+    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/research/aradu-zero-harbor/" />
+    <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <meta property="og:site_name" content="Armel Tenkiang" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://armeltenkiang.com/research/aradu-zero-harbor/" />
+    <meta property="og:title" content="La fontana a un chilometro dallo scontro | Armel Tenkiang" />
+    <meta property="og:description" content="Quanto lavoro posso risparmiare al motore di ARADU ZERO senza che chi gioca se ne accorga? Sono partito da un fotogramma in ritardo e ho finito per contare le gocce d’acqua." />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/editorial/social-it.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Armel Tenkiang — Informatico e ricercatore" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="La fontana a un chilometro dallo scontro | Armel Tenkiang" />
+    <meta name="twitter:description" content="Quanto lavoro posso risparmiare al motore di ARADU ZERO senza che chi gioca se ne accorga? Sono partito da un fotogramma in ritardo e ho finito per contare le gocce d’acqua." />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/editorial/social-it.png" />
+    <meta name="twitter:image:alt" content="Armel Tenkiang — Informatico e ricercatore" />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=44" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=4" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=4" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://armeltenkiang.com/research/aradu-zero-harbor/#article",
+      "url": "https://armeltenkiang.com/research/aradu-zero-harbor/",
+      "headline": "La fontana a un chilometro dallo scontro",
+      "description": "Quanto lavoro posso risparmiare al motore di ARADU ZERO senza che chi gioca se ne accorga? Sono partito da un fotogramma in ritardo e ho finito per contare le gocce d’acqua.",
+      "inLanguage": "it",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@id": "https://armeltenkiang.com/#person"
+      },
+      "about": {
+        "@id": "https://armeltenkiang.com/#project-aradu-zero"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://armeltenkiang.com/research/aradu-zero-harbor/#webpage"
+      },
+      "articleBody": "Quanto lavoro posso risparmiare al motore di ARADU ZERO senza che chi gioca se ne accorga? Sono partito da un fotogramma in ritardo e ho finito per contare le gocce d’acqua.\n\nA 60 fotogrammi al secondo, il gioco ha circa 16,7 millisecondi per mostrare sullo schermo il fotogramma successivo. In 33 minuti di gioco con la Demo 27 ho registrato 226 fotogrammi che hanno richiesto più di 25 millisecondi. Ho escluso quelli in cui il menu era aperto o non c’erano nemici vivi nella zona. Ne sono rimasti 139.\n\nPer quei 139 fotogrammi, il tempo mediano sul thread di gioco era di 3,3 millisecondi. Sul thread di rendering era di 29,5. I due thread possono lavorare in parallelo ed entrambi possono passare parte del tempo in attesa. Sommare i due valori darebbe un risultato fuorviante. A quel punto volevo capire quale lavoro il gioco affidasse al motore di rendering.\n\nNella Demo 28 Issa e Dean possono combattere al porto di Tangeri. Il cortile è a un chilometro di distanza, del tutto fuori vista. Il codice che lo anima continua a girare. Ho contato 36 lanterne, 72 falene, 220 petali e 136 gocce d’acqua nella fontana. Quando ci sono tutti, in un solo passaggio il gioco aggiorna la posizione e l’orientamento di 464 oggetti.\n\nÈ possibile che la scheda grafica eviti già di disegnare l’intera scena. Vorrei misurare quanto costa continuare a inviarle quegli aggiornamenti. Con i petali c’è una complicazione. Ogni petalo si sposta a partire dall’ultima posizione che ha occupato. Se li fermassi mentre Issa è lontano, al ritorno potrebbe ritrovare la stessa manciata di petali sospesi a mezz’aria.\n\nIl Colosso mi ha dato un’altra idea. La sua armatura ha 762 placche. Ciascuna può staccarsi quando viene colpita, quindi voglio mantenerle indipendenti. Ma le placche sono distribuite su appena 17 segmenti dello scheletro. Il gioco ricalcola l’orientamento di un segmento per ogni placca che vi è fissata. Dovrebbe bastare calcolarlo una sola volta per segmento a ogni cambio di posa.\n\nHo dato a Flock, una squadra di nemici volanti, due ordini diversi, lasciando invariate le altre condizioni iniziali. Nella prima prova i nemici hanno eseguito una finta. Nella seconda hanno attaccato. A 5,33 secondi dall’inizio, le posizioni dello stesso nemico in volo nelle due prove distavano 16,33 metri.\n\nOra ho un criterio per verificare una versione più veloce del gioco. Posso ripetere la prova con ciascun ordine e controllare dove va il nemico in volo, quando compare l’avviso e quando il colpo va a segno. Vincere entrambe le volte mi direbbe ben poco su quanto il giocatore abbia avuto il tempo di vedere.\n\nDistanza tra le posizioni del nemico in volo nelle due prove. Ogni punto mette a confronto le due posizioni nello stesso istante dello scontro. Il calcolo tiene conto anche della quota.\n\nHo fatto una prova più semplice con il teletrasporto di Issa. Tieni premuto L2 e premi Quadrato. Un tocco può riportare Issa al punto segnato. Se tieni premuto un po’ più a lungo, puoi scegliere dove andare.\n\nIn due prove isolate ho rilasciato i tasti dopo 201 millisecondi. Quando l’ultima lettura con Quadrato ancora premuto è avvenuta a 199 millisecondi, il gioco ha riconosciuto un tocco. Quando è avvenuta a 200, si è attivata la mira e il rilascio ha dato il comando di teletrasporto. Ho rilasciato i tasti nello stesso istante. È cambiato il momento in cui il gioco ne ha letto lo stato.\n\nEcco perché voglio ripetere gli stessi comandi a diverse frequenze di fotogrammi. Se un fotogramma più veloce cambia la destinazione di Issa, ho cambiato i comandi.\n\nIssa può segnare un punto e tornarci con il teletrasporto. Con due combattenti e tre luoghi ci sono sei combinazioni. Ho provato ciascuna con le due regole che assegnano i nomi ai file di salvataggio. Quella usata nelle prove automatiche ha prodotto sei nomi distinti. Quella usata in partita ne ha prodotti quattro.\n\nTangeri e il porto conservano in memoria due segni distinti, ma ciascun combattente ha un solo file per entrambi i luoghi. Se salvi un nuovo segno al porto, quello di Tangeri può continuare a funzionare finché non esci dal gioco. Al successivo avvio, Tangeri può rifiutare le coordinate del porto e lasciarti senza un segno in città.\n\nPer il prossimo test voglio salvare un segno in entrambi i luoghi, chiudere il gioco e ricaricare i segni in ordine inverso. Userò lo stesso codice che assegna i nomi ai file durante una partita, in una cartella vuota riservata alla prova. La differenza tra quattro e sei si nascondeva nel test stesso.\n\nHo usato i dati registrati durante una partita con la Demo 27, due sequenze iniziali di combattimento programmate nella Demo 28 e verifiche isolate dei comandi e della logica di salvataggio. Non ho ancora misurato i tempi di una versione del gioco con gli aggiornamenti del cortile sospesi. Resta da capire quanto incida la fontana sul tempo necessario per ogni fotogramma.",
+      "translationOfWork": {
+        "@type": "TechArticle",
+        "@id": "https://armeltenkiang.com/en/research/aradu-zero-harbor/#article",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://armeltenkiang.com/research/aradu-zero-harbor/#webpage",
+      "url": "https://armeltenkiang.com/research/aradu-zero-harbor/",
+      "name": "La fontana a un chilometro dallo scontro | Armel Tenkiang",
+      "inLanguage": "it",
+      "isPartOf": {
+        "@id": "https://armeltenkiang.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://armeltenkiang.com/research/aradu-zero-harbor/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://armeltenkiang.com/research/aradu-zero-harbor/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Armel Tenkiang",
+          "item": "https://armeltenkiang.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Nota tecnica",
+          "item": "https://armeltenkiang.com/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "La fontana a un chilometro dallo scontro",
+          "item": "https://armeltenkiang.com/research/aradu-zero-harbor/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
+  </head>
+  <body class="research-note-view">
+    <a class="skip-link" href="#main-content">Vai al contenuto</a>
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="Armel Tenkiang — Home"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
+      <!-- river:menu:start -->
+<details class="mobile-menu"><summary>Menù<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Navigazione principale">
+        <a href="/">Home</a>
+        <a href="/projects/">Progetti</a>
+        <a href="/research/" aria-current="location">Ricerca</a>
+        <a href="/it/updates/">Aggiornamenti</a>
+        <a href="/about/">Profilo</a>
+      </nav></details>
+<!-- river:menu:end -->
+      <nav class="nav" aria-label="Navigazione principale">
+        <a href="/">Home</a>
+        <a href="/projects/">Progetti</a>
+        <a href="/research/" aria-current="location">Ricerca</a>
+        <a href="/it/updates/">Aggiornamenti</a>
+        <a href="/about/">Profilo</a>
+      </nav>
+      <details class="atlas-locales"><summary aria-label="Lingua">IT</summary><div class="lang-switch" aria-label="Lingua">
+        <a class="active" aria-current="page" href="https://armeltenkiang.com/research/aradu-zero-harbor/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
+        <a href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
+        <a href="https://armeltenkiang.com/fr/research/aradu-zero-harbor/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
+        <a href="https://armeltenkiang.com/pt/research/aradu-zero-harbor/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
+      </div></details>
+<!-- river:control:start -->
+<div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Flusso: Animazione disattivata" data-motion-label="Flusso" data-motion-on="Animazione attiva" data-motion-off="Animazione disattivata" data-motion-reduced="Movimento ridotto" hidden>Flusso</button></div>
+<!-- river:control:end -->
+    </header>
+    <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading"><!-- presentation:cover-open:end -->
+      <nav class="breadcrumbs" aria-label="Percorso"><a href="/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/research/">Ricerca</a><span aria-hidden="true">/</span><span aria-current="page">La fontana a un chilometro dallo scontro</span></nav>
+      <span class="eyebrow">Nota tecnica</span><h1>La fontana a un chilometro dallo scontro</h1>
+      <div class="page-meta"><time datetime="2026-12-16">16 dicembre 2026</time></div>
+      <p class="page-byline">Nota di <a href="/about/" rel="author">Armel Tenkiang</a>.</p><!-- presentation:cover-close:start --></div></div><!-- presentation:cover-close:end -->
+<!-- presentation:contents:start -->
+      <details class="contents-disclosure"><summary>In questa pagina</summary><nav class="page-contents" aria-label="In questa pagina">
+        <ol><li><a href="#section-1">Dove finiva il tempo</a></li><li><a href="#section-2">Di nuovo nel cortile</a></li><li><a href="#section-3">Come capisco se lo scontro è lo stesso?</a></li><li><a href="#section-4">Un millisecondo sul controller</a></li><li><a href="#section-5">Sei segni, quattro nomi di file</a></li><li><a href="#section-6">Ambito della nota</a></li></ol>
+      </nav></details>
+<!-- presentation:contents:end -->
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Quanto lavoro posso risparmiare al motore di ARADU ZERO senza che chi gioca se ne accorga? Sono partito da un fotogramma in ritardo e ho finito per contare le gocce d’acqua.</p></section>
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-1">Dove finiva il tempo</h2><p>A 60 fotogrammi al secondo, il gioco ha circa 16,7 millisecondi per mostrare sullo schermo il fotogramma successivo. In 33 minuti di gioco con la Demo 27 ho registrato 226 fotogrammi che hanno richiesto più di 25 millisecondi. Ho escluso quelli in cui il menu era aperto o non c’erano nemici vivi nella zona. Ne sono rimasti 139.</p>
+<p>Per quei 139 fotogrammi, il tempo mediano sul thread di gioco era di 3,3 millisecondi. Sul thread di rendering era di 29,5. I due thread possono lavorare in parallelo ed entrambi possono passare parte del tempo in attesa. Sommare i due valori darebbe un risultato fuorviante. A quel punto volevo capire quale lavoro il gioco affidasse al motore di rendering.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-2">Di nuovo nel cortile</h2><p>Nella Demo 28 Issa e Dean possono combattere al porto di Tangeri. Il cortile è a un chilometro di distanza, del tutto fuori vista. Il codice che lo anima continua a girare. Ho contato 36 lanterne, 72 falene, 220 petali e 136 gocce d’acqua nella fontana. Quando ci sono tutti, in un solo passaggio il gioco aggiorna la posizione e l’orientamento di 464 oggetti.</p>
+<p>È possibile che la scheda grafica eviti già di disegnare l’intera scena. Vorrei misurare quanto costa continuare a inviarle quegli aggiornamenti. Con i petali c’è una complicazione. Ogni petalo si sposta a partire dall’ultima posizione che ha occupato. Se li fermassi mentre Issa è lontano, al ritorno potrebbe ritrovare la stessa manciata di petali sospesi a mezz’aria.</p>
+<p>Il Colosso mi ha dato un’altra idea. La sua armatura ha 762 placche. Ciascuna può staccarsi quando viene colpita, quindi voglio mantenerle indipendenti. Ma le placche sono distribuite su appena 17 segmenti dello scheletro. Il gioco ricalcola l’orientamento di un segmento per ogni placca che vi è fissata. Dovrebbe bastare calcolarlo una sola volta per segmento a ogni cambio di posa.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-3">Come capisco se lo scontro è lo stesso?</h2><p>Ho dato a Flock, una squadra di nemici volanti, due ordini diversi, lasciando invariate le altre condizioni iniziali. Nella prima prova i nemici hanno eseguito una finta. Nella seconda hanno attaccato. A 5,33 secondi dall’inizio, le posizioni dello stesso nemico in volo nelle due prove distavano 16,33 metri.</p>
+<p>Ora ho un criterio per verificare una versione più veloce del gioco. Posso ripetere la prova con ciascun ordine e controllare dove va il nemico in volo, quando compare l’avviso e quando il colpo va a segno. Vincere entrambe le volte mi direbbe ben poco su quanto il giocatore abbia avuto il tempo di vedere.</p><figure>
+    <svg viewBox="0 0 390 207" width="100%" role="img" aria-labelledby="harbor-peak" aria-describedby="harbor-caption"
+         xmlns="http://www.w3.org/2000/svg" font-family="var(--mono)" font-size="12" fill="currentColor">
+      <title id="harbor-peak">16,33 m · 5,33 s</title>
+      <path d="M44 173H377" stroke="currentColor" opacity=".2"/><text x="37" y="177" text-anchor="end">0 m</text><path d="M44 133H377" stroke="currentColor" opacity=".2"/><text x="37" y="137" text-anchor="end">5 m</text><path d="M44 93H377" stroke="currentColor" opacity=".2"/><text x="37" y="97" text-anchor="end">10 m</text><path d="M44 53H377" stroke="currentColor" opacity=".2"/><text x="37" y="57" text-anchor="end">15 m</text>
+      <text x="89" y="194" text-anchor="middle">2 s</text><text x="179" y="194" text-anchor="middle">4 s</text><text x="269" y="194" text-anchor="middle">6 s</text><text x="359" y="194" text-anchor="middle">8 s</text>
+      <polyline points="65,171 87,156 108,140 130,128 152,127 174,148 196,70 217,44 239,42 261,78 283,97 304,89 326,76 348,105 369,114" fill="none" stroke="var(--pine)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="65" cy="171" r="2.7" fill="var(--pine)"/><circle cx="87" cy="156" r="2.7" fill="var(--pine)"/><circle cx="108" cy="140" r="2.7" fill="var(--pine)"/><circle cx="130" cy="128" r="2.7" fill="var(--pine)"/><circle cx="152" cy="127" r="2.7" fill="var(--pine)"/><circle cx="174" cy="148" r="2.7" fill="var(--pine)"/><circle cx="196" cy="70" r="2.7" fill="var(--pine)"/><circle cx="217" cy="44" r="2.7" fill="var(--pine)"/><circle cx="239" cy="42" r="2.7" fill="var(--pine)"/><circle cx="261" cy="78" r="2.7" fill="var(--pine)"/><circle cx="283" cy="97" r="2.7" fill="var(--pine)"/><circle cx="304" cy="89" r="2.7" fill="var(--pine)"/><circle cx="326" cy="76" r="2.7" fill="var(--pine)"/><circle cx="348" cy="105" r="2.7" fill="var(--pine)"/><circle cx="369" cy="114" r="2.7" fill="var(--pine)"/>
+      <path d="M239 42V173" stroke="var(--rust)" stroke-dasharray="3 4"/>
+      <circle cx="239" cy="42" r="5" fill="var(--rust)" stroke="var(--paper)" stroke-width="1.5"/>
+      <text x="239" y="24" text-anchor="middle" fill="var(--rust)" font-size="14">16,33 m · 5,33 s</text>
+    </svg>
+    <figcaption id="harbor-caption">Distanza tra le posizioni del nemico in volo nelle due prove. Ogni punto mette a confronto le due posizioni nello stesso istante dello scontro. Il calcolo tiene conto anche della quota.</figcaption>
+  </figure></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-4">Un millisecondo sul controller</h2><p>Ho fatto una prova più semplice con il teletrasporto di Issa. Tieni premuto L2 e premi Quadrato. Un tocco può riportare Issa al punto segnato. Se tieni premuto un po’ più a lungo, puoi scegliere dove andare.</p>
+<p>In due prove isolate ho rilasciato i tasti dopo 201 millisecondi. Quando l’ultima lettura con Quadrato ancora premuto è avvenuta a 199 millisecondi, il gioco ha riconosciuto un tocco. Quando è avvenuta a 200, si è attivata la mira e il rilascio ha dato il comando di teletrasporto. Ho rilasciato i tasti nello stesso istante. È cambiato il momento in cui il gioco ne ha letto lo stato.</p>
+<p>Ecco perché voglio ripetere gli stessi comandi a diverse frequenze di fotogrammi. Se un fotogramma più veloce cambia la destinazione di Issa, ho cambiato i comandi.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-5">Sei segni, quattro nomi di file</h2><p>Issa può segnare un punto e tornarci con il teletrasporto. Con due combattenti e tre luoghi ci sono sei combinazioni. Ho provato ciascuna con le due regole che assegnano i nomi ai file di salvataggio. Quella usata nelle prove automatiche ha prodotto sei nomi distinti. Quella usata in partita ne ha prodotti quattro.</p>
+<p>Tangeri e il porto conservano in memoria due segni distinti, ma ciascun combattente ha un solo file per entrambi i luoghi. Se salvi un nuovo segno al porto, quello di Tangeri può continuare a funzionare finché non esci dal gioco. Al successivo avvio, Tangeri può rifiutare le coordinate del porto e lasciarti senza un segno in città.</p>
+<p>Per il prossimo test voglio salvare un segno in entrambi i luoghi, chiudere il gioco e ricaricare i segni in ordine inverso. Userò lo stesso codice che assegna i nomi ai file durante una partita, in una cartella vuota riservata alla prova. La differenza tra quattro e sei si nascondeva nel test stesso.</p></section>
+      <section class="page-section evidence-scope" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-6">Ambito della nota</h2><p>Ho usato i dati registrati durante una partita con la Demo 27, due sequenze iniziali di combattimento programmate nella Demo 28 e verifiche isolate dei comandi e della logica di salvataggio. Non ho ancora misurato i tempi di una versione del gioco con gli aggiornamenti del cortile sospesi. Resta da capire quanto incida la fontana sul tempo necessario per ogni fotogramma.</p><p><a href="/projects/aradu-zero/">Contesto del progetto: ARADU ZERO</a></p></section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-signature">
+        <a href="/">Armel Tenkiang</a>
+        <span>Sistemi, ricerca e note di progetto.</span>
+      </div>
+      <nav class="footer-nav" aria-label="Piè di pagina">
+        <a href="/projects/">Progetti</a>
+        <a href="/research/">Ricerca</a>
+        <a href="/it/updates/">Aggiornamenti</a>
+        <a href="/about/">Profilo</a>
+        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-meta">© 2026 Armel Tenkiang</p>
+    </footer>
+<!-- river:script:start -->
+    <script src="/scripts/river.js?v=6" defer></script>
+<!-- river:script:end -->
+  </body>
+</html>
