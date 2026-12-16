@@ -30,7 +30,8 @@ export function frenchTypography(html) {
 }
 
 export function resetRiverPresentation(html) {
-  return html.replace(/\s*<!-- river:[^:]+:start -->[\s\S]*?<!-- river:[^:]+:end -->/g, "")
+  return html.replace(/<details class="atlas-locales"><summary[^>]*>[^<]*<\/summary>(<div class="lang-switch"[^>]*>[\s\S]*?<\/div>)<\/details>/g, "$1")
+    .replace(/\s*<!-- river:[^:]+:start -->[\s\S]*?<!-- river:[^:]+:end -->/g, "")
     .replace(/\s*<svg class="river-thread"[\s\S]*?<\/svg>/g, "")
     .replace(/ data-river-section(?:="[^"]*")?/g, "");
 }
@@ -50,6 +51,8 @@ export function enhanceRiverPresentation(html, lang) {
     const clean = attributes.replace(/\s(?:aria-label|title|hreflang)="[^"]*"/g, "");
     return `<a${clean} hreflang="${language}" aria-label="${name} (${abbreviation})" title="${name}">${abbreviation}</a>`;
   }));
+  html = html.replace(/<div class="lang-switch" aria-label="([^"]+)">[\s\S]*?<\/div>/, (block, name) =>
+    `<details class="atlas-locales"><summary aria-label="${name}">${lang.toUpperCase()}</summary>${block}</details>`);
   const kinds = { introduction: "source", "selected-work": "work", "research-interlude": "research", updates: "updates", listening: "listening", "personal-end": "ending" };
   let readingMarkAdded = false;
   html = html.replace(/<section class="(introduction|selected-work|research-interlude|updates|listening|personal-end|page-section[^\"]*)"([^>]*)>/g,
@@ -61,6 +64,6 @@ export function enhanceRiverPresentation(html, lang) {
     });
   const control = `<div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="${text.label}: ${text.off}" data-motion-label="${text.label}" data-motion-on="${text.on}" data-motion-off="${text.off}" data-motion-reduced="${text.reduced}" hidden>${text.label}</button></div>`;
   html = html.replace(/\s*<\/header>/, `\n<!-- river:control:start -->\n${control}\n<!-- river:control:end -->\n    </header>`);
-  html = html.replace(/\s*<\/body>/, '\n<!-- river:script:start -->\n    <script src="/scripts/river.js?v=5" defer></script>\n<!-- river:script:end -->\n  </body>');
+  html = html.replace(/\s*<\/body>/, '\n<!-- river:script:start -->\n    <script src="/scripts/river.js?v=6" defer></script>\n<!-- river:script:end -->\n  </body>');
   return lang === "fr" ? frenchTypography(html) : html;
 }

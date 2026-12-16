@@ -2065,6 +2065,235 @@
         "fr": "Système d’analyse de dépôts pour associations et écoles, conçu pour confronter dépenses et déclarations publiques.",
         "pt": "Sistema de análise de filings para organizações e escolas, feito para confrontar gastos e declarações públicas."
       }
+    },
+    {
+      "name": "ARADU ZERO",
+      "slug": "aradu-zero",
+      "site": "https://quietcircuitsecurity.com/aradu-zero/",
+      "siteVerified": true,
+      "status": "Active",
+      "modified": "2026-12-15",
+      "identity": {
+        "descriptor": "Animated Series and Fighting Game",
+        "repositoryDescription": "An original animated series and an Unreal Engine fighting game prototype with reactive opponents and a camera that adapts to arena geometry.",
+        "evidenceStatus": "source_reviewed"
+      },
+      "summary": {
+        "it": "Nella mia serie animata, Issa insegue il suo doppio. Nel picchiaduro che sto sviluppando con Unreal Engine, il giocatore può vestire i panni di Issa o di Dean.",
+        "en": "In my animated series, Issa chases his double. In the fighting game I’m building in Unreal Engine, players can step into the arena as Issa or Dean.",
+        "fr": "Dans ma série animée, Issa poursuit son double. Dans le jeu de combat que je développe avec Unreal Engine, on peut incarner Issa ou Dean dans l’arène.",
+        "pt": "Na minha série de animação, Issa persegue o seu duplo. No jogo de luta que estou a desenvolver com o Unreal Engine, cada jogador pode entrar na arena como Issa ou Dean."
+      },
+      "seo": {
+        "it": {
+          "title": "ARADU ZERO — Serie animata e picchiaduro | Armel Tenkiang",
+          "description": "Armel Tenkiang racconta come ha portato Issa dalla serie animata ARADU ZERO a un prototipo in Unreal Engine, dagli avversari alla telecamera di gioco."
+        },
+        "en": {
+          "title": "ARADU ZERO — Animated Series and Fighting Game | Armel Tenkiang",
+          "description": "Armel Tenkiang brings Issa from the ARADU ZERO animated series into an Unreal Engine prototype, with opponents that spot patterns and a camera that adapts to the arena."
+        },
+        "fr": {
+          "title": "ARADU ZERO — Série animée et jeu de combat | Armel Tenkiang",
+          "description": "Armel Tenkiang raconte le passage d’Issa de la série animée ARADU ZERO au jeu de combat sous Unreal Engine, du comportement des adversaires au cadrage des duels."
+        },
+        "pt": {
+          "title": "ARADU ZERO — Série de animação e jogo de luta | Armel Tenkiang",
+          "description": "Armel Tenkiang leva Issa da série de animação ARADU ZERO para um protótipo em Unreal Engine. Explica como os adversários reagem e como a câmara acompanha o duelo."
+        }
+      },
+      "caseStudy": {
+        "it": {
+          "heading": "La telecamera alla prova",
+          "items": [
+            {
+              "term": "Ripetizione",
+              "description": "Ho riprodotto gli stessi movimenti in due versioni del gioco e seguito la posizione di ciascun combattente nell’inquadratura."
+            },
+            {
+              "term": "Un punto cieco",
+              "description": "In una prova, quando i combattenti si sono incrociati, l’avversario è uscito per un istante dal bordo inferiore dell’inquadratura. Un indicatore sul bordo dello schermo segnala la direzione dell’avversario fuori campo."
+            },
+            {
+              "term": "Cosa osservare",
+              "description": "Anche se è inquadrato, un combattente può sparire dietro una colonna o un lampo di luce. Le coordinate rispondono solo a una parte della domanda."
+            }
+          ],
+          "noteLabel": "Note tecniche"
+        },
+        "en": {
+          "heading": "Testing the camera",
+          "items": [
+            {
+              "term": "Replay",
+              "description": "I replayed the same movements in two builds and tracked where each fighter appeared in the frame."
+            },
+            {
+              "term": "What slipped through",
+              "description": "In one replay the fighters crossed paths and the opponent briefly dropped below the frame. An edge marker points toward an offscreen rival."
+            },
+            {
+              "term": "What to watch for",
+              "description": "A fighter can be inside the frame and still disappear behind a pillar or a flash of light. Checking the coordinates only answers part of the question."
+            }
+          ],
+          "noteLabel": "Technical notes"
+        },
+        "fr": {
+          "heading": "La caméra à l’épreuve",
+          "items": [
+            {
+              "term": "Relecture",
+              "description": "J’ai rejoué les mêmes mouvements dans deux versions du jeu et suivi la position de chaque combattant à l’écran."
+            },
+            {
+              "term": "Un angle mort",
+              "description": "Lors d’un essai, les combattants se sont croisés et l’adversaire est brièvement sorti du cadre par le bas. Un repère en bord d’écran indique la direction de l’adversaire hors champ."
+            },
+            {
+              "term": "Ce qu’il faut observer",
+              "description": "Même dans le cadre, un combattant peut disparaître derrière un pilier ou dans un éclair de lumière. Les coordonnées ne répondent qu’à une partie de la question."
+            }
+          ],
+          "noteLabel": "Notes techniques"
+        },
+        "pt": {
+          "heading": "A câmara em teste",
+          "items": [
+            {
+              "term": "Repetição",
+              "description": "Reproduzi os mesmos movimentos em duas versões do jogo e acompanhei a posição de cada lutador no ecrã."
+            },
+            {
+              "term": "Um ponto cego",
+              "description": "Num dos testes, os lutadores cruzaram-se e o adversário saiu por instantes do enquadramento, pela parte de baixo. Um indicador na margem do ecrã aponta na direção do adversário quando este sai de cena."
+            },
+            {
+              "term": "O que observar",
+              "description": "Mesmo dentro do enquadramento, um lutador pode desaparecer atrás de um pilar ou no meio de um clarão. As coordenadas só respondem em parte à pergunta."
+            }
+          ],
+          "noteLabel": "Notas técnicas"
+        }
+      },
+      "pageContent": {
+        "it": {
+          "sections": [
+            {
+              "id": "two-taps",
+              "heading": "Chi decide il tempo?",
+              "paragraphs": [
+                "In Two Taps, Maya fa ascoltare quattro battute della sua canzone a un’IA sul telefono. L’IA le suggerisce di accelerare. Quando Kamile le chiede cosa le dice l’orecchio, Maya preferisce rallentare.",
+                "Il gioco pone una domanda simile. Fino a che punto il software può anticipare le mosse del giocatore prima di iniziare a scegliere al suo posto?"
+              ]
+            },
+            {
+              "id": "opponents",
+              "heading": "Cosa vede l’avversario?",
+              "paragraphs": [
+                "Se Issa ripete la stessa mossa, l’avversario può riconoscerla, spostarsi di lato e contrattaccare. Se Issa cambia mossa, l’avversario deve tornare a osservarlo.",
+                "Ho dato agli avversari una memoria a breve termine delle azioni visibili. Verificano la distanza e se la visuale è libera. I comandi in attesa di esecuzione restano fuori dalla loro portata."
+              ]
+            },
+            {
+              "id": "camera",
+              "heading": "Due combattenti, una sola inquadratura",
+              "paragraphs": [
+                "Quando Issa arretra fino al muro del cortile, la telecamera esaurisce lo spazio di manovra. Alzarla aiuta finché Issa non passa sotto un arco.",
+                "La telecamera verifica quanto spazio ha sopra di sé, regola l’altezza e amplia il campo visivo per inquadrare entrambi i combattenti. Il giocatore può continuare a orientarla con la levetta destra."
+              ]
+            }
+          ],
+          "status": "Gli episodi animati e i filmati di gioco sono disponibili al pubblico. Il picchiaduro è in fase di sviluppo."
+        },
+        "en": {
+          "sections": [
+            {
+              "id": "two-taps",
+              "heading": "Who sets the tempo?",
+              "paragraphs": [
+                "In Two Taps, Maya plays four bars of her song for an AI on her phone. It suggests a faster tempo. When Kamile asks what Maya hears, she wants to slow it down.",
+                "The game raises a similar question. How much should the software anticipate before it starts making choices for the player?"
+              ]
+            },
+            {
+              "id": "opponents",
+              "heading": "What can a rival see?",
+              "paragraphs": [
+                "If Issa keeps using the same move, a rival can pick up the pattern, step aside and counter. Change the move and the rival has to watch again.",
+                "I gave opponents a short memory of visible actions. They check distance and line of sight. A button press waiting in the input queue stays out of reach."
+              ]
+            },
+            {
+              "id": "camera",
+              "heading": "Two fighters, one frame",
+              "paragraphs": [
+                "Back Issa up against the courtyard wall and the camera runs out of room. Raising it helps until he slips under an arch.",
+                "The camera checks the space overhead, adjusts its height and widens the view to fit both fighters. The player can still steer it with the right stick."
+              ]
+            }
+          ],
+          "status": "The animated episodes and gameplay clips are public. The fighting game is in development."
+        },
+        "fr": {
+          "sections": [
+            {
+              "id": "two-taps",
+              "heading": "Qui donne le tempo ?",
+              "paragraphs": [
+                "Dans Two Taps, Maya fait écouter quatre mesures de sa chanson à une IA sur son téléphone. L’IA lui propose d’accélérer. Quand Kamile lui demande ce que son oreille lui dicte, Maya a envie de ralentir.",
+                "Le jeu pose une question voisine. Jusqu’où le logiciel peut-il anticiper les gestes du joueur avant de décider à sa place ?"
+              ]
+            },
+            {
+              "id": "opponents",
+              "heading": "Que voit l’adversaire ?",
+              "paragraphs": [
+                "Si Issa répète le même geste, son adversaire peut repérer cette habitude, faire un pas de côté et riposter. Dès qu’Issa change de geste, son adversaire doit l’observer de nouveau.",
+                "J’ai donné aux adversaires une mémoire à court terme des actions visibles. Ils vérifient la distance et s’assurent que rien ne leur masque la vue. Les commandes en attente d’exécution leur restent inaccessibles."
+              ]
+            },
+            {
+              "id": "camera",
+              "heading": "Deux combattants dans le même cadre",
+              "paragraphs": [
+                "Quand Issa recule jusqu’au mur de la cour, la caméra manque de place. La faire monter aide, jusqu’au moment où Issa passe sous une arche.",
+                "La caméra mesure l’espace disponible au-dessus d’elle, ajuste sa hauteur et élargit le champ pour cadrer les deux combattants. Le joueur garde la main sur l’orientation avec le stick droit."
+              ]
+            }
+          ],
+          "status": "Les épisodes et les extraits du jeu sont accessibles au public. Le jeu de combat est en cours de développement."
+        },
+        "pt": {
+          "sections": [
+            {
+              "id": "two-taps",
+              "heading": "Quem decide o andamento?",
+              "paragraphs": [
+                "Em Two Taps, Maya toca quatro compassos da sua canção para uma IA no telemóvel. A IA sugere um andamento mais rápido. Quando Kamile lhe pergunta o que lhe diz o ouvido, Maya prefere abrandar.",
+                "O jogo levanta uma questão semelhante. Até onde pode o software antecipar os movimentos de quem joga antes de começar a decidir por essa pessoa?"
+              ]
+            },
+            {
+              "id": "opponents",
+              "heading": "O que vê o adversário?",
+              "paragraphs": [
+                "Se Issa repetir o mesmo movimento, o adversário pode reconhecer o padrão, dar um passo para o lado e contra-atacar. Quando Issa muda de movimento, o adversário tem de voltar a observá-lo.",
+                "Dei aos adversários uma memória de curto prazo das ações visíveis. Verificam a distância e se têm o campo de visão desimpedido. Os comandos que aguardam execução ficam fora do seu alcance."
+              ]
+            },
+            {
+              "id": "camera",
+              "heading": "Dois lutadores no mesmo enquadramento",
+              "paragraphs": [
+                "Quando Issa recua até à parede do pátio, a câmara fica sem espaço. Subir a câmara ajuda até Issa passar por baixo de um arco.",
+                "A câmara mede o espaço livre por cima, ajusta a altura e alarga o campo de visão para enquadrar os dois lutadores. Quem joga continua a orientar a câmara com o manípulo direito."
+              ]
+            }
+          ],
+          "status": "Os episódios de animação e os vídeos de demonstração do jogo estão disponíveis ao público. O jogo de luta está em desenvolvimento."
+        }
+      }
     }
   ]
 }

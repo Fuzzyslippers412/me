@@ -26,7 +26,7 @@ const copy = {
 
 const topicIds = ["local-state", "private-state", "bounded-context", "local-inference", "changing-evidence"];
 const projectTopics = {
-  home: 0, kinfolio: 4, "door-notes": 4, mudeca: 4,
+  home: 0, "aradu-zero": 3, kinfolio: 4, "door-notes": 4, mudeca: 4,
   mycasapro: 0, "au-jour-le-jour": 0, "theo-farm": 4, ghostprotocol: 1,
   chattypatty: 3, respometer: 4, "soundcheck-ai": 4, "liga-do-povo": 4
 };
@@ -57,11 +57,10 @@ export function enhancePresentation(html, { lang, route, config, project, projec
   }
   if (route === config.home) html = renderPersonalHome(html, { lang, config, projectData, expertiseData });
   if (route === config.about) html = refineAbout(html, lang);
-  if (route === config.research || route === config.about || project) {
+  if (route === config.about || project) {
     const notes = renderResearchNotes(lang, project?.slug);
     if (notes) {
-      const noteHeadingAnchor = route === config.research ? ' id="section-8"' : "";
-      const region = `\n<!-- presentation:technical-notes:start -->\n<section class="page-section editorial-notes" id="technical-notes"><h2${noteHeadingAnchor}>${editorial.locales[lang].related}</h2>${notes}</section>\n<!-- presentation:technical-notes:end -->\n`;
+      const region = `\n<!-- presentation:technical-notes:start -->\n<section class="page-section editorial-notes" id="technical-notes"><h2>${editorial.locales[lang].related}</h2>${notes}</section>\n<!-- presentation:technical-notes:end -->\n`;
       html = html.replace(/\s*<\/main>/, `${region}    </main>`);
     }
   }
@@ -90,7 +89,7 @@ export function enhancePresentation(html, { lang, route, config, project, projec
   // for sighted readers, keyboard navigation and assistive technology.
   if (project) {
     const intro = html.match(/[ \t]*<section class="page-section"[^>]*>\s*(?:<svg class="river-thread"[\s\S]*?<\/svg>\s*)?<p>[\s\S]*?<\/section>/)?.[0];
-    if (intro && !intro.includes("<h2")) {
+    if (intro && !intro.includes("<h2") && html.includes('<div class="cta">')) {
       html = html.replace(intro, "");
       html = html.replace(/(<div class="cta">[\s\S]*?<\/div>)\s*/, `$1\n${intro.trimStart()}\n`);
     }

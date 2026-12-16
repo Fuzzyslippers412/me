@@ -10,6 +10,11 @@ export const localizedPath = (lang, route) => {
 export const escapeHtml = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 export const readData = async (name) => JSON.parse(await fs.readFile(new URL(`../../data/${name}.json`, import.meta.url), "utf8"));
 
+export function applicationDetails(project, category = "SoftwareApplication") {
+  if (project.slug === "aradu-zero") return { applicationCategory: "GameApplication" };
+  return { applicationCategory: category, operatingSystem: project.slug === "home" ? "Android TV" : "Web" };
+}
+
 export function publicProjectSite(project) {
   if (!project.site || project.siteVerified === false) return null;
   const url = new URL(project.site);

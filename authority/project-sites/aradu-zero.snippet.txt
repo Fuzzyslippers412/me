@@ -1,0 +1,28 @@
+<!-- Reciprocal project identity for ARADU ZERO. Keep the visible creator line. -->
+<p class="project-creator">Created by <a href="https://armeltenkiang.com/en/projects/aradu-zero/" rel="author">Armel Tenkiang</a>.</p>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ARADU ZERO",
+  "url": "https://quietcircuitsecurity.com/aradu-zero/",
+  "description": "Armel Tenkiang brings Issa from the ARADU ZERO animated series into an Unreal Engine prototype, with opponents that spot patterns and a camera that adapts to the arena.",
+  "dateModified": "2026-12-15",
+  "disambiguatingDescription": "Animated Series and Fighting Game",
+  "applicationCategory": "GameApplication",
+  "creator": {
+    "@type": "Person",
+    "@id": "https://armeltenkiang.com/#person",
+    "name": "Armel Tenkiang",
+    "url": "https://armeltenkiang.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://quietcircuitsecurity.com/aradu-zero/"
+  },
+  "subjectOf": {
+    "@type": "WebPage",
+    "@id": "https://armeltenkiang.com/en/projects/aradu-zero/"
+  }
+}
+</script>

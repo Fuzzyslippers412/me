@@ -104,9 +104,9 @@ for (const lang of locales) {
   const config = configFor(lang);
   test(`${lang}: homepage presents four flagship projects and a dedicated engineering section`, async () => {
     const html = await read(fileFor(config.home));
-    assert.match(html, /<h1>Armel Tenkiang<\/h1>/);
+    assert.match(html, /<h1>Armel <em>Tenkiang<\/em><\/h1>/);
     const sections = [...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "updates", "listening", "personal-end"]);
+    assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "aradu-feature", "atlas-reflection", "updates", "listening", "personal-end"]);
     assert.equal((html.match(/class="boundary-figure"/g) || []).length, 0);
     assert.equal((html.match(/class="project-aside"/g) || []).length, 1);
     assert.equal((html.match(/class="activity-stats"/g) || []).length, 1);
@@ -391,7 +391,7 @@ test("mobile navigation and motion controls are localized and generated once", a
       assert.equal(mobile, desktop, `${route}: mobile navigation diverged`);
       assert.equal((html.match(/class="mobile-menu"/g) || []).length, 1);
       assert.ok(html.includes(`<details class="mobile-menu"><summary>${lang === "it" ? "Menù" : "Menu"}`));
-      assert.equal((html.match(/src="\/scripts\/river.js\?v=5" defer/g) || []).length, 1);
+      assert.equal((html.match(/src="\/scripts\/river.js\?v=6" defer/g) || []).length, 1);
       assert.ok(html.includes(`data-motion-on="${labels[lang]}"`));
       assert.match(html, /class="motion-toggle"[^>]+ hidden>/);
       assert.ok(html.indexOf('class="motion-toggle"') < html.indexOf('</header>'), `${route}: motion control is not in the header`);
@@ -440,7 +440,7 @@ test("decorative curves do not affect reading-page spacing or activity grid plac
   assert.match(css, /\.listening-shelf > a:is\(:hover, :focus-visible\)/);
 });
 
-test("river segments track the six homepage sections and remain decorative", async () => {
+test("river segments track the six original homepage sections and remain decorative", async () => {
   for (const lang of locales) {
     const html = await read(fileFor(configFor(lang).home));
     assert.equal((html.match(/ data-river-section>/g) || []).length, 6);
@@ -684,7 +684,7 @@ test("heritage accents are decorative, localized by placement and removed before
       assert.match(tag, /aria-hidden="true"/);
       assert.match(tag, /focusable="false"/);
     }
-    assert.match(html, /<h1>Armel Tenkiang<\/h1>/);
+    assert.match(html, /<h1>Armel <em>Tenkiang<\/em><\/h1>/);
     assert.doesNotMatch(resetRiverPresentation(html), /heritage-mark|weave-light/);
     const article = await read(fileFor(`${configFor(lang).projects}mycasapro/`));
     assert.equal((article.match(/class="heritage-mark"/g) || []).length, 1);

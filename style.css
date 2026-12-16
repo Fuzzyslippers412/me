@@ -8,7 +8,7 @@
 @font-face {
   font-family: "Newsreader";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 200 800;
   font-display: swap;
   src: url("/fonts/newsreader-latin.woff2") format("woff2");
 }
@@ -320,7 +320,6 @@ pre { max-width: 100%; overflow: auto; padding: 20px; background: var(--celadon)
 }
 @media (max-width: 900px) {
   :root { --rail: 120px; --gap: 30px; }
-  main { width: calc(100% - var(--gutter) * 2 - 16px); margin-left: calc(var(--gutter) + 16px); margin-right: var(--gutter); }
   .river-thread, .page-section > .river-thread { width: 30px; left: -34px; right: auto; }
   .project-page > .page > .boundary-figure, .page > .system-map { width: 100%; margin-left: 0; }
   .river-thread .river-wash { stroke-width: 9; opacity: 0.48; }

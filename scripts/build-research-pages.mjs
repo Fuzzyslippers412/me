@@ -1,4 +1,5 @@
 import fs from "fs/promises";
+import { atlasEditions, renderAtlasQuestions, renderAtlasNotes, renderAtlasContours } from "./lib/field-research.mjs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { writeFileAtomically } from "./lib/write-atomically.mjs";
@@ -238,56 +239,6 @@ const projectSlugs = {
   THEO: "theo-farm", Respometer: "respometer", "Soundcheck.AI": "soundcheck-ai", "Liga do Povo": "liga-do-povo"
 };
 const matrixColumns = ["Kinfolio", "Door Notes", "Home", "Galidima"];
-const edition = {
-  en: {
-    feature: "Featured question", matrix: "Questions across projects", theme: "Theme", linked: "Linked project", empty: "No link shown",
-    contents: "On this page", notes: "Technical notes", areas: "Research questions", readNote: "Read the research note",
-    featureText: "Kinfolio and Door Notes both follow a lead back to its source. The researcher can inspect what the record supports and leave an uncertain connection open.",
-    topics: {
-      "changing-evidence": ["Changing evidence", "When does a lead become evidence?"],
-      "local-state": ["Local-first recovery", "What survives a disconnection?"],
-      "private-state": ["Selective verification", "What can a system prove while keeping a record private?"],
-      "bounded-context": ["Bounded context", "What should a model remember?"],
-      "local-inference": ["Local inference", "Which decisions belong outside the model?"]
-    }
-  },
-  it: {
-    feature: "Domanda in primo piano", matrix: "Le domande nei progetti", theme: "Tema", linked: "Progetto collegato", empty: "Nessun collegamento indicato",
-    contents: "In questa pagina", notes: "Note tecniche", areas: "Domande di ricerca", readNote: "Leggi la nota di ricerca",
-    featureText: "Kinfolio e Door Notes permettono di risalire da un indizio alla sua fonte. Chi fa ricerca può verificare che cosa documenta la fonte e lasciare aperto un collegamento incerto.",
-    topics: {
-      "changing-evidence": ["Prove in evoluzione", "Quando un indizio diventa una prova?"],
-      "local-state": ["Recupero locale", "Che cosa resta disponibile quando si perde la connessione?"],
-      "private-state": ["Verifica selettiva", "Che cosa può dimostrare un sistema mantenendo riservato un dato?"],
-      "bounded-context": ["Contesto limitato", "Che cosa dovrebbe ricordare un modello?"],
-      "local-inference": ["Inferenza locale", "Quali decisioni vanno prese fuori dal modello?"]
-    }
-  },
-  fr: {
-    feature: "Question à la une", matrix: "Les questions au fil des projets", theme: "Thème", linked: "Projet associé", empty: "Aucun lien indiqué",
-    contents: "Sur cette page", notes: "Notes techniques", areas: "Questions de recherche", readNote: "Lire la note de recherche",
-    featureText: "Kinfolio et Door Notes permettent de remonter d’une piste à sa source. On peut vérifier ce que le document établit et laisser ouverte une relation incertaine.",
-    topics: {
-      "changing-evidence": ["Preuves en évolution", "Quand une piste devient-elle une preuve ?"],
-      "local-state": ["Reprise locale", "Que reste-t-il disponible après une déconnexion ?"],
-      "private-state": ["Vérification sélective", "Que peut prouver un système tout en gardant des données confidentielles ?"],
-      "bounded-context": ["Contexte limité", "Que devrait retenir un modèle ?"],
-      "local-inference": ["Inférence locale", "Quelles décisions prendre en dehors du modèle ?"]
-    }
-  },
-  pt: {
-    feature: "Pergunta em destaque", matrix: "Perguntas por projeto", theme: "Tema", linked: "Projeto associado", empty: "Sem ligação indicada",
-    contents: "Nesta página", notes: "Notas técnicas", areas: "Perguntas de investigação", readNote: "Ler a nota de investigação",
-    featureText: "O Kinfolio e o Door Notes permitem seguir um indício até à sua fonte. Quem investiga pode verificar o que o documento sustenta e deixar em aberto uma ligação incerta.",
-    topics: {
-      "changing-evidence": ["Provas em evolução", "Quando é que um indício se torna uma prova?"],
-      "local-state": ["Recuperação local", "O que continua disponível quando se perde a ligação?"],
-      "private-state": ["Verificação seletiva", "O que pode um sistema provar sem divulgar um registo privado?"],
-      "bounded-context": ["Contexto limitado", "O que deve um modelo recordar?"],
-      "local-inference": ["Inferência local", "Que decisões devem ser tomadas fora do modelo?"]
-    }
-  }
-};
 
 function projectLink(name, page) {
   const base = name === "Galidima" ? page.route : page.projects;
@@ -298,18 +249,22 @@ function renderMatrix(copy, page) {
   const rows = Object.entries(copy.topics).map(([id, [title]]) => {
     const cells = matrixColumns.map((name) => {
       if (!topicProjects[id].includes(name)) {
-        return `<td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">${escapeHtml(copy.empty)}</span></td>`;
+        return `<td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">${escapeHtml(copy.empty)}</span></td>`;
       }
       const [href] = projectLink(name, page);
-      return `<td><a class="research-relation" href="${href}" aria-label="${escapeHtml(title + " — " + name)}"><span aria-hidden="true">●</span></a></td>`;
+      return `<td><a class="research-relation" href="${href}" aria-label="${escapeHtml(title + " — " + name)}"><span aria-hidden="true"></span></a></td>`;
     }).join("");
-    return `<tr><th scope="row"><a href="#${id}">${escapeHtml(title)}</a></th>${cells}</tr>`;
+    return `<tr><th scope="row"><a href="#${id}" data-atlas-select="${id}">${escapeHtml(title)}</a></th>${cells}</tr>`;
   }).join("\n");
   return `<div class="research-matrix">
+        <div class="atlas-keyline">
+          <h2>${escapeHtml(copy.matrix)}</h2>
+          <span class="atlas-key"><span aria-hidden="true"></span>${escapeHtml(copy.linked)}</span>
+        </div>
         <table id="atlas-matrix"><caption>${escapeHtml(copy.matrix)}</caption>
         <thead><tr><th scope="col">${escapeHtml(copy.theme)}</th>${matrixColumns.map((name) => `<th scope="col">${escapeHtml(name)}</th>`).join("")}</tr></thead>
         <tbody>${rows}</tbody></table>
-        <p class="research-matrix-key"><span aria-hidden="true">●</span> ${escapeHtml(copy.linked)}</p>
+        <p class="research-matrix-key" id="atlas-hint">${escapeHtml(copy.hint)}</p>
       </div>`;
 }
 
@@ -328,12 +283,11 @@ const renderPage = (lang, page) => {
   const switchLinks = Object.entries({ en: "/en/research/", fr: "/fr/research/", pt: "/pt/research/", it: "/research/" })
     .map(([code, href]) => `    <a${code === lang ? ' class="active" aria-current="page"' : ""} href="${href}" lang="${code}">${code.toUpperCase()}</a>`)
     .join("\n");
-  const copy = edition[lang];
+  const copy = atlasEditions[lang];
   const [scope, ...details] = page.sections;
-  const feature = details.find((section) => section.topic === "changing-evidence");
   const sections = details.map((section, index) => {
     const topic = section.topic;
-    const title = topic ? copy.topics[topic][1] : section.heading;
+    const title = topic ? copy.topics[topic][1].replace("|", "") : section.heading;
     const links = topic ? topicProjects[topic].map((name) => projectLink(name, page)) : section.links;
     return `      <section class="research-item" id="${topic || "research-method"}">
         <h3 id="section-${index + 2}">${escapeHtml(title)}</h3>
@@ -343,9 +297,10 @@ ${renderLinks(links)}        </div>
       </section>`;
   }).join("\n\n");
   const contents = [
+    ["#atlas-matrix", copy.matrix],
+    ["#technical-notes", copy.notes],
     ["#section-1", scope.heading],
-    ...details.map((section) => ["#" + (section.topic || "research-method"), section.heading]),
-    ["#technical-notes", copy.notes]
+    ...details.map((section) => ["#" + (section.topic || "research-method"), section.heading])
   ];
 
   return `<!doctype html>
@@ -405,18 +360,20 @@ ${switchLinks}
     </header>
 
     <main id="main-content" class="page research-page research-edition">
+      <section class="atlas-night" data-atlas aria-labelledby="atlas-title">
+        <h1 class="research-visually-hidden" id="atlas-title">${escapeHtml(page.heading)}</h1>
+        ${renderAtlasContours()}
+        <div class="research-spread">
+          <div class="atlas-focus" id="research-feature-title" aria-live="polite" aria-atomic="true">
+            ${renderAtlasQuestions(lang)}
+          </div>
+          ${renderMatrix(copy, page)}
+        </div>
+      </section>
+      ${renderAtlasNotes(lang, page.updates)}
       <div class="research-opening" id="section-1">
-        <h1>${escapeHtml(page.heading)}</h1>
+        <h2>${escapeHtml(scope.heading)}</h2>
         <p>${escapeHtml(scope.paragraphs.join(" "))}</p>
-      </div>
-      <div class="research-spread">
-        <section class="research-feature" aria-labelledby="research-feature-title">
-          <p class="research-kicker">${escapeHtml(copy.feature)}</p>
-          <h2 id="research-feature-title">${escapeHtml(copy.topics[feature.topic][1])}</h2>
-          <p class="research-feature-copy">${escapeHtml(copy.featureText)}</p>
-          <a class="research-note-link" href="${page.route}research-leads-and-evidence/">${escapeHtml(copy.readNote)} <span aria-hidden="true">→</span></a>
-        </section>
-${renderMatrix(copy, page)}
       </div>
       <header class="research-index-header">
         <h2>${escapeHtml(copy.areas)}</h2>

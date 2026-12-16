@@ -117,6 +117,11 @@ for (const page of pages) {
       externalDomains.set(url.hostname, (externalDomains.get(url.hostname) || 0) + 1);
       continue;
     }
+    // The Updates archive offers its Atom feed as a download, not an HTML page.
+    if (url.pathname === "/feed.xml") {
+      await fs.access(path.join(rootDir, "feed.xml"));
+      continue;
+    }
     const target = canonicalUrl(url.href);
     if (!target) continue;
     if (!byCanonical.has(target)) {

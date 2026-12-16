@@ -2,6 +2,30 @@
   const root = document.documentElement;
   const button = document.querySelector(".motion-toggle");
   const menu = document.querySelector(".mobile-menu");
+  const locales = document.querySelector(".atlas-locales");
+  if (locales) {
+    const close = () => { locales.open = false; };
+    document.addEventListener("click", event => { if (!locales.contains(event.target)) close(); });
+    locales.addEventListener("focusout", event => { if (event.relatedTarget && !locales.contains(event.relatedTarget)) close(); });
+    locales.addEventListener("keydown", event => {
+      if (event.key === "Escape" && locales.open) {
+        event.stopPropagation();
+        close();
+        locales.querySelector("summary").focus();
+      }
+    });
+  }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+  menu?.addEventListener("click", (event) => {
+    if (event.target.closest("a")) menu.open = false;
+  });
+  // Field Atlas uses static engravings. Skip the legacy motion observers when its controls are hidden.
+  if (button?.parentElement && getComputedStyle(button.parentElement).display === "none") return;
   const sections = [...document.querySelectorAll("[data-river-section]")];
   const rivers = sections.map((section) => section.querySelector(".river-thread"));
   const accents = sections.map((section) => section.querySelector(".heritage-mark")).filter(Boolean);
@@ -122,15 +146,6 @@
     document.addEventListener("toggle", scheduleLayout, true);
   }
   document.fonts?.ready.then(scheduleLayout);
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu?.open) {
-      menu.open = false;
-      menu.querySelector("summary").focus();
-    }
-  });
-  menu?.addEventListener("click", (event) => {
-    if (event.target.closest("a")) menu.open = false;
-  });
   scheduleLayout();
   applyMotion();
 })();

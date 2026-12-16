@@ -7,7 +7,7 @@
     <meta name="description" content="Ricerca applicata di Armel Tenkiang su sistemi local-first, stato privato verificabile, contesto vincolato per LLM e registri append-only." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Armel Tenkiang" />
-    <meta name="theme-color" content="#F7F4EC" />
+    <meta name="theme-color" content="#113E35" />
     <link rel="canonical" href="https://armeltenkiang.com/research/" />
     <link rel="author" href="/about/" />
     <link rel="me" href="https://github.com/Fuzzyslippers412" />
@@ -44,9 +44,10 @@
 
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=43" />
-    <link rel="stylesheet" href="/styles/editorial-shell.css?v=1" />
-    <link rel="stylesheet" href="/styles/editorial-research.css?v=1" />
+    <link rel="stylesheet" href="/style.css?v=44" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=4" />
+    <link rel="stylesheet" href="/styles/editorial-research.css?v=4" />
+    <script src="/scripts/field-research.js?v=2" defer></script>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -165,12 +166,12 @@
         <a href="/it/updates/">Aggiornamenti</a>
         <a href="/about/">Profilo</a>
       </nav>
-      <div class="lang-switch" aria-label="Lingua">
+      <details class="atlas-locales"><summary aria-label="Lingua">IT</summary><div class="lang-switch" aria-label="Lingua">
     <a href="/en/research/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
     <a href="/fr/research/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
     <a href="/pt/research/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
     <a class="active" aria-current="page" href="/research/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
-      </div>
+      </div></details>
 <!-- river:control:start -->
 <div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Flusso: Animazione disattivata" data-motion-label="Flusso" data-motion-on="Animazione attiva" data-motion-off="Animazione disattivata" data-motion-reduced="Movimento ridotto" hidden>Flusso</button></div>
 <!-- river:control:end -->
@@ -178,36 +179,76 @@
 
     <main id="main-content" class="page research-page research-edition">
       <nav class="breadcrumbs" aria-label="Percorso"><a href="/">Armel Tenkiang</a><span aria-hidden="true">/</span><span aria-current="page">Ricerca</span></nav>
-      <div class="research-opening" id="section-1">
-        <h1>Ricerca</h1>
-        <p>La mia ricerca riguarda sistemi che devono rimanere comprensibili quando lo stato è distribuito, la connettività è intermittente o le decisioni automatizzate sono difficili da ispezionare. È un lavoro applicato: ogni area è legata a software che sto costruendo.</p>
-      </div>
-      <div class="research-spread">
-        <section class="research-feature" aria-labelledby="research-feature-title">
-          <p class="research-kicker">Domanda in primo piano</p>
-          <h2 id="research-feature-title">Quando un indizio diventa una prova?</h2>
-          <p class="research-feature-copy">Kinfolio e Door Notes permettono di risalire da un indizio alla sua fonte. Chi fa ricerca può verificare che cosa documenta la fonte e lasciare aperto un collegamento incerto.</p>
-          <a class="research-note-link" href="/research/research-leads-and-evidence/">Leggi la nota di ricerca <span aria-hidden="true">→</span></a>
-        </section>
-<div class="research-matrix">
-        <table id="atlas-matrix"><caption>Le domande nei progetti</caption>
+      <section class="atlas-night" data-atlas aria-labelledby="atlas-title">
+        <h1 class="research-visually-hidden" id="atlas-title">Ricerca</h1>
+        <svg class="atlas-orbit" viewBox="0 0 1440 330" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width=".8" fill="none"><path d="M-30 245C182 255 291 90 572 192S899 63 1125 126S1380 78 1510 110"/><path d="M-30 251C182 261 291 100 572 198S899 73 1125 132S1380 81 1510 116"/><path d="M-30 257C182 267 291 110 572 204S899 83 1125 138S1380 84 1510 122"/><path d="M-30 263C182 273 291 120 572 210S899 93 1125 144S1380 87 1510 128"/><path d="M-30 269C182 279 291 130 572 216S899 103 1125 150S1380 90 1510 134"/><path d="M-30 275C182 285 291 140 572 222S899 113 1125 156S1380 93 1510 140"/><path d="M-30 281C182 291 291 150 572 228S899 123 1125 162S1380 96 1510 146"/><path d="M-30 287C182 297 291 160 572 234S899 133 1125 168S1380 99 1510 152"/><path d="M-30 293C182 303 291 170 572 240S899 143 1125 174S1380 102 1510 158"/><path d="M-30 299C182 309 291 180 572 246S899 153 1125 180S1380 105 1510 164"/><path d="M-30 305C182 315 291 190 572 252S899 163 1125 186S1380 108 1510 170"/><path d="M-30 311C182 321 291 200 572 258S899 173 1125 192S1380 111 1510 176"/><path d="M-30 317C182 327 291 210 572 264S899 183 1125 198S1380 114 1510 182"/><path d="M-30 323C182 333 291 220 572 270S899 193 1125 204S1380 117 1510 188"/><path d="M-30 329C182 339 291 230 572 276S899 203 1125 210S1380 120 1510 194"/><path d="M-30 335C182 345 291 240 572 282S899 213 1125 216S1380 123 1510 200"/><path d="M-30 341C182 351 291 250 572 288S899 223 1125 222S1380 126 1510 206"/><path d="M-30 347C182 357 291 260 572 294S899 233 1125 228S1380 129 1510 212"/><path d="M-30 353C182 363 291 270 572 300S899 243 1125 234S1380 132 1510 218"/><path d="M-30 359C182 369 291 280 572 306S899 253 1125 240S1380 135 1510 224"/><path d="M-30 365C182 375 291 290 572 312S899 263 1125 246S1380 138 1510 230"/><path d="M-30 371C182 381 291 300 572 318S899 273 1125 252S1380 141 1510 236"/></g></svg>
+        <div class="research-spread">
+          <div class="atlas-focus" id="research-feature-title" aria-live="polite" aria-atomic="true">
+            <article class="atlas-story" id="focus-changing-evidence">
+            <h2>Quando un indizio diventa <em>una prova?</em></h2>
+            <p>Nell’esempio fittizio di Kinfolio, in un registro compare M. Vale. La famiglia ricorda Mara Vale. In Kinfolio e Door Notes studio come distinguere ciò che la fonte conferma da ciò che resta da chiarire.</p>
+            <a class="research-note-link" href="/research/research-leads-and-evidence/">Leggi la nota di ricerca <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="atlas-story" id="focus-local-state" hidden>
+            <h2>Cosa resta disponibile <em>senza rete?</em></h2>
+            <p>Quando il televisore perde il contatto con il nodo domestico, alcune azioni possono aspettare. Studio come conservare una modifica e riprovare al ritorno della connessione senza applicarla due volte.</p>
+            <a class="research-note-link" href="/research/retry-identity/">Come riprovare senza duplicare un’azione <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="atlas-story" id="focus-private-state" hidden>
+            <h2>Cosa si può dimostrare senza <em>rivelare i dati?</em></h2>
+            <p>Un controllo può richiedere la prova che una condizione sia stata soddisfatta. Studio come fornire gli elementi necessari per la verifica mantenendo riservato il resto del documento.</p>
+            <a class="research-note-link" href="/research/galidima/">Esplora l’architettura di Galidima <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="atlas-story" id="focus-bounded-context" hidden>
+            <h2>Cosa dovrebbe <em>ricordare un modello?</em></h2>
+            <p>In Galidima limito la cronologia recente accessibile al modello. Studio quali dettagli sopravvivono alla compressione e come impedire che una risposta contestata venga riproposta come un fatto.</p>
+            <a class="research-note-link" href="/research/galidima/">La gestione della memoria in Galidima <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="atlas-story" id="focus-local-inference" hidden>
+            <h2>Quali decisioni vanno prese <em>fuori dal modello?</em></h2>
+            <p>Un modello locale può interpretare una domanda su una bolletta. In Galidima, uno strumento separato calcola l’importo. Studio come definire questo confine e permettere a chi usa il sistema di verificare il risultato.</p>
+            <a class="research-note-link" href="/research/galidima/">Leggi la nota sull’inferenza locale <span aria-hidden="true">↗</span></a>
+          </article>
+          </div>
+          <div class="research-matrix">
+        <div class="atlas-keyline">
+          <h2>Atlante dei progetti</h2>
+          <span class="atlas-key"><span aria-hidden="true"></span>Progetto collegato</span>
+        </div>
+        <table id="atlas-matrix"><caption>Atlante dei progetti</caption>
         <thead><tr><th scope="col">Tema</th><th scope="col">Kinfolio</th><th scope="col">Door Notes</th><th scope="col">Home</th><th scope="col">Galidima</th></tr></thead>
-        <tbody><tr><th scope="row"><a href="#changing-evidence">Prove in evoluzione</a></th><td><a class="research-relation" href="/projects/kinfolio/" aria-label="Prove in evoluzione — Kinfolio"><span aria-hidden="true">●</span></a></td><td><a class="research-relation" href="/projects/door-notes/" aria-label="Prove in evoluzione — Door Notes"><span aria-hidden="true">●</span></a></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td></tr>
-<tr><th scope="row"><a href="#local-state">Recupero locale</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/projects/home/" aria-label="Recupero locale — Home"><span aria-hidden="true">●</span></a></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td></tr>
-<tr><th scope="row"><a href="#private-state">Verifica selettiva</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/research/galidima/" aria-label="Verifica selettiva — Galidima"><span aria-hidden="true">●</span></a></td></tr>
-<tr><th scope="row"><a href="#bounded-context">Contesto limitato</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/research/galidima/" aria-label="Contesto limitato — Galidima"><span aria-hidden="true">●</span></a></td></tr>
-<tr><th scope="row"><a href="#local-inference">Inferenza locale</a></th><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true">·</span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/research/galidima/" aria-label="Inferenza locale — Galidima"><span aria-hidden="true">●</span></a></td></tr></tbody></table>
-        <p class="research-matrix-key"><span aria-hidden="true">●</span> Progetto collegato</p>
+        <tbody><tr><th scope="row"><a href="#changing-evidence" data-atlas-select="changing-evidence">Prove in evoluzione</a></th><td><a class="research-relation" href="/projects/kinfolio/" aria-label="Prove in evoluzione — Kinfolio"><span aria-hidden="true"></span></a></td><td><a class="research-relation" href="/projects/door-notes/" aria-label="Prove in evoluzione — Door Notes"><span aria-hidden="true"></span></a></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td></tr>
+<tr><th scope="row"><a href="#local-state" data-atlas-select="local-state">Recupero locale</a></th><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/projects/home/" aria-label="Recupero locale — Home"><span aria-hidden="true"></span></a></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td></tr>
+<tr><th scope="row"><a href="#private-state" data-atlas-select="private-state">Verifica selettiva</a></th><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/research/galidima/" aria-label="Verifica selettiva — Galidima"><span aria-hidden="true"></span></a></td></tr>
+<tr><th scope="row"><a href="#bounded-context" data-atlas-select="bounded-context">Contesto limitato</a></th><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/research/galidima/" aria-label="Contesto limitato — Galidima"><span aria-hidden="true"></span></a></td></tr>
+<tr><th scope="row"><a href="#local-inference" data-atlas-select="local-inference">Inferenza locale</a></th><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><span class="research-unlinked" aria-hidden="true"></span><span class="research-visually-hidden">Nessun collegamento indicato</span></td><td><a class="research-relation" href="/research/galidima/" aria-label="Inferenza locale — Galidima"><span aria-hidden="true"></span></a></td></tr></tbody></table>
+        <p class="research-matrix-key" id="atlas-hint">Scegli un tema per vedere la domanda. Un cerchio pieno apre il progetto.</p>
       </div>
+        </div>
+      </section>
+      <section class="atlas-notes" id="technical-notes" aria-labelledby="section-8">
+        <div>
+          <h2 class="atlas-notes-title" id="section-8">Note sul campo</h2>
+          <p>Mi chiedo cosa debba restare vero quando una fonte cambia, una rete si interrompe o due registri discordano. In queste note seguo le domande fino al codice.</p>
+          <a class="research-note-link" href="/it/updates/">Tutti gli aggiornamenti di programmazione <span aria-hidden="true">→</span></a>
+        </div>
+        <ol><li><a href="/research/research-leads-and-evidence/"><small>Door Notes</small><span>Una pista di ricerca non è una prova</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="/research/retry-identity/"><small>Home</small><span>Ripetere un’azione senza duplicarla</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="/research/receipts-and-inventory/"><small>Home</small><span>Ricevute e inventario sono registri diversi</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="/research/television-state-boundary/"><small>Home</small><span>Cosa deve conservare un client TV</span><span aria-hidden="true">↗</span></a></li></ol>
+      </section>
+      <div class="research-opening" id="section-1">
+        <h2>Ambito</h2>
+        <p>La mia ricerca riguarda sistemi che devono rimanere comprensibili quando lo stato è distribuito, la connettività è intermittente o le decisioni automatizzate sono difficili da ispezionare. È un lavoro applicato: ogni area è legata a software che sto costruendo.</p>
       </div>
       <header class="research-index-header">
         <h2>Domande di ricerca</h2>
         <details class="research-contents"><summary>In questa pagina</summary>
-          <nav aria-label="In questa pagina"><ul><li><a href="#section-1">Ambito</a></li><li><a href="#local-state">Stato local-first e recupero</a></li><li><a href="#private-state">Stato privato e verifica selettiva</a></li><li><a href="#bounded-context">Contesto vincolato per LLM</a></li><li><a href="#local-inference">Inferenza locale ed evidenza</a></li><li><a href="#changing-evidence">Evidenza che cambia</a></li><li><a href="#research-method">Metodo</a></li><li><a href="#technical-notes">Note tecniche</a></li></ul></nav>
+          <nav aria-label="In questa pagina"><ul><li><a href="#atlas-matrix">Atlante dei progetti</a></li><li><a href="#technical-notes">Note sul campo</a></li><li><a href="#section-1">Ambito</a></li><li><a href="#local-state">Stato local-first e recupero</a></li><li><a href="#private-state">Stato privato e verifica selettiva</a></li><li><a href="#bounded-context">Contesto vincolato per LLM</a></li><li><a href="#local-inference">Inferenza locale ed evidenza</a></li><li><a href="#changing-evidence">Evidenza che cambia</a></li><li><a href="#research-method">Metodo</a></li></ul></nav>
         </details>
       </header>
       <section class="research-item" id="local-state">
-        <h3 id="section-2">Che cosa resta disponibile quando si perde la connessione?</h3>
+        <h3 id="section-2">Cosa resta disponibile senza rete?</h3>
         <div><p class="research-label">Stato local-first e recupero</p>
           <p>Studio come mantenere un&#39;applicazione utile offline, integrare modifiche ritardate senza nascondere i conflitti e conservare una cronologia leggibile da chi la usa.</p>
           <p>Gli strumenti principali sono CRDT, registri append-only, identificatori deterministici e percorsi di recupero che non dipendono dalla disponibilità permanente di un servizio.</p>
@@ -216,7 +257,7 @@
       </section>
 
       <section class="research-item" id="private-state">
-        <h3 id="section-3">Che cosa può dimostrare un sistema mantenendo riservato un dato?</h3>
+        <h3 id="section-3">Cosa si può dimostrare senza rivelare i dati?</h3>
         <div><p class="research-label">Stato privato e verifica selettiva</p>
           <p>Le prove a conoscenza zero e il settlement privato servono quando un sistema deve dimostrare che una condizione è stata soddisfatta senza esporre l&#39;intero stato sottostante.</p>
           <p>Il lavoro attuale considera collegamenti di pagamento, divulgazione selettiva e registri di audit verificabili senza trasformare la privacy in opacità.</p>
@@ -225,7 +266,7 @@
       </section>
 
       <section class="research-item" id="bounded-context">
-        <h3 id="section-4">Che cosa dovrebbe ricordare un modello?</h3>
+        <h3 id="section-4">Cosa dovrebbe ricordare un modello?</h3>
         <div><p class="research-label">Contesto vincolato per LLM</p>
           <p>Il comportamento di un modello dipende da ciò che entra nel contesto, da ciò che viene escluso e da come la memoria viene compressa.</p>
           <p>Esploro vincoli, confini di retrieval, provenienza e memoria controllabile per flussi in cui una risposta non supportata costa più di un rifiuto esplicito.</p>
@@ -257,11 +298,6 @@
         <p class="research-links"><a class="card-link" href="/it/updates/">Note di programmazione</a><a class="card-link" href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a></p>
         </div>
       </section>
-<!-- presentation:technical-notes:start -->
-<section class="page-section editorial-notes" id="technical-notes" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><h2 id="section-8">Note tecniche</h2><ol class="technical-notes"><li><a href="/research/retry-identity/"><span>Ripetere un’azione senza duplicarla</span><small>Home</small></a></li><li><a href="/research/receipts-and-inventory/"><span>Ricevute e inventario sono registri diversi</span><small>Home</small></a></li><li><a href="/research/television-state-boundary/"><span>Cosa deve conservare un client TV</span><small>Home</small></a></li><li><a href="/research/research-leads-and-evidence/"><span>Una pista di ricerca non è una prova</span><small>Door Notes</small></a></li></ol></section>
-<!-- presentation:technical-notes:end -->
     </main>
 
     <footer class="site-footer">
@@ -279,7 +315,7 @@
       <p class="footer-meta">© 2026 Armel Tenkiang</p>
     </footer>
 <!-- river:script:start -->
-    <script src="/scripts/river.js?v=5" defer></script>
+    <script src="/scripts/river.js?v=6" defer></script>
 <!-- river:script:end -->
   </body>
 </html>

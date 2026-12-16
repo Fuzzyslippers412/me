@@ -1,3 +1,4 @@
+import { decorateDirectoryCard, frameReading } from "./field-reading.mjs";
 import { editorial, escapeHtml } from "./editorial-content.mjs";
 
 const directoryCopy = {
@@ -49,11 +50,12 @@ function groupDirectory(html, { lang, config, projectData }) {
     for (const match of content.matchAll(/<article class="card\b[^>]*\bdata-project="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)) {
       const slug = match[1];
       const group = selected.has(slug) ? groups[0] : systems.has(slug) ? groups[1] : groups[2];
-      let card = match[0].replace(/<img class="directory-thumbnail"[^>]*>/g, "");
-      const media = records.get(slug)?.media;
+      let card = match[0].replace(/<img class="directory-thumbnail"[^>]*>/g, "")
+        .replace(/<a class="directory-thumbnail"[^>]*>[\s\S]*?<\/a>/g, "");
+      const project = records.get(slug);
+      const media = slug === "mudeca" ? project.sectionMedia.recordings : project?.media;
       if (selected.has(slug) && media) {
-        const thumb = `<img class="directory-thumbnail" src="${escapeHtml(media.src)}" alt="" width="${media.width}" height="${media.height}" loading="lazy" decoding="async" />`;
-        card = card.replace("</article>", `${thumb}</article>`);
+        card = decorateDirectoryCard(card, slug, media, lang, config);
       }
       group.cards.push(card);
     }
@@ -76,5 +78,5 @@ export function enhanceEditorialReading(html, context) {
     // The site templates use the page title verbatim as an eyebrow on both indexes.
     html = html.replace(/<span class="eyebrow">([^<]+)<\/span>\s*(<h1>\1<\/h1>)/, "$2");
   }
-  return html;
+  return frameReading(html, context);
 }

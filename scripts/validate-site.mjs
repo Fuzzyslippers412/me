@@ -8,6 +8,7 @@ import { selectedProjects } from "./lib/personal-home.mjs";
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = "https://armeltenkiang.com";
 const errors = [];
+const normalizeText = (value) => value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 // French nonbreaking punctuation spacing changes presentation, not source copy.
 const readHtml = async (file) => (await fs.readFile(file, "utf8")).replace(/\u202f/g, " ");
 
@@ -160,7 +161,7 @@ for (const file of files) {
 
   const h1Count = (html.match(/<h1(?:\s[^>]*)?>/gi) || []).length;
   if (h1Count !== 1) errors.push(`${relative}: expected one h1, found ${h1Count}`);
-  if (["index.html", "en/index.html", "fr/index.html", "pt/index.html"].includes(relative) && !/<h1>Armel Tenkiang<\/h1>/i.test(html)) {
+  if (["index.html", "en/index.html", "fr/index.html", "pt/index.html"].includes(relative) && normalizeText(html.match(/<h1>([\s\S]*?)<\/h1>/i)?.[1] || "") !== "Armel Tenkiang") {
     errors.push(`${relative}: homepage h1 must be exactly Armel Tenkiang`);
   }
   if (["index.html", "en/index.html", "fr/index.html", "pt/index.html"].includes(relative)) {
@@ -176,7 +177,7 @@ for (const file of files) {
   const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
   if (duplicateIds.length) errors.push(`${relative}: duplicate ids (${[...new Set(duplicateIds)].join(", ")})`);
 
-  const localReferences = [...html.matchAll(/(?:href|src)="([^"]+)"/g)]
+  const localReferences = [...html.matchAll(/(?:href|src|poster)="([^"]+)"/g)]
     .map((match) => match[1])
     .filter((reference) => reference.startsWith("/"));
   for (const reference of localReferences) {
@@ -867,7 +868,6 @@ for (const item of renderedUpdates.items || []) {
   if (historicalMatch) errors.push(`data/updates.json: historical note ${historicalMatch.slug} appears in recent activity`);
 }
 
-const normalizeText = (value) => value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const extractProjectCards = (html) => new Map(
   [...html.matchAll(/<article\b[^>]*\bdata-project="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)].map((match) => {
     const [, slug, block] = match;

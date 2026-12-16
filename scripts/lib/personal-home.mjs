@@ -1,5 +1,5 @@
+import { araduFeature } from "./aradu-zero.mjs";
 import { editorial, publicProjectSite, readData } from "./editorial-content.mjs";
-import { renderExhibitArt } from "./home-exhibit-art.mjs";
 import { renderResearchNotes } from "./research-notes.mjs";
 export const selectedProjects = editorial.selectedProjects;
 const exhibitEditions = await readData("home-exhibits");
@@ -110,31 +110,37 @@ export function renderProjectCard(project, lang, route, feature = false, landing
 }
 
 function renderExhibitTab(project, edition) {
-  const slug = project.slug;
-  const copy = edition[slug];
+  const { slug } = project;
   const name = slug === "mudeca" ? "MUDECA" : project.name;
   return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}">
-        ${renderExhibitArt(slug, copy)}
-        <span class="four-tab-label"><span>${escape(name)}</span><span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">${escape(copy.topic)}</span>
+        <span class="four-tab-label">${escape(name)} <span class="four-choice" aria-hidden="true">↓</span></span>
+        <span class="four-topic">${escape(edition[slug].topic)}</span>
       </a>`;
 }
 
 function renderExhibitPanel(project, lang, config) {
   const edition = exhibitEditions[lang];
-  const copy = edition[project.slug];
-  const pilot = project.slug === "kinfolio" && project.status === "Live";
+  const { slug } = project;
+  const copy = edition[slug];
+  const pilot = slug === "kinfolio" && project.status === "Live";
   const status = pilot ? edition.pilot : homeCopy(lang).statuses[project.status] || project.status;
-  const url = `${config.projects}${project.slug}/`;
+  const url = `${config.projects}${slug}/`;
+  const media = projectMedia(project, lang, slug === "mudeca" ? project.sectionMedia.recordings : project.media);
+  const action = slug === "kinfolio" ? `${url}#source` : media.localizedUrls?.[lang] ?? media.href;
+  if (!action || !copy.action || !copy.detail || !copy.topic) throw new Error(`Missing Field Atlas exhibit for ${slug}/${lang}`);
+  const resources = renderProjectLinks(project, lang, { className: "four-resource" });
   const aside = project.feature ? renderFeatureAside(project, lang) : "";
-  return `<article id="${project.slug}" class="four-panel" data-project="${project.slug}" data-state="${escape(project.status.toLowerCase())}" aria-labelledby="story-${project.slug}">
+  return `<article id="${slug}" class="four-panel" data-project="${slug}" data-state="${escape(project.status.toLowerCase())}" aria-labelledby="story-${slug}">
         <div class="four-panel-copy">
-          <div class="four-rubric"><span class="four-swatch" aria-hidden="true"></span>${escape(project.name)} <span>· ${escape(status)}</span></div>
-          <h3 id="story-${project.slug}"><a href="${url}">${escape(copy.title)}</a></h3>
-          <p>${escape(project.summary[lang])}</p><p>${escape(copy.detail)}</p>
-          <div class="four-links"><a class="four-study" href="${url}">${editionCopy[lang].study}</a>${renderProjectLinks(project, lang, { className: "four-resource" })}</div>${aside ? `\n          ${aside}` : ""}
+          <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(project.name)}</a></h3><span>${escape(status)}</span></div>
+          <p class="four-example">${escape(copy.detail)}</p>
+          <div class="four-links"><a class="four-action" href="${escape(action)}">${escape(copy.action)}</a><a class="four-study" href="${url}">${editionCopy[lang].study} <span aria-hidden="true">→</span></a></div>
+          <details class="four-resources"><summary>${editionCopy[lang].links}</summary>
+            <p>${escape(project.summary[lang])}</p>
+            <div class="four-links">${resources}</div>${aside}
+          </details>
         </div>
-        ${renderProjectMedia(project, lang, "exhibit")}
+        ${renderProjectMedia(project, lang, "exhibit", media)}
       </article>`;
 }
 
@@ -153,30 +159,44 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
   const engineeringDetails = text.engineeringDetails || {};
   const main = `<main id="main-content">
       <section class="introduction" id="home">
-        <div class="four-masthead"><span class="four-role">${escape(text.role)}</span>
-          <h1>Armel Tenkiang</h1>
+        <div class="field-layout">
+          <div class="four-masthead">
+            <h1>Armel <em>Tenkiang</em></h1>
+            <p class="four-role">${escape(text.role)}</p>
+            <p class="four-statement">${escape(edition.deck)}</p>
+            <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="four-gallery" role="group" aria-label="${escape(edition.choose)}">
+            <img src="/media/atlas/landscape.svg" width="860" height="512" alt="${escape(edition.landscape)}" fetchpriority="high" />
+            ${projects.map((project) => renderExhibitTab(project, edition)).join("\n")}
+          </div>
         </div>
-        <p class="four-statement">${escape(edition.deck)}</p>
       </section>
 
       <section class="selected-work" id="projects" aria-labelledby="selected-work-title">
-        <div class="four-heading"><h2 id="selected-work-title">${escape(edition.heading)}</h2><span class="four-instruction">${escape(edition.select)} <span aria-hidden="true">↓</span></span></div>
-        <div class="work-body">
-          <div class="four-gallery" role="group" aria-label="${escape(edition.choose)}">${projects.map((project) => renderExhibitTab(project, edition)).join("\n")}</div>
-          <div class="four-details">${projects.map((project) => renderExhibitPanel(project, lang, config)).join("\n")}</div>
-          <div class="work-index"><span>${text.more}</span><nav aria-label="${text.more}">${["mycasapro", "liga-do-povo"].map((slug) => { const p = projectData.projects.find((item) => item.slug === slug); return `<a href="${config.projects}${slug}/">${p.name}</a>`; }).join("")}<a href="${config.projects}">${text.index} <span aria-hidden="true">↗</span></a></nav></div>
-        </div>
+        <h2 id="selected-work-title">${escape(edition.heading)}</h2>
+        <div class="four-details">${projects.map((project) => renderExhibitPanel(project, lang, config)).join("\n")}</div>
+        <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="research-interlude" id="engineering" aria-labelledby="engineering-title">
-        <span class="eyebrow">${text.engineering || text.related}</span>
         <div class="research-copy">
-          <h2 id="engineering-title">${text.engineeringTitle || text.question}</h2>
-          <p class="practice-statement">${escape(text.engineeringIntro || text.questionIntro)}</p>
+          <h2 id="engineering-title">${escape(text.engineering)}</h2>
           <div class="engineering-grid">
             <article class="engineering-card"><span class="tag">${text.statuses[home.status] || escape(home.status)}</span><h3><a href="${config.projects}home/">Home</a></h3><p>${escape(engineeringDetails.home || home.summary[lang])}</p></article>
             <article class="engineering-card"><span class="tag">${text.galidimaLabel}</span><h3><a href="${articleUrl}">Galidima</a></h3><p>${escape(engineeringDetails.galidima || text.galidimaDescription)}</p></article>
             <article class="engineering-card"><span class="tag">${text.statuses[auJour.status] || escape(auJour.status)}</span><h3><a href="${config.projects}au-jour-le-jour/">Au Jour Le Jour</a></h3><p>${escape(engineeringDetails.auJourLeJour || auJour.summary[lang])}</p></article>
+          </div>
+        </div>
+      </section>
+
+      ${araduFeature(lang, config.projects)}
+
+      <section class="atlas-reflection" aria-labelledby="reflection-title">
+        <div class="research-copy">
+          <div class="four-research">
+            <div><h2 id="reflection-title">${escape(edition.question)}</h2><p>${escape(edition.prompt)}</p></div>
+            <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
           </div>
           <div class="engineering-notes"><h3>${text.related}</h3>${renderResearchNotes(lang)}</div>
         </div>
@@ -207,19 +227,13 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
   return html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/, main);
 }
 
+import { aboutOpening } from "./field-writing.mjs";
+
 export function refineAbout(html, lang) {
   const text = homeCopy(lang);
-  const copy = editionCopy[lang];
-  const [identity, education, experience, practice] = text.about;
-  const head = `<div class="edition-about-head"><h1>${copy.about}</h1><div class="edition-about-name">Armel Tenkiang<span>${escape(text.role)}</span></div></div>`;
-  const opening = `<section class="page-section about-intro">
-        <div class="edition-identity"><p>${escape(identity)}</p></div>
-        <div class="edition-biography">
-          <div class="edition-bio-copy"><h2>${copy.education}</h2><p>${escape(education)}</p><p>${escape(experience)}</p><h2>${copy.practice}</h2><p>${escape(practice)}</p></div>
-        </div>
-      </section>`;
-  html = html.replace(/\s*<div class="page-meta">[\s\S]*?<\/div>/, "");
-  html = html.replace(/<div class="edition-about-head">[\s\S]*?<\/span><\/div><\/div>|<h1>[^<]+<\/h1>/, head);
-  html = html.replace(/<section class="page-section(?: about-intro)?">[\s\S]*?<\/section>/, opening);
+  const opening = aboutOpening(lang, text.about.map(escape));
+  const current = /<!-- field-about:start -->[\s\S]*?<!-- field-about:end -->/;
+  const previous = /(?:<span class="eyebrow">[^<]*<\/span>\s*)?(?:<div class="edition-about-head">|<h1>)[\s\S]*?<section class="page-section(?: about-intro)?">[\s\S]*?<\/section>/;
+  html = html.replace(current.test(html) ? current : previous, () => opening);
   return html.replace(/\s*<section class="page-section">\s*<h2>([^<]+)<\/h2>[\s\S]*?<\/section>/g, (section, heading) => text.redundant.includes(heading.trim()) ? "" : section);
 }

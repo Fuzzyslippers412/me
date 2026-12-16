@@ -1,11 +1,13 @@
+import { createReadStream } from "node:fs";
+import { araduAssets } from "./lib/aradu-zero.mjs";
 import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { editionStyles, editionScripts, editionSocialCovers } from "./lib/edition-assets.mjs";
+import { editionStyles, editionScripts, atlasImages, editionSocialCovers } from "./lib/edition-assets.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".ico": "image/x-icon", ".woff2": "font/woff2", ".xml": "application/xml", ".webmanifest": "application/manifest+json" };
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".vtt": "text/vtt", ".mp4": "video/mp4", ".ico": "image/x-icon", ".woff2": "font/woff2", ".xml": "application/xml", ".webmanifest": "application/manifest+json" };
 
 export async function previewFiles() {
   const sitemap = await fs.readFile(path.join(root, "sitemap.xml"), "utf8");
@@ -19,7 +21,7 @@ export async function previewFiles() {
   for (const file of ["404.html", "style.css", "site.webmanifest", "sitemap.xml", "feed.xml", "favicon.svg", "favicon.ico", "favicon.png", "favicon-48.png", "apple-touch-icon.png", "og-image.png", "scripts/updates.js", "scripts/profile-stats.js", "data/updates.json", "data/profile.json", "fonts/hanken-grotesk-latin.woff2", "fonts/fragment-mono-latin.woff2"]) files.set(`/${file}`, file);
   files.set("/fonts/newsreader-latin.woff2", "fonts/newsreader-latin.woff2");
   files.set("/scripts/river.js", "scripts/river.js");
-  for (const file of [...editionStyles, ...editionScripts, ...Object.values(editionSocialCovers)]) files.set(`/${file}`, file);
+  for (const file of [...editionStyles, ...editionScripts, ...atlasImages, ...araduAssets, ...Object.values(editionSocialCovers)]) files.set(`/${file}`, file);
   files.set("/it/", "it/index.html");
   files.set("/it/about/", "it/about/index.html");
   for (const project of projectData.projects || []) {
@@ -46,6 +48,29 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const requested = files.get(route);
       const file = requested || "404.html";
       const extension = path.extname(file);
+      if (extension === ".mp4") {
+        const filename = path.join(root, file);
+        const { size } = await fs.stat(filename);
+        const range = request.headers.range;
+        const parts = range?.match(/^bytes=(\d+)-(\d*)$/);
+        const start = parts ? Number(parts[1]) : 0;
+        const end = parts?.[2] ? Math.min(size - 1, Number(parts[2])) : size - 1;
+        if (range && (!parts || start > end)) {
+          response.writeHead(416, { "Content-Range": `bytes */${size}` });
+          response.end();
+          return;
+        }
+        response.writeHead(range ? 206 : 200, {
+          "Content-Type": types[extension], "Accept-Ranges": "bytes", "Content-Length": end - start + 1,
+          ...(range ? { "Content-Range": `bytes ${start}-${end}/${size}` } : {})
+        });
+        if (request.method === "HEAD") { response.end(); return; }
+        const stream = createReadStream(filename, { start, end });
+        stream.on("error", () => response.destroy());
+        response.on("close", () => stream.destroy());
+        stream.pipe(response);
+        return;
+      }
       const bytes = await fs.readFile(path.join(root, file));
       const body = extension === ".html" ? localizePreviewLinks(bytes.toString("utf8")) : bytes;
       response.writeHead(requested ? 200 : 404, { "Content-Type": `${types[extension]}${[".html", ".css", ".js", ".json", ".xml"].includes(extension) ? "; charset=utf-8" : ""}`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex" });

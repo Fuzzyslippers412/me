@@ -7,7 +7,7 @@
     <meta name="description" content="Notes techniques d’Armel Tenkiang fondées sur des commits vérifiés, des sources de projet et des changements publiés." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Armel Tenkiang" />
-    <meta name="theme-color" content="#F7F4EC" />
+    <meta name="theme-color" content="#113E35" />
     <link rel="canonical" href="https://armeltenkiang.com/fr/updates/" />
     <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/it/updates/" />
     <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/updates/" />
@@ -41,9 +41,10 @@
     <meta name="twitter:image:alt" content="Armel Tenkiang — Informaticien et chercheur" />
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=43" />
-    <link rel="stylesheet" href="/styles/editorial-shell.css?v=1" />
-    <link rel="stylesheet" href="/styles/editorial-reading.css?v=1" />
+    <link rel="stylesheet" href="/style.css?v=44" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=4" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=4" />
+    <link rel="stylesheet" href="/styles/field-writing.css?v=4" />
     <script src="/scripts/updates.js?v=5" defer></script>
     <script type="application/ld+json">
 {
@@ -260,6 +261,7 @@
   ]
 }
     </script>
+    <script src="/scripts/field-writing.js?v=2" defer></script>
   </head>
   <body class="updates-view">
     <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -281,26 +283,43 @@
         <a href="/fr/updates/" aria-current="page">Notes</a>
         <a href="/fr/about/">Profil</a>
       </nav>
-      <div class="lang-switch" aria-label="Langue">
+      <details class="atlas-locales"><summary aria-label="Langue">FR</summary><div class="lang-switch" aria-label="Langue">
         <a href="/it/updates/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
         <a href="/updates/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
         <a class="active" aria-current="page" href="/fr/updates/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
         <a href="/pt/updates/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
-      </div>
+      </div></details>
 <!-- river:control:start -->
 <div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Courant: Animation désactivée" data-motion-label="Courant" data-motion-on="Animation activée" data-motion-off="Animation désactivée" data-motion-reduced="Mouvements réduits" hidden>Courant</button></div>
 <!-- river:control:end -->
     </header>
     <main id="main-content" class="page">
       <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/fr/">Armel Tenkiang</a><span aria-hidden="true">/</span><span aria-current="page">Notes</span></nav>
-      <h1>Notes de programmation</h1>
-      <div class="page-meta"><span>Commits et sources de projet</span><span>Registre technique permanent</span></div>
-      <section class="page-section" data-river-section>
+      <div class="writing-cover">
+        <div class="writing-cover-grid">
+          <div class="writing-cover-copy">
+            <h1>Un match, <br><em>un lien.</em></h1>
+            <p>Les joueurs utilisent un seul lien pour retrouver leur match de foot hebdomadaire. Que se passe-t-il si le serveur tombe en panne ?</p>
+            <div class="writing-links"><a href="/fr/updates/2026-07-liga-offline-links/">Lire la note <span aria-hidden="true">↗</span></a><a href="#notes">Toutes les notes <span aria-hidden="true">↓</span></a></div><p class="field-byline">Liga do Povo, <time datetime="2026-07-18">18 juillet 2026</time></p>
+          </div>
+          <img width="800" height="540" src="/media/atlas/journal-updates.svg" alt="" />
+        </div>
+      </div>
+      <section class="page-section writing-archive" id="notes" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end -->
-        <h2>Notes publiées</h2>
-        <div class="update-archive-copy"><p>Notes techniques d’Armel Tenkiang tirées de commits et de preuves de publication vérifiables. Chaque entrée distingue le code actuel du travail historique.</p></div>
-        <ul class="updates-list" data-update-archive>
+        <div class="writing-archive-head">
+          <h2>Notes techniques</h2>
+          <select data-writing-filter aria-label="Filtrer les notes techniques par projet" aria-controls="note-list" hidden>
+          <option value="">Tous les projets</option>
+          <option>Au Jour Le Jour</option>
+          <option>ChattyPatty</option>
+          <option>Liga do Povo</option>
+          <option>MyCasaPro</option>
+          <option>Respometer</option>
+        </select>
+        </div>
+        <ul id="note-list" class="updates-list" data-update-archive>
           <li><a href="/fr/updates/2026-08-au-jour-localized-year-review/" hreflang="fr"><time class="update-date" datetime="2026-08-16">16 août 2026</time><span class="update-project">Au Jour Le Jour</span><span class="update-title">Une langue commune au registre, à l’assistant et aux exports</span></a></li>
           <li><a href="/fr/updates/2026-07-mycasapro-durable-invitations/" hreflang="fr"><time class="update-date" datetime="2026-07-29">29 juil. 2026</time><span class="update-project">MyCasaPro</span><span class="update-title">Liens privés pour les prestataires et envoi durable des emails</span></a></li>
           <li><a href="/fr/updates/2026-07-au-jour-runtime-trust/" hreflang="fr"><time class="update-date" datetime="2026-07-28">28 juil. 2026</time><span class="update-project">Au Jour Le Jour</span><span class="update-title">Un stockage explicite dans les éditions navigateur et locale</span></a></li>
@@ -313,11 +332,14 @@
           <li><a href="/fr/updates/2026-03-chattypatty-receipt-bound-inference/" hreflang="fr"><time class="update-date" datetime="2026-03-06">6 mars 2026</time><span class="update-project">ChattyPatty</span><span class="update-title">Une inférence distribuée liée à des reçus vérifiables</span></a></li>
           <li><a href="/fr/updates/2026-02-mycasapro-proof-layer/" hreflang="fr"><time class="update-date" datetime="2026-02-23">23 févr. 2026</time><span class="update-project">MyCasaPro</span><span class="update-title">Expérience archivée de preuve et de règlement d’Alpha 5<span class="update-status">Historique</span></span></a></li>
         </ul>
+        <p class="section-note">Notes techniques d’Armel Tenkiang tirées de commits et de preuves de publication vérifiables. Chaque entrée distingue le code actuel du travail historique.</p>
       </section>
-      <section class="page-section" data-river-section>
+      <section class="page-section writing-archive" id="activity" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2>Activité récente</h2>
-        <div class="update-archive-copy"><p>Flux courant des projets. Les notes ci-dessus restent le registre permanent et indexable.</p><p class="section-note">Les notes s’ouvrent dans la langue choisie. Les liens externes renvoient aux sources originales.</p></div>
+        <div class="writing-archive-head">
+          <h2>Activité des projets</h2>
+          <a href="/feed.xml">Atom <span aria-hidden="true">↗</span></a>
+        </div>
         <ul class="updates-list" data-updates>
           <li><a href="https://github.com/Fuzzyslippers412/pipeline-map-open/commit/842152281acdb937154e46341ad59b79a7ae2bdc"><time class="update-date" datetime="2026-12-08T05:00:18Z">décembre 2026</time><span class="update-project">Door Notes</span><span class="update-title">Add the DC patient care technician training guide</span></a></li>
           <li><a href="https://github.com/Fuzzyslippers412/pipeline-map-open/commit/dd264fd6153248c981f88c2dd6fc2b75e478486b"><time class="update-date" datetime="2026-11-04T21:32:09Z">novembre 2026</time><span class="update-project">Door Notes</span><span class="update-title">Étude documentée de la médecine aux États-Unis et au Cameroun et découverte des métiers</span></a></li>
@@ -325,6 +347,7 @@
           <li><a href="/fr/updates/2026-08-au-jour-localized-year-review/"><time class="update-date" datetime="2026-08-16T23:00:44Z">août 2026</time><span class="update-project">Au Jour Le Jour</span><span class="update-title">Une langue commune au registre, à l’assistant et aux exports</span></a></li>
           <li><a href="/fr/updates/2026-07-mycasapro-durable-invitations/"><time class="update-date" datetime="2026-07-29T18:50:12Z">juillet 2026</time><span class="update-project">MyCasaPro</span><span class="update-title">Liens privés pour les prestataires et envoi durable des emails</span></a></li>
         </ul>
+        <p class="section-note">Flux courant des projets. Les notes ci-dessus restent le registre permanent et indexable. Les notes s’ouvrent dans la langue choisie. Les liens externes renvoient aux sources originales.</p>
         <p class="updates-note updates-updated" data-updated-at data-prefix="Dernière vérification :">Dernière vérification : 15 décembre 2026 à 12:38 UTC</p>
       </section>
     </main>
@@ -343,7 +366,7 @@
       <p class="footer-meta">© 2026 Armel Tenkiang</p>
     </footer>
 <!-- river:script:start -->
-    <script src="/scripts/river.js?v=5" defer></script>
+    <script src="/scripts/river.js?v=6" defer></script>
 <!-- river:script:end -->
   </body>
 </html>

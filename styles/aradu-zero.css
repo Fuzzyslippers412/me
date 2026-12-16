@@ -1,0 +1,222 @@
+/* ARADU ZERO uses the site typefaces and the colours of Issa’s lightning. */
+.aradu-feature, .project-aradu-zero {
+  --night: #080f18;
+  --gold: #ffce77;
+  --ivory: #fff9eb;
+}
+.home #main-content > section.aradu-feature {
+  width: 100%;
+  background: var(--night);
+  color: var(--ivory);
+  padding: 0;
+  margin: clamp(44px, 5.6vw, 88px) 0 0;
+  scroll-margin-top: 0;
+}
+.az-scene {
+  position: relative;
+  isolation: isolate;
+  max-width: 1900px;
+  margin: auto;
+  display: grid;
+  align-items: center;
+  min-height: clamp(470px, 38.5vw, 670px);
+  padding-block: 72px;
+}
+.az-copy {width: var(--measure); margin-inline:auto}
+.az-art, .project-aradu-zero .atlas-visual {
+  position:absolute; inset:0 0 0 auto; width:68%;
+  overflow:hidden; z-index:-1;
+}
+.az-art img, .project-aradu-zero .atlas-visual img {
+  width:100%;height:100%;display:block;object-fit:cover;object-position:74% 36%;
+}
+.az-art::after, .project-aradu-zero .atlas-visual::after {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg, var(--night), #080f18e8 11%, #080f1855 37%, #080f1800 65%),
+    linear-gradient(0deg, #080f18bd, #080f1800 28%);
+}
+.az-label {
+  display:flex;gap:15px;align-items:center;text-transform:uppercase;
+  font:400 clamp(12px, .95vw, 15px)/1.5 "Fragment Mono",monospace;
+  letter-spacing:.14em;color:var(--gold)
+}
+.az-label span {width:48px;height:1px;background:currentColor;position:relative}
+.az-label span::after {content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;background:currentColor;transform:rotate(45deg)}
+.home #aradu-title, .project-aradu-zero .atlas-heading h1 {
+  margin:clamp(27px, 2.6vw, 43px) 0 0;color:var(--ivory);
+  font:420 clamp(54px,6.65vw,105px)/.97 var(--serif);
+  letter-spacing:-.063em;
+  text-shadow:0 3px 30px #080f18b0;
+}
+#aradu-title a {text-decoration:none;color:inherit}
+#aradu-title em {font-weight:375;color:var(--gold)}
+.az-pitch {
+  margin-top:20px;max-width:min(39vw, 39ch);font:400 clamp(18px,1.38vw,22px)/1.5 var(--sans);
+  color:#f6f4ee;text-shadow:0 2px 5px #080f18
+}
+.az-choices, .project-aradu-zero .atlas-cover .atlas-heading .atlas-actions {
+  display:flex;gap:12px clamp(21px,2.3vw,36px);align-items:center;flex-wrap:wrap;
+  margin:clamp(24px,2.6vw,41px) 0 0;
+}
+.aradu-feature :focus-visible, .project-aradu-zero :is(.atlas-cover,.az-cast) :focus-visible {
+  outline:3px solid var(--gold);outline-offset:5px
+}
+.az-watch, .az-read, .project-aradu-zero .atlas-actions :is(.az-watch,.az-read) {
+  display:inline-flex;align-items:center;min-height:46px;gap:12px;
+  font:500 1.025rem/1.25 var(--sans);text-decoration:none;
+}
+.az-watch, .project-aradu-zero .atlas-actions .az-watch {
+  padding:13px 21px;background:var(--gold);color:var(--night);border-radius:2px;
+}
+.az-watch:hover,.project-aradu-zero .atlas-actions .az-watch:hover {background:var(--ivory);color:var(--night)}
+.az-read,.project-aradu-zero .atlas-actions .az-read {color:var(--ivory)}
+.az-read:hover,.project-aradu-zero .atlas-actions .az-read:hover {color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.az-read span {font-size:1.2em;color:var(--gold)}
+.az-reel {
+  position:absolute;right:var(--inset);bottom:clamp(24px,2.6vw,46px);display:flex;
+  background:#080f18ec;border:1px solid #fff6;gap:17px;align-items:center;
+  text-decoration:none;color:var(--ivory);font-size:1rem;line-height:1.35;
+  padding:6px 20px 6px 6px;
+}
+.az-reel small {display:block;font:400 12px/1.2 "Fragment Mono",monospace;margin-top:6px;color:var(--gold)}
+.az-frame {position:relative;isolation:isolate;display:block;background:var(--night)}
+.az-frame img {width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.az-reel .az-frame {width:104px}
+.az-frame svg {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:38px;height:38px;padding:10px 9px 10px 11px;border:1px solid #fffe;
+  border-radius:50%;background:#080f1885;color:white;
+}
+.az-reel:hover,.az-reel:focus-visible {color:var(--gold);border-color:var(--gold)}
+:is(.az-reel,.az-films a):is(:hover,:focus-visible) .az-frame svg {background:var(--gold);border-color:var(--gold);color:var(--night)}
+.aradu-feature dialog {
+  border:1px solid #fff4;padding:0;width:min(96vw,1050px);max-height:96dvh;
+  color:var(--ivory);background:var(--night)
+}
+.aradu-feature dialog::backdrop {background:#020a10d9}
+.aradu-feature dialog form {padding:6px 14px 6px 21px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.aradu-feature dialog button {width:44px;height:44px;font-size:25px;color:var(--ivory);border:0;background:none;flex-shrink:0}
+.aradu-feature dialog .az-read {margin:6px 22px}
+.aradu-feature dialog video {max-height:calc(95dvh - 120px)}
+body:has(.aradu-feature dialog[open]) {overflow:hidden}
+.az-player video, .aradu-feature video {background:black;display:block;width:100%;height:auto;aspect-ratio:16/9}
+.home .atlas-reflection .four-research {margin-top:0}
+.home #main-content .atlas-reflection .four-research h2 {
+  font:400 clamp(38px,4vw,64px)/1.04 var(--serif);
+  letter-spacing:-.045em;max-width:22ch;margin:0;
+}
+
+/* The game, the films and the characters can all be explored without JavaScript. */
+.project-aradu-zero .site-header {background:var(--night)}
+.project-aradu-zero .atlas-cover {
+  position:relative;isolation:isolate;display:block;
+  background:var(--night);color:var(--ivory);box-shadow:0 0 0 100vmax var(--night);
+  margin-bottom:0;padding-block:32px clamp(48px,5.8vw,88px);
+}
+.project-aradu-zero .atlas-heading {width:54%}
+.project-aradu-zero .atlas-visual {right:calc((100% - 100vw) / 2);width:min(64vw,1150px);max-width:none}
+.project-aradu-zero .atlas-visual img {object-position:55% 45%}
+.project-aradu-zero .atlas-visual::after {
+  background:linear-gradient(90deg,var(--night),#080f18ba 13%,#080f1800 47%),
+    linear-gradient(180deg,var(--night) 0%,transparent 13%,transparent 85%,#080f1877 100%);
+}
+.project-aradu-zero .atlas-heading :is(.breadcrumbs,.page-meta span:first-child,.atlas-intro) {color:var(--gold)}
+.project-aradu-zero .atlas-heading h1 {margin:0;font-size:clamp(52px,6vw,94px)}
+.project-aradu-zero .atlas-heading .atlas-intro {margin-top:12px}
+.project-aradu-zero .atlas-heading .page-meta {margin-top:24px}
+.project-aradu-zero .atlas-heading .page-byline {color:#eeeade}
+.project-aradu-zero .atlas-heading .page-meta span {color:inherit}
+.project-aradu-zero .page > .page-section:first-of-type {
+  display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);
+  gap:clamp(25px,5vw,78px);margin:0;padding-block:clamp(32px,5vw,80px);
+  align-items:start
+}
+.project-aradu-zero .page > .page-section:first-of-type:not(:has(h2)) > p:first-of-type {margin:0;font-size:clamp(1.7rem,2.45vw,2.55rem);line-height:1.21}
+.az-player {scroll-margin-top:10px}
+.project-aradu-zero .page-section > .az-player {margin:0}
+.az-caption {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 14px;color:var(--muted);font-size:15px;padding-top:6px}
+.az-caption a, .az-player summary, .az-cast > a {min-height:44px;align-content:center}
+.az-player details {border-top:1px solid var(--rule);font-size:15px}
+.az-player details p {font-size:16px}
+.project-aradu-zero .page > .page-section > .az-films {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(16px,2vw,28px);
+  grid-column:1/-1;margin:20px 0 0;
+}
+.az-films p {grid-column:1/-1;font:400 13px/1.4 "Fragment Mono",monospace;letter-spacing:.07em;text-transform:uppercase}
+.az-films a {display:block;text-decoration:none}
+.az-films strong {font:400 clamp(24px,2.35vw,38px)/1.1 var(--serif);letter-spacing:-.035em}
+.az-films .az-part {display:block;margin:16px 0 6px;color:var(--muted);font-size:15px}
+.az-films .az-frame small {position:absolute;bottom:12px;right:12px;background:#080f18cf;color:white;padding:5px 8px;font:400 13px/1.25 "Fragment Mono",monospace}
+.az-films .az-frame svg {width:54px;height:54px;padding:16px 15px 16px 18px}
+.az-films a > span:last-child {font-size:21px;padding-inline-start:4px}
+.az-cast {
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;
+  margin-block:20px clamp(38px,4vw,60px);padding-block:clamp(32px,4vw,65px);
+  box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax);
+  background:var(--night);color:var(--ivory)
+}
+.az-cast h2 {font:italic 400 clamp(34px,4vw,56px)/1.15 var(--serif);letter-spacing:-.04em}
+.az-cast > div {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.65vw,28px);grid-column:1/-1}
+.az-cast a {color:var(--gold);font-size:1rem}
+.az-cast a:hover {text-decoration:underline;color:white}
+.az-cast img {display:block;width:100%}
+.az-cast div a {text-decoration:none;color:inherit}
+.az-cast div a > span {display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:400 clamp(21px,2.1vw,32px)/1.2 var(--serif);letter-spacing:-.035em}
+.az-cast div a span span {font:400 17px var(--sans);color:var(--gold)}
+@media(max-width:1050px) and (min-width:761px){
+  .az-art {width:61%}
+  .az-art img {object-position:80% center}
+  .az-art::after {background:linear-gradient(90deg,var(--night), #080f18db 22%, #080f1877 37%,#080f1800 64%)}
+  .az-pitch {max-width:45vw}
+  .az-reel {right:var(--gutter);bottom:24px}
+  .project-aradu-zero .atlas-visual {width:55vw}
+  .project-aradu-zero .atlas-heading {width:58%}
+}
+@media(max-width:760px) {
+  .az-scene {display:block;min-height:0;padding:0 0 34px}
+  .az-art,.project-aradu-zero .atlas-visual {
+    position:relative;width:100%;height:auto;aspect-ratio:1.65;inset:auto;max-height:385px
+  }
+  .az-art img,.project-aradu-zero .atlas-visual img {object-position:center 36%}
+  .az-art::after {background:linear-gradient(0deg,var(--night),#080f1899 17%,#080f1800 43%)}
+  .az-copy {position:relative;margin-top:-24px}
+  .az-label {font-size:12px;gap:12px}
+  .az-label span {width:34px}
+  .home #aradu-title, .project-aradu-zero .atlas-heading h1 {font-size:clamp(40px,12vw,76px);letter-spacing:-.058em}
+  .home #aradu-title {margin-top:22px}
+  .az-pitch {max-width:42ch;margin-top:14px;font-size:17px;line-height:1.48}
+  .az-choices,.project-aradu-zero .atlas-cover .atlas-heading .atlas-actions {margin-top:22px;gap:6px 17px}
+  .az-watch, .az-read,.project-aradu-zero .atlas-actions :is(.az-watch,.az-read){gap:8px;font-size:15px}
+  .az-watch,.project-aradu-zero .atlas-actions .az-watch {padding-inline:14px}
+  .az-reel {position:static;border:0;border-top:1px solid #fff5;padding:20px 0 0;width:var(--measure);margin:22px auto 0;gap:17px}
+  .az-reel .az-frame {width:min(31%,135px)}
+  .project-aradu-zero .atlas-cover {display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 34px}
+  .project-aradu-zero .atlas-visual {width:100vw;margin-inline:calc((100% - 100vw) / 2);order:-1}
+  .project-aradu-zero .atlas-visual::after {background:linear-gradient(0deg,var(--night),#080f18a6 14%,transparent 46%, transparent 90%,var(--night))}
+  .project-aradu-zero .atlas-heading {width:100%;position:relative;margin-top:-44px}
+  .project-aradu-zero .atlas-heading .breadcrumbs {margin-bottom:8px}
+  .project-aradu-zero .atlas-heading .atlas-intro {margin:6px 0}
+  .project-aradu-zero .atlas-heading .page-meta {margin-top:16px;display:flex;gap:5px 14px}
+  .project-aradu-zero .atlas-heading .page-meta .page-updated {flex-basis:auto}
+  .project-aradu-zero .page > .page-section:first-of-type {grid-template-columns:minmax(0,1fr);gap:24px}
+  .project-aradu-zero .page .page-section:first-of-type:not(:has(h2)) > p:first-of-type {font-size:clamp(1.5rem,5.7vw,1.9rem)}
+  .az-caption {font-size:14px;padding-top:10px}
+  .az-cast {gap:17px}
+  .az-cast > div {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
+}
+@media(max-width:540px) {
+  .project-aradu-zero .page > .page-section > .az-films {grid-template-columns:1fr;row-gap:22px}
+  .az-cast {grid-template-columns:1fr;gap:22px}
+  .az-cast > div {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 15px}
+  .az-cast > a {grid-row:3;margin:0;justify-self:start}
+  .az-cast div a > span {margin-top:10px}
+}
+@media(min-width:1901px) {
+  .az-art::after,.project-aradu-zero .atlas-visual::before {content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--night),transparent 40%,transparent 82%,var(--night))}
+  .project-aradu-zero .atlas-visual {right:-320px}
+}
+@media print {
+  .aradu-feature, .project-aradu-zero .atlas-cover, .az-cast {box-shadow:none;background:white}
+  .aradu-feature *, .az-cast *, .project-aradu-zero .atlas-cover * {color:black!important}
+  .az-art, .az-reel, .az-player video {display:none}
+}

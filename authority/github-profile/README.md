@@ -18,6 +18,7 @@ Computer scientist and researcher working on distributed systems, local-first so
 - [GhostProtocol](https://armeltenkiang.com/en/projects/ghostprotocol/) — Private Transaction Research. Exploration.
 - [ChattyPatty](https://armeltenkiang.com/en/projects/chattypatty/) — Distributed Inference. In the lab.
 - [Soundcheck.AI](https://armeltenkiang.com/en/projects/soundcheck-ai/) — Public-Filing Analysis. Active.
+- [ARADU ZERO](https://armeltenkiang.com/en/projects/aradu-zero/) — Animated Series and Fighting Game. Active.
 
 ## Research areas
 

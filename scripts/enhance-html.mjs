@@ -1,10 +1,11 @@
-import { publicProjectSite } from "./lib/editorial-content.mjs";
+import { araduCover } from "./lib/aradu-zero.mjs";
+import { applicationDetails, publicProjectSite } from "./lib/editorial-content.mjs";
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 import { writeFileAtomically } from "./lib/write-atomically.mjs";
 import { enhancePresentation } from "./lib/presentation.mjs";
-import { editionSocialCovers, scriptForRoute, stylesForRoute } from "./lib/edition-assets.mjs";
+import { editionSocialCovers, scriptsForRoute, stylesForRoute } from "./lib/edition-assets.mjs";
 import { resetRiverPresentation } from "./lib/river-presentation.mjs";
 import { notePath, getLocalizedNote, noteModified } from "./lib/update-locales.mjs";
 import { assertUniquePageCanonicals } from "./lib/check-page-copies.mjs";
@@ -389,8 +390,7 @@ const projectsSchema = (lang, canonical, title) => {
               ? `${siteUrl}${config.projects}${project.slug}/`
               : project.site,
             dateModified: project.modified,
-            applicationCategory: "SoftwareApplication",
-            operatingSystem: project.slug === "home" ? "Android TV" : "Web",
+            ...applicationDetails(project),
             creator: { "@id": `${siteUrl}/#person` }
           }
         }))
@@ -477,8 +477,8 @@ const projectSchema = (lang, canonical, title, description, project) => {
         name: project.name,
         disambiguatingDescription: project.identity?.descriptor,
         url: !publicProjectSite(project) ? canonical : project.site,
-        applicationCategory: "SoftwareApplication",
-        operatingSystem: project.slug === "home" ? "Android TV" : "Web",
+        ...applicationDetails(project),
+        ...(project.slug === "aradu-zero" ? { image: siteUrl + araduCover(lang).src } : {}),
         description,
         dateModified: project.modified,
         author: { "@id": `${siteUrl}/#person` },
@@ -822,7 +822,7 @@ const enhance = async (file) => {
       `$1\n    <link rel="author" href="${config.about}" />`
     );
   }
-  html = html.replace(/<meta name="theme-color" content="#[0-9a-f]{6}" \/>/i, `<meta name="theme-color" content="#F7F4EC" />`);
+  html = html.replace(/<meta name="theme-color" content="#[0-9a-f]{6}" \/>/i, `<meta name="theme-color" content="#113E35" />`);
   const iconBlock = [
     "    <link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\" />",
     "    <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"16x16 32x32 48x48\" />",
@@ -864,10 +864,11 @@ const enhance = async (file) => {
     /\s*<meta property="og:site_name" content="Armel Tenkiang" \/>\s*<meta property="og:type" content="([^"]+)" \/>/i,
     `\n    <meta property="og:site_name" content="Armel Tenkiang" />\n    <meta property="og:type" content="$1" />`
   );
-  const socialImage = new URL(project?.media?.src || editionSocialCovers[lang], siteUrl).href;
-  const socialImageAlt = project?.media?.alt?.[lang] || `Armel Tenkiang — ${config.jobTitle}`;
-  const socialImageWidth = project?.media?.width || 1200;
-  const socialImageHeight = project?.media?.height || 630;
+  const art = project?.slug === "aradu-zero" ? araduCover(lang) : null;
+  const socialImage = new URL(art?.src || project?.media?.src || editionSocialCovers[lang], siteUrl).href;
+  const socialImageAlt = art?.alt || project?.media?.alt?.[lang] || `Armel Tenkiang — ${config.jobTitle}`;
+  const socialImageWidth = art?.width || project?.media?.width || 1200;
+  const socialImageHeight = art?.height || project?.media?.height || 630;
   html = html.replace(/(<meta property="og:image" content=")[^"]*("[^>]*>)/i, `$1${escapeHtml(socialImage)}$2`);
   html = html.replace(/\s*<meta property="og:image:(?:width|height|alt)"[^>]*>/gi, "");
   html = html.replace(/(<meta property="og:image"[^>]*>)/i, `$1\n    <meta property="og:image:width" content="${socialImageWidth}" />\n    <meta property="og:image:height" content="${socialImageHeight}" />\n    <meta property="og:image:alt" content="${escapeHtml(socialImageAlt)}" />`);
@@ -884,19 +885,20 @@ const enhance = async (file) => {
   }
   html = html.replace(
     /^[ \t]*<link rel="preload" href="\/fonts\/hanken-grotesk-latin\.woff2" as="font" type="font\/woff2" crossorigin \/>\r?\n[ \t]*<link rel="stylesheet" href="\/style\.css\?v=\d+" \/>/im,
-    `${fontPreload}\n    <link rel="stylesheet" href="/style.css?v=43" />`
+    `${fontPreload}\n    <link rel="stylesheet" href="/style.css?v=44" />`
   );
 
-  html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=43");
-  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source)\.css(?:\?v=\d+)?" \/>/g, "");
-  html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source)\.js\?v=\d+" defer><\/script>/g, "");
+  html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=44");
+  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source|field-writing|aradu-zero)\.css(?:\?v=\d+)?" \/>/g, "");
+  html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=${file === "styles/editorial-landings.css" ? 2 : 1}" />`
+      `    <link rel="stylesheet" href="/${file}?v=4" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
-    const editionScript = scriptForRoute(route, config);
-    if (editionScript) html = html.replace("</head>", `  <script src="/${editionScript}?v=1" defer></script>\n  </head>`);
+    for (const file of scriptsForRoute(route, config)) {
+      html = html.replace("</head>", `  <script src="/${file}?v=2" defer></script>\n  </head>`);
+    }
   }
   if (!html.includes('rel="preload" href="/fonts/newsreader-latin.woff2"')) {
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, '<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />\n    $1');
@@ -996,6 +998,17 @@ const enhance = async (file) => {
 
   if (!isRedirect) {
     html = html.replace(/^[ \t]*<footer class="site-footer">[\s\S]*?<\/footer>/im, renderFooter(config));
+  }
+
+  if (route === "/404.html") {
+    // GitHub Pages has a single error document. Reuse the normal menus, including
+    // the different English and Italian Updates paths, for each recovery link.
+    const choices = Object.entries(localeConfig).map(([language, labels]) =>
+      `<template data-recovery-nav="${language}" data-skip="${escapeHtml(labels.skipLabel)}" data-language="${escapeHtml(labels.languageLabel)}">
+${renderNavigation(labels, route)}
+${renderFooter(labels)}
+</template>`).join("\n");
+    html = html.replace("</main>", choices + "\n    </main>");
   }
 
   if (html !== original) await writeFileAtomically(file, html);

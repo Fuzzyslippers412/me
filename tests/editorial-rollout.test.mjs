@@ -1,3 +1,4 @@
+import { araduCover } from "../scripts/lib/aradu-zero.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs/promises";
@@ -16,7 +17,10 @@ const requiredAssets = [
   "style.css", "styles/editorial-shell.css", "styles/editorial-landings.css",
   "styles/editorial-research.css", "styles/editorial-reading.css",
   "styles/four-project-home.css", "styles/kinfolio-source.css",
-  "scripts/four-project-home.js", "scripts/kinfolio-source.js"
+  "scripts/four-project-home.js", "scripts/kinfolio-source.js",
+  "scripts/field-research.js", "scripts/field-writing.js", "scripts/field-recovery.js", "styles/field-writing.css",
+  "media/atlas/landscape.svg", "media/atlas/journal-kinfolio.svg",
+  "media/atlas/journal-about.svg", "media/atlas/journal-updates.svg"
 ];
 
 // English programming notes have no prefix; the Italian edition owns the other root routes.
@@ -30,6 +34,8 @@ function expectedStyles(route) {
   const styles = ["/style.css", "/styles/editorial-shell.css", "/styles/editorial-" + type + ".css"];
   if (path === "/") styles.push("/styles/four-project-home.css");
   if (path === "/projects/kinfolio/") styles.push("/styles/kinfolio-source.css");
+  if (path === "/updates/" || path === "/about/") styles.push("/styles/field-writing.css");
+  if (path === "/" || path === "/projects/aradu-zero/") styles.push("/styles/aradu-zero.css");
   return styles;
 }
 
@@ -70,7 +76,13 @@ test("the editorial assets are public in preview and exist on disk", async () =>
   }
   assert.ok((await read("og-image.png")).equals(await read("media/editorial/social-en.png")),
     "the legacy social image must match the English cover");
-  assert.deepEqual(stylesIn(await read("404.html", "utf8")), expectedStyles("/404.html"));
+  const recovery = await read("404.html", "utf8");
+  assert.equal(recovery.split('src="/scripts/field-recovery.js?').length - 1, 1);
+  assert.deepEqual(stylesIn(recovery), expectedStyles("/404.html"));
+  for (const lang of ["en", "fr", "it", "pt"]) {
+    assert.equal(recovery.split('data-recovery-nav="' + lang + '"').length - 1, 1);
+    assert.ok(recovery.includes('id="recovery-' + lang + '"'));
+  }
 });
 
 for (const lang of ["it", "en", "fr", "pt"]) {
@@ -83,6 +95,22 @@ for (const lang of ["it", "en", "fr", "pt"]) {
       assert.ok(home.includes(`<article id="${slug}" class="four-panel" data-project="${slug}"`));
     }
     assert.ok(!home.includes("data-kf-source"));
+    assert.ok(home.includes("/media/atlas/landscape.svg"));
+    const directory = await read(prefix + "projects/index.html", "utf8");
+    const actions = (html, className) => [...html.matchAll(new RegExp('class="' + className + '" href="([^"]+)"', 'g'))].map(match => match[1]);
+    const examples = actions(home, "four-action");
+    assert.equal(examples.length, selectors.length);
+    assert.match(examples[3], /learn\?.*lesson=market-day/);
+    assert.deepEqual(actions(directory, "card-link try-source"), examples);
+    assert.equal(directory.split('class="directory-thumbnail"').length - 1, 4);
+    const matrix = await read(prefix + "research/index.html", "utf8");
+    assert.ok(matrix.includes('id="atlas-matrix"'));
+    const topics = [...matrix.matchAll(/data-atlas-select="([^"]+)"/g)];
+    assert.equal(topics.length, 5);
+    for (const [,topic] of topics) {
+      assert.ok(matrix.includes('id="focus-' + topic + '"'));
+      assert.ok(matrix.includes('id="' + topic + '"'));
+    }
     const study = await read(prefix + "projects/kinfolio/index.html", "utf8");
     const exhibit = study.indexOf("data-kf-source");
     assert.ok(exhibit > 0 && exhibit < study.indexOf('data-project-media="kinfolio"'));
@@ -104,28 +132,72 @@ for (const lang of ["it", "en", "fr", "pt"]) {
       const html = await read(file, "utf8");
       assert.ok(html.includes('<html lang="' + lang + '"'), route + " language mismatch");
       assert.ok(html.includes('<link rel="canonical" href="' + origin + route + '"'), route + " canonical mismatch");
+      assert.equal(html.split('class="atlas-locales"').length - 1, 1, route);
+      assert.equal(meta(html, "theme-color", route), "#113E35", route);
       const styles = stylesIn(html);
       assert.deepEqual(styles, expectedStyles(route), route + " styles and cascade order");
       const path = route.replace(/^\/(en|it|fr|pt)\//, "/");
-      for (const [scriptPath, expectedRoute] of [["four-project-home", "/"], ["kinfolio-source", "/projects/kinfolio/"]]) {
+      for (const [scriptPath, expectedRoute] of [["four-project-home", "/"], ["kinfolio-source", "/projects/kinfolio/"], ["field-research", "/research/"], ["field-writing", "/updates/"]]) {
         const count = html.split('src="/scripts/' + scriptPath + '.js?').length - 1;
         assert.equal(count, path === expectedRoute ? 1 : 0, route + " / " + scriptPath);
       }
       assert.ok(!html.includes("/media/editorial/paper-study"), route + " still uses the retired artwork");
       for (const path of styles) assert.equal(publicFiles.get(path), path.slice(1), route + ": " + path);
 
+      const article = /^\/(?:projects|research|updates)\/[^/]+\/$/.test(path);
+      assert.equal(html.split('class="atlas-cover"').length - 1, Number(article), route + " article title");
       const slug = route.match(/\/projects\/([^/]+)\/$/)?.[1];
       const media = projects.find(project => project.slug === slug)?.media;
-      const src = media?.src || "/media/editorial/social-" + lang + ".png";
-      const alt = htmlAttribute(media?.alt[lang] || "Armel Tenkiang — " + locales[lang].role);
+      const cover = slug === "aradu-zero" ? araduCover(lang) : null;
+      const src = cover?.src || media?.src || "/media/editorial/social-" + lang + ".png";
+      const alt = htmlAttribute(cover?.alt || media?.alt[lang] || "Armel Tenkiang — " + locales[lang].role);
       assert.equal(publicFiles.get(src), src.slice(1), route + " share image allowlist");
       assert.equal(meta(html, "og:image", route), origin + src, route);
       assert.equal(meta(html, "twitter:image", route), origin + src, route);
       assert.equal(meta(html, "og:image:alt", route), alt, route);
       assert.equal(meta(html, "twitter:image:alt", route), alt, route);
-      const [width, height] = await pngSize(src);
+      const [width, height] = cover ? [1920, 1080] : await pngSize(src);
       assert.equal(meta(html, "og:image:width", route), String(width), route);
       assert.equal(meta(html, "og:image:height", route), String(height), route);
     }
   });
 }
+test("ARADU ZERO adds one feature outside the map and a localized, playable case study", async () => {
+  const project = projects.find(p => p.slug === "aradu-zero");
+  assert.ok(project && project.pageContent);
+  assert.equal(publicFiles.get("/scripts/aradu-zero.js"), "scripts/aradu-zero.js");
+  for (const lang of ["en", "fr", "it", "pt"]) {
+    const prefix = lang === "it" ? "/" : `/${lang}/`;
+    const route = prefix + "projects/aradu-zero/";
+    const home = await read(prefix.slice(1) + "index.html", "utf8");
+    const article = await read(route.slice(1) + "index.html", "utf8");
+    assert.ok(routes.includes(route));
+    assert.equal(home.split('id="aradu-zero"').length - 1, 1);
+    assert.match(home, /id="engineering"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero"/);
+    assert.ok(home.includes(`href="${route}#gameplay"`));
+    assert.ok(home.includes(`href="${project.site}#part-2"`));
+    assert.ok(article.includes('id="gameplay"'));
+    assert.ok(article.includes('"applicationCategory": "GameApplication"'));
+    assert.ok(!article.includes('"operatingSystem": "Web"'));
+    assert.ok(article.includes('id="cast-title"'));
+    for (const part of ["part-1","part-2","cast-issa","cast-dean-owens","cast-hugh","cast-tony","cast-harlem","issa-vs-colossus"]) {
+      assert.ok(article.includes(`href="${project.site}#${part}"`), part);
+    }
+    for (const document of [home, article]) {
+      assert.equal(document.split('src="/scripts/aradu-zero.js?').length - 1, 1);
+      assert.match(document, /<video controls playsinline preload="none"/);
+      assert.doesNotMatch(document, /<video[^>]*autoplay/i);
+      const captions = [...document.matchAll(/<track kind="captions" srclang="([^"]+)"[^>]*>/g)];
+      assert.equal(captions.length, 4);
+      assert.deepEqual(captions.filter(([tag]) => tag.includes(" default")).map(([,code]) => code), [lang]);
+      for (const [,url] of document.matchAll(/(?:src|poster)="(\/media\/aradu-zero\/[^"]+)"/g)) {
+        assert.ok(publicFiles.has(url), url);
+        assert.ok((await fs.stat(new URL(publicFiles.get(url), root))).size > 0, url);
+      }
+    }
+    const cues = async code => (await read(`media/aradu-zero/gameplay-teaser.${code}.vtt`, "utf8")).match(/^.*-->.*$/gm);
+    const timing = await cues(lang);
+    assert.equal(timing.length, 11);
+    assert.deepEqual(timing, await cues("en"));
+  }
+});

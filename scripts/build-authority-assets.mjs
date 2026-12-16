@@ -1,4 +1,4 @@
-import { publicProjectSite } from "./lib/editorial-content.mjs";
+import { applicationDetails, publicProjectSite } from "./lib/editorial-content.mjs";
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -107,8 +107,7 @@ for (const project of projectData.projects || []) {
     description: project.seo.en.description,
     dateModified: project.modified,
     disambiguatingDescription: project.identity.descriptor,
-    applicationCategory: "WebApplication",
-    operatingSystem: "Web",
+    ...applicationDetails(project, "WebApplication"),
     creator: {
       "@type": "Person",
       "@id": "https://armeltenkiang.com/#person",

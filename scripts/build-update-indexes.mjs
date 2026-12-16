@@ -1,3 +1,4 @@
+import { updatesIntro } from "./lib/field-writing.mjs";
 import { notePath, getLocalizedNote } from "./lib/update-locales.mjs";
 import fs from "fs/promises";
 import { withActivityTitles } from "./lib/activity-copy.mjs";
@@ -23,48 +24,44 @@ const localeData = {
   it: {
     locale: "it-IT", og: "it_IT", home: "/", projects: "/projects/", research: "/research/", about: "/about/",
     nav: ["Home", "Progetti", "Ricerca", "Aggiornamenti", "Profilo"],
-    skip: "Vai al contenuto", eyebrow: "Aggiornamenti di programmazione", heading: "Aggiornamenti di programmazione",
+    skip: "Vai al contenuto", heading: "Aggiornamenti di programmazione",
     title: "Aggiornamenti di programmazione — Armel Tenkiang",
     description: "Note tecniche di Armel Tenkiang basate su commit verificati, fonti di progetto e modifiche pubblicate.",
-    meta: ["Commit e fonti di progetto", "Registro tecnico permanente"],
-    notesHeading: "Note pubblicate", notesCopy: "Note tecniche di Armel Tenkiang ricavate da commit e prove di rilascio verificabili. Ogni voce distingue il codice attuale dal lavoro storico.",
-    recentHeading: "Attività recente", recentCopy: "Feed mobile dei progetti. Le note sopra restano il registro permanente e indicizzabile.",
+    notesCopy: "Note tecniche di Armel Tenkiang ricavate da commit e prove di rilascio verificabili. Ogni voce distingue il codice attuale dal lavoro storico.",
+    recentCopy: "Feed mobile dei progetti. Le note sopra restano il registro permanente e indicizzabile.",
     original: "Le note si aprono nella lingua selezionata. I link esterni rimandano alle fonti originali.", historical: "Storico",
     footer: "Sistemi, ricerca e note di progetto."
   },
   en: {
     locale: "en-US", og: "en_US", home: "/en/", projects: "/en/projects/", research: "/en/research/", about: "/en/about/",
     nav: ["Home", "Projects", "Research", "Updates", "About"],
-    skip: "Skip to content", eyebrow: "Programming Updates", heading: "Programming Updates",
+    skip: "Skip to content", heading: "Programming Updates",
     title: "Programming Updates — Armel Tenkiang",
     description: "Technical notes by Armel Tenkiang based on verified commits, project sources, and published changes.",
-    meta: ["Project commits and sources", "Permanent technical record"],
-    notesHeading: "Published Notes", notesCopy: "Technical notes by Armel Tenkiang, written from verifiable project commits and release evidence. Each entry distinguishes current code from historical work.",
-    recentHeading: "Recent Activity", recentCopy: "A rolling project feed. The notes above remain the permanent, indexable record.",
+    notesCopy: "Technical notes by Armel Tenkiang, written from verifiable project commits and release evidence. Each entry distinguishes current code from historical work.",
+    recentCopy: "A rolling project feed. The notes above remain the permanent, indexable record.",
     original: "Notes open in the selected language. External links lead to the original sources.", historical: "Historical",
     footer: "Systems, research, and project notes."
   },
   fr: {
     locale: "fr-FR", og: "fr_FR", home: "/fr/", projects: "/fr/projects/", research: "/fr/research/", about: "/fr/about/",
     nav: ["Accueil", "Projets", "Recherche", "Notes", "Profil"],
-    skip: "Aller au contenu", eyebrow: "Notes de programmation", heading: "Notes de programmation",
+    skip: "Aller au contenu", heading: "Notes de programmation",
     title: "Notes de programmation — Armel Tenkiang",
     description: "Notes techniques d’Armel Tenkiang fondées sur des commits vérifiés, des sources de projet et des changements publiés.",
-    meta: ["Commits et sources de projet", "Registre technique permanent"],
-    notesHeading: "Notes publiées", notesCopy: "Notes techniques d’Armel Tenkiang tirées de commits et de preuves de publication vérifiables. Chaque entrée distingue le code actuel du travail historique.",
-    recentHeading: "Activité récente", recentCopy: "Flux courant des projets. Les notes ci-dessus restent le registre permanent et indexable.",
+    notesCopy: "Notes techniques d’Armel Tenkiang tirées de commits et de preuves de publication vérifiables. Chaque entrée distingue le code actuel du travail historique.",
+    recentCopy: "Flux courant des projets. Les notes ci-dessus restent le registre permanent et indexable.",
     original: "Les notes s’ouvrent dans la langue choisie. Les liens externes renvoient aux sources originales.", historical: "Historique",
     footer: "Systèmes, recherche et notes de projet."
   },
   pt: {
     locale: "pt-PT", og: "pt_PT", home: "/pt/", projects: "/pt/projects/", research: "/pt/research/", about: "/pt/about/",
     nav: ["Início", "Projetos", "Investigação", "Notas", "Perfil"],
-    skip: "Ir para o conteúdo", eyebrow: "Notas de programação", heading: "Notas de programação",
+    skip: "Ir para o conteúdo", heading: "Notas de programação",
     title: "Notas de programação — Armel Tenkiang",
     description: "Notas técnicas de Armel Tenkiang baseadas em commits verificados, fontes dos projetos e alterações publicadas.",
-    meta: ["Commits e fontes dos projetos", "Registo técnico permanente"],
-    notesHeading: "Notas publicadas", notesCopy: "Notas técnicas de Armel Tenkiang elaboradas a partir de commits e provas de publicação verificáveis. Cada entrada distingue o código atual do trabalho histórico.",
-    recentHeading: "Atividade recente", recentCopy: "Feed corrente dos projetos. As notas acima permanecem como registo permanente e indexável.",
+    notesCopy: "Notas técnicas de Armel Tenkiang elaboradas a partir de commits e provas de publicação verificáveis. Cada entrada distingue o código atual do trabalho histórico.",
+    recentCopy: "Feed corrente dos projetos. As notas acima permanecem como registo permanente e indexável.",
     original: "As notas abrem na língua selecionada. As ligações externas remetem para as fontes originais.", historical: "Histórico",
     footer: "Sistemas, investigação e notas de projeto."
   }
@@ -109,6 +106,7 @@ const renderPage = (lang) => {
   const canonical = `${siteUrl}${routes[lang]}`;
   const checked = formatActivityCheck(updates, config.locale);
   const checkedLabel = activityCheckLabels[lang];
+  const intro = updatesIntro(lang, notes, config);
   const schema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -177,22 +175,26 @@ ${renderLanguageSwitch(lang)}
     </header>
     <main id="main-content" class="page">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${config.home}">Armel Tenkiang</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(config.nav[3])}</span></nav>
-      <span class="eyebrow">${escapeHtml(config.eyebrow)}</span>
-      <h1>${escapeHtml(config.heading)}</h1>
-      <div class="page-meta"><span>${escapeHtml(config.meta[0])}</span><span>${escapeHtml(config.meta[1])}</span></div>
-      <section class="page-section">
-        <h2>${escapeHtml(config.notesHeading)}</h2>
-        <div class="update-archive-copy"><p>${escapeHtml(config.notesCopy)}</p></div>
-        <ul class="updates-list" data-update-archive>
+      ${intro.hero}
+      <section class="page-section writing-archive" id="notes">
+        <div class="writing-archive-head">
+          <h2>${escapeHtml(intro.heading)}</h2>
+          ${intro.filter}
+        </div>
+        <ul id="note-list" class="updates-list" data-update-archive>
 ${renderNoteItems(lang, config)}
         </ul>
+        <p class="section-note">${escapeHtml(config.notesCopy)}</p>
       </section>
-      <section class="page-section">
-        <h2>${escapeHtml(config.recentHeading)}</h2>
-        <div class="update-archive-copy"><p>${escapeHtml(config.recentCopy)}</p><p class="section-note">${escapeHtml(config.original)}</p></div>
+      <section class="page-section writing-archive" id="activity">
+        <div class="writing-archive-head">
+          <h2>${escapeHtml(intro.activity)}</h2>
+          <a href="/feed.xml">Atom <span aria-hidden="true">↗</span></a>
+        </div>
         <ul class="updates-list" data-updates>
 ${renderRecentItems(config)}
         </ul>
+        <p class="section-note">${escapeHtml(config.recentCopy)} ${escapeHtml(config.original)}</p>
         <p class="updates-note updates-updated" data-updated-at data-prefix="${escapeHtml(checkedLabel)}">${escapeHtml(checkedLabel)} ${escapeHtml(checked)}</p>
       </section>
     </main>
