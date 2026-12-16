@@ -139,7 +139,7 @@ body:has(.aradu-feature dialog[open]) {overflow:hidden}
 .az-player details {border-top:1px solid var(--rule);font-size:15px}
 .az-player details p {font-size:16px}
 .project-aradu-zero .page > .page-section > .az-films {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px clamp(16px,2vw,28px);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px clamp(16px,2vw,28px);
   grid-column:1/-1;margin:20px 0 0;
 }
 .az-films p {grid-column:1/-1;font:400 13px/1.4 "Fragment Mono",monospace;letter-spacing:.07em;text-transform:uppercase}
@@ -220,3 +220,18 @@ body:has(.aradu-feature dialog[open]) {overflow:hidden}
   .aradu-feature *, .az-cast *, .project-aradu-zero .atlas-cover * {color:black!important}
   .az-art, .az-reel, .az-player video {display:none}
 }
+
+#main-content .page-section > :is(.az-clips,.az-collection) {grid-column:1/-1;width:100%;margin:0}
+#main-content .az-clips {border-bottom:1px solid var(--line)}
+.az-clips details {border-top:1px solid var(--line)}
+.az-clips summary,.az-clips a {display:flex;align-items:center;gap:15px;min-height:48px;padding:8px 0;font:500 1rem/1.4 var(--sans)}
+.az-clips summary {cursor:pointer;list-style:none;padding-block:14px}
+.az-clips summary::-webkit-details-marker {display:none}
+.az-clips small {margin-left:auto;color:var(--rust);font:400 .85rem var(--mono)}
+.az-clips summary::after {content:"+";width:16px;text-align:center;font-size:1.25rem}
+.az-clips details[open] summary::after {content:"−"}
+.az-clips a > span:last-child {width:16px}
+.az-collection {display:flex;gap:0 24px;flex-wrap:wrap}
+.az-collection a {display:inline-flex;align-items:center;gap:6px;min-height:44px}
+#main-content :is(.az-clips,.az-collection) a {color:var(--green);text-decoration:none}
+#main-content :is(.az-clips,.az-collection) a:is(:hover,:focus-visible) {text-decoration:underline}

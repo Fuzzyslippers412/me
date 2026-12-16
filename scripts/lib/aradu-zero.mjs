@@ -2,52 +2,91 @@ const base = "/media/aradu-zero/";
 const cast = { issa: "Issa", "dean-owens": "Dean Owens", hugh: "Hugh", tony: "Tony", harlem: "Harlem" };
 const tracks = { en: "English", fr: "Français", it: "Italiano", pt: "Português" };
 export const araduAssets = [
-  "issa-arc.webp", "issa-mane.webp", "issa-vs-colossus.webp", "two-taps.jpg", "the-last-human-things.jpg",
+  "issa-arc.webp", "issa-mane.webp", "issa-vs-colossus.webp", "two-taps.jpg", "you-picked-up.jpg", "the-last-human-things.jpg",
   "gameplay-teaser.webp", "gameplay-teaser-720.mp4",
   ...Object.keys(tracks).map(code => `gameplay-teaser.${code}.vtt`),
   ...Object.keys(cast).map(id => `cast/${id}.webp`)
 ].map(file => base.slice(1) + file);
 
+// The full videos stream from the series site. Keep this index usable without JavaScript.
+const clips = {
+  shorts: [
+    ["shorts/you-were-already-here/", "You Were Already Here", "01:35"],
+    ["shorts/the-invitation/", "The Invitation", "01:58"],
+    ["shorts/game-over/", "Game Over", "02:00"],
+    ["shorts/the-second-call/", "The Second Call", "01:00"],
+    ["shorts/dont-answer-me/", "Don’t Answer Me", "01:09"],
+    ["shorts/the-fifth-star/", "The Fifth Star", "01:27"],
+    ["shorts/half-a-beat/", "Half a Beat", "01:36"],
+  ],
+  pc: [
+    ["game/#teleport", "Mark &amp; Strike", "00:14"],
+    ["game/#linked", "Linked Escape", "00:20"],
+    ["game/#nightfall", "Nightfall", "00:35"],
+    ["game/#dean-skyfall-cut", "Skyfall Cut", "00:35"],
+    ["game/#issa-thunder-mane", "Thunder Mane", "00:35"],
+    ["game/#dean-crosswind", "Crosswind", "00:13"],
+    ["game/#eye-of-the-storm", "Eye of the Storm", "00:16"],
+    ["game/#lightning-duel", "Lightning Duel", "00:09"],
+    ["game/#black-horizon", "Black Horizon", "01:00"],
+    ["game/#issa-vs-colossus", "Issa vs. Colossus", "00:13"],
+  ],
+  roblox: [
+    ["game/#roblox-dean", "Dean", "00:45"],
+    ["game/#roblox-tony-harlem", "Tony &amp; Harlem", "00:45"],
+    ["game/#roblox-hugh", "Hugh", "00:45"],
+    ["game/#roblox-issa", "Issa", "00:30"],
+  ],
+};
+
 const editions = {
   en: {
-    label: "Creative computing", study: "Read the case study", watch: "Watch Two Taps",
-    pitch: "In my animated series, Issa comes face to face with his double. In the fighting game, you decide his next move.",
+    label: "Creative computing", study: "Read the case study", watch: "Watch Part 3",
+    pitch: "Jamez is on the phone with Issa when he sees him outside the car. Who picked up?",
+    shorts: "Short films", pc: "PC gameplay", roblox: "Roblox character guides",
+    collection: "Explore the collection", compare: "Compare the designs",
     trailer: "Gameplay trailer", play: "Watch gameplay", close: "Close video",
     status: "Game in development", title: "From animation to the arena", hub: "Explore ARADU ZERO",
     series: "Animated series", part: "Part", audio: "In English", cast: "Meet the cast", profiles: "Character profiles",
     match: "Watch Issa vs. Colossus", transcript: "Video description",
     action: "Thunder rolls as Issa transforms. Drums build as Dean sends three rivals spinning into a tornado. Issa reaches the Colossus and vanishes in a flash. The arena goes dark under an eclipse. Dean takes the last rival into the air as the music fades.",
-    poster: "Issa surrounded by lightning in Two Taps, the second episode of ARADU ZERO."
+    poster: "You Picked Up, the third episode of ARADU ZERO."
   },
   fr: {
-    label: "Informatique créative", study: "Lire l’étude de cas", watch: "Voir Two Taps",
-    pitch: "Dans ma série animée, Issa se retrouve face à son double. Dans le jeu de combat, c’est vous qui décidez de son prochain geste.",
+    label: "Informatique créative", study: "Lire l’étude de cas", watch: "Voir la partie 3",
+    pitch: "Jamez parle à Issa au téléphone quand il le voit dehors, près de la voiture. Qui a décroché ?",
+    shorts: "Courts métrages", pc: "Séquences de jeu sur PC", roblox: "Guides des personnages sur Roblox",
+    collection: "Découvrir la collection", compare: "Comparer les créations",
     trailer: "Bande-annonce du jeu", play: "Voir la bande-annonce", close: "Fermer la vidéo",
     status: "Jeu en développement", title: "De l’animation à l’arène", hub: "Découvrir ARADU ZERO",
     series: "Série animée", part: "Partie", audio: "En anglais", cast: "Les personnages", profiles: "Fiches des personnages",
     match: "Voir Issa face au Colosse", transcript: "Description de la vidéo",
     action: "Le tonnerre gronde et Issa se transforme. Au rythme des tambours, Dean emporte trois adversaires dans une tornade. Issa rejoint le Colosse et disparaît dans un éclair. Une éclipse plonge l’arène dans le noir. Dean projette son dernier adversaire en l’air tandis que la musique s’éteint.",
-    poster: "Issa au milieu des éclairs dans Two Taps, le deuxième épisode d’ARADU ZERO."
+    poster: "You Picked Up, troisième épisode d’ARADU ZERO."
   },
   it: {
-    label: "Informatica creativa", study: "Caso di studio", watch: "Guarda Two Taps",
-    pitch: "Nella mia serie animata, Issa si trova faccia a faccia con il suo doppio. Nel picchiaduro sei tu a decidere la sua prossima mossa.",
+    label: "Informatica creativa", study: "Caso di studio", watch: "Guarda la parte 3",
+    pitch: "Jamez è al telefono con Issa quando lo vede fuori dall’auto. Chi ha risposto?",
+    shorts: "Cortometraggi", pc: "Sequenze di gioco su PC", roblox: "Guide ai personaggi di Roblox",
+    collection: "Esplora la collezione", compare: "Confronta i modelli",
     trailer: "Trailer di gioco", play: "Guarda il trailer", close: "Chiudi il video",
     status: "Gioco in sviluppo", title: "Dall’animazione all’arena", hub: "Esplora ARADU ZERO",
     series: "Serie animata", part: "Parte", audio: "In inglese", cast: "I personaggi", profiles: "Schede dei personaggi",
     match: "Guarda Issa contro il Colosso", transcript: "Descrizione del video",
     action: "Risuona un tuono e Issa si trasforma. Al ritmo dei tamburi, Dean trascina tre avversari in un tornado. Issa raggiunge il Colosso e svanisce in un lampo. Un’eclissi oscura l’arena. Dean scaglia in aria l’ultimo avversario mentre la musica sfuma.",
-    poster: "Issa circondato dai fulmini in Two Taps, il secondo episodio di ARADU ZERO."
+    poster: "You Picked Up, il terzo episodio di ARADU ZERO."
   },
   pt: {
-    label: "Computação criativa", study: "Ler o estudo de caso", watch: "Ver Two Taps",
-    pitch: "Na minha série de animação, Issa vê-se frente a frente com o seu duplo. No jogo de luta, a próxima jogada de Issa está nas tuas mãos.",
+    label: "Computação criativa", study: "Ler o estudo de caso", watch: "Ver a parte 3",
+    pitch: "Jamez está ao telefone com Issa quando o vê fora do carro. Quem atendeu?",
+    shorts: "Curtas-metragens", pc: "Jogabilidade no PC", roblox: "Guias das personagens no Roblox",
+    collection: "Explorar a coleção", compare: "Comparar as peças",
     trailer: "Trailer do jogo", play: "Ver o jogo em ação", close: "Fechar o vídeo",
     status: "Jogo em desenvolvimento", title: "Da animação à arena", hub: "Explorar ARADU ZERO",
     series: "Série de animação", part: "Parte", audio: "Em inglês", cast: "As personagens", profiles: "Perfis das personagens",
     match: "Ver Issa contra o Colosso", transcript: "Descrição do vídeo",
     action: "Ouve-se um trovão e Issa transforma-se. Ao ritmo dos tambores, Dean envolve três adversários num tornado. Issa chega ao Colosso e desaparece num clarão. Um eclipse escurece a arena. Dean lança o último adversário ao ar enquanto a música se desvanece.",
-    poster: "Issa rodeado de relâmpagos em Two Taps, o segundo episódio de ARADU ZERO."
+    poster: "You Picked Up, o terceiro episódio de ARADU ZERO."
   }
 };
 const playIcon = '<svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true"><path d="M2 1 14 8 2 15Z"/></svg>';
@@ -57,7 +96,7 @@ const img = (name, width, height, eager = false) =>
   `<img src="${base}${name}" width="${width}" height="${height}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" />`;
 
 export function araduCover(lang) {
-  return { src: base + "two-taps.jpg", width: 1920, height: 1080, alt: editions[lang].poster };
+  return { src: base + "you-picked-up.jpg", width: 1920, height: 1080, alt: editions[lang].poster };
 }
 
 function player(lang) {
@@ -78,7 +117,7 @@ export function araduFeature(lang, projects) {
             <h2 id="aradu-title"><a href="${route}">ARADU <em>ZERO</em></a></h2>
             <p class="az-pitch">${copy.pitch}</p>
             <div class="az-choices">
-              <a class="az-watch" href="${hub}watch/two-taps/">${playIcon}${copy.watch}</a>
+              <a class="az-watch" href="${hub}watch/you-picked-up/">${playIcon}${copy.watch}</a>
               <a class="az-read" href="${route}">${copy.study} <span aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -127,6 +166,17 @@ export function araduFilms(lang) {
       <p>${t.series} · ${t.audio}</p>
       ${episode(1,"The Last Human Things","the-last-human-things.jpg",1440,810,"03:00")}
       ${episode(2,"Two Taps","two-taps.jpg",1920,1080,"05:07")}
+      ${episode(3,"You Picked Up","you-picked-up.jpg",1920,1080,"04:33")}
+    </div>
+    <div class="az-clips">
+      ${Object.entries(clips).map(([key, entries]) => `<details>
+        <summary>${t[key]} <small>${entries.length}</small></summary>
+        ${entries.map(([path,name,time]) => `<a href="${hub}${path}"><span lang="en">${name}</span><small>${time}</small>${out}</a>`).join("\n        ")}
+      </details>`).join("\n      ")}
+    </div>
+    <div class="az-collection">
+      <a href="${hub}merch/">${t.collection} ${out}</a>
+      <a href="https://merch.araduzero.com/#compare">${t.compare} ${out}</a>
     </div>`;
 }
 

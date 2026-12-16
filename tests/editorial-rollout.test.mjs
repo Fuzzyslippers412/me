@@ -183,13 +183,18 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.equal(home.split('id="aradu-zero"').length - 1, 1);
     assert.match(home, /id="engineering"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero"/);
     assert.ok(home.includes(`href="${route}#gameplay"`));
-    assert.ok(home.includes(`href="${project.site}watch/two-taps/"`));
+    assert.ok(home.includes(`href="${project.site}watch/you-picked-up/"`));
     assert.ok(article.includes('id="gameplay"'));
     assert.ok(article.includes('"applicationCategory": "GameApplication"'));
     assert.ok(!article.includes('"operatingSystem": "Web"'));
     assert.ok(article.includes('id="cast-title"'));
+    assert.ok(article.includes('href="https://merch.araduzero.com/#compare"'));
+    assert.equal(article.split('href="https://araduzero.com/shorts/').length - 1, 7);
+    assert.equal(article.split('href="https://araduzero.com/game/#roblox-').length - 1, 4);
+    assert.ok(article.includes('you-picked-up.jpg'));
+    assert.ok(article.includes('04:33'));
     assert.equal(project.site, "https://araduzero.com/");
-    for (const part of ["watch/the-last-human-things/", "watch/two-taps/", "cast/", "cast/issa/", "cast/dean-owens/", "cast/hugh/", "cast/tony/", "cast/harlem/", "game/#issa-vs-colossus", "game/#game-trailer"]) {
+    for (const part of ["watch/the-last-human-things/", "watch/two-taps/", "watch/you-picked-up/", "shorts/you-were-already-here/", "game/#teleport", "game/#roblox-dean", "merch/", "cast/", "cast/issa/", "cast/dean-owens/", "cast/hugh/", "cast/tony/", "cast/harlem/", "game/#issa-vs-colossus", "game/#game-trailer"]) {
       assert.ok(article.includes(`href="${project.site}${part}"`), part);
     }
     for (const document of [home, article]) {
