@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-17T10:37:27.644Z",
-  "checked_at": "2026-12-17T10:37:27.644Z",
-  "latest_item_at": "2026-12-08T05:00:18Z",
+  "generated_at": "2026-12-17T11:22:27.958Z",
+  "checked_at": "2026-12-17T11:22:27.958Z",
+  "latest_item_at": "2026-12-17T10:44:52Z",
   "items": [
+    {
+      "source": "MyCasaPro",
+      "title": "Self-host Newsreader and Switzer typography, unclip install commands, and add copy buttons on mycasapro.com",
+      "date": "2026-12-17T10:44:52Z",
+      "url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/1f664d54208b73e28e02153f4fa970f180e6dfcc",
+      "verified_commit": "1f664d5"
+    },
+    {
+      "source": "Au Jour Le Jour",
+      "title": "Self-host Fontshare Gambetta and Satoshi, refine warm ledger palette, and fix binary web icon sync",
+      "date": "2026-12-17T10:41:07Z",
+      "url": "https://github.com/Fuzzyslippers412/AuJourLeJour/commit/b8b4812cd2186e840c29215ee1d74771f25f35ee",
+      "verified_commit": "b8b4812"
+    },
     {
       "source": "Door Notes",
       "title": "Add the DC patient care technician training guide",
@@ -37,50 +51,6 @@
         "it": "Ampliamento di sei storie professionali e dei legami documentati con i luoghi di lavoro",
         "fr": "Enrichissement de six histoires professionnelles et des liens précis avec les lieux de travail",
         "pt": "Ampliação de seis histórias profissionais e das ligações documentadas a locais de trabalho"
-      }
-    },
-    {
-      "source": "Au Jour Le Jour",
-      "title": "One language state across the ledger, advisor, and exports",
-      "date": "2026-08-16T23:00:44Z",
-      "url": "/updates/2026-08-au-jour-localized-year-review/",
-      "source_url": "https://github.com/Fuzzyslippers412/AuJourLeJour/commit/e90b82b5e4195cfa7371165832c4ded4ed384ca1",
-      "summary": "Au Jour Le Jour now carries one explicit language choice through the interface, Mamdou responses, annual receipts, and shareable year-review images.",
-      "verified_commit": "e90b82b",
-      "editorial": true,
-      "display_titles": {
-        "it": "Un solo stato linguistico per registro, assistente ed esportazioni",
-        "en": "One language state across the ledger, advisor, and exports",
-        "fr": "Une langue commune au registre, à l’assistant et aux exports",
-        "pt": "Uma língua comum ao registo, ao assistente e às exportações"
-      },
-      "display_urls": {
-        "it": "/it/updates/2026-08-au-jour-localized-year-review/",
-        "en": "/updates/2026-08-au-jour-localized-year-review/",
-        "fr": "/fr/updates/2026-08-au-jour-localized-year-review/",
-        "pt": "/pt/updates/2026-08-au-jour-localized-year-review/"
-      }
-    },
-    {
-      "source": "MyCasaPro",
-      "title": "Private contractor links with durable email delivery",
-      "date": "2026-07-29T18:50:12Z",
-      "url": "/updates/2026-07-mycasapro-durable-invitations/",
-      "source_url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/a454540abb0508e79f822c0657081ef296b85f4b",
-      "summary": "MyCasaPro now creates narrowly scoped contractor invitations and commits their email delivery to a durable outbox before an SMTP provider is contacted.",
-      "verified_commit": "a454540",
-      "editorial": true,
-      "display_titles": {
-        "it": "Link privati per fornitori con consegna email durevole",
-        "en": "Private contractor links with durable email delivery",
-        "fr": "Liens privés pour les prestataires et envoi durable des emails",
-        "pt": "Ligações privadas para prestadores com envio durável de email"
-      },
-      "display_urls": {
-        "it": "/it/updates/2026-07-mycasapro-durable-invitations/",
-        "en": "/updates/2026-07-mycasapro-durable-invitations/",
-        "fr": "/fr/updates/2026-07-mycasapro-durable-invitations/",
-        "pt": "/pt/updates/2026-07-mycasapro-durable-invitations/"
       }
     }
   ]
