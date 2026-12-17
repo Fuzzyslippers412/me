@@ -8,7 +8,12 @@
       "title": "Add the DC patient care technician training guide",
       "date": "2026-12-08T05:00:18Z",
       "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/842152281acdb937154e46341ad59b79a7ae2bdc",
-      "verified_commit": "8421522"
+      "verified_commit": "8421522",
+      "display_titles": {
+        "it": "Guida alla formazione per tecnici di assistenza ai pazienti a Washington, DC",
+        "fr": "Guide de formation d’aide-soignant technique à Washington, DC",
+        "pt": "Guia de formação para técnicos de apoio ao paciente em Washington, DC"
+      }
     },
     {
       "source": "Door Notes",

@@ -172,7 +172,16 @@
 .four-links .four-action { color: var(--pine); text-decoration: underline; font-weight: 600; }
 .four-links .four-study { font-size: .94rem; color: var(--muted); }
 .home .four-panel .project-media { min-width: 0; margin: 0; overflow: visible; border: none; background: none; }
-.home .four-panel .project-media img { width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--rule); }
+.home .four-panel .project-media img {
+  width: 100%; height: auto; aspect-ratio: auto;
+  border: 1px solid var(--rule); border-radius: 3px;
+  box-shadow: 0 12px 32px #113e3512;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.home .four-panel .project-media a:is(:hover, :focus-visible) img {
+  border-color: var(--pine);
+  box-shadow: 0 16px 38px #113e351d;
+}
 .home .four-panel .project-media figcaption { font: 400 .94rem/1.45 var(--sans); color: var(--muted); padding: 12px 0 0; border: none; }
 .four-resources { font-size: 1rem; }
 .four-resources summary, .home .four-resources .project-aside summary {
@@ -221,11 +230,34 @@
 .home .updates-note, .home .updates-archive, .home .listening-intro p, .home .personal-copy > p + p, .home .profile-links a { font-size: 1rem; }
 .home .updates .update-date, .home .activity-stats summary, .home .listening-shelf .playlist-platform { font-size: .94rem; }
 .home .activity-stats summary { min-height: 44px; align-content: center; }
-.home .listening-shelf { margin-left: 0; }
-.home .listening-shelf > a { border-radius: 0; }
-.home .listening-midi { background: #deece7; }
-.home .listening-day { background: #e1edf1; }
-.home .listening-night { background: #e0e7ee; }
+.home .listening-shelf { margin-left: 0; gap: 18px; }
+.home .listening-shelf > a {
+  border-radius: 3px;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--pine);
+  min-height: 152px;
+  padding: 24px 26px;
+  box-shadow: 0 4px 16px #113e350a;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.home .listening-shelf > a > span:first-child { font-style: italic; letter-spacing: -.03em; color: var(--ink); }
+.home .listening-shelf .playlist-platform {
+  color: var(--muted);
+  border-top: 1px solid #113e351f;
+  padding-top: 12px;
+  letter-spacing: .02em;
+}
+.home .listening-shelf > a:is(:hover, :focus-visible) {
+  border-color: var(--pine);
+  box-shadow: 0 12px 26px #113e3518;
+}
+.home .listening-shelf > a:is(:hover, :focus-visible) .playlist-platform { color: var(--pine); }
+@media (prefers-reduced-motion: no-preference) {
+  .home .listening-shelf > a:is(:hover, :focus-visible) { transform: translateY(-2px); }
+}
+.home .listening-midi { background: linear-gradient(155deg, #e7f2ed 0%, #dae9e3 100%); border-top-color: #113e35; }
+.home .listening-day { background: linear-gradient(155deg, #edf4f6 0%, #dde9ed 100%); border-top-color: #2c6a5b; }
+.home .listening-night { background: linear-gradient(155deg, #e8eef3 0%, #dbe4ec 100%); border-top-color: #244854; }
 @media (min-width:801px) and (max-width:1024px) {
   .field-layout { gap: 20px; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
   .four-statement { font-size: 1rem; }
@@ -240,6 +272,7 @@
   .four-masthead .four-index { display: none; }
   .selected-work > .four-index { display: inline-flex; }
   .four-gallery { width: 100%; max-width: 570px; margin: auto; }
+  .four-gallery > img { margin: 4px 0 -4%; }
   .four-tab { min-height: 50px; gap: 2px; }
   .four-tab-label { font-size: clamp(21px,5.75vw,29px); }
   .four-topic { font-size: clamp(12px,3.17vw,15px); line-height: 1.18; }

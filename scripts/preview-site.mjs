@@ -20,6 +20,8 @@ export async function previewFiles() {
   }
   for (const file of ["404.html", "style.css", "site.webmanifest", "sitemap.xml", "feed.xml", "favicon.svg", "favicon.ico", "favicon.png", "favicon-48.png", "apple-touch-icon.png", "og-image.png", "scripts/updates.js", "scripts/profile-stats.js", "data/updates.json", "data/profile.json", "fonts/hanken-grotesk-latin.woff2", "fonts/fragment-mono-latin.woff2"]) files.set(`/${file}`, file);
   files.set("/fonts/newsreader-latin.woff2", "fonts/newsreader-latin.woff2");
+  files.set("/fonts/newsreader-italic-latin.woff2", "fonts/newsreader-italic-latin.woff2");
+  files.set("/fonts/satoshi-variable.woff2", "fonts/satoshi-variable.woff2");
   files.set("/scripts/river.js", "scripts/river.js");
   for (const file of [...editionStyles, ...editionScripts, ...atlasImages, ...araduAssets, ...Object.values(editionSocialCovers)]) files.set(`/${file}`, file);
   files.set("/it/", "it/index.html");

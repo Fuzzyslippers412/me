@@ -76,18 +76,25 @@
   position:absolute;right:var(--inset);bottom:clamp(24px,2.6vw,46px);display:flex;
   background:#080f18ec;border:1px solid #fff6;gap:17px;align-items:center;
   text-decoration:none;color:var(--ivory);font-size:1rem;line-height:1.35;
-  padding:6px 20px 6px 6px;
+  padding:6px 20px 6px 6px;border-radius:3px;
+  box-shadow:0 10px 28px #02081066;
+  transition:border-color .18s ease,color .18s ease,transform .18s ease;
 }
 .az-reel small {display:block;font:400 12px/1.2 "Fragment Mono",monospace;margin-top:6px;color:var(--gold)}
-.az-frame {position:relative;isolation:isolate;display:block;background:var(--night)}
-.az-frame img {width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.az-frame {position:relative;isolation:isolate;display:block;background:var(--night);overflow:hidden}
+.az-frame img {width:100%;display:block;aspect-ratio:16/9;object-fit:cover;transition:transform .24s ease}
 .az-reel .az-frame {width:104px}
 .az-frame svg {
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   width:38px;height:38px;padding:10px 9px 10px 11px;border:1px solid #fffe;
   border-radius:50%;background:#080f1885;color:white;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease;
 }
 .az-reel:hover,.az-reel:focus-visible {color:var(--gold);border-color:var(--gold)}
+@media (prefers-reduced-motion: no-preference) {
+  .az-reel:is(:hover,:focus-visible) {transform:translateY(-2px)}
+  :is(.az-reel,.az-films a):is(:hover,:focus-visible) .az-frame img {transform:scale(1.04)}
+}
 :is(.az-reel,.az-films a):is(:hover,:focus-visible) .az-frame svg {background:var(--gold);border-color:var(--gold);color:var(--night)}
 .aradu-feature dialog {
   border:1px solid #fff4;padding:0;width:min(96vw,1050px);max-height:96dvh;

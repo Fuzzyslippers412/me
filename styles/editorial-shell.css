@@ -1,5 +1,20 @@
 /* Field Atlas. Shared colors and edges for the public site and its four editions. */
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/satoshi-variable.woff2") format("woff2");
+}
 :root {
+  --sans: "Satoshi", "Hanken Grotesk", "Avenir Next", sans-serif;
   --paper: #f4f8f6;
   --ground: var(--paper);
   --stone: #deece7;
