@@ -112,7 +112,7 @@ export function araduFeature(lang, projects) {
   const route = projects + "aradu-zero/";
   return `<section class="aradu-feature" id="aradu-zero" aria-labelledby="aradu-title">
         <div class="az-scene">
-          <div class="az-art">${img("issa-arc.webp", 800, 450)}</div>
+          <div class="az-art">${img("issa-arc.webp", 800, 450, true)}</div>
           <div class="az-copy">
             <p class="az-label"><span aria-hidden="true"></span>${copy.label}</p>
             <h2 id="aradu-title"><a href="${route}">ARADU <em>ZERO</em></a></h2>
@@ -123,7 +123,7 @@ export function araduFeature(lang, projects) {
             </div>
           </div>
           <a class="az-reel" href="${route}#gameplay">
-            <span class="az-frame">${img("issa-vs-colossus.webp",1920,1080)}${playIcon}</span>
+            <span class="az-frame">${img("issa-vs-colossus.webp", 1920, 1080, true)}${playIcon}</span>
             <span>${copy.trailer}<small>00:24</small></span>
           </a>
         </div>

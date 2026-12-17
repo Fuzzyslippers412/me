@@ -876,17 +876,22 @@ const enhance = async (file) => {
   html = html.replace(/\s*<meta name="twitter:image(?::alt)?"[^>]*>/gi, "");
   html = html.replace(/(<meta\s+name="twitter:description"[^>]*>)/i, `$1\n    <meta name="twitter:image" content="${escapeHtml(socialImage)}" />\n    <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}" />`);
 
-  const fontPreload = "    <link rel=\"preload\" href=\"/fonts/hanken-grotesk-latin.woff2\" as=\"font\" type=\"font/woff2\" crossorigin />";
+  const fontPreloads = [
+    '    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />',
+    '    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />',
+    '    <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />',
+  ].join("\n");
   html = html.replace(
     /^[ \t]*<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com" \/>\r?\n[ \t]*<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin \/>\r?\n[ \t]*<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2[^"]+" \/>\r?\n/im,
     ""
   );
-  if (!/rel="preload" href="\/fonts\/hanken-grotesk-latin\.woff2"/i.test(html)) {
-    html = html.replace(/^[ \t]*(<link rel="stylesheet" href="\/style\.css[^>]*>)[ \t]*$/im, `${fontPreload}\n    $1`);
-  }
   html = html.replace(
-    /^[ \t]*<link rel="preload" href="\/fonts\/hanken-grotesk-latin\.woff2" as="font" type="font\/woff2" crossorigin \/>\r?\n[ \t]*<link rel="stylesheet" href="\/style\.css\?v=\d+" \/>/im,
-    `${fontPreload}\n    <link rel="stylesheet" href="/style.css?v=44" />`
+    /^[ \t]*<link rel="preload" href="\/fonts\/(?:hanken-grotesk-latin|satoshi-variable|newsreader-latin|newsreader-italic-latin)\.woff2" as="font" type="font\/woff2" crossorigin \/>\r?\n/gim,
+    ""
+  );
+  html = html.replace(
+    /^[ \t]*<link rel="stylesheet" href="\/style\.css\?v=\d+" \/>/im,
+    `${fontPreloads}\n    <link rel="stylesheet" href="/style.css?v=44" />`
   );
 
   html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=44");
@@ -894,15 +899,12 @@ const enhance = async (file) => {
   html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=5" />`
+      `    <link rel="stylesheet" href="/${file}?v=6" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
     for (const file of scriptsForRoute(route, config)) {
       html = html.replace("</head>", `  <script src="/${file}?v=2" defer></script>\n  </head>`);
     }
-  }
-  if (!html.includes('rel="preload" href="/fonts/newsreader-latin.woff2"')) {
-    html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, '<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />\n    $1');
   }
   html = html.replace(/\/scripts\/updates\.js(?:\?v=\d+)?/g, "/scripts/updates.js?v=5");
   html = html.replace(/\/scripts\/profile-stats\.js(?:\?v=\d+)?/g, "/scripts/profile-stats.js?v=3");

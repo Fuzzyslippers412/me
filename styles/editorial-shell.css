@@ -14,7 +14,7 @@
   src: url("/fonts/satoshi-variable.woff2") format("woff2");
 }
 :root {
-  --sans: "Satoshi", "Hanken Grotesk", "Avenir Next", sans-serif;
+  --sans: "Satoshi", "Avenir Next", sans-serif;
   --paper: #f4f8f6;
   --ground: var(--paper);
   --stone: #deece7;
