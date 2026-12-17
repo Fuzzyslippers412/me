@@ -36,12 +36,11 @@
     linear-gradient(0deg, #080f18bd, #080f1800 28%);
 }
 .az-label {
-  display:flex;gap:15px;align-items:center;text-transform:uppercase;
-  font:400 clamp(12px, .95vw, 15px)/1.5 "Fragment Mono",monospace;
-  letter-spacing:.14em;color:var(--gold)
+  display:flex;gap:12px;align-items:center;
+  font:400 clamp(13px, 1vw, 15px)/1.4 "Fragment Mono",monospace;
+  letter-spacing:0;color:var(--gold)
 }
-.az-label span {width:48px;height:1px;background:currentColor;position:relative}
-.az-label span::after {content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;background:currentColor;transform:rotate(45deg)}
+.az-label span {display:none}
 .home #aradu-title, .project-aradu-zero .atlas-heading h1 {
   margin:clamp(27px, 2.6vw, 43px) 0 0;color:var(--ivory);
   font:420 clamp(54px,6.65vw,105px)/.97 var(--serif);

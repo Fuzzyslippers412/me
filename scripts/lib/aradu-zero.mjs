@@ -94,7 +94,7 @@ const playIcon = '<svg width="15" height="16" viewBox="0 0 15 16" fill="currentC
 const out = '<span aria-hidden="true">↗</span>';
 const hub = "https://araduzero.com/";
 const img = (name, width, height, eager = false) =>
-  `<img src="${base}${name}" width="${width}" height="${height}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async" />`;
+  `<img src="${base}${name}" width="${width}" height="${height}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="${eager ? "sync" : "async"}" />`;
 
 export function araduCover(lang) {
   return { src: base + "you-picked-up.jpg", width: 1920, height: 1080, alt: editions[lang].poster };
