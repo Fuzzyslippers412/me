@@ -7,7 +7,7 @@
   "name": "ARADU ZERO",
   "url": "https://araduzero.com/",
   "description": "Armel Tenkiang examines input timing, replay and frame times in the ARADU ZERO Unreal Engine prototype, alongside five parts of the animated series.",
-  "dateModified": "2026-12-16",
+  "dateModified": "2026-12-17",
   "disambiguatingDescription": "Animated Series and Fighting Game",
   "applicationCategory": "GameApplication",
   "creator": {
