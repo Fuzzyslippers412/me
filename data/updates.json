@@ -1,8 +1,22 @@
 {
-  "generated_at": "2026-12-18T02:19:49.476Z",
-  "checked_at": "2026-12-18T02:19:49.476Z",
-  "latest_item_at": "2026-12-17T10:44:52Z",
+  "generated_at": "2026-12-18T04:52:36.880Z",
+  "checked_at": "2026-12-18T04:52:36.879Z",
+  "latest_item_at": "2026-12-18T02:21:35Z",
   "items": [
+    {
+      "source": "Au Jour Le Jour",
+      "title": "Remove remaining CSS gradients and thick borders, and add custom 1200x630 OG share card",
+      "date": "2026-12-18T02:21:35Z",
+      "url": "https://github.com/Fuzzyslippers412/AuJourLeJour/commit/161bccdd22a1a6bd3e44979c4d26f288b9462c33",
+      "verified_commit": "161bccd"
+    },
+    {
+      "source": "MyCasaPro",
+      "title": "Soften kicker, remove em-dash, and add custom 1200x630 OG share card for mycasapro.com",
+      "date": "2026-12-18T02:19:41Z",
+      "url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/4fa758a2489d15ec380e9b50b0cea8271d1fb9ca",
+      "verified_commit": "4fa758a"
+    },
     {
       "source": "MyCasaPro",
       "title": "Self-host Newsreader and Switzer typography, unclip install commands, and add copy buttons on mycasapro.com",
@@ -27,30 +41,6 @@
         "it": "Guida alla formazione per tecnici di assistenza ai pazienti a Washington, DC",
         "fr": "Guide de formation d’aide-soignant technique à Washington, DC",
         "pt": "Guia de formação para técnicos de apoio ao paciente em Washington, DC"
-      }
-    },
-    {
-      "source": "Door Notes",
-      "title": "Add sourced US-Cameroon medicine study and career discovery",
-      "date": "2026-11-04T21:32:09Z",
-      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/dd264fd6153248c981f88c2dd6fc2b75e478486b",
-      "verified_commit": "dd264fd",
-      "display_titles": {
-        "it": "Studio documentato sulla medicina negli Stati Uniti e in Camerun e percorsi professionali",
-        "fr": "Étude documentée de la médecine aux États-Unis et au Cameroun et découverte des métiers",
-        "pt": "Estudo documentado da medicina nos EUA e nos Camarões e exploração de profissões"
-      }
-    },
-    {
-      "source": "Door Notes",
-      "title": "Expand six career histories and exact workplace connections",
-      "date": "2026-11-04T20:23:24Z",
-      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/f38895633c8813b35fc715b643b19b08a26693a7",
-      "verified_commit": "f388956",
-      "display_titles": {
-        "it": "Ampliamento di sei storie professionali e dei legami documentati con i luoghi di lavoro",
-        "fr": "Enrichissement de six histoires professionnelles et des liens précis avec les lieux de travail",
-        "pt": "Ampliação de seis histórias profissionais e das ligações documentadas a locais de trabalho"
       }
     }
   ]
