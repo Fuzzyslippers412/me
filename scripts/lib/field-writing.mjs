@@ -6,6 +6,13 @@ const editions = {
     profile: ["From biology", "to ", "computing"],
     bio: "My early work took me from assay engineering at Siemens to software engineering at Google. Today I build software that lets people check a finding against the records behind it.",
     email: "Email me", journey: "My path into software", research: "Explore the research atlas", projects: "See the projects",
+    philosophyHeading: "On technology and craft",
+    philosophy: [
+      "I view technology as an extension of human ingenuity. The computer has always been an extraordinarily powerful instrument, yet much of its potential has remained inaccessible without specialized technical knowledge.",
+      "Artificial intelligence represents decades of human thought, research, experimentation and innovation across disciplines. Its ability to process information at remarkable speed does not diminish the importance of human understanding, judgment or creativity. Rather, it creates new possibilities for their application.",
+      "To describe something simply as “built with AI” overlooks the thought, intention and decisions behind its creation.",
+      "A sharper sword does not make someone a swordsman; it extends the capabilities of those who learn to wield it. I approach technology with that same philosophy: as a means of turning ideas into reality."
+    ],
     feature: ["One language,", "", "everywhere."],
     question: "How does a local-first bill tracker keep its ledger, advisor and yearly exports in one consistent language across browser and desktop?",
     read: "Read the field note", all: "All notes", notes: "Technical notes", activity: "Project activity",
@@ -15,6 +22,13 @@ const editions = {
     profile: ["Dalla biologia", "", "all’informatica"],
     bio: "Ho lavorato allo sviluppo di saggi analitici in Siemens e poi come ingegnere del software in Google. Oggi creo strumenti che permettono di verificare un risultato risalendo ai documenti di partenza.",
     email: "Scrivimi", journey: "Il mio percorso nell’informatica", research: "Esplora l’atlante della ricerca", projects: "Vedi i progetti",
+    philosophyHeading: "Tecnologia e mestiere",
+    philosophy: [
+      "Considero la tecnologia un’estensione dell’ingegno umano. Il computer è sempre stato uno strumento straordinariamente potente, ma gran parte del suo potenziale è rimasta inaccessibile senza conoscenze tecniche specialistiche.",
+      "L’intelligenza artificiale rappresenta decenni di pensiero, ricerca, sperimentazione e innovazione umana in molte discipline. La sua capacità di elaborare informazioni a una velocità notevole non riduce il valore della comprensione, del giudizio o della creatività umana. Al contrario, apre nuove possibilità per metterli in pratica.",
+      "Descrivere un’opera semplicemente come “costruita con l’IA” trascura il pensiero, l’intenzione e le decisioni che stanno dietro alla sua realizzazione.",
+      "Una spada più affilata non fa di nessuno uno spadaccino; estende le capacità di chi impara a impugnarla. Mi avvicino alla tecnologia con la stessa filosofia: come un mezzo per trasformare le idee in realtà."
+    ],
     feature: ["Una lingua,", "", "ovunque."],
     question: "Come fa un registro bollette local-first a mantenere coerente la lingua tra bilancio, assistente ed esportazioni annuali?",
     read: "Leggi la nota", all: "Tutte le note", notes: "Note tecniche", activity: "Attività dei progetti",
@@ -24,6 +38,13 @@ const editions = {
     profile: ["De la biologie", "", "à l’informatique"],
     bio: "J’ai travaillé sur les essais analytiques chez Siemens, puis comme ingénieur logiciel chez Google. Aujourd’hui, je crée des outils qui permettent de vérifier un résultat en remontant aux documents d’origine.",
     email: "M’écrire", journey: "Mon parcours en informatique", research: "Explorer l’atlas de la recherche", projects: "Voir les projets",
+    philosophyHeading: "Technologie et maîtrise",
+    philosophy: [
+      "Je considère la technologie comme un prolongement de l’ingéniosité humaine. L’ordinateur a toujours été un instrument d’une puissance remarquable, mais une grande partie de son potentiel est longtemps restée inaccessible sans connaissances techniques spécialisées.",
+      "L’intelligence artificielle représente des décennies de réflexion, de recherche, d’expérimentation et d’innovation humaines à travers de nombreuses disciplines. Sa capacité à traiter l’information à une vitesse remarquable ne diminue pas l’importance de la compréhension, du jugement ou de la créativité humaine. Elle ouvre au contraire de nouvelles possibilités pour les mettre en œuvre.",
+      "Réduire un travail à la formule « fait avec l’IA » laisse de côté la réflexion, l’intention et les décisions qui ont guidé sa création.",
+      "Une lame plus affûtée ne fait pas de quelqu’un un escrimeur ; elle prolonge les capacités de celui qui apprend à la manier. J’aborde la technologie avec cette même philosophie : comme un moyen de transformer des idées en réalité."
+    ],
     feature: ["Une langue,", "", "partout."],
     question: "Comment un suivi de factures local-first garde-t-il la même langue entre le registre, l’assistant et les exports annuels ?",
     read: "Lire la note", all: "Toutes les notes", notes: "Notes techniques", activity: "Activité des projets",
@@ -33,6 +54,13 @@ const editions = {
     profile: ["Da biologia", "", "à informática"],
     bio: "Trabalhei no desenvolvimento de ensaios analíticos na Siemens e depois em engenharia de software na Google. Hoje crio ferramentas que permitem verificar um resultado consultando os registos que lhe deram origem.",
     email: "Enviar email", journey: "O meu percurso na informática", research: "Explorar o atlas de investigação", projects: "Ver os projetos",
+    philosophyHeading: "Tecnologia e ofício",
+    philosophy: [
+      "Vejo a tecnologia como uma extensão da engenhosidade humana. O computador sempre foi um instrumento extraordinariamente poderoso, mas grande parte do seu potencial permaneceu inacessível sem conhecimentos técnicos especializados.",
+      "A inteligência artificial representa décadas de pensamento, investigação, experimentação e inovação humana em várias disciplinas. A sua capacidade de processar informação a uma velocidade notável não diminui a importância da compreensão, do discernimento ou da criatividade humana. Pelo contrário, cria novas possibilidades para a sua aplicação.",
+      "Descrever algo simplesmente como “feito com IA” ignora o pensamento, a intenção e as decisões por trás da sua criação.",
+      "Uma espada mais afiada não faz de ninguém um espadachim; amplia as capacidades de quem aprende a manejá-la. Encaro a tecnologia com essa mesma filosofia: como um meio de transformar ideias em realidade."
+    ],
     feature: ["Uma língua,", "", "em todo o lado."],
     question: "Como mantém uma aplicação local-first a mesma língua entre o registo de contas, o assistente e as exportações anuais?",
     read: "Ler a nota", all: "Todas as notas", notes: "Notas técnicas", activity: "Atividade dos projetos",
@@ -82,6 +110,10 @@ export function aboutOpening(lang, [identity, education, experience, practice]) 
           <div><dt>Siemens &amp; Google</dt><dd><p>${experience}</p></dd></div>
           <div><dt>TypeScript &amp; Python</dt><dd><p>${practice}</p></dd></div>
         </dl>
+      </section>
+      <section class="page-section" id="technology-and-craft">
+        <h2>${e(copy.philosophyHeading)}</h2>
+        ${copy.philosophy.map(paragraph => `<p>${e(paragraph)}</p>`).join("\n        ")}
       </section>
       <!-- field-about:end -->`;
 }
