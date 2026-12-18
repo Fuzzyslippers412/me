@@ -479,7 +479,7 @@ const projectSchema = (lang, canonical, title, description, project) => {
         disambiguatingDescription: project.identity?.descriptor,
         url: !publicProjectSite(project) ? canonical : project.site,
         ...applicationDetails(project),
-        ...(project.slug === "aradu-zero" ? { image: siteUrl + araduCover(lang).src } : {}),
+        ...(project.slug === "aradu-zero" ? { image: siteUrl + araduCover(lang).src, producer: { "@type": "Organization", name: "Root Research Group" }, publisher: { "@type": "Organization", name: "Root Research Group" } } : {}),
         description,
         dateModified: project.modified,
         author: { "@id": `${siteUrl}/#person` },
@@ -939,7 +939,15 @@ const enhance = async (file) => {
   if (!isRedirect && (project || programmingNote) && !/class="page-byline"/i.test(html)) {
     const label = project ? config.projectByLabel : config.noteByLabel;
     const profileRoute = config.about;
-    const byline = `      <p class="page-byline">${escapeHtml(label)} <a href="${profileRoute}" rel="author">Armel Tenkiang</a>.</p>`;
+    const araduBylines = {
+      it: `Una creazione di Root Research Group, dove <a href="${profileRoute}" rel="author">Armel Tenkiang</a> lavora come ricercatore.`,
+      en: `Created by Root Research Group, where <a href="${profileRoute}" rel="author">Armel Tenkiang</a> works as a researcher.`,
+      fr: `Une création de Root Research Group, où <a href="${profileRoute}" rel="author">Armel Tenkiang</a> travaille comme chercheur.`,
+      pt: `Uma criação da Root Research Group, onde <a href="${profileRoute}" rel="author">Armel Tenkiang</a> trabalha como investigador.`
+    };
+    const byline = project?.slug === "aradu-zero"
+      ? `      <p class="page-byline">${araduBylines[lang] || araduBylines.en}</p>`
+      : `      <p class="page-byline">${escapeHtml(label)} <a href="${profileRoute}" rel="author">Armel Tenkiang</a>.</p>`;
     html = html.replace(/(<div class="page-meta">[\s\S]*?<\/div>)/i, `$1\n${byline}`);
   }
   html = html.replace(/(<p class="page-byline">[\s\S]*?<a href="[^"]+")(?: rel="author")?>Armel Tenkiang<\/a>/i, `$1 rel="author">Armel Tenkiang</a>`);

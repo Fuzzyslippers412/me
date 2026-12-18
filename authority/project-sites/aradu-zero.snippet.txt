@@ -6,7 +6,7 @@
   "@type": "SoftwareApplication",
   "name": "ARADU ZERO",
   "url": "https://araduzero.com/",
-  "description": "Armel Tenkiang examines input timing, replay and frame times in the ARADU ZERO Unreal Engine prototype, alongside five parts of the animated series.",
+  "description": "ARADU ZERO is a creation of Root Research Group, where Armel Tenkiang works as a researcher. Animated series and Unreal Engine fighting game notes.",
   "dateModified": "2026-12-17",
   "disambiguatingDescription": "Animated Series and Fighting Game",
   "applicationCategory": "GameApplication",

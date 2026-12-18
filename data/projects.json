@@ -2087,19 +2087,19 @@
       "seo": {
         "it": {
           "title": "ARADU ZERO — Serie animata e picchiaduro | Armel Tenkiang",
-          "description": "Armel Tenkiang studia i tempi dei comandi, la ripetibilità dei combattimenti e la durata dei fotogrammi in ARADU ZERO. La serie animata è in cinque parti."
+          "description": "ARADU ZERO è una creazione di Root Research Group, dove Armel Tenkiang lavora come ricercatore. Serie animata e note sul prototipo in Unreal Engine."
         },
         "en": {
           "title": "ARADU ZERO — Animated Series and Fighting Game | Armel Tenkiang",
-          "description": "Armel Tenkiang examines input timing, replay and frame times in the ARADU ZERO Unreal Engine prototype, alongside five parts of the animated series."
+          "description": "ARADU ZERO is a creation of Root Research Group, where Armel Tenkiang works as a researcher. Animated series and Unreal Engine fighting game notes."
         },
         "fr": {
           "title": "ARADU ZERO — Série animée et jeu de combat | Armel Tenkiang",
-          "description": "Armel Tenkiang étudie les commandes, la répétition des combats et le temps de rendu du prototype ARADU ZERO sous Unreal Engine. La série compte cinq parties."
+          "description": "ARADU ZERO est une création de Root Research Group, où Armel Tenkiang travaille comme chercheur. Série animée et notes techniques sur le jeu."
         },
         "pt": {
           "title": "ARADU ZERO — Série de animação e jogo de luta | Armel Tenkiang",
-          "description": "Armel Tenkiang estuda a leitura dos comandos, a repetição de combates e o tempo por fotograma em ARADU ZERO. A série de animação tem cinco partes."
+          "description": "ARADU ZERO é uma criação da Root Research Group, onde Armel Tenkiang trabalha como investigador. Série de animação e notas técnicas sobre o jogo."
         }
       },
       "caseStudy": {
@@ -2224,7 +2224,7 @@
               "id": "orchestration",
               "heading": "Come serie e gioco restano coerenti",
               "paragraphs": [
-                "Produrre in parallelo una serie animata, dei cortometraggi e un picchiaduro in tempo reale di solito divide il progetto in binari separati. I volti cambiano da un episodio all’altro, le luci slittano fra uno stacco e il successivo e le arene giocabili non corrispondono più alle scene che le hanno introdotte. Per mantenere uniformi entrambi i media, il lavoro video e il gioco poggiano su una sola orchestrazione produttiva legata a specifiche di riferimento condivise.",
+                "Produrre in parallelo una serie animata, dei cortometraggi e un picchiaduro in tempo reale di solito divide il progetto in binari separati. I volti cambiano da un episodio all’altro, le luci slittano fra uno stacco e il successivo e le arene giocabili non corrispondono più alle scene che le hanno introdotte. Presso Root Research Group, dove lavoro come ricercatore, ARADU ZERO mantiene uniformi entrambi i media eseguendo il lavoro video e il gioco su una sola orchestrazione produttiva legata a specifiche di riferimento condivise.",
                 "Proporzioni dei personaggi, costumi, tavolozza, inquadratura e sincronizzazione audio seguono un unico processo rifinito anziché interventi estemporanei. Ogni fase avanza attraverso passaggi definiti e controlli di coerenza ripetibili, verificando ciascuna sequenza e ciascuna versione del gioco rispetto alla stessa base visiva e strutturale prima della pubblicazione.",
                 "Poiché la stessa disciplina operativa governa tanto il video lineare quanto il gioco interattivo, le revisioni si propagano nel progetto senza introdurre scostamenti fra i formati. I metodi interni restano privati per scelta. Ciò che conta sullo schermo è che ogni episodio, cortometraggio e versione giocabile appartenga alla stessa opera."
               ]
@@ -2238,7 +2238,7 @@
               ]
             }
           ],
-          "status": "Le cinque parti della serie sono disponibili in inglese. La quinta comprende tre capitoli. Il prototipo in Unreal Engine è in sviluppo. Le misure provengono dalla versione per Mac."
+          "status": "ARADU ZERO è una creazione di Root Research Group, dove lavoro come ricercatore. Le cinque parti della serie sono disponibili in inglese. La quinta comprende tre capitoli. Il prototipo in Unreal Engine è in sviluppo. Le misure provengono dalla versione per Mac."
         },
         "en": {
           "sections": [
@@ -2287,7 +2287,7 @@
               "id": "orchestration",
               "heading": "How film and game stay consistent",
               "paragraphs": [
-                "Producing an animated series, short films and a real-time fighting game in parallel normally splits a project into separate tracks. Likeness shifts between episodes, lighting drifts across cuts and playable arenas stop matching the scenes that introduced them. To keep both media uniform, the video work and the game run on a single production orchestration tied to shared reference specifications.",
+                "Producing an animated series, short films and a real-time fighting game in parallel normally splits a project into separate tracks. Likeness shifts between episodes, lighting drifts across cuts and playable arenas stop matching the scenes that introduced them. At Root Research Group, where I work as a researcher, ARADU ZERO keeps both media uniform by running the video work and the game on a single production orchestration tied to shared reference specifications.",
                 "Character proportions, wardrobe, palette, framing and audio timing follow one refined process rather than one-off manual fixes. Work advances through staged handoffs and repeatable consistency checks, verifying each sequence and build against the same visual and structural baseline before release.",
                 "Because the same operational discipline governs linear video and interactive gameplay, changes carry across the project without introducing drift between formats. The internal methods stay private by design. What matters on screen is that every episode, short and playable build reads as the same work."
               ]
@@ -2301,7 +2301,7 @@
               ]
             }
           ],
-          "status": "The five parts of the series are available in English. Part 5 has three chapters. The Unreal Engine prototype remains in development. The measurements here come from the Mac build."
+          "status": "ARADU ZERO is a creation of Root Research Group, where I work as a researcher. The five parts of the series are available in English. Part 5 has three chapters. The Unreal Engine prototype remains in development. The measurements here come from the Mac build."
         },
         "fr": {
           "sections": [
@@ -2350,7 +2350,7 @@
               "id": "orchestration",
               "heading": "Comment le film et le jeu restent cohérents",
               "paragraphs": [
-                "Produire en parallèle une série animée, des courts métrages et un jeu de combat en temps réel divise habituellement un projet en filières séparées. Les traits changent d’un épisode à l’autre, la lumière dérive d’un plan au suivant et les arènes jouables ne correspondent plus aux scènes qui les ont présentées. Pour garder les deux médias uniformes, la production vidéo et le jeu reposent sur une même orchestration liée à des spécifications de référence partagées.",
+                "Produire en parallèle une série animée, des courts métrages et un jeu de combat en temps réel divise habituellement un projet en filières séparées. Les traits changent d’un épisode à l’autre, la lumière dérive d’un plan au suivant et les arènes jouables ne correspondent plus aux scènes qui les ont présentées. Chez Root Research Group, où je travaille comme chercheur, ARADU ZERO garde les deux médias uniformes en faisant reposer la production vidéo et le jeu sur une même orchestration liée à des spécifications de référence partagées.",
                 "Les proportions des personnages, les tenues, la palette, le cadrage et la synchronisation sonore suivent un seul processus affiné plutôt que des retouches ponctuelles. Chaque étape progresse par passages encadrés et contrôles de cohérence reproductibles, afin de vérifier chaque séquence et chaque version du jeu sur la même base visuelle et structurelle avant publication.",
                 "Comme la même discipline opérationnelle encadre la vidéo linéaire et le jeu interactif, les révisions se répercutent dans le projet sans introduire d’écart entre les formats. Les méthodes internes restent privées par choix. Ce qui compte à l’écran, c’est que chaque épisode, court métrage et version jouable se lise comme une seule et même œuvre."
               ]
@@ -2364,7 +2364,7 @@
               ]
             }
           ],
-          "status": "Les cinq parties de la série sont disponibles en anglais. La cinquième comprend trois chapitres. Le prototype sous Unreal Engine est en développement. Les mesures proviennent de la version Mac."
+          "status": "ARADU ZERO est une création de Root Research Group, où je travaille comme chercheur. Les cinq parties de la série sont disponibles en anglais. La cinquième comprend trois chapitres. Le prototype sous Unreal Engine est en développement. Les mesures proviennent de la version Mac."
         },
         "pt": {
           "sections": [
@@ -2413,7 +2413,7 @@
               "id": "orchestration",
               "heading": "Como o vídeo e o jogo se mantêm coerentes",
               "paragraphs": [
-                "Produzir em paralelo uma série de animação, curtas-metragens e um jogo de luta em tempo real costuma dividir o projeto em frentes separadas. Os rostos alteram-se entre episódios, a iluminação desvia-se de corte para corte e as arenas jogáveis deixam de corresponder às cenas que as apresentaram. Para manter os dois meios uniformes, o trabalho em vídeo e o jogo funcionam sobre uma única orquestração de produção ligada a especificações de referência partilhadas.",
+                "Produzir em paralelo uma série de animação, curtas-metragens e um jogo de luta em tempo real costuma dividir o projeto em frentes separadas. Os rostos alteram-se entre episódios, a iluminação desvia-se de corte para corte e as arenas jogáveis deixam de corresponder às cenas que as apresentaram. Na Root Research Group, onde trabalho como investigador, ARADU ZERO mantém os dois meios uniformes ao executar o trabalho em vídeo e o jogo sobre uma única orquestração de produção ligada a especificações de referência partilhadas.",
                 "As proporções das personagens, o guarda-roupa, a paleta, o enquadramento e a sincronização de áudio seguem um único processo apurado em vez de correções avulsas. Cada etapa avança através de transições definidas e verificações de coerência repetíveis, validando cada sequência e cada versão do jogo face à mesma base visual e estrutural antes da publicação.",
                 "Como a mesma disciplina operacional rege o vídeo linear e a jogabilidade interativa, as revisões propagam-se pelo projeto sem introduzir desvios entre formatos. Os métodos internos permanecem privados por opção. O que importa no ecrã é que cada episódio, curta-metragem e versão jogável pertença à mesma obra."
               ]
@@ -2427,7 +2427,7 @@
               ]
             }
           ],
-          "status": "As cinco partes da série estão disponíveis em inglês. A quinta tem três capítulos. O protótipo em Unreal Engine está em desenvolvimento. As medições foram feitas na versão para Mac."
+          "status": "ARADU ZERO é uma criação da Root Research Group, onde trabalho como investigador. As cinco partes da série estão disponíveis em inglês. A quinta tem três capítulos. O protótipo em Unreal Engine está em desenvolvimento. As medições foram feitas na versão para Mac."
         }
       }
     }

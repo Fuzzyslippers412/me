@@ -42,7 +42,7 @@ const clips = {
 
 const editions = {
   en: {
-    label: "Creative computing", study: "Read the case study", watch: "Start Part 5",
+    label: "Root Research Group · Creative computing", study: "Read the case study", watch: "Start Part 5",
     pitch: "At City Hall, a clerk is listed as present. Outside, her daughter is putting up missing-person posters.",
     shorts: "Short films", pc: "PC gameplay", roblox: "Roblox character guides",
     collection: "Explore the collection", compare: "Compare the designs",
@@ -54,7 +54,7 @@ const editions = {
     poster: "You Picked Up, the third episode of ARADU ZERO."
   },
   fr: {
-    label: "Informatique créative", study: "Lire l’étude de cas", watch: "Voir la partie 5",
+    label: "Root Research Group · Informatique créative", study: "Lire l’étude de cas", watch: "Voir la partie 5",
     pitch: "À la mairie, une employée est inscrite comme présente. Dehors, sa fille placarde des avis de disparition.",
     shorts: "Courts métrages", pc: "Séquences de jeu sur PC", roblox: "Guides des personnages sur Roblox",
     collection: "Découvrir la collection", compare: "Comparer les créations",
@@ -66,7 +66,7 @@ const editions = {
     poster: "You Picked Up, troisième épisode d’ARADU ZERO."
   },
   it: {
-    label: "Informatica creativa", study: "Caso di studio", watch: "Guarda la parte 5",
+    label: "Root Research Group · Informatica creativa", study: "Caso di studio", watch: "Guarda la parte 5",
     pitch: "In municipio un’impiegata risulta presente. Fuori, sua figlia affigge volantini per ritrovarla.",
     shorts: "Cortometraggi", pc: "Sequenze di gioco su PC", roblox: "Guide ai personaggi di Roblox",
     collection: "Esplora la collezione", compare: "Confronta i modelli",
@@ -78,7 +78,7 @@ const editions = {
     poster: "You Picked Up, il terzo episodio di ARADU ZERO."
   },
   pt: {
-    label: "Computação criativa", study: "Ler o estudo de caso", watch: "Ver a parte 5",
+    label: "Root Research Group · Computação criativa", study: "Ler o estudo de caso", watch: "Ver a parte 5",
     pitch: "Na câmara municipal, uma funcionária consta do registo de presenças. Lá fora, a filha afixa cartazes à sua procura.",
     shorts: "Curtas-metragens", pc: "Jogabilidade no PC", roblox: "Guias das personagens no Roblox",
     collection: "Explorar a coleção", compare: "Comparar as peças",
