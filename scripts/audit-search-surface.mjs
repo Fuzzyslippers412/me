@@ -122,6 +122,11 @@ for (const page of pages) {
       await fs.access(path.join(rootDir, "feed.xml"));
       continue;
     }
+    // The AI Transformation Observatory offers verified CSV/JSON/SVG datasets as downloads.
+    if (url.pathname.startsWith("/data/observatory/") && /\.(?:csv|json|svg)$/.test(url.pathname)) {
+      await fs.access(path.join(rootDir, url.pathname.slice(1)));
+      continue;
+    }
     const target = canonicalUrl(url.href);
     if (!target) continue;
     if (!byCanonical.has(target)) {

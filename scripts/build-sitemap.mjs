@@ -26,6 +26,7 @@ const groups = [
   Object.fromEntries(languages.map((lang) => [lang, localizedPath(lang, "/about/")])),
   Object.fromEntries(languages.map((lang) => [lang, localizedPath(lang, "/projects/")])),
   Object.fromEntries(languages.map((lang) => [lang, localizedPath(lang, "/research/")])),
+  Object.fromEntries(languages.map((lang) => [lang, localizedPath(lang, "/research/observatory/")])),
   Object.fromEntries(languages.map((lang) => [lang, localizedPath(lang, `/research/${expertiseData.slug}/`)])),
   {
     it: "/it/updates/",
