@@ -82,11 +82,15 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   text-align: center;
   color: var(--paper);
   text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
 #tab-kinfolio, #tab-theo-farm { grid-column: 1; left: -2.9cqw; }
 #tab-door-notes, #tab-mudeca { grid-column: 2; left: -1.1cqw; }
@@ -119,8 +123,19 @@
   .four-choice { transition: transform .18s ease; }
   .four-tab:hover .four-choice { transform: translateY(3px); }
 }
+.four-tab[aria-selected=true] {
+  background: rgba(216, 239, 172, 0.1);
+  border-color: rgba(216, 239, 172, 0.36);
+}
 .four-tab[aria-selected=true] .four-tab-label { color: var(--lime); font-style: italic; }
-.home .four-tab:is(:hover, :active) { color: var(--lime); }
+.home .four-tab:is(:hover, :active) {
+  color: var(--lime);
+  background: rgba(216, 239, 172, 0.08);
+  border-color: rgba(216, 239, 172, 0.24);
+}
+@media (prefers-reduced-motion: reduce) {
+  .four-tab { transition: none; }
+}
 .home .introduction a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 
 .home #main-content .selected-work { display: block; padding: 0; border: none; margin-block: 0; }
@@ -239,10 +254,17 @@
   transition: transform .18s ease, border-color .18s ease, background-color .18s ease;
 }
 .home .listening-shelf > a > span:first-child { font-style: italic; letter-spacing: -.03em; color: var(--ink); }
+.home .listening-shelf .playlist-note {
+  color: var(--muted);
+  font: 400 .94rem/1.45 var(--sans);
+  margin-top: 4px;
+  margin-bottom: auto;
+}
 .home .listening-shelf .playlist-platform {
   color: var(--muted);
   border-top: 1px solid #113e351f;
   padding-top: 12px;
+  margin-top: 16px;
   letter-spacing: .02em;
 }
 .home .listening-shelf > a:is(:hover, :focus-visible) {

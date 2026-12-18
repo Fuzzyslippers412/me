@@ -10,6 +10,29 @@ export const homeCopy = (lang) => {
 };
 const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#39;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
+const listeningNotes = {
+  it: {
+    midi: "Sintetizzatori e bozze sequenziate",
+    day: "Ritmi per le ore di studio",
+    night: "Selezione più calma per la sera"
+  },
+  en: {
+    midi: "Synth sketches and sequenced grooves",
+    day: "Steady mixes for studio hours",
+    night: "Slower sets for late sessions"
+  },
+  fr: {
+    midi: "Esquisses au synthétiseur et séquences",
+    day: "Sélections rythmées pour travailler",
+    night: "Tempos plus calmes pour la nuit"
+  },
+  pt: {
+    midi: "Esboços de sintetizador e sequências",
+    day: "Seleções com ritmo para o dia de trabalho",
+    night: "Tempos mais calmos para a noite"
+  }
+};
+
 const editionCopy = {
   it: { about: "Profilo", education: "Formazione e primi incarichi", practice: "Il mio lavoro oggi", study: "Leggi il caso di studio", links: "Risorse del progetto" },
   en: { about: "About", education: "Education and early work", practice: "Current practice", study: "Read the case study", links: "Project resources" },
@@ -213,9 +236,9 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
       <section class="listening" id="listening" aria-labelledby="listening-title">
         <div class="listening-intro"><h2 id="listening-title">${text.listening}</h2><p>${text.music}</p></div>
         <nav class="listening-shelf" aria-label="${text.playlists}">
-          <a class="listening-midi" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-day" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-night" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-midi" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">${escape(listeningNotes[lang].midi)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-day" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">${escape(listeningNotes[lang].day)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-night" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-note">${escape(listeningNotes[lang].night)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
         </nav>
       </section>
 

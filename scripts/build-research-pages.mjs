@@ -93,7 +93,7 @@ const locales = {
       },
       {
         heading: "Bounded context for LLM systems",
-        paragraphs: ["A model's behaviour depends on what enters context, what is excluded, and how memory is compressed.", "I am exploring constraint design, retrieval boundaries, provenance, and controllable memory for workflows where unsupported output is more costly than an explicit refusal."],
+        paragraphs: ["A model’s behaviour depends on what enters context, what is excluded, and how memory is compressed.", "I am exploring constraint design, retrieval boundaries, provenance, and controllable memory for workflows where unsupported output is more costly than an explicit refusal."],
         topic: "bounded-context"
       },
       {
