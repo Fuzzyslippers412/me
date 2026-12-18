@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Le combattant de 1,9 centimètre | Armel Tenkiang</title>
+    <meta name="description" content="Les tests passaient alors qu’un combattant importé à 1,9 centimètre disparaissait. Comment des invariants physiques et visuels tiennent sous Unreal Engine 5.9 et Roblox." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Armel Tenkiang" />
+    <meta name="theme-color" content="#113E35" />
+    <link rel="canonical" href="https://armeltenkiang.com/fr/research/aradu-zero-verification/" />
+    <link rel="author" href="/fr/about/" />
+    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/research/aradu-zero-verification/" />
+    <meta property="og:site_name" content="Armel Tenkiang" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://armeltenkiang.com/fr/research/aradu-zero-verification/" />
+    <meta property="og:title" content="Le combattant de 1,9 centimètre | Armel Tenkiang" />
+    <meta property="og:description" content="Les tests passaient alors qu’un combattant importé à 1,9 centimètre disparaissait. Comment des invariants physiques et visuels tiennent sous Unreal Engine 5.9 et Roblox." />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/editorial/social-fr.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Armel Tenkiang — Informaticien et chercheur" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Le combattant de 1,9 centimètre | Armel Tenkiang" />
+    <meta name="twitter:description" content="Les tests passaient alors qu’un combattant importé à 1,9 centimètre disparaissait. Comment des invariants physiques et visuels tiennent sous Unreal Engine 5.9 et Roblox." />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/editorial/social-fr.png" />
+    <meta name="twitter:image:alt" content="Armel Tenkiang — Informaticien et chercheur" />
+    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=44" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=8" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=8" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://armeltenkiang.com/fr/research/aradu-zero-verification/#article",
+      "url": "https://armeltenkiang.com/fr/research/aradu-zero-verification/",
+      "headline": "Le combattant de 1,9 centimètre",
+      "description": "Les tests passaient alors qu’un combattant importé à 1,9 centimètre disparaissait. Comment des invariants physiques et visuels tiennent sous Unreal Engine 5.9 et Roblox.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://armeltenkiang.com/#person"
+      },
+      "about": {
+        "@id": "https://armeltenkiang.com/#project-aradu-zero"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://armeltenkiang.com/fr/research/aradu-zero-verification/#webpage"
+      },
+      "articleBody": "Les tests passaient alors qu’un combattant importé à 1,9 centimètre disparaissait. Comment des invariants physiques et visuels tiennent sous Unreal Engine 5.9 et Roblox.\n\nDans un jeu 3D en temps réel, les tests unitaires et le chargement des ressources peuvent tous réussir alors que l’image affichée est cassée. Des builds fiables exigent des invariants physiques et perceptifs vérifiés automatiquement à l’import, avant l’empaquetage et dans le binaire final.\n\nLorsque j’ai reconstruit Mawj en combattant jouable — 70 898 triangles, 25 os vérifiés à 0,000001 m près dans Blender pour une taille de 191,8 centimètres — tous les contrôles automatiques de chargement sous Unreal Engine 5.9 ont réussi. Pourtant, la première image 1080p avant cuisson montrait une cour vide, sans même une ombre.\n\nLa comparaison des boîtes englobantes avec le reste du groupe a livré la cause : Mawj mesurait environ 1,9 centimètre au lieu de 191,8. Deux chemins d’import FBX dans le même moteur interprétaient différemment le même en-tête UnitScaleFactor = 100.0 selon l’état du pipeline et la présence d’anciens fichiers. L’importateur supprime désormais les anciens assets, impose Interchange FBX avec conversion d’unités de scène, vérifie une hauteur physique entre 170 et 220 centimètres et bloque l’empaquetage sans contrôle visuel headless en 1080p.\n\nLors d’un affrontement contre un boss, un appel d’invocation — de SummonFrom vers SetupModel puis SetMaterial — a déréférencé un pointeur de matériau déjà libéré par le ramasse-miettes d’Unreal. Un cache statique brut à l’intérieur du setup échappait au suivi des racines GC, si bien que le jeu tournait sans erreur jusqu’au déclenchement d’une collecte en pleine vague.\n\nJ’ai déplacé ces caches sur TStrongObjectPtr afin qu’Unreal les conserve comme racines GC, puis ajouté un test de non-régression permanent dans la suite QA empaquetée : il force un passage complet de CollectGarbage juste avant SummonFrom et vérifie que les unités invoquées survivent sans plantage.\n\nUne animation reciblée ou procédurale peut passer la validation du squelette tout en pliant un genou à l’envers (produit scalaire négatif) ou en ramenant deux combattants distincts à la même silhouette.\n\nJ’ai ajouté un validateur anatomique image par image aux tests empaquetés : sur 466 images échantillonnées dans l’audit des jambes, le nombre de genoux inversés reste à 0 avec un minimum de 0,942 ; sur 308 images issues de capture optique, il reste à 0 avec un minimum de 0,640. En parallèle, je mesure l’écart angulaire RMS entre combattants sur 29 séquences de combat à 60 images par seconde — de 39,5° à 98,2° — pour confirmer la distinction des styles avant les essais manette en main.\n\nL’ajout d’une arène en plein soleil, Sunlit Kasbah Terrace, à côté de la cour nocturne a révélé deux hypothèses implicites : les matériaux émissifs de transformation réglés pour la nuit saturaient au blanc sous le soleil de midi, et des fonctions partagées de course et de frappe faisaient apparaître la foudre d’Aradu sur Mawj.\n\nJ’ai recalibré l’albédo et la réponse Fresnel sur les deux extrêmes d’éclairage, puis ajouté un compteur à tolérance zéro à l’exécution (LightningLeakCount = 0). Chaque passe QA de MacDemo41 vérifie que les accélérations aquatiques et les attaques de Mawj s’exécutent sans aucune fuite d’éclair.\n\nDans la note précédente sur la démo 27, j’avais relevé 226 images au-delà de 25 millisecondes. Depuis, le projet a intégré le rendu cutané Burley subsurface, des effets GPU Niagara, des poteries destructibles, 24 masters audio (8 pistes radio de studio et 16 effets de combat) ainsi que l’arène diurne complète.\n\nSur un parcours empaqueté hors écran de 1 398 images dans MacDemo41 en 2304 × 1296 (échelle dynamique de 45 % à 84 %), le temps moyen par image atteint 14,31 ms (69,9 ips), avec une médiane à 14,27 ms, p95 à 15,47 ms, p99 à 15,93 ms, un maximum à 20,02 ms et 0 image au-dessus de 25 ms. Les 11 suites QA headless ont réussi sans erreur.\n\nARADU ZERO repose sur deux environnements distincts : Unreal Engine 5.9 en C++ sur PC et Luau sur Roblox. Pour garder les mêmes repères de jeu d’un moteur à l’autre, je maintiens un contrat unique : fenêtre de 60 ms pour les accords de touches, seuil de 200 ms pour l’appui long, budget de 10 points sur 4 emplacements dans le Combo Lab avec contrôle d’unicité du groupe, ainsi que des spécifications audio et de coups partagées.\n\nLes mesures proviennent d’exécutions empaquetées hors écran de MacDemo41 sur Apple Silicon (2304 × 1296, résolution dynamique 45–84 %), de 11 suites QA automatisées et du manifeste de 29 séquences d’animation. Ces invariants détectent les régressions d’échelle, de mémoire, d’articulations, d’effets et de cadence, mais ne remplacent ni l’essai manette en main ni le réseau multijoueur, qui restent à éprouver.",
+      "translationOfWork": {
+        "@type": "TechArticle",
+        "@id": "https://armeltenkiang.com/en/research/aradu-zero-verification/#article",
+        "inLanguage": "en"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://armeltenkiang.com/fr/research/aradu-zero-verification/#webpage",
+      "url": "https://armeltenkiang.com/fr/research/aradu-zero-verification/",
+      "name": "Le combattant de 1,9 centimètre | Armel Tenkiang",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://armeltenkiang.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://armeltenkiang.com/fr/research/aradu-zero-verification/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://armeltenkiang.com/fr/research/aradu-zero-verification/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Armel Tenkiang",
+          "item": "https://armeltenkiang.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Note technique",
+          "item": "https://armeltenkiang.com/fr/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Le combattant de 1,9 centimètre",
+          "item": "https://armeltenkiang.com/fr/research/aradu-zero-verification/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
+  </head>
+  <body class="research-note-view">
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <header class="site-header">
+      <a class="logo" href="/fr/" aria-label="Armel Tenkiang — Accueil"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
+      <!-- river:menu:start -->
+<details class="mobile-menu"><summary>Menu<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Navigation principale">
+        <a href="/fr/">Accueil</a>
+        <a href="/fr/projects/">Projets</a>
+        <a href="/fr/research/" aria-current="location">Recherche</a>
+        <a href="/fr/updates/">Notes</a>
+        <a href="/fr/about/">Profil</a>
+      </nav></details>
+<!-- river:menu:end -->
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="/fr/">Accueil</a>
+        <a href="/fr/projects/">Projets</a>
+        <a href="/fr/research/" aria-current="location">Recherche</a>
+        <a href="/fr/updates/">Notes</a>
+        <a href="/fr/about/">Profil</a>
+      </nav>
+      <details class="atlas-locales"><summary aria-label="Langue">FR</summary><div class="lang-switch" aria-label="Langue">
+        <a href="https://armeltenkiang.com/research/aradu-zero-verification/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
+        <a href="https://armeltenkiang.com/en/research/aradu-zero-verification/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
+        <a class="active" aria-current="page" href="https://armeltenkiang.com/fr/research/aradu-zero-verification/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
+        <a href="https://armeltenkiang.com/pt/research/aradu-zero-verification/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
+      </div></details>
+<!-- river:control:start -->
+<div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Courant: Animation désactivée" data-motion-label="Courant" data-motion-on="Animation activée" data-motion-off="Animation désactivée" data-motion-reduced="Mouvements réduits" hidden>Courant</button></div>
+<!-- river:control:end -->
+    </header>
+    <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading"><!-- presentation:cover-open:end -->
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/fr/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/fr/research/">Recherche</a><span aria-hidden="true">/</span><span aria-current="page">Le combattant de 1,9 centimètre</span></nav>
+      <span class="eyebrow">Note technique</span><h1>Le combattant de 1,9 centimètre</h1>
+      <div class="page-meta"><time datetime="2026-12-18">18 décembre 2026</time></div>
+      <p class="page-byline">Note de <a href="/fr/about/" rel="author">Armel Tenkiang</a>.</p><!-- presentation:cover-close:start --></div></div><!-- presentation:cover-close:end -->
+<!-- presentation:contents:start -->
+      <details class="contents-disclosure"><summary>Sur cette page</summary><nav class="page-contents" aria-label="Sur cette page">
+        <ol><li><a href="#section-1">Le combattant de 1,9 centimètre</a></li><li><a href="#section-2">Mémoire libérée en plein combat</a></li><li><a href="#section-3">Genoux anatomiques et séparation mesurable des styles</a></li><li><a href="#section-4">Soleil de midi et fuites d’éclairs</a></li><li><a href="#section-5">De 226 saccades à zéro</a></li><li><a href="#section-6">Un seul contrat de combat pour deux moteurs</a></li><li><a href="#section-7">Portée de cette note</a></li></ol>
+      </nav></details>
+<!-- presentation:contents:end -->
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Les tests passaient alors qu’un combattant importé à 1,9 centimètre disparaissait. Comment des invariants physiques et visuels tiennent sous Unreal Engine 5.9 et Roblox.</p></section>
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-1">Le combattant de 1,9 centimètre</h2><p>Dans un jeu 3D en temps réel, les tests unitaires et le chargement des ressources peuvent tous réussir alors que l’image affichée est cassée. Des builds fiables exigent des invariants physiques et perceptifs vérifiés automatiquement à l’import, avant l’empaquetage et dans le binaire final.</p>
+<p>Lorsque j’ai reconstruit Mawj en combattant jouable — 70 898 triangles, 25 os vérifiés à 0,000001 m près dans Blender pour une taille de 191,8 centimètres — tous les contrôles automatiques de chargement sous Unreal Engine 5.9 ont réussi. Pourtant, la première image 1080p avant cuisson montrait une cour vide, sans même une ombre.</p>
+<p>La comparaison des boîtes englobantes avec le reste du groupe a livré la cause : Mawj mesurait environ 1,9 centimètre au lieu de 191,8. Deux chemins d’import FBX dans le même moteur interprétaient différemment le même en-tête UnitScaleFactor = 100.0 selon l’état du pipeline et la présence d’anciens fichiers. L’importateur supprime désormais les anciens assets, impose Interchange FBX avec conversion d’unités de scène, vérifie une hauteur physique entre 170 et 220 centimètres et bloque l’empaquetage sans contrôle visuel headless en 1080p.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-2">Mémoire libérée en plein combat</h2><p>Lors d’un affrontement contre un boss, un appel d’invocation — de SummonFrom vers SetupModel puis SetMaterial — a déréférencé un pointeur de matériau déjà libéré par le ramasse-miettes d’Unreal. Un cache statique brut à l’intérieur du setup échappait au suivi des racines GC, si bien que le jeu tournait sans erreur jusqu’au déclenchement d’une collecte en pleine vague.</p>
+<p>J’ai déplacé ces caches sur TStrongObjectPtr afin qu’Unreal les conserve comme racines GC, puis ajouté un test de non-régression permanent dans la suite QA empaquetée : il force un passage complet de CollectGarbage juste avant SummonFrom et vérifie que les unités invoquées survivent sans plantage.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-3">Genoux anatomiques et séparation mesurable des styles</h2><p>Une animation reciblée ou procédurale peut passer la validation du squelette tout en pliant un genou à l’envers (produit scalaire négatif) ou en ramenant deux combattants distincts à la même silhouette.</p>
+<p>J’ai ajouté un validateur anatomique image par image aux tests empaquetés : sur 466 images échantillonnées dans l’audit des jambes, le nombre de genoux inversés reste à 0 avec un minimum de 0,942 ; sur 308 images issues de capture optique, il reste à 0 avec un minimum de 0,640. En parallèle, je mesure l’écart angulaire RMS entre combattants sur 29 séquences de combat à 60 images par seconde — de 39,5° à 98,2° — pour confirmer la distinction des styles avant les essais manette en main.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-4">Soleil de midi et fuites d’éclairs</h2><p>L’ajout d’une arène en plein soleil, Sunlit Kasbah Terrace, à côté de la cour nocturne a révélé deux hypothèses implicites : les matériaux émissifs de transformation réglés pour la nuit saturaient au blanc sous le soleil de midi, et des fonctions partagées de course et de frappe faisaient apparaître la foudre d’Aradu sur Mawj.</p>
+<p>J’ai recalibré l’albédo et la réponse Fresnel sur les deux extrêmes d’éclairage, puis ajouté un compteur à tolérance zéro à l’exécution (LightningLeakCount = 0). Chaque passe QA de MacDemo41 vérifie que les accélérations aquatiques et les attaques de Mawj s’exécutent sans aucune fuite d’éclair.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-5">De 226 saccades à zéro</h2><p>Dans la note précédente sur la démo 27, j’avais relevé 226 images au-delà de 25 millisecondes. Depuis, le projet a intégré le rendu cutané Burley subsurface, des effets GPU Niagara, des poteries destructibles, 24 masters audio (8 pistes radio de studio et 16 effets de combat) ainsi que l’arène diurne complète.</p>
+<p>Sur un parcours empaqueté hors écran de 1 398 images dans MacDemo41 en 2304 × 1296 (échelle dynamique de 45 % à 84 %), le temps moyen par image atteint 14,31 ms (69,9 ips), avec une médiane à 14,27 ms, p95 à 15,47 ms, p99 à 15,93 ms, un maximum à 20,02 ms et 0 image au-dessus de 25 ms. Les 11 suites QA headless ont réussi sans erreur.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-6">Un seul contrat de combat pour deux moteurs</h2><p>ARADU ZERO repose sur deux environnements distincts : Unreal Engine 5.9 en C++ sur PC et Luau sur Roblox. Pour garder les mêmes repères de jeu d’un moteur à l’autre, je maintiens un contrat unique : fenêtre de 60 ms pour les accords de touches, seuil de 200 ms pour l’appui long, budget de 10 points sur 4 emplacements dans le Combo Lab avec contrôle d’unicité du groupe, ainsi que des spécifications audio et de coups partagées.</p></section>
+      <section class="page-section evidence-scope" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-7">Portée de cette note</h2><p>Les mesures proviennent d’exécutions empaquetées hors écran de MacDemo41 sur Apple Silicon (2304 × 1296, résolution dynamique 45–84 %), de 11 suites QA automatisées et du manifeste de 29 séquences d’animation. Ces invariants détectent les régressions d’échelle, de mémoire, d’articulations, d’effets et de cadence, mais ne remplacent ni l’essai manette en main ni le réseau multijoueur, qui restent à éprouver.</p><p><a href="/fr/projects/aradu-zero/">Contexte du projet: ARADU ZERO</a></p></section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-signature">
+        <a href="/fr/">Armel Tenkiang</a>
+        <span>Systèmes, recherche et notes de projet.</span>
+      </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="/fr/projects/">Projets</a>
+        <a href="/fr/research/">Recherche</a>
+        <a href="/fr/updates/">Notes</a>
+        <a href="/fr/about/">Profil</a>
+        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-meta">© 2026 Armel Tenkiang</p>
+    </footer>
+<!-- river:script:start -->
+    <script src="/scripts/river.js?v=6" defer></script>
+<!-- river:script:end -->
+  </body>
+</html>

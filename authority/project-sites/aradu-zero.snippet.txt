@@ -7,7 +7,7 @@
   "name": "ARADU ZERO",
   "url": "https://araduzero.com/",
   "description": "ARADU ZERO is a creation of Root Research Group, where Armel Tenkiang works as a researcher. Animated series and Unreal Engine fighting game notes.",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-18",
   "disambiguatingDescription": "Animated Series and Fighting Game",
   "applicationCategory": "GameApplication",
   "creator": {

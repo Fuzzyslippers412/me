@@ -14,10 +14,10 @@
         "repository": "Fuzzyslippers412/kinfolio-skill"
       },
       "summary": {
-        "it": "Le famiglie possono usare Codex o Claude Code per cercare negli archivi. Ogni possibile riscontro rimanda a una fonte, così la famiglia può verificare nomi e legami di parentela prima di decidere cosa aggiungere al proprio quaderno.",
-        "en": "Families can use Codex or Claude Code to search historical archives. Each possible match comes with a source so the family can check names and relationships before deciding what to add to its notebook.",
-        "fr": "Les familles peuvent utiliser Codex ou Claude Code pour explorer les archives. Chaque piste renvoie à une source qui leur permet de vérifier les noms et les liens de parenté avant de décider ce qu’elles ajouteront à leur carnet.",
-        "pt": "As famílias podem usar o Codex ou o Claude Code para pesquisar arquivos históricos. Cada possível correspondência remete para uma fonte, permitindo à família verificar nomes e laços de parentesco antes de decidir o que acrescentar ao seu caderno."
+        "it": "Organizza nomi, luoghi e domande di famiglia per cercare nei cataloghi storici. Ogni riscontro conserva il riferimento alla fonte, così la famiglia può verificare i documenti prima di aggiungerli al proprio quaderno.",
+        "en": "Organizes family names, places and open questions to search historical catalogues and archives. Every candidate match stays bound to its source so a family can check the record before adding it to their notebook.",
+        "fr": "Organise noms, lieux et questions familiales pour explorer les catalogues et archives historiques. Chaque piste reste reliée à sa source afin que la famille vérifie le document avant de l’ajouter à son carnet.",
+        "pt": "Organiza nomes, lugares e perguntas familiares para pesquisar catálogos e arquivos históricos. Cada correspondência mantém a ligação à fonte para que a família confira o registo antes de o acrescentar ao caderno."
       },
       "feature": {
         "item": "approval-boundary",
@@ -96,7 +96,7 @@
             {
               "id": "approval-boundary",
               "term": "Decisione",
-              "description": "Le integrazioni con Codex e Claude Code propongono ricerche e record candidati; la revisione personale ne controlla l’inclusione, ma solo le fonti possono verificare identità e relazioni."
+              "description": "La ricerca automatizzata negli archivi propone interrogazioni e record candidati; la revisione familiare controlla l’inclusione, ma solo le fonti primarie verificano identità e legami."
             },
             {
               "id": "privacy",
@@ -117,7 +117,7 @@
             {
               "id": "approval-boundary",
               "term": "Decision",
-              "description": "Codex and Claude Code integrations propose searches and candidate records; personal review controls inclusion, but only source evidence can verify identity and relationships."
+              "description": "Automated archive search proposes queries and candidate records; family review controls inclusion, and primary sources establish identity and relationships."
             },
             {
               "id": "privacy",
@@ -138,7 +138,7 @@
             {
               "id": "approval-boundary",
               "term": "Décision",
-              "description": "Les intégrations avec Codex et Claude Code proposent des recherches et des documents candidats ; la révision humaine contrôle leur inclusion, mais seules les sources peuvent vérifier identités et liens."
+              "description": "La recherche automatisée dans les archives propose requêtes et documents candidats ; la revue familiale contrôle l’inclusion et seules les sources primaires établissent identités et liens."
             },
             {
               "id": "privacy",
@@ -159,7 +159,7 @@
             {
               "id": "approval-boundary",
               "term": "Decisão",
-              "description": "As integrações com Codex e Claude Code propõem pesquisas e registos candidatos; a revisão pessoal controla a inclusão, mas só as fontes podem verificar identidades e relações."
+              "description": "A pesquisa automatizada em arquivos propõe consultas e registos candidatos; a revisão familiar controla a inclusão e apenas as fontes primárias estabelecem identidades e parentescos."
             },
             {
               "id": "privacy",
@@ -174,106 +174,106 @@
         "it": {
           "sections": [
             {
-              "heading": "Dalla domanda all’archivio",
+              "heading": "Da una domanda all’archivio",
               "paragraphs": [
-                "Una famiglia può usare Kinfolio con Codex o Claude Code per organizzare persone, luoghi e domande, quindi cercare cataloghi e archivi storici pertinenti.",
-                "Ogni risultato candidato conserva una citazione e il contesto della ricerca. La presenza di un risultato non basta a confermare identità o parentela."
+                "In Kinfolio organizzo persone, luoghi e domande aperte in un quaderno di ricerca, poi interrogo cataloghi e archivi storici a partire da quei vincoli.",
+                "Ogni record candidato porta con sé la citazione e il contesto della ricerca in cui è emerso, così non si perde mai il passaggio tra una voce d’archivio e l’ipotesi di famiglia."
               ]
             },
             {
-              "heading": "Revisione anche dal telefono",
+              "heading": "Revisione dal telefono",
               "paragraphs": [
-                "Il monitor permette di seguire le ricerche in corso e rivedere i documenti candidati da un telefono senza esporre una storia familiare come feed pubblico.",
-                "La famiglia può includere, rifiutare o lasciare irrisolta una pista. L’inclusione supera il filtro di revisione, ma non verifica da sola identità o parentela."
+                "Il monitor mobile permette a una famiglia di seguire le ricerche in corso e valutare i record candidati dal telefono, senza esporre la storia familiare in un feed pubblico.",
+                "Ogni elemento può essere incluso nel quaderno, scartato oppure lasciato aperto quando servono altri documenti."
               ]
             },
             {
-              "heading": "Piste e storia verificata",
+              "heading": "Piste e storia documentata",
               "paragraphs": [
-                "Il sistema separa i suggerimenti generati dall’IA dai record candidati già esaminati. Una narrazione plausibile o un’approvazione non sostituiscono un atto, un registro o un’altra fonte citabile.",
-                "Questa distinzione rende l’assistenza automatica utile senza affidarle l’autorità sulla storia della famiglia."
+                "Tengo separati i suggerimenti automatici dai record rivisti dalla famiglia. Un’ipotesi plausibile o un’approvazione interna non sostituiscono un certificato, un registro o un’altra fonte citabile.",
+                "Quel confine rende utile l’automazione nella ricerca d’archivio senza concederle autorità sulla storia di una famiglia."
               ]
             }
           ],
-          "status": "Progetto pilota pubblico online su kinfolio.xyz. La revisione personale controlla ciò che viene incluso; citazioni e fonti restano necessarie per verificare identità e relazioni."
+          "status": "Pilota pubblico attivo su kinfolio.xyz. La famiglia decide cosa entra nel quaderno e verifica identità e legami sui documenti originali."
         },
         "en": {
           "sections": [
             {
               "heading": "From a question to an archive",
               "paragraphs": [
-                "A family can use Kinfolio with Codex or Claude Code to organize people, places and questions, then search relevant catalogues and historical archives.",
-                "Each candidate result retains a citation and its research context. Finding a result is not enough to confirm identity or relationship."
+                "In Kinfolio, I structure people, places and open questions inside a family notebook, then search historical catalogues and archives against those constraints.",
+                "Every candidate record retains its citation and search context so the path from an archival entry back to a family question stays inspectable."
               ]
             },
             {
               "heading": "Review from a phone",
               "paragraphs": [
-                "The monitor lets a family follow searches in progress and review candidate records from a phone without publishing family history as a public feed.",
-                "A person can include, reject or leave a lead unresolved. Inclusion passes the review gate, but does not itself verify identity or relationship."
+                "The mobile monitor lets a family track active searches and inspect candidate records from a phone without publishing private family history as a public feed.",
+                "Each lead can be included in the notebook, rejected, or left open when more records are needed."
               ]
             },
             {
               "heading": "Leads and verified history",
               "paragraphs": [
-                "The system separates AI-generated suggestions from reviewed candidate records. A plausible narrative or approval does not replace a certificate, register or other citable source.",
-                "That boundary makes automated assistance useful without giving it authority over a family’s history."
+                "I separate automated search candidates from family-reviewed records. Neither a plausible link nor a quick approval replaces a certificate, register or other primary source.",
+                "That boundary keeps automated search useful without handing it authority over a family’s history."
               ]
             }
           ],
-          "status": "A live public pilot at kinfolio.xyz. Personal review controls what is included; citations and sources remain necessary to verify identity and relationships."
+          "status": "Live public pilot at kinfolio.xyz. Families control what enters the notebook and check primary sources to establish identity and relationships."
         },
         "fr": {
           "sections": [
             {
-              "heading": "De la question aux archives",
+              "heading": "D’une question à l’archive",
               "paragraphs": [
-                "Une famille peut utiliser Kinfolio avec Codex ou Claude Code pour organiser personnes, lieux et questions, puis interroger les catalogues et archives historiques pertinents.",
-                "Chaque résultat candidat conserve une citation et le contexte de la recherche. Trouver un résultat ne suffit pas à confirmer une identité ou un lien."
+                "Dans Kinfolio, je structure personnes, lieux et questions ouvertes dans un carnet familial, puis j’interroge les catalogues et archives historiques à partir de ces repères.",
+                "Chaque document candidat conserve sa citation et son contexte de recherche afin que le lien entre une entrée d’archive et une hypothèse familiale reste vérifiable."
               ]
             },
             {
-              "heading": "Révision depuis un téléphone",
+              "heading": "Revue depuis un téléphone",
               "paragraphs": [
-                "Le moniteur permet de suivre les recherches en cours et d’examiner les documents candidats depuis un téléphone sans publier l’histoire familiale dans un flux public.",
-                "Une personne peut inclure, refuser ou laisser une piste en suspens. L’inclusion franchit le contrôle humain, mais ne vérifie pas à elle seule une identité ou un lien."
+                "Le suivi mobile permet à une famille d’observer les recherches en cours et d’examiner les pistes sur téléphone, sans exposer l’histoire familiale dans un fil public.",
+                "Chaque piste peut être ajoutée au carnet, écartée ou laissée ouverte tant que d’autres pièces manquent."
               ]
             },
             {
-              "heading": "Pistes et histoire vérifiée",
+              "heading": "Pistes et histoire documentée",
               "paragraphs": [
-                "Le système sépare les suggestions générées par l’IA des documents candidats déjà examinés. Un récit plausible ou une approbation ne remplace pas un acte, un registre ou une autre source citable.",
-                "Cette frontière rend l’assistance automatique utile sans lui confier l’autorité sur l’histoire de la famille."
+                "Je sépare les pistes proposées par la recherche automatisée des éléments relus par la famille. Ni un récit vraisemblable ni une validation interne ne remplacent un acte, un registre ou une source citable.",
+                "Cette frontière rend l’aide automatisée utile sans lui donner autorité sur l’histoire d’une famille."
               ]
             }
           ],
-          "status": "Projet pilote public en ligne sur kinfolio.xyz. La révision humaine contrôle l’inclusion ; citations et sources restent nécessaires pour vérifier identités et liens."
+          "status": "Pilote public actif sur kinfolio.xyz. Les familles décident ce qui entre dans le carnet et vérifient identités et filiations sur les sources primaires."
         },
         "pt": {
           "sections": [
             {
-              "heading": "Da pergunta ao arquivo",
+              "heading": "De uma pergunta ao arquivo",
               "paragraphs": [
-                "Uma família pode usar o Kinfolio com Codex ou Claude Code para organizar pessoas, lugares e perguntas e depois pesquisar catálogos e arquivos históricos relevantes.",
-                "Cada resultado candidato conserva uma citação e o contexto da pesquisa. Encontrar um resultado não basta para confirmar identidade ou parentesco."
+                "No Kinfolio, organizo pessoas, lugares e perguntas em aberto num caderno familiar e pesquiso catálogos e arquivos históricos a partir desses limites.",
+                "Cada registo candidato conserva a citação e o contexto da pesquisa para que o caminho entre uma entrada de arquivo e uma hipótese familiar permaneça auditável."
               ]
             },
             {
-              "heading": "Revisão pelo telefone",
+              "heading": "Revisão no telemóvel",
               "paragraphs": [
-                "O monitor permite acompanhar pesquisas em curso e rever registos candidatos pelo telefone sem publicar a história familiar num feed público.",
-                "Uma pessoa pode incluir, rejeitar ou deixar uma pista por resolver. A inclusão passa pela revisão pessoal, mas não verifica por si só uma identidade ou relação."
+                "O monitor móvel permite a uma família acompanhar pesquisas em curso e avaliar registos candidatos no telemóvel, sem publicar a história familiar num mural público.",
+                "Cada pista pode ser incluída no caderno, rejeitada ou mantida em aberto enquanto faltarem documentos."
               ]
             },
             {
-              "heading": "Pistas e história verificada",
+              "heading": "Pistas e história documentada",
               "paragraphs": [
-                "O sistema separa sugestões geradas por IA dos registos candidatos já revistos. Uma narrativa plausível ou aprovação não substitui uma certidão, um registo ou outra fonte citável.",
-                "Esta fronteira torna útil a assistência automática sem lhe dar autoridade sobre a história da família."
+                "Separo candidatos sugeridos pela pesquisa automatizada dos registos revistos pela família. Nem uma ligação plausível nem uma aprovação interna substituem uma certidão, um registo ou outra fonte primária.",
+                "Essa fronteira torna a automação útil na pesquisa documental sem lhe dar autoridade sobre a história de uma família."
               ]
             }
           ],
-          "status": "Projeto-piloto público online em kinfolio.xyz. A revisão pessoal controla a inclusão; citações e fontes continuam necessárias para verificar identidades e relações."
+          "status": "Piloto público ativo em kinfolio.xyz. As famílias controlam o que entra no caderno e verificam identidades e parentescos nas fontes originais."
         }
       }
     },
@@ -308,106 +308,106 @@
         "it": {
           "sections": [
             {
-              "heading": "Il dispositivo e l’hub",
+              "heading": "Il dispositivo e il hub",
               "paragraphs": [
-                "L’interfaccia Android TV usa Kotlin e Compose for TV. L’hub locale conserva lo stato autorevole in SQLite; il client mantiene proiezioni in cache e una coda persistente delle azioni.",
-                "Il canale abbinato usa credenziali circoscritte e trasporto con verifica del certificato. Questa descrizione omette configurazioni domestiche, identificativi e dettagli di accesso."
+                "L’interfaccia Android TV è scritta in Kotlin con Compose for TV. Il hub locale conserva lo stato autorevole in SQLite, mentre il client mantiene una proiezione in cache e una coda persistente di comandi.",
+                "Il canale abbinato tra televisore e hub usa credenziali circoscritte e trasporto verificato tramite certificato, senza esporre la configurazione domestica."
               ]
             },
             {
               "heading": "Conflitti visibili",
               "paragraphs": [
-                "Una modifica indica la revisione del record su cui si basa. Se un altro dispositivo ha già modificato quel record, l’hub restituisce un conflitto invece di sovrascrivere il nuovo stato.",
-                "Un risultato incerto non autorizza un nuovo identificativo di operazione: il tentativo successivo deve poter essere riconosciuto come lo stesso comando."
+                "Ogni modifica dichiara la revisione del record da cui parte. Se un altro dispositivo ha già aggiornato quel record, il hub restituisce un conflitto invece di sovrascrivere lo stato più recente.",
+                "Una risposta persa non autorizza a generare un nuovo identificativo: il tentativo successivo mantiene la stessa identità così il hub riconosce un comando già applicato."
               ]
             },
             {
               "heading": "Ricevute e inventario",
               "paragraphs": [
-                "L’area cucina conserva la ricevuta separatamente dall’inventario corrente. Le righe vengono riviste e confermate prima dell’importazione; una ricevuta già accettata non può essere importata di nuovo.",
-                "Il codice esaminato accetta immagini o testo, ma non dimostra un sistema OCR automatico. Le correzioni dell’inventario non riscrivono il documento d’origine."
+                "In cucina separo il documento d’acquisto dallo stato corrente della dispensa. Le righe di una ricevuta vengono riviste e confermate prima dell’importazione; una ricevuta accettata non può essere reimportata.",
+                "Il sistema accetta immagini o testo come allegati di bozza, senza OCR automatico. Le correzioni successive sull’inventario non alterano il documento originale."
               ]
             }
           ],
-          "status": "Sviluppo privato. Il perimetro descritto si riferisce al codice del 27 ottobre 2026; non è un servizio pubblico."
+          "status": "Sviluppo privato; queste note riflettono il codice del 27 ottobre 2026. Il client compila e supera i test locali, ma resta da validare su un televisore fisico."
         },
         "en": {
           "sections": [
             {
               "heading": "The device and the hub",
               "paragraphs": [
-                "The Android TV interface uses Kotlin and Compose for TV. The local hub stores authoritative state in SQLite; the client keeps cached projections and a persistent action queue.",
-                "The paired channel uses scoped credentials and certificate-verified transport. This account omits household configuration, identifiers and access details."
+                "The Android TV client is written in Kotlin with Compose for TV. The local hub holds authoritative state in SQLite, while the client keeps cached projections and a persistent command queue.",
+                "The paired link between television and hub uses scoped credentials and certificate-verified transport, keeping household configuration and access details local."
               ]
             },
             {
               "heading": "Visible conflicts",
               "paragraphs": [
-                "A change identifies the record revision it was based on. If another device has changed that record, the hub returns a conflict rather than overwriting the newer state.",
-                "An uncertain result does not justify a new operation identity: the next attempt must still be recognizable as the same command."
+                "Every write carries the record revision it assumed. If another device updated that record first, the hub returns a conflict instead of overwriting the newer state.",
+                "A lost acknowledgement never mints a new operation identity: retries reuse the original ID so the hub recognizes an already-applied command."
               ]
             },
             {
               "heading": "Receipts and inventory",
               "paragraphs": [
-                "The kitchen area keeps a receipt separate from current inventory. Lines are reviewed and confirmed before import; an accepted receipt cannot be imported again.",
-                "The reviewed code accepts images or text, but does not establish automatic OCR. Inventory corrections do not rewrite the original document."
+                "In the kitchen workflow, I keep purchase receipts separate from live pantry inventory. Receipt lines are reviewed before import, and accepting a receipt prevents importing it a second time.",
+                "The ingest path stores uploaded images or text drafts without running automatic OCR. Later inventory edits never rewrite the original receipt."
               ]
             }
           ],
-          "status": "Private development. This account describes the 27 October 2026 source snapshot, not a public service."
+          "status": "Private development, reflecting the 27 October 2026 source tree. Local builds and tests pass; validation on a physical television under real home network conditions remains open."
         },
         "fr": {
           "sections": [
             {
               "heading": "L’appareil et le hub",
               "paragraphs": [
-                "L’interface Android TV utilise Kotlin et Compose for TV. Le hub local conserve l’état de référence dans SQLite ; le client garde des projections en cache et une file persistante d’actions.",
-                "Le canal appairé utilise des identifiants à portée limitée et un transport avec vérification du certificat. Cette présentation exclut la configuration domestique et les informations d’accès."
+                "Le client Android TV est écrit en Kotlin avec Compose for TV. Le hub local détient l’état de référence dans SQLite, tandis que le client conserve des projections en cache et une file persistante de commandes.",
+                "Le lien appairé entre téléviseur et hub utilise des identifiants restreints et un transport vérifié par certificat, en gardant la configuration domestique locale."
               ]
             },
             {
-              "heading": "Des conflits explicites",
+              "heading": "Conflits visibles",
               "paragraphs": [
-                "Une modification indique la révision du registre sur laquelle elle repose. Si un autre appareil a changé ce registre, le hub renvoie un conflit au lieu d’écraser l’état plus récent.",
-                "Un résultat incertain ne justifie pas un nouvel identifiant d’opération : la tentative suivante doit rester reconnaissable comme la même commande."
+                "Chaque écriture précise la révision du registre sur laquelle elle repose. Si un autre appareil a déjà modifié ce registre, le hub renvoie un conflit plutôt que d’écraser l’état le plus récent.",
+                "Un accusé de réception perdu ne crée jamais un nouvel identifiant d’opération : les relances réutilisent l’identifiant d’origine pour que le hub reconnaisse une commande déjà appliquée."
               ]
             },
             {
               "heading": "Reçus et inventaire",
               "paragraphs": [
-                "Le module cuisine conserve le reçu séparément de l’inventaire courant. Les lignes sont relues et confirmées avant l’importation ; un reçu accepté ne peut pas être importé à nouveau.",
-                "Le code examiné accepte des images ou du texte, mais ne démontre pas de reconnaissance automatique des caractères. Les corrections de l’inventaire ne réécrivent pas le document original."
+                "Dans la partie cuisine, je sépare les reçus d’achat de l’inventaire courant. Les lignes sont relues avant importation et un reçu accepté ne peut pas être importé une seconde fois.",
+                "L’envoi stocke des images ou du texte en brouillon sans exécuter d’OCR automatique. Les corrections ultérieures de l’inventaire ne réécrivent jamais le reçu d’origine."
               ]
             }
           ],
-          "status": "Développement privé. Cette présentation décrit le code du 27 octobre 2026, pas un service public."
+          "status": "Développement privé, correspondant au code du 27 octobre 2026. Les compilations et tests locaux passent ; la validation sur un téléviseur physique reste à mener."
         },
         "pt": {
           "sections": [
             {
               "heading": "O dispositivo e o hub",
               "paragraphs": [
-                "A interface Android TV usa Kotlin e Compose for TV. O hub local guarda o estado de referência em SQLite; o cliente mantém projeções em cache e uma fila persistente de ações.",
-                "O canal emparelhado usa credenciais de âmbito limitado e transporte com verificação do certificado. Esta descrição omite configurações domésticas, identificadores e dados de acesso."
+                "O cliente Android TV está escrito em Kotlin com Compose for TV. O hub local guarda o estado autoritativo em SQLite, enquanto o cliente mantém projeções em cache e uma fila persistente de comandos.",
+                "A ligação emparelhada entre o televisor e o hub usa credenciais restritas e transporte verificado por certificado, mantendo local a configuração doméstica."
               ]
             },
             {
-              "heading": "Conflitos explícitos",
+              "heading": "Conflitos visíveis",
               "paragraphs": [
-                "Uma alteração indica a revisão do registo em que se baseou. Se outro dispositivo já alterou esse registo, o hub devolve um conflito em vez de substituir o estado mais recente.",
-                "Um resultado incerto não justifica uma nova identidade de operação: a tentativa seguinte tem de continuar a ser reconhecida como o mesmo comando."
+                "Cada escrita declara a revisão do registo em que se baseia. Se outro dispositivo tiver alterado esse registo primeiro, o hub devolve um conflito em vez de substituir o estado mais recente.",
+                "Uma confirmação perdida nunca gera um novo identificador de operação: as repetições reutilizam o identificador original para que o hub reconheça um comando já aplicado."
               ]
             },
             {
               "heading": "Recibos e inventário",
               "paragraphs": [
-                "A área de cozinha mantém o recibo separado do inventário atual. As linhas são revistas e confirmadas antes da importação; um recibo aceite não pode ser importado novamente.",
-                "O código examinado aceita imagens ou texto, mas não demonstra OCR automático. As correções do inventário não reescrevem o documento original."
+                "No fluxo da cozinha, separo os recibos de compra do inventário corrente. As linhas são revistas antes da importação e um recibo aceite não pode ser importado uma segunda vez.",
+                "O carregamento guarda imagens ou texto em rascunho sem OCR automático. As correções posteriores no inventário nunca reescrevem o recibo original."
               ]
             }
           ],
-          "status": "Desenvolvimento privado. Esta descrição refere-se ao código de 27 de outubro de 2026, não a um serviço público."
+          "status": "Desenvolvimento privado, correspondente ao código de 27 de outubro de 2026. As compilações e testes locais passam; a validação num televisor físico em rede doméstica real continua em aberto."
         }
       },
       "caseStudy": {
@@ -499,19 +499,19 @@
       "seo": {
         "it": {
           "title": "Home — Sistemi domestici locali | Armel Tenkiang",
-          "description": "Home di Armel Tenkiang: interfaccia TV nativa, registri locali e azioni persistenti. Note sul codice esaminato, con limiti di verifica espliciti."
+          "description": "Home di Armel Tenkiang: interfaccia Android TV nativa, hub locale SQLite, code persistenti e gestione esplicita dei conflitti."
         },
         "en": {
           "title": "Home — Local Household Systems | Armel Tenkiang",
-          "description": "Home by Armel Tenkiang: native TV interfaces, local records and persistent actions. Source-reviewed engineering notes with explicit verification limits."
+          "description": "Home by Armel Tenkiang: native Android TV client, local SQLite hub, persistent command queues and explicit conflict handling."
         },
         "fr": {
           "title": "Home — Systèmes domestiques locaux | Armel Tenkiang",
-          "description": "Home, par Armel Tenkiang : interface TV native, registres locaux et actions persistantes. Notes techniques et limites de vérification explicites."
+          "description": "Home, par Armel Tenkiang : client Android TV natif, hub local SQLite, files persistantes et gestion explicite des conflits."
         },
         "pt": {
           "title": "Home — Sistemas domésticos locais | Armel Tenkiang",
-          "description": "Home, de Armel Tenkiang: interface TV nativa, registos locais e ações persistentes. Notas técnicas com limites de verificação explícitos."
+          "description": "Home, de Armel Tenkiang: cliente Android TV nativo, hub local SQLite, filas persistentes e gestão explícita de conflitos."
         }
       }
     },
@@ -688,76 +688,76 @@
             {
               "heading": "Un percorso professionale documentato",
               "paragraphs": [
-                "Il lettore può seguire persone, istituzioni e decisioni che hanno ampliato l’accesso a una professione. Ogni passaggio conserva le fonti che lo sostengono.",
-                "L’esempio pubblico dell’insegnante di Atlanta mostra sia i passaggi documentati sia le connessioni che richiedono ancora una fonte, senza completare il racconto per plausibilità."
+                "Door Notes ricostruisce le persone, le istituzioni e le decisioni che hanno aperto l’accesso a una professione, allegando a ogni passaggio le fonti che lo sostengono.",
+                "Nell’esempio pubblico sugli insegnanti di Atlanta distinguo gli episodi documentati dai collegamenti ancora privi di fonte, lasciando visibile ogni lacuna invece di riempirla per congettura."
               ]
             },
             {
               "heading": "Condivisione senza dati personali",
               "paragraphs": [
-                "Gli esempi pubblici e i link condivisibili usano dati pubblici. Le voci personali della ricerca restano nella scheda del lettore.",
-                "Le storie documentate sono leggibili senza una ricerca personale salvata; filtri e mappe aggiungono interazione senza sostituire il testo e le fonti."
+                "Gli esempi pubblici e i link condivisibili includono solo input pubblici. Gli appunti e le ricerche personali restano nel browser di chi legge.",
+                "I percorsi storici si leggono direttamente come testo e citazioni; filtri e mappe aiutano a esplorarli senza nascondere le fonti."
               ]
             }
           ],
-          "status": "Online su doornotes.org. Descrizione basata sul codice e sulla documentazione esaminati; non è una valutazione individuale delle opportunità professionali."
+          "status": "Attivo su doornotes.org. Gli esempi pubblici documentano percorsi storici citati e mostrano esplicitamente dove mancano fonti."
         },
         "en": {
           "sections": [
             {
               "heading": "A documented career path",
               "paragraphs": [
-                "A reader can trace people, institutions and decisions that expanded access to a profession. Each step retains the sources that support it.",
-                "The public Atlanta teacher example shows both documented steps and connections that still need a source, without completing the story through plausibility."
+                "Door Notes traces the people, institutions and decisions that expanded access to a profession, attaching the supporting sources to every step.",
+                "In the public Atlanta teacher example, I separate documented episodes from connections that still lack a primary source, leaving each gap visible rather than bridging it by guesswork."
               ]
             },
             {
               "heading": "Sharing without personal inputs",
               "paragraphs": [
-                "Public examples and shareable links use public inputs. Personal research entries remain in the reader’s tab.",
-                "Documented histories can be read without a saved personal trace; filters and maps add interaction without replacing the text and sources."
+                "Public examples and shareable links carry only public inputs. Personal research notes stay local to the reader’s browser tab.",
+                "Documented histories remain readable directly alongside their citations; filters and maps aid exploration without hiding the underlying record."
               ]
             }
           ],
-          "status": "Live at doornotes.org. This account is based on reviewed source and documentation, not an individual assessment of career opportunities."
+          "status": "Live at doornotes.org. Public examples combine cited historical paths with explicit markers where supporting sources are still missing."
         },
         "fr": {
           "sections": [
             {
               "heading": "Un parcours professionnel documenté",
               "paragraphs": [
-                "Le lecteur peut suivre les personnes, institutions et décisions qui ont élargi l’accès à une profession. Chaque étape conserve les sources qui l’étayent.",
-                "L’exemple public du parcours enseignant à Atlanta montre les étapes documentées et les liens qui demandent encore une source, sans compléter le récit par vraisemblance."
+                "Door Notes retrace les personnes, les institutions et les décisions qui ont ouvert l’accès à un métier, en joignant les sources à chaque étape.",
+                "Dans l’exemple public sur les enseignants d’Atlanta, je sépare les épisodes documentés des liens encore dépourvus de source primaire, en laissant chaque lacune visible plutôt que de la combler par conjecture."
               ]
             },
             {
-              "heading": "Partager sans données personnelles",
+              "heading": "Partager sans saisie personnelle",
               "paragraphs": [
-                "Les exemples publics et les liens partageables utilisent des données publiques. Les saisies personnelles restent dans l’onglet du lecteur.",
-                "Les histoires documentées se lisent sans parcours personnel enregistré ; filtres et cartes enrichissent la lecture sans remplacer les textes et les sources."
+                "Les exemples publics et les liens partagés reposent uniquement sur des données publiques. Les notes personnelles restent dans l’onglet du lecteur.",
+                "Les récits documentés restent lisibles avec leurs citations ; filtres et cartes facilitent l’exploration sans masquer les pièces d’origine."
               ]
             }
           ],
-          "status": "En ligne sur doornotes.org. Cette présentation repose sur le code et la documentation examinés, pas sur une évaluation individuelle des débouchés."
+          "status": "En ligne sur doornotes.org. Les exemples publics associent parcours historiques cités et repères explicites là où les sources manquent encore."
         },
         "pt": {
           "sections": [
             {
               "heading": "Um percurso profissional documentado",
               "paragraphs": [
-                "O leitor pode seguir pessoas, instituições e decisões que alargaram o acesso a uma profissão. Cada etapa conserva as fontes que a sustentam.",
-                "O exemplo público do percurso docente em Atlanta mostra etapas documentadas e ligações que ainda precisam de uma fonte, sem completar a história por plausibilidade."
+                "O Door Notes segue as pessoas, instituições e decisões que alargaram o acesso a uma profissão, ligando cada passo às fontes que o sustentam.",
+                "No exemplo público dos professores de Atlanta, separo episódios documentados de ligações que ainda carecem de fonte primária, deixando cada lacuna visível em vez de a preencher por suposição."
               ]
             },
             {
-              "heading": "Partilhar sem dados pessoais",
+              "heading": "Partilha sem dados pessoais",
               "paragraphs": [
-                "Os exemplos públicos e os links partilháveis usam dados públicos. As entradas pessoais da investigação ficam no separador do leitor.",
-                "As histórias documentadas podem ser lidas sem um percurso pessoal guardado; filtros e mapas acrescentam interação sem substituir o texto e as fontes."
+                "Os exemplos públicos e os links partilháveis usam apenas dados públicos. As notas pessoais de pesquisa permanecem no separador do leitor.",
+                "Os percursos documentados mantêm-se legíveis junto às citações; filtros e mapas apoiam a exploração sem esconder os documentos de origem."
               ]
             }
           ],
-          "status": "Online em doornotes.org. Esta descrição baseia-se no código e na documentação examinados, não numa avaliação individual de oportunidades profissionais."
+          "status": "Ativo em doornotes.org. Os exemplos públicos combinam percursos históricos citados com marcadores explícitos onde ainda faltam fontes."
         }
       }
     },
@@ -1410,104 +1410,104 @@
             {
               "heading": "Partire dall’azienda",
               "paragraphs": [
-                "L’assistente usa i registri dell’azienda, i dati del suolo e gli obiettivi dichiarati invece di rispondere come se tutte le aziende fossero uguali.",
-                "Nell’esempio pubblico del caseificio di Washington, i record dell’azienda vengono organizzati come input di lavoro; i valori mancanti restano visibili."
+                "THEO lavora sui registri dell’azienda agricola, sulle analisi del suolo e sugli obiettivi dichiarati invece di rispondere con formule generiche.",
+                "Nell’esempio pubblico di un allevamento da latte nello Stato di Washington, i dati aziendali diventano input strutturati e i campi mancanti restano visibili."
               ]
             },
             {
               "heading": "Ricerca normativa con citazioni",
               "paragraphs": [
-                "Le domande su nutrienti e conformità seguono fonti ufficiali pertinenti alla giurisdizione. Ogni passaggio conserva il collegamento alla fonte usata.",
-                "Se una domanda ad alto impatto non è sostenuta dalle fonti, il sistema segnala la lacuna e può indirizzarla a una revisione specialistica."
+                "Le domande su nutrienti e conformità interrogano fonti ufficiali della giurisdizione pertinente e conservano il collegamento alla norma usata in ogni passaggio.",
+                "Quando una domanda critica non trova copertura nelle fonti, il sistema segnala il vuoto e la indirizza a una revisione specialistica."
               ]
             },
             {
-              "heading": "Dai registri a una bozza",
+              "heading": "Dai registri alla bozza",
               "paragraphs": [
-                "I dati dell’azienda vengono organizzati in una bozza di piano di gestione dei nutrienti che una persona può esaminare, correggere e completare.",
-                "La bozza non è un piano approvato e non sostituisce un agronomo, un consulente certificato o l’autorità competente."
+                "I dati aziendali e le norme citate vengono raccolti in una bozza di piano di gestione dei nutrienti che si può ispezionare, correggere e completare campo per campo.",
+                "L’output è una bozza di lavoro, non un piano approvato: la validazione finale spetta a un agronomo, a un consulente certificato o all’autorità competente."
               ]
             }
           ],
-          "status": "Online su theo.farm. L’esempio pubblico collega i risultati del Rulebook al flusso Crea il mio piano e produce una bozza citata che richiede revisione umana."
+          "status": "Attivo su theo.farm. L’esempio pubblico collega i risultati normativi di Rulebook al flusso di stesura del piano e produce una bozza citata pronta per la revisione."
         },
         "en": {
           "sections": [
             {
               "heading": "Start with the farm",
               "paragraphs": [
-                "The assistant uses the farm’s records, soil data and stated goals instead of answering as if every operation were the same.",
-                "In the public Washington dairy example, farm records become working inputs while missing values remain visible."
+                "THEO works directly from a farm’s own records, soil tests and operating goals rather than giving generic advice.",
+                "In the public Washington dairy example, farm records become structured inputs while missing fields remain visible in the calculation."
               ]
             },
             {
               "heading": "Regulatory research with citations",
               "paragraphs": [
-                "Nutrient and compliance questions follow official sources relevant to the jurisdiction. Each step retains a link to the source used.",
-                "When a high-stakes question is not supported by the sources, the system exposes the gap and can route it for specialist review."
+                "Nutrient and compliance questions draw from official sources for the relevant jurisdiction, keeping the citation link attached at each step.",
+                "When a high-stakes question falls outside what the sources cover, the workflow flags the gap and routes it for specialist review."
               ]
             },
             {
               "heading": "From records to a draft",
               "paragraphs": [
-                "Farm data is organized into a draft nutrient management plan that a person can inspect, correct and complete.",
-                "The draft is not an approved plan and does not replace an agronomist, certified adviser or responsible authority."
+                "Farm records and cited rules assemble into a draft nutrient management plan that an operator can inspect, correct and complete field by field.",
+                "The output is a working draft, not an approved filing: sign-off belongs to an agronomist, certified planner or governing authority."
               ]
             }
           ],
-          "status": "Live at theo.farm. The public example connects Rulebook findings to the Build my plan workflow and produces a cited draft that requires human review."
+          "status": "Live at theo.farm. The public example connects Rulebook findings directly to the plan builder and produces a cited draft for review."
         },
         "fr": {
           "sections": [
             {
               "heading": "Partir de l’exploitation",
               "paragraphs": [
-                "L’assistant utilise les registres, les données de sol et les objectifs déclarés de l’exploitation au lieu de répondre comme si toutes les fermes étaient identiques.",
-                "Dans l’exemple public de la ferme laitière de Washington, les registres de l’exploitation deviennent des entrées de travail et les valeurs manquantes restent visibles."
+                "THEO s’appuie sur les registres de l’exploitation, les analyses de sol et les objectifs déclarés plutôt que sur des réponses génériques.",
+                "Dans l’exemple public d’une ferme laitière de l’État de Washington, les relevés deviennent des entrées structurées tandis que les valeurs manquantes restent apparentes."
               ]
             },
             {
-              "heading": "Recherche réglementaire avec citations",
+              "heading": "Recherche réglementaire citée",
               "paragraphs": [
-                "Les questions de nutriments et de conformité suivent les sources officielles pertinentes pour la juridiction. Chaque étape conserve le lien vers la source utilisée.",
-                "Lorsqu’une question à fort enjeu n’est pas étayée par les sources, le système signale la lacune et peut la confier à une révision spécialisée."
+                "Les questions de fertilisation et de conformité s’appuient sur les sources officielles de la juridiction concernée, avec lien vers la référence à chaque étape.",
+                "Lorsqu’une question sensible n’est pas couverte par les textes, le flux signale l’écart et l’oriente vers un spécialiste."
               ]
             },
             {
               "heading": "Des registres au projet de plan",
               "paragraphs": [
-                "Les données de l’exploitation sont organisées en projet de plan de gestion des nutriments qu’une personne peut examiner, corriger et compléter.",
-                "Ce projet n’est pas un plan approuvé et ne remplace ni agronome, ni conseiller certifié, ni autorité responsable."
+                "Les données de l’exploitation et les règles citées alimentent un projet de plan de gestion des nutriments vérifiable, corrigeable et complétable champ par champ.",
+                "Le résultat reste un document de travail, non un plan approuvé : la validation appartient à un agronome, un conseiller agréé ou l’autorité compétente."
               ]
             }
           ],
-          "status": "En ligne sur theo.farm. L’exemple public relie les résultats du Rulebook au parcours Construire mon plan et produit un projet cité qui exige une révision humaine."
+          "status": "En ligne sur theo.farm. L’exemple public relie les recherches réglementaires de Rulebook à la construction du plan et produit un projet cité prêt à relire."
         },
         "pt": {
           "sections": [
             {
-              "heading": "Começar pela exploração",
+              "heading": "Partir da exploração",
               "paragraphs": [
-                "O assistente usa os registos, os dados do solo e os objetivos declarados da exploração em vez de responder como se todas as operações fossem iguais.",
-                "No exemplo público da exploração leiteira de Washington, os registos da exploração tornam-se dados de trabalho e os valores em falta continuam visíveis."
+                "O THEO parte dos registos da exploração, das análises de solo e dos objetivos declarados em vez de devolver recomendações genéricas.",
+                "No exemplo público de uma exploração leiteira no Estado de Washington, os registos entram como dados estruturados e os valores em falta permanecem visíveis."
               ]
             },
             {
-              "heading": "Investigação regulamentar com citações",
+              "heading": "Pesquisa regulamentar com citações",
               "paragraphs": [
-                "As perguntas sobre nutrientes e conformidade seguem fontes oficiais relevantes para a jurisdição. Cada etapa conserva a ligação à fonte usada.",
-                "Quando uma pergunta de alto impacto não é sustentada pelas fontes, o sistema mostra a lacuna e pode encaminhá-la para revisão especializada."
+                "As questões de nutrientes e conformidade consultam fontes oficiais da jurisdição aplicável, mantendo a ligação à fonte em cada passo.",
+                "Quando uma pergunta crítica não tem cobertura nas fontes, o fluxo assinala a lacuna e encaminha-a para revisão especializada."
               ]
             },
             {
-              "heading": "Dos registos ao projeto",
+              "heading": "Dos registos à proposta de plano",
               "paragraphs": [
-                "Os dados da exploração são organizados num projeto de plano de gestão de nutrientes que uma pessoa pode examinar, corrigir e completar.",
-                "O projeto não é um plano aprovado e não substitui um agrónomo, consultor certificado ou autoridade responsável."
+                "Os dados da exploração e as normas citadas organizam-se numa proposta de plano de gestão de nutrientes que pode ser inspecionada, corrigida e completada campo a campo.",
+                "O resultado é uma proposta de trabalho e não um plano aprovado: a validação final cabe a um agrónomo, consultor certificado ou autoridade competente."
               ]
             }
           ],
-          "status": "Online em theo.farm. O exemplo público liga resultados do Rulebook ao fluxo Criar o meu plano e produz um projeto citado que exige revisão humana."
+          "status": "Ativo em theo.farm. O exemplo público liga os resultados regulamentares do Rulebook ao construtor do plano e gera uma proposta citada pronta a rever."
         }
       }
     },
@@ -2072,7 +2072,7 @@
       "site": "https://araduzero.com/",
       "siteVerified": true,
       "status": "Active",
-      "modified": "2026-12-17",
+      "modified": "2026-12-18",
       "identity": {
         "descriptor": "Animated Series and Fighting Game",
         "repositoryDescription": "An original animated series and an Unreal Engine fighting game prototype with reactive opponents and a camera that adapts to arena geometry.",
@@ -2181,43 +2181,51 @@
           "sections": [
             {
               "id": "input",
-              "heading": "Come il gioco riconosce una pressione breve",
+              "heading": "Come il gioco legge una pressione breve",
               "paragraphs": [
                 "Ho fissato a 200 millisecondi la soglia per prendere la mira. In due prove isolate l’ultima lettura del tasto premuto è avvenuta a 199 e a 200 millisecondi. Nel primo caso il gioco ha registrato una pressione breve, anche se avevo rilasciato il tasto nello stesso istante in entrambe le prove.",
-                "Nella demo 29 il gioco ricontrolla la durata al rilascio. Ho simulato pressioni brevi, pressioni prolungate e annullamenti con Issa e Dean a 30, 60 e 120 Hz. La versione Mac ha distinto i tre gesti a ogni frequenza. Resta da valutare la risposta con il controller in mano."
+                "Nella Demo 29 il gioco ricontrolla la durata al rilascio. Ho simulato pressioni brevi, pressioni prolungate e annullamenti con Aradu e Harmattan a 30, 60 e 120 Hz. La versione Mac ha distinto i tre gesti a ogni frequenza. Erano ingressi simulati: resta da valutare la risposta con il controller in mano."
               ]
             },
             {
               "id": "aradu-zero-harbor",
               "heading": "Due ordini al porto di Tangeri",
               "paragraphs": [
-                "Nella demo 28 ho ripetuto due volte l’apertura dello stesso combattimento. Alla squadra in volo ho ordinato prima una finta e nella seconda prova un attacco. A 5,33 secondi le posizioni dello stesso avversario nelle due prove distavano 16,33 metri.",
-                "Ho usato le due traiettorie per controllare la demo 29. Per ciascun ordine le posizioni registrate dei nemici coincidevano con quelle della versione precedente. Il confronto verifica la sequenza iniziale del combattimento. La durata dei fotogrammi richiede una misura a parte."
+                "Ho ripetuto l’inizio dello stesso combattimento due volte nella Demo 28. Nella prima prova ho ordinato alla squadra volante una finta. Nella seconda le ho ordinato di attaccare. A 5,33 secondi lo stesso avversario volante era a 16,33 metri dalla posizione dell’altra prova.",
+                "Ho usato quei due percorsi come verifica sulla Demo 29. Per entrambi gli ordini, le posizioni registrate combaciavano con la versione precedente. Il confronto dice se l’apertura è rimasta uguale, ma non quanto velocemente i fotogrammi arrivano sullo schermo."
               ]
             },
             {
               "id": "rendering",
-              "heading": "Meno calcoli, fotogrammi più veloci?",
+              "heading": "Meno lavoro produce fotogrammi più veloci?",
               "paragraphs": [
-                "Al porto ho evitato di inviare al motore di rendering 464 aggiornamenti relativi a un cortile lontano. I petali continuano a muoversi perché siano al posto giusto al ritorno del giocatore. Calcolo anche una volta sola l’orientamento di ciascuno dei 17 segmenti dell’armatura del Colosso e lo riuso per le 762 piastre.",
-                "Ho confrontato le demo 28 e 29 in tre coppie di prove per scena, alternando l’ordine delle versioni. Ho usato il rendering fuori schermo a 2304 × 1296 con scala fissa all’84%. Dopo cinque secondi di riscaldamento ho misurato venti secondi di gioco.",
-                "Al porto il tempo medio per fotogramma è sceso di 0,22 ms e il 95º percentile è salito di 0,14 ms. Contro il Colosso i due valori sono saliti rispettivamente di 0,59 ms e 1,37 ms. Sono le mediane delle differenze fra prove appaiate. La pressione sulla memoria è rimasta elevata. Con tre coppie e più modifiche insieme non posso isolare il costo della fontana o dell’armatura."
+                "Al porto ho smesso di inviare al renderer 464 aggiornamenti per gli oggetti di un cortile lontano, mantenendo però lo spostamento dei petali così che al ritorno del giocatore fossero al posto giusto. Ho anche calcolato una volta l’orientamento di ciascuno dei 17 segmenti dell’armatura del Colosso per riutilizzarlo su 762 placche.",
+                "Ho confrontato le Demo 28 e 29 in tre coppie di prove per scena, alternando l’ordine delle versioni, con rendering fuori schermo a 2304 × 1296 e scala fissa all’84%. Dopo cinque secondi di riscaldamento ho misurato venti secondi di gioco.",
+                "Al porto il tempo medio per fotogramma è sceso di 0,22 ms mentre il 95° percentile è salito di 0,14 ms. Nello scontro con il Colosso sono saliti rispettivamente di 0,59 ms e 1,37 ms. Con tre coppie di prove, pressione di memoria costante e più modifiche insieme, non potevo isolare il costo della fontana o dell’armatura."
+              ]
+            },
+            {
+              "id": "aradu-zero-verification",
+              "heading": "Invarianti fisici e visivi fino a MacDemo41",
+              "paragraphs": [
+                "Tra la Demo 29 e MacDemo41 ho spostato il lavoro dal singolo micro-intervento agli invarianti automatici: un combattente ricostruito (Mawj, 70.898 triangoli, 191,8 cm in Blender) superava tutti i test di caricamento ma entrava a 1,9 cm ed era invisibile; una cache statica di materiali liberata dal garbage collector faceva crashare l’evocazione di un boss; l’arena diurna bruciava gli emissivi notturni e lasciava filtrare i fulmini di Aradu su Mawj.",
+                "In MacDemo41 l’importatore verifica l’altezza fisica tra 170 e 220 cm, i materiali restano radicati su TStrongObjectPtr con un test che forza CollectGarbage prima dell’evocazione, il validatore anatomico mantiene 0 ginocchia invertite su 466 fotogrammi e 0 perdite elettriche, e una corsa di 1.398 fotogrammi a 2304 × 1296 chiude a 14,31 ms di media (69,9 fps, massimo 20,02 ms) con 0 scatti oltre i 25 ms e 11 suite QA su 11 senza errori."
               ]
             },
             {
               "id": "opponents",
-              "heading": "Cosa vede l’avversario?",
+              "heading": "Che cosa riesce a leggere un avversario?",
               "paragraphs": [
-                "Se Issa ripete la stessa mossa, l’avversario può riconoscerla, spostarsi di lato e contrattaccare. Se Issa cambia mossa, l’avversario deve tornare a osservarlo.",
-                "Ho dato agli avversari una memoria a breve termine delle azioni visibili. Verificano la distanza e se la visuale è libera. I comandi in attesa di esecuzione restano fuori dalla loro portata."
+                "Se Aradu ripete la stessa mossa, l’avversario può riconoscerla, spostarsi di lato e contrattaccare. Se Aradu cambia mossa, l’avversario deve tornare a osservarlo.",
+                "Ho dato agli avversari una memoria breve delle azioni visibili. Controllano distanza e linea di vista; un comando fermo nella coda di input resta fuori dalla loro portata."
               ]
             },
             {
               "id": "camera",
               "heading": "Due combattenti, una sola inquadratura",
               "paragraphs": [
-                "Quando Issa arretra fino al muro del cortile, la telecamera esaurisce lo spazio di manovra. Alzarla aiuta finché Issa non passa sotto un arco.",
-                "La telecamera verifica quanto spazio ha sopra di sé, regola l’altezza e amplia il campo visivo per inquadrare entrambi i combattenti. Il giocatore può continuare a orientarla con la levetta destra."
+                "Quando Aradu arretra fino al muro del cortile, la telecamera esaurisce lo spazio di manovra. Alzarla aiuta finché Aradu non passa sotto un arco.",
+                "La telecamera controlla lo spazio sopra di sé, regola l’altezza e allarga l’inquadratura per tenere entrambi i combattenti in campo, lasciando al giocatore il controllo con lo stick destro."
               ]
             },
             {
@@ -2233,12 +2241,12 @@
               "id": "series",
               "heading": "Chi ha risposto al telefono?",
               "paragraphs": [
-                "In Put Me Through, Dean chiede a una testimone se ha sentito Dre rispondere. Lei ricorda di aver sentito il telefono di Tasha annunciare che la chiamata era stata connessa. La distinzione cambia ciò che Dean può dedurre dalla registrazione.",
-                "Ho ripreso la questione nei tre capitoli di New York. Un’impiegata del Comune risulta presente mentre la figlia affigge volantini per ritrovarla. L’albergo ha già registrato l’arrivo di Issa prima che si presenti. In Shutdown è in discussione il valore di una firma."
+                "In Put Me Through, Harmattan chiede a una testimone se ha sentito Dre rispondere. Lei ricorda di aver sentito il telefono di Tasha annunciare che la chiamata era stata connessa. La distinzione cambia ciò che Harmattan può dedurre dalla registrazione.",
+                "Ho ripreso quella distinzione nei capitoli di New York. Un’impiegata del Comune risulta presente mentre la figlia affigge volantini per ritrovarla. L’albergo ha già registrato l’arrivo di Aradu prima che si presenti. In Shutdown è in discussione il valore di una firma."
               ]
             }
           ],
-          "status": "ARADU ZERO è una creazione di Root Research Group, dove lavoro come ricercatore. Le cinque parti della serie sono disponibili in inglese. La quinta comprende tre capitoli. Il prototipo in Unreal Engine è in sviluppo. Le misure provengono dalla versione per Mac."
+          "status": "ARADU ZERO è una creazione di Root Research Group, dove lavoro come ricercatore. Le cinque parti della serie sono disponibili in inglese, con la Parte 5 che prosegue fino a Restored e Private Party. Sia il prototipo PC in Unreal Engine 5.9 (MacDemo41) sia la versione Roblox sono in sviluppo attivo; le misure provengono dalla build Mac, mentre il feeling con il pad e la rete multigiocatore restano aperti."
         },
         "en": {
           "sections": [
@@ -2247,7 +2255,7 @@
               "heading": "How the game reads a tap",
               "paragraphs": [
                 "I set the threshold for aiming at 200 milliseconds. In two isolated tests the last sample with the button down came at 199 and 200 milliseconds respectively. The earlier sample left the game with a tap, even though I released the button at the same time in both tests.",
-                "In Demo 29 the game checks the duration again on release. I replayed taps, holds and cancellations for Issa and Dean at 30, 60 and 120 Hz. The packaged Mac build distinguished the three actions at each rate. These were scripted inputs. I still need to test how the timing feels on a controller."
+                "In Demo 29 the game checks the duration again on release. I replayed taps, holds and cancellations for Aradu and Harmattan at 30, 60 and 120 Hz. The packaged Mac build distinguished the three actions at each rate. These were scripted inputs; live controller feel remains to be tested."
               ]
             },
             {
@@ -2255,7 +2263,7 @@
               "heading": "Two orders at Tangier Harbor",
               "paragraphs": [
                 "I replayed the opening of the same fight twice in Demo 28. In the first run I told the flying squad to feint. In the second I told it to attack. At 5.33 seconds the same flyer was 16.33 metres from its position in the other run.",
-                "I used those two paths as a check on Demo 29. For each order, the recorded enemy positions matched the earlier build. That comparison tells me whether the opening changed. It says little about how quickly each frame reached the screen."
+                "I used those two paths as a check on Demo 29. For each order, the recorded enemy positions matched the earlier build. That comparison tells me whether the opening changed; it says little about how quickly each frame reached the screen."
               ]
             },
             {
@@ -2264,14 +2272,22 @@
               "paragraphs": [
                 "At the harbor, I stopped sending the renderer 464 updates for objects in a distant courtyard. I kept the petals drifting so they would be in the right place when the player returned. I also calculated the orientation of each of the Colossus’s 17 armour segments once and reused it across 762 plates.",
                 "I compared Demos 28 and 29 in three pairs of runs per scene, alternating the order of the builds. Each run rendered offscreen at 2304 × 1296 with the render scale fixed at 84%. After a five-second warm-up I measured 20 seconds of play.",
-                "At the harbor, mean frame time fell by 0.22 ms while the 95th percentile rose by 0.14 ms. In the Colossus fight they rose by 0.59 ms and 1.37 ms respectively. These are medians of the paired changes. Memory pressure stayed high throughout. With three pairs and several changes in the same build, I can’t isolate the cost of the fountain or the armour."
+                "At the harbor, mean frame time fell by 0.22 ms while the 95th percentile rose by 0.14 ms. In the Colossus fight they rose by 0.59 ms and 1.37 ms respectively. With three pairs, sustained memory pressure and several changes in the same build, I could not isolate the cost of the fountain or the armour."
+              ]
+            },
+            {
+              "id": "aradu-zero-verification",
+              "heading": "Physical and visual invariants through MacDemo41",
+              "paragraphs": [
+                "Between Demo 29 and MacDemo41, I shifted from isolated tweaks to automated invariants: a rebuilt fighter (Mawj, 70,898 triangles, 191.8 cm in Blender) passed every mesh-load check yet imported at 1.9 cm and vanished; an unrooted static material cache freed by garbage collection crashed a boss summon; adding a bright daylight arena blew out night-tuned shaders and leaked Aradu’s lightning onto Mawj.",
+                "In MacDemo41, the importer asserts physical bounds between 170 and 220 cm, cached materials stay rooted via TStrongObjectPtr under a forced-GC summon test, the anatomical validator holds 0 backward knees across 466 frames alongside 0 lightning leaks, and a 1,398-frame offscreen run at 2304 × 1296 averages 14.31 ms (69.9 fps, max 20.02 ms) with 0 hitches over 25 ms and 11/11 passing QA suites."
               ]
             },
             {
               "id": "opponents",
               "heading": "What can a rival see?",
               "paragraphs": [
-                "If Issa keeps using the same move, a rival can pick up the pattern, step aside and counter. Change the move and the rival has to watch again.",
+                "If Aradu keeps using the same move, a rival can pick up the pattern, step aside and counter. Change the move and the rival has to watch again.",
                 "I gave opponents a short memory of visible actions. They check distance and line of sight. A button press waiting in the input queue stays out of reach."
               ]
             },
@@ -2279,7 +2295,7 @@
               "id": "camera",
               "heading": "Two fighters, one frame",
               "paragraphs": [
-                "Back Issa up against the courtyard wall and the camera runs out of room. Raising it helps until he slips under an arch.",
+                "Back Aradu up against the courtyard wall and the camera runs out of room. Raising it helps until he slips under an arch.",
                 "The camera checks the space overhead, adjusts its height and widens the view to fit both fighters. The player can still steer it with the right stick."
               ]
             },
@@ -2296,54 +2312,62 @@
               "id": "series",
               "heading": "Who answered the phone?",
               "paragraphs": [
-                "In Put Me Through, Dean asks a witness whether she heard Dre answer. She remembers hearing Tasha’s phone announce a connection. The distinction changes what Dean can infer from the recording.",
-                "I returned to that distinction in the three New York chapters. A clerk appears on a city attendance register while her daughter puts up missing-person posters. The hotel has checked Issa in before he arrives. By Shutdown, the disputed evidence is a signature."
+                "In Put Me Through, Harmattan asks a witness whether she heard Dre answer. She remembers hearing Tasha’s phone announce a connection. The distinction changes what Harmattan can infer from the recording.",
+                "I returned to that distinction in the New York chapters. A clerk appears on a city attendance register while her daughter puts up missing-person posters. The hotel has checked Aradu in before he arrives. By Shutdown, the disputed evidence is a signature."
               ]
             }
           ],
-          "status": "ARADU ZERO is a creation of Root Research Group, where I work as a researcher. The five parts of the series are available in English. Part 5 has three chapters. The Unreal Engine prototype remains in development. The measurements here come from the Mac build."
+          "status": "ARADU ZERO is a creation of Root Research Group, where I work as a researcher. The five parts of the series are available in English, with Part 5 continuing through Restored and Private Party. Both the Unreal Engine 5.9 PC prototype (MacDemo41) and the Roblox build are in active development; measurements here come from the Mac build, while live controller feel and multi-player networking remain open."
         },
         "fr": {
           "sections": [
             {
               "id": "input",
-              "heading": "Comment le jeu reconnaît un appui bref",
+              "heading": "Comment le jeu interprète un appui bref",
               "paragraphs": [
-                "J’ai fixé à 200 millisecondes le seuil de déclenchement de la visée. Lors de deux essais isolés, le dernier relevé de la touche enfoncée est intervenu à 199 puis à 200 millisecondes. Dans le premier cas, le jeu a retenu un appui bref, alors que j’avais relâché la touche au même instant dans les deux essais.",
-                "Dans la démo 29, le jeu vérifie à nouveau la durée au moment du relâchement. J’ai simulé des appuis brefs, des appuis prolongés et des annulations avec Issa et Dean à 30, 60 et 120 Hz. La version Mac a distingué les trois gestes à chaque fréquence. Il reste à apprécier le délai manette en main."
+                "J’ai fixé à 200 millisecondes le seuil de passage en visée. Dans deux essais isolés, la dernière lecture de la touche enfoncée s’est produite à 199 puis à 200 millisecondes. La première lecture a laissé le jeu sur un appui bref, alors que j’avais relâché la touche au même instant dans les deux essais.",
+                "Dans la démo 29, le jeu vérifie à nouveau la durée au moment du relâchement. J’ai simulé des appuis brefs, des appuis prolongés et des annulations avec Aradu et Harmattan à 30, 60 et 120 Hz. La version Mac a distingué les trois gestes à chaque fréquence. Il s’agissait d’entrées scriptées : le ressenti manette en main reste à éprouver."
               ]
             },
             {
               "id": "aradu-zero-harbor",
               "heading": "Deux ordres au port de Tanger",
               "paragraphs": [
-                "Dans la démo 28, j’ai rejoué deux fois le début du même combat. J’ai demandé à l’escadrille de feinter, puis d’attaquer lors du second essai. Au bout de 5,33 secondes, les deux positions du même adversaire en vol étaient distantes de 16,33 mètres.",
-                "J’ai repris ces deux trajectoires comme référence pour la démo 29. Pour chaque ordre, les positions enregistrées des adversaires coïncidaient avec celles de la version précédente. Ce contrôle porte sur le déroulement du combat. La durée de chaque image demande une autre mesure."
+                "J’ai rejoué deux fois le début du même combat dans la démo 28. Dans le premier essai, j’ai demandé à l’escouade volante de feinter. Dans le second, je lui ai ordonné d’attaquer. À 5,33 secondes, le même ennemi volant se trouvait à 16,33 mètres de sa position dans l’autre essai.",
+                "Ces deux trajectoires m’ont servi de point de comparaison dans la démo 29. Pour chaque ordre, les positions enregistrées correspondaient à la version précédente. Cette comparaison indique si l’ouverture a changé, mais ne dit pas à quelle vitesse les images atteignent l’écran."
               ]
             },
             {
               "id": "rendering",
-              "heading": "Moins de calculs, des images plus rapides ?",
+              "heading": "Moins de travail donne-t-il des images plus rapides ?",
               "paragraphs": [
-                "Au port, j’ai supprimé l’envoi au moteur de rendu de 464 mises à jour concernant une cour éloignée. Les pétales continuent de dériver pour se retrouver au bon endroit au retour du joueur. Je calcule aussi une seule fois l’orientation de chacun des 17 segments de l’armure du Colosse pour positionner ses 762 plaques.",
-                "Pour chaque scène, j’ai comparé les démos 28 et 29 sur trois paires d’essais en alternant l’ordre des versions. Le rendu hors écran était réglé sur 2 304 × 1 296, à une échelle fixe de 84 %. Après cinq secondes de mise en route, j’ai mesuré vingt secondes de jeu.",
-                "Au port, le temps moyen par image a baissé de 0,22 ms et le 95ᵉ centile a augmenté de 0,14 ms. Face au Colosse, les deux valeurs ont augmenté de 0,59 ms et de 1,37 ms. Ces chiffres sont les médianes des écarts par paire. La pression sur la mémoire est restée forte. Avec trois paires et plusieurs modifications à la fois, je ne peux pas isoler le coût de la fontaine ou de l’armure."
+                "Au port, j’ai cessé d’envoyer au moteur de rendu 464 mises à jour pour les éléments d’une cour éloignée, tout en laissant les pétales dériver pour qu’ils soient à leur place au retour du joueur. J’ai aussi calculé une seule fois l’orientation de chacun des 17 segments de l’armure du Colosse pour la réutiliser sur 762 plaques.",
+                "J’ai comparé les démos 28 et 29 sur trois paires d’essais par scène en alternant l’ordre des versions, avec rendu hors écran en 2304 × 1296 et échelle fixée à 84 %. Après cinq secondes de mise en route, j’ai mesuré vingt secondes de jeu.",
+                "Au port, le temps moyen par image a reculé de 0,22 ms tandis que le 95e centile augmentait de 0,14 ms. Face au Colosse, ils ont augmenté respectivement de 0,59 ms et 1,37 ms. Avec trois paires, une pression mémoire soutenue et plusieurs modifications simultanées, je ne pouvais pas isoler le coût propre de la fontaine ou de l’armure."
+              ]
+            },
+            {
+              "id": "aradu-zero-verification",
+              "heading": "Invariants physiques et visuels jusqu’à MacDemo41",
+              "paragraphs": [
+                "Entre la démo 29 et MacDemo41, je suis passé d’ajustements isolés à des invariants automatiques : un combattant reconstruit (Mawj, 70 898 triangles, 191,8 cm dans Blender) passait tous les tests de chargement mais entrait à 1,9 cm et disparaissait ; un cache statique de matériaux libéré par le ramasse-miettes faisait planter l’invocation d’un boss ; l’arène diurne saturait les matériaux nocturnes et laissait fuir les éclairs d’Aradu sur Mawj.",
+                "Dans MacDemo41, l’importateur impose une taille physique entre 170 et 220 cm, les matériaux restent enracinés via TStrongObjectPtr avec un test forçant CollectGarbage avant invocation, le validateur anatomique garde 0 genou inversé sur 466 images et 0 fuite d’éclair, et un parcours hors écran de 1 398 images en 2304 × 1296 atteint 14,31 ms en moyenne (69,9 ips, max 20,02 ms) avec 0 saccade au-delà de 25 ms et 11 suites QA sur 11 sans erreur."
               ]
             },
             {
               "id": "opponents",
-              "heading": "Que voit l’adversaire ?",
+              "heading": "Que peut observer un adversaire ?",
               "paragraphs": [
-                "Si Issa répète le même geste, son adversaire peut repérer cette habitude, faire un pas de côté et riposter. Dès qu’Issa change de geste, son adversaire doit l’observer de nouveau.",
-                "J’ai donné aux adversaires une mémoire à court terme des actions visibles. Ils vérifient la distance et s’assurent que rien ne leur masque la vue. Les commandes en attente d’exécution leur restent inaccessibles."
+                "Si Aradu répète le même geste, son adversaire peut repérer cette habitude, faire un pas de côté et riposter. Dès qu’Aradu change de geste, son adversaire doit l’observer de nouveau.",
+                "J’ai doté les adversaires d’une mémoire courte des actions visibles. Ils tiennent compte de la distance et de la ligne de vue ; une touche en attente dans la file de commandes reste hors de leur portée."
               ]
             },
             {
               "id": "camera",
-              "heading": "Deux combattants dans le même cadre",
+              "heading": "Deux combattants, un seul cadre",
               "paragraphs": [
-                "Quand Issa recule jusqu’au mur de la cour, la caméra manque de place. La faire monter aide, jusqu’au moment où Issa passe sous une arche.",
-                "La caméra mesure l’espace disponible au-dessus d’elle, ajuste sa hauteur et élargit le champ pour cadrer les deux combattants. Le joueur garde la main sur l’orientation avec le stick droit."
+                "Quand Aradu recule jusqu’au mur de la cour, la caméra manque de place. La faire monter aide, jusqu’au moment où Aradu passe sous une arche.",
+                "La caméra mesure le dégagement au-dessus d’elle, ajuste sa hauteur et élargit le cadre pour garder les deux combattants à l’écran, tout en laissant la main au stick droit."
               ]
             },
             {
@@ -2357,56 +2381,64 @@
             },
             {
               "id": "series",
-              "heading": "Qui a décroché ?",
+              "heading": "Qui a répondu au téléphone ?",
               "paragraphs": [
-                "Dans Put Me Through, Dean demande à une témoin si elle a entendu Dre répondre. Elle se souvient que le téléphone de Tasha a annoncé que la communication était établie. Cette nuance change ce que Dean peut déduire de l’enregistrement.",
-                "J’ai repris cette distinction dans les trois chapitres new-yorkais. Une employée de la ville est inscrite comme présente alors que sa fille placarde des avis de disparition. L’hôtel a enregistré l’arrivée d’Issa avant qu’il ne se présente. Dans Shutdown, c’est la valeur d’une signature qui est en jeu."
+                "Dans Put Me Through, Harmattan demande à une témoin si elle a entendu Dre répondre. Elle se souvient que le téléphone de Tasha a annoncé que la communication était établie. Cette nuance change ce que Harmattan peut déduire de l’enregistrement.",
+                "J’ai repris cette distinction dans les chapitres new-yorkais. Une employée de la ville est inscrite comme présente alors que sa fille placarde des avis de disparition. L’hôtel a déjà enregistré l’arrivée d’Aradu avant qu’il ne se présente. Dans Shutdown, la preuve contestée est une signature."
               ]
             }
           ],
-          "status": "ARADU ZERO est une création de Root Research Group, où je travaille comme chercheur. Les cinq parties de la série sont disponibles en anglais. La cinquième comprend trois chapitres. Le prototype sous Unreal Engine est en développement. Les mesures proviennent de la version Mac."
+          "status": "ARADU ZERO est une création de Root Research Group, où je travaille comme chercheur. Les cinq parties de la série sont disponibles en anglais, la partie 5 se poursuivant jusqu’à Restored et Private Party. Le prototype PC sous Unreal Engine 5.9 (MacDemo41) et la version Roblox sont en développement actif ; les mesures proviennent de la version Mac, tandis que le ressenti manette en main et le réseau multijoueur restent ouverts."
         },
         "pt": {
           "sections": [
             {
               "id": "input",
-              "heading": "Como o jogo reconhece um toque breve",
+              "heading": "Como o jogo interpreta um toque breve",
               "paragraphs": [
-                "Fixei em 200 milissegundos o limiar para começar a apontar. Em dois ensaios isolados, a última leitura do botão premido ocorreu aos 199 e aos 200 milissegundos. No primeiro caso, o jogo registou um toque breve, embora eu tenha soltado o botão no mesmo instante em ambos os ensaios.",
-                "Na demonstração 29, o jogo volta a verificar a duração quando se solta o botão. Simulei toques breves, pressões prolongadas e cancelamentos com Issa e Dean a 30, 60 e 120 Hz. A versão para Mac distinguiu os três gestos em todas as frequências. Falta avaliar o tempo de resposta com o comando na mão."
+                "Defini o limiar para apontar nos 200 milissegundos. Em dois ensaios isolados, a última leitura com o botão premido ocorreu aos 199 e aos 200 milissegundos. No primeiro caso, o jogo registou um toque breve, embora eu tivesse soltado o botão no mesmo instante nos dois ensaios.",
+                "Na Demo 29, o jogo volta a verificar a duração ao soltar o botão. Repeti toques breves, pressões longas e cancelamentos com Aradu e Harmattan a 30, 60 e 120 Hz. A versão para Mac distinguiu os três gestos em todas as frequências. Eram entradas simuladas; falta avaliar a resposta com um comando nas mãos."
               ]
             },
             {
               "id": "aradu-zero-harbor",
               "heading": "Duas ordens no porto de Tânger",
               "paragraphs": [
-                "Na demonstração 28, repeti duas vezes o início do mesmo combate. Dei à esquadrilha a ordem de simular um ataque no primeiro ensaio e de atacar no segundo. Aos 5,33 segundos, as posições do mesmo adversário no ar distavam 16,33 metros entre os ensaios.",
-                "Usei as duas trajetórias como referência para a demonstração 29. Para cada ordem, as posições registadas dos adversários coincidiram com as da versão anterior. Esta comparação permite verificar a sequência inicial do combate. A duração de cada fotograma exige outra medição."
+                "Repeti o início do mesmo combate duas vezes na Demo 28. Na primeira, ordenei ao esquadrão voador que fizesse uma finta. Na segunda, ordenei-lhe que atacasse. Aos 5,33 segundos, o mesmo adversário voador estava a 16,33 metros da posição que ocupara no outro ensaio.",
+                "Usei esses dois percursos como referência na Demo 29. Em cada ordem, as posições registadas coincidiram com a versão anterior. A comparação mostra se a abertura mudou, mas diz pouco sobre a rapidez com que cada fotograma chega ao ecrã."
               ]
             },
             {
               "id": "rendering",
-              "heading": "Menos cálculos, fotogramas mais rápidos?",
+              "heading": "Menos trabalho significa fotogramas mais rápidos?",
               "paragraphs": [
-                "No porto, deixei de enviar ao motor de renderização 464 atualizações de objetos num pátio distante. As pétalas continuam a mover-se para estarem no sítio certo quando o jogador regressar. Também passei a calcular uma só vez a orientação de cada um dos 17 segmentos da armadura do Colosso e a reutilizá-la nas 762 placas.",
-                "Comparei as demonstrações 28 e 29 em três pares de ensaios por cena, alternando a ordem das versões. A renderização decorreu fora do ecrã, com saída de 2304 × 1296 e escala fixa de 84%. Após cinco segundos de aquecimento, medi vinte segundos de jogo.",
-                "No porto, o tempo médio por fotograma diminuiu 0,22 ms e o percentil 95 subiu 0,14 ms. No combate com o Colosso, os dois valores subiram, respetivamente, 0,59 ms e 1,37 ms. Os valores são as medianas das diferenças entre os ensaios de cada par. A pressão sobre a memória manteve-se elevada. Com três pares e várias alterações em simultâneo, não consigo isolar o custo da fonte ou da armadura."
+                "No porto, deixei de enviar ao motor de renderização 464 atualizações relativas a objetos de um pátio distante, mantendo o movimento das pétalas para que estivessem no sítio certo quando o jogador regressasse. Também calculei uma só vez a orientação de cada um dos 17 segmentos da armadura do Colosso para a reutilizar em 762 placas.",
+                "Comparei as Demos 28 e 29 em três pares de ensaios por cena, alternando a ordem das versões, com renderização fora de ecrã a 2304 × 1296 e escala fixa nos 84%. Após cinco segundos de aquecimento, medi vinte segundos de jogo.",
+                "No porto, o tempo médio por fotograma desceu 0,22 ms, enquanto o percentil 95 subiu 0,14 ms. No combate com o Colosso, subiram 0,59 ms e 1,37 ms. Com três pares de ensaios, pressão de memória constante e várias alterações na mesma versão, não consegui isolar o custo da fonte ou da armadura."
+              ]
+            },
+            {
+              "id": "aradu-zero-verification",
+              "heading": "Invariantes físicos e visuais até MacDemo41",
+              "paragraphs": [
+                "Entre a Demo 29 e MacDemo41, passei de ajustes pontuais para invariantes automáticos: um lutador reconstruído (Mawj, 70 898 triângulos, 191,8 cm no Blender) passava todos os testes de carregamento mas entrava com 1,9 cm e desaparecia; uma cache estática de materiais libertada pelo coletor de lixo fazia falhar a invocação de um chefe; a arena diurna estourava os materiais noturnos e deixava escapar relâmpagos de Aradu sobre Mawj.",
+                "Em MacDemo41, o importador exige altura física entre 170 e 220 cm, os materiais ficam enraizados em TStrongObjectPtr com um teste que força CollectGarbage antes da invocação, o validador anatómico mantém 0 joelhos invertidos em 466 fotogramas e 0 fugas elétricas, e uma corrida de 1 398 fotogramas a 2304 × 1296 fecha nos 14,31 ms de média (69,9 fps, máximo 20,02 ms) com 0 soluços acima de 25 ms e 11 em 11 suites QA sem erros."
               ]
             },
             {
               "id": "opponents",
-              "heading": "O que vê o adversário?",
+              "heading": "O que consegue um adversário ler?",
               "paragraphs": [
-                "Se Issa repetir o mesmo movimento, o adversário pode reconhecer o padrão, dar um passo para o lado e contra-atacar. Quando Issa muda de movimento, o adversário tem de voltar a observá-lo.",
-                "Dei aos adversários uma memória de curto prazo das ações visíveis. Verificam a distância e se têm o campo de visão desimpedido. Os comandos que aguardam execução ficam fora do seu alcance."
+                "Se Aradu insistir no mesmo golpe, o adversário reconhece o padrão, desvia-se e contra-ataca. Quando Aradu varia o golpe, o adversário tem de voltar a observá-lo.",
+                "Dei aos adversários uma memória curta das ações visíveis. Avaliam a distância e a linha de visão; um botão ainda em espera na fila de comandos fica fora do seu alcance."
               ]
             },
             {
               "id": "camera",
-              "heading": "Dois lutadores no mesmo enquadramento",
+              "heading": "Dois lutadores, um só enquadramento",
               "paragraphs": [
-                "Quando Issa recua até à parede do pátio, a câmara fica sem espaço. Subir a câmara ajuda até Issa passar por baixo de um arco.",
-                "A câmara mede o espaço livre por cima, ajusta a altura e alarga o campo de visão para enquadrar os dois lutadores. Quem joga continua a orientar a câmara com o manípulo direito."
+                "Quando Aradu recua até ao muro do pátio, a câmara fica sem espaço. Subi-la ajuda até ele passar sob um arco.",
+                "A câmara mede o espaço livre por cima, ajusta a altura e abre o plano para manter os dois lutadores em cena, deixando o manípulo direito livre para o jogador."
               ]
             },
             {
@@ -2422,12 +2454,12 @@
               "id": "series",
               "heading": "Quem atendeu o telefone?",
               "paragraphs": [
-                "Em Put Me Through, Dean pergunta a uma testemunha se ouviu Dre atender. Ela lembra-se de ouvir o telefone de Tasha anunciar que a ligação tinha sido estabelecida. A distinção muda o que Dean pode deduzir da gravação.",
-                "Retomei a questão nos três capítulos de Nova Iorque. Uma funcionária municipal consta do registo de presenças enquanto a filha afixa cartazes à sua procura. O hotel já registou a entrada de Issa antes de ele chegar. Em Shutdown, está em causa o valor de uma assinatura."
+                "Em Put Me Through, Harmattan pergunta a uma testemunha se ouviu Dre atender. Ela lembra-se de ouvir o telefone de Tasha anunciar que a chamada tinha sido estabelecida. A diferença altera o que Harmattan pode deduzir da gravação.",
+                "Regressei a essa distinção nos capítulos de Nova Iorque. Uma funcionária municipal consta do registo de presenças enquanto a filha afixa cartazes à sua procura. O hotel registou a entrada de Aradu antes da sua chegada. Em Shutdown, a prova em disputa é uma assinatura."
               ]
             }
           ],
-          "status": "ARADU ZERO é uma criação da Root Research Group, onde trabalho como investigador. As cinco partes da série estão disponíveis em inglês. A quinta tem três capítulos. O protótipo em Unreal Engine está em desenvolvimento. As medições foram feitas na versão para Mac."
+          "status": "ARADU ZERO é uma criação da Root Research Group, onde trabalho como investigador. As cinco partes da série estão disponíveis em inglês, com a Parte 5 a avançar até Restored e Private Party. Tanto o protótipo de PC em Unreal Engine 5.9 (MacDemo41) como a versão Roblox estão em desenvolvimento ativo; as medições vêm da versão Mac, enquanto a sensação no comando e a rede multijogador continuam em aberto."
         }
       }
     }

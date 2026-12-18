@@ -312,10 +312,10 @@
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
   <h2 id="section-1">Uso</h2>
   <ul>
-  <li>Ricevute deterministiche e hash commitment creano tracce di settlement verificabili.</li>
-  <li>Leasing e routing guidati dallo scheduler mantengono capacità e assegnazione prevedibili.</li>
-  <li>Heartbeat e attestazioni dei provider rafforzano liveness e trust scoring.</li>
-  <li>Gateway compatibile OpenAI con validazione canonica delle richieste, accounting token e controlli di rate.</li>
+  <li>Ricevute deterministiche e hash commitment vincolano richiesta, risposta e conteggio token prima del settlement.</li>
+  <li>Lo scheduler assegna lease temporizzati e instrada il carico sulla capacità dichiarata dai provider.</li>
+  <li>Heartbeat periodici e attestazioni firmate segnalano i nodi inattivi prima della nuova assegnazione.</li>
+  <li>Il gateway compatibile OpenAI normalizza le richieste, contabilizza i token e applica limiti di frequenza.</li>
 </ul>
 </section>
 <!-- project-evidence:chattypatty:start -->

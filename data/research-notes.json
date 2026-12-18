@@ -4,7 +4,7 @@
       "slug": "aradu-zero-harbor",
       "project": "aradu-zero",
       "published": "2026-12-16",
-      "modified": "2026-12-16",
+      "modified": "2026-12-18",
       "reviewed_source_date": "2026-12-16",
       "locales": {
         "it": {
@@ -21,8 +21,8 @@
             {
               "heading": "Di nuovo nel cortile",
               "paragraphs": [
-                "Nella Demo 28 Issa e Dean possono combattere al porto di Tangeri. Il cortile è a un chilometro di distanza, del tutto fuori vista. Il codice che lo anima continua a girare. Ho contato 36 lanterne, 72 falene, 220 petali e 136 gocce d’acqua nella fontana. Quando ci sono tutti, in un solo passaggio il gioco aggiorna la posizione e l’orientamento di 464 oggetti.",
-                "È possibile che la scheda grafica eviti già di disegnare l’intera scena. Vorrei misurare quanto costa continuare a inviarle quegli aggiornamenti. Con i petali c’è una complicazione. Ogni petalo si sposta a partire dall’ultima posizione che ha occupato. Se li fermassi mentre Issa è lontano, al ritorno potrebbe ritrovare la stessa manciata di petali sospesi a mezz’aria.",
+                "Nella Demo 28 Aradu e Harmattan possono combattere al porto di Tangeri. Il cortile è a un chilometro di distanza, del tutto fuori vista. Il codice che lo anima continua a girare. Ho contato 36 lanterne, 72 falene, 220 petali e 136 gocce d’acqua nella fontana. Quando ci sono tutti, in un solo passaggio il gioco aggiorna la posizione e l’orientamento di 464 oggetti.",
+                "È possibile che la scheda grafica eviti già di disegnare l’intera scena. Vorrei misurare quanto costa continuare a inviarle quegli aggiornamenti. Con i petali c’è una complicazione. Ogni petalo si sposta a partire dall’ultima posizione che ha occupato. Se li fermassi mentre Aradu è lontano, al ritorno potrebbe ritrovare la stessa manciata di petali sospesi a mezz’aria.",
                 "Il Colosso mi ha dato un’altra idea. La sua armatura ha 762 placche. Ciascuna può staccarsi quando viene colpita, quindi voglio mantenerle indipendenti. Ma le placche sono distribuite su appena 17 segmenti dello scheletro. Il gioco ricalcola l’orientamento di un segmento per ogni placca che vi è fissata. Dovrebbe bastare calcolarlo una sola volta per segmento a ogni cambio di posa."
               ]
             },
@@ -37,21 +37,21 @@
             {
               "heading": "Un millisecondo sul controller",
               "paragraphs": [
-                "Ho fatto una prova più semplice con il teletrasporto di Issa. Tieni premuto L2 e premi Quadrato. Un tocco può riportare Issa al punto segnato. Se tieni premuto un po’ più a lungo, puoi scegliere dove andare.",
+                "Ho fatto una prova più semplice con il teletrasporto di Aradu. Tieni premuto L2 e premi Quadrato. Un tocco può riportare Aradu al punto segnato. Se tieni premuto un po’ più a lungo, puoi scegliere dove andare.",
                 "In due prove isolate ho rilasciato i tasti dopo 201 millisecondi. Quando l’ultima lettura con Quadrato ancora premuto è avvenuta a 199 millisecondi, il gioco ha riconosciuto un tocco. Quando è avvenuta a 200, si è attivata la mira e il rilascio ha dato il comando di teletrasporto. Ho rilasciato i tasti nello stesso istante. È cambiato il momento in cui il gioco ne ha letto lo stato.",
-                "Ecco perché voglio ripetere gli stessi comandi a diverse frequenze di fotogrammi. Se un fotogramma più veloce cambia la destinazione di Issa, ho cambiato i comandi."
+                "Ecco perché voglio ripetere gli stessi comandi a diverse frequenze di fotogrammi. Se un fotogramma più veloce cambia la destinazione di Aradu, ho cambiato i comandi."
               ]
             },
             {
               "heading": "Sei segni, quattro nomi di file",
               "paragraphs": [
-                "Issa può segnare un punto e tornarci con il teletrasporto. Con due combattenti e tre luoghi ci sono sei combinazioni. Ho provato ciascuna con le due regole che assegnano i nomi ai file di salvataggio. Quella usata nelle prove automatiche ha prodotto sei nomi distinti. Quella usata in partita ne ha prodotti quattro.",
+                "Aradu può segnare un punto e tornarci con il teletrasporto. Con due combattenti e tre luoghi ci sono sei combinazioni. Ho provato ciascuna con le due regole che assegnano i nomi ai file di salvataggio. Quella usata nelle prove automatiche ha prodotto sei nomi distinti. Quella usata in partita ne ha prodotti quattro.",
                 "Tangeri e il porto conservano in memoria due segni distinti, ma ciascun combattente ha un solo file per entrambi i luoghi. Se salvi un nuovo segno al porto, quello di Tangeri può continuare a funzionare finché non esci dal gioco. Al successivo avvio, Tangeri può rifiutare le coordinate del porto e lasciarti senza un segno in città.",
                 "Per il prossimo test voglio salvare un segno in entrambi i luoghi, chiudere il gioco e ricaricare i segni in ordine inverso. Userò lo stesso codice che assegna i nomi ai file durante una partita, in una cartella vuota riservata alla prova. La differenza tra quattro e sei si nascondeva nel test stesso."
               ]
             }
           ],
-          "scope": "Ho usato i dati registrati durante una partita con la Demo 27, due sequenze iniziali di combattimento programmate nella Demo 28 e verifiche isolate dei comandi e della logica di salvataggio. Non ho ancora misurato i tempi di una versione del gioco con gli aggiornamenti del cortile sospesi. Resta da capire quanto incida la fontana sul tempo necessario per ogni fotogramma."
+          "scope": "Ho usato i dati registrati durante una partita con la Demo 27, due sequenze iniziali di combattimento programmate nella Demo 28 e verifiche isolate dei comandi e della logica di salvataggio. In quella fase non avevo ancora misurato il costo isolato della fontana; i risultati successivi fino a MacDemo41 sono raccolti nella nota di verifica dedicata."
         },
         "en": {
           "title": "The fountain a kilometre from the fight",
@@ -67,8 +67,8 @@
             {
               "heading": "Back in the courtyard",
               "paragraphs": [
-                "In Demo 28, Issa and Dean can fight at Tangier Harbor. The courtyard is a kilometre away, well out of sight. Its animation code still runs. I counted 36 lanterns, 72 moths, 220 petals and 136 drops of water in the fountain. With everything in place, that’s 464 positions and orientations to update in a single pass.",
-                "The graphics card may already skip drawing all of it. I’d like to measure what it costs to keep sending those updates. There’s a catch with the petals. Each one drifts from its last position. Freeze them while Issa is away and he could come back to the same handful of petals hanging in the air.",
+                "In Demo 28, Aradu and Harmattan can fight at Tangier Harbor. The courtyard is a kilometre away, well out of sight. Its animation code still runs. I counted 36 lanterns, 72 moths, 220 petals and 136 drops of water in the fountain. With everything in place, that’s 464 positions and orientations to update in a single pass.",
+                "The graphics card may already skip drawing all of it. I’d like to measure what it costs to keep sending those updates. There’s a catch with the petals. Each one drifts from its last position. Freeze them while Aradu is away and he could come back to the same handful of petals hanging in the air.",
                 "The Colossus gave me a second place to look. Its armour has 762 plates. Each can fly off on impact, so I want to keep them independent. But the plates sit on just 17 sections of the skeleton. The game works out which way a section is pointing again for every plate on it. Once per section, each time the pose changes, should be enough."
               ]
             },
@@ -83,21 +83,21 @@
             {
               "heading": "One millisecond on the controller",
               "paragraphs": [
-                "I tried a smaller experiment with Issa’s teleport. Hold L2 and press Square. A tap can take Issa back to his mark. Hold it a little longer and you get to aim.",
+                "I tried a smaller experiment with Aradu’s teleport. Hold L2 and press Square. A tap can take Aradu back to his mark. Hold it a little longer and you get to aim.",
                 "In two isolated tests I released the buttons at 201 milliseconds. When the last check found Square held at 199 milliseconds, the game read a tap. When that check fell at 200, it began aiming and the release requested travel. The release time was identical. What changed was when the game looked.",
-                "That’s why I want to replay the same inputs at different frame rates. If a faster frame changes where Issa goes, I’ve changed the controls."
+                "That’s why I want to replay the same inputs at different frame rates. If a faster frame changes where Aradu goes, I’ve changed the controls."
               ]
             },
             {
               "heading": "Six marks, four filenames",
               "paragraphs": [
-                "Issa can mark a spot and teleport back to it. I ran the six combinations of two fighters and three locations through two versions of the rule that names the save file. The version used by automated replays gave me six different names. The version players get gave me four.",
+                "Aradu can mark a spot and teleport back to it. I ran the six combinations of two fighters and three locations through two versions of the rule that names the save file. The version used by automated replays gave me six different names. The version players get gave me four.",
                 "Tangier and the harbor keep separate marks in memory, but each fighter has just one file for the two locations. Save a new mark at the harbor and the old one can still work until you quit. The next time the game starts, Tangier can reject the harbor coordinates and leave you with no mark there.",
                 "Next time I’ll save in both places, close the game and load them in reverse order. I want the test to use the same naming rule a player gets. The only thing I need to change is the folder where the files go."
               ]
             }
           ],
-          "scope": "I used recorded play from Demo 27, two scripted openings from Demo 28 and isolated checks of the controls and save logic. I haven’t timed a build with the courtyard updates paused. The frame cost of the fountain is still an open question."
+          "scope": "I used recorded play from Demo 27, two scripted openings from Demo 28 and isolated checks of the controls and save logic. At this stage I had not isolated the frame cost of the fountain itself; the later builds through MacDemo41 are covered in the follow-up verification note."
         },
         "fr": {
           "title": "La fontaine à un kilomètre du combat",
@@ -113,8 +113,8 @@
             {
               "heading": "Retour dans la cour",
               "paragraphs": [
-                "Dans la démo 28, Issa et Dean peuvent se battre au port de Tanger. À un kilomètre de là, la cour est hors de vue. Le code qui l’anime continue pourtant de s’exécuter. J’ai compté 36 lanternes, 72 papillons de nuit, 220 pétales et 136 gouttes d’eau dans la fontaine. Quand tout est en place, cela fait 464 éléments dont il faut mettre à jour la position et l’orientation à chaque passage.",
-                "Il se peut que la carte graphique évite déjà de dessiner toute cette scène. J’aimerais mesurer ce que coûte l’envoi de ces mises à jour. Les pétales posent une difficulté particulière. Pour savoir où va chaque pétale, le jeu repart de sa dernière position. Si je suspends leur mouvement en l’absence d’Issa, il risque de retrouver à son retour la même poignée de pétales suspendus dans les airs.",
+                "Dans la démo 28, Aradu et Harmattan peuvent se battre au port de Tanger. À un kilomètre de là, la cour est hors de vue. Le code qui l’anime continue pourtant de s’exécuter. J’ai compté 36 lanternes, 72 papillons de nuit, 220 pétales et 136 gouttes d’eau dans la fontaine. Quand tout est en place, cela fait 464 éléments dont il faut mettre à jour la position et l’orientation à chaque passage.",
+                "Il se peut que la carte graphique évite déjà de dessiner toute cette scène. J’aimerais mesurer ce que coûte l’envoi de ces mises à jour. Les pétales posent une difficulté particulière. Pour savoir où va chaque pétale, le jeu repart de sa dernière position. Si je suspends leur mouvement en l’absence d’Aradu, il risque de retrouver à son retour la même poignée de pétales suspendus dans les airs.",
                 "Le Colosse m’a donné une autre idée. Son armure compte 762 plaques. Chacune peut se détacher sous l’effet d’un coup, je tiens donc à les garder indépendantes. Mais elles se répartissent sur seulement 17 segments du squelette. Pour chaque plaque, le jeu recalcule l’orientation du segment qui la porte. Un seul calcul par segment à chaque changement de pose devrait suffire."
               ]
             },
@@ -129,21 +129,21 @@
             {
               "heading": "Une milliseconde sur la manette",
               "paragraphs": [
-                "J’ai fait un essai plus simple avec la téléportation d’Issa. Maintenez L2 et appuyez sur Carré. Une pression brève peut ramener Issa à son repère. En maintenant le bouton un peu plus longtemps, vous pouvez viser.",
+                "J’ai fait un essai plus simple avec la téléportation d’Aradu. Maintenez L2 et appuyez sur Carré. Une pression brève peut ramener Aradu à son repère. En maintenant le bouton un peu plus longtemps, vous pouvez viser.",
                 "Dans deux essais isolés, j’ai relâché les boutons au bout de 201 millisecondes. Quand la dernière lecture du bouton Carré encore enfoncé a eu lieu à 199 millisecondes, le jeu a reconnu une pression brève. À 200, la visée s’est activée et le relâchement a déclenché la demande de téléportation. J’avais relâché les boutons au même instant. Seul le moment de la lecture avait changé.",
-                "C’est pour ça que je veux rejouer les mêmes commandes à différentes cadences d’affichage. Si une image calculée plus vite change la destination d’Issa, j’ai changé les commandes."
+                "C’est pour ça que je veux rejouer les mêmes commandes à différentes cadences d’affichage. Si une image calculée plus vite change la destination d’Aradu, j’ai changé les commandes."
               ]
             },
             {
               "heading": "Six repères, quatre noms de fichiers",
               "paragraphs": [
-                "Issa peut poser un repère pour s’y téléporter ensuite. Deux combattants et trois lieux donnent six combinaisons. Pour chacune, j’ai comparé les noms de fichiers de sauvegarde obtenus en test et en partie. La règle des essais automatisés a produit six noms distincts. Celle du jeu n’en a produit que quatre.",
+                "Aradu peut poser un repère pour s’y téléporter ensuite. Deux combattants et trois lieux donnent six combinaisons. Pour chacune, j’ai comparé les noms de fichiers de sauvegarde obtenus en test et en partie. La règle des essais automatisés a produit six noms distincts. Celle du jeu n’en a produit que quatre.",
                 "Tanger et le port ont chacun leur repère en mémoire, mais chaque combattant n’a qu’un seul fichier pour les deux lieux. Si vous enregistrez un nouveau repère au port, l’ancien peut continuer à fonctionner jusqu’à ce que vous quittiez le jeu. Au lancement suivant, le jeu peut rejeter les coordonnées du port quand vous revenez à Tanger. Vous vous retrouvez alors sans repère à Tanger.",
                 "Pour le prochain test, je veux enregistrer un repère dans chaque lieu, fermer le jeu puis recharger les deux lieux dans l’ordre inverse. J’utiliserai le même code que chez le joueur pour nommer les fichiers, dans un dossier vide réservé au test. C’est le test lui-même qui masquait l’écart entre quatre et six."
               ]
             }
           ],
-          "scope": "Je me suis appuyé sur les données enregistrées pendant une partie de la démo 27, deux débuts de combat scriptés dans la démo 28 et des vérifications isolées des commandes et du code de sauvegarde. Je n’ai pas encore mesuré les performances d’une version où les mises à jour de la cour seraient suspendues. Le temps que prend l’animation de la fontaine à chaque image reste à déterminer."
+          "scope": "Je me suis appuyé sur les données enregistrées pendant une partie de la démo 27, deux débuts de combat scriptés dans la démo 28 et des vérifications isolées des commandes et du code de sauvegarde. À ce stade, je n’avais pas isolé le coût propre de la fontaine. Les mesures suivantes jusqu’à MacDemo41 figurent dans la note de vérification associée."
         },
         "pt": {
           "title": "A fonte a um quilómetro do combate",
@@ -159,8 +159,8 @@
             {
               "heading": "De volta ao pátio",
               "paragraphs": [
-                "Na Demo 28, Issa e Dean podem combater no porto de Tânger. O pátio fica a um quilómetro dali, bem longe da vista. O código que o anima continua a ser executado. Contei 36 lanternas, 72 borboletas noturnas, 220 pétalas e 136 gotas de água na fonte. Com todos estes elementos em cena, há 464 posições e respetivas orientações para atualizar numa só passagem pelo código.",
-                "É possível que a placa gráfica já não desenhe nada disto. Gostava de medir o custo de continuar a enviar essas atualizações. Com as pétalas há um pormenor a ter em conta. O movimento de cada uma depende da posição anterior. Se as deixar paradas enquanto Issa estiver longe, quando ele voltar poderá encontrar as mesmas pétalas suspensas no ar.",
+                "Na Demo 28, Aradu e Harmattan podem combater no porto de Tânger. O pátio fica a um quilómetro dali, bem longe da vista. O código que o anima continua a ser executado. Contei 36 lanternas, 72 borboletas noturnas, 220 pétalas e 136 gotas de água na fonte. Com todos estes elementos em cena, há 464 posições e respetivas orientações para atualizar numa só passagem pelo código.",
+                "É possível que a placa gráfica já não desenhe nada disto. Gostava de medir o custo de continuar a enviar essas atualizações. Com as pétalas há um pormenor a ter em conta. O movimento de cada uma depende da posição anterior. Se as deixar paradas enquanto Aradu estiver longe, quando ele voltar poderá encontrar as mesmas pétalas suspensas no ar.",
                 "O Colosso deu-me outra ideia. A armadura tem 762 placas. Cada uma pode soltar-se com um golpe, por isso quero mantê-las independentes. Mas as placas distribuem-se por apenas 17 segmentos do esqueleto. Para cada placa, o jogo volta a calcular a orientação do segmento a que está presa. Um cálculo por segmento de cada vez que a pose muda deverá bastar."
               ]
             },
@@ -175,21 +175,226 @@
             {
               "heading": "Um milissegundo no comando",
               "paragraphs": [
-                "Fiz uma experiência mais simples com o teletransporte do Issa. Mantém o L2 premido e carrega no Quadrado. Um toque pode levar o Issa de volta à marca. Se mantiveres o botão premido um pouco mais, podes apontar.",
+                "Fiz uma experiência mais simples com o teletransporte de Aradu. Mantém o L2 premido e carrega no Quadrado. Um toque pode levar Aradu de volta à marca. Se mantiveres o botão premido um pouco mais, podes apontar.",
                 "Em dois ensaios isolados soltei os botões aos 201 milissegundos. Quando a última leitura com o Quadrado ainda premido ocorreu aos 199 milissegundos, o jogo interpretou um toque. Quando ocorreu aos 200, a mira foi ativada e ao soltar os botões dei a ordem de teletransporte. Soltei os botões no mesmo instante. Só mudou o momento em que o jogo leu o estado do comando.",
-                "É por isso que quero repetir os mesmos comandos a diferentes ritmos de apresentação dos fotogramas. Se um fotograma mais rápido muda o destino do Issa, mudei os controlos."
+                "É por isso que quero repetir os mesmos comandos a diferentes ritmos de apresentação dos fotogramas. Se um fotograma mais rápido muda o destino de Aradu, mudei os controlos."
               ]
             },
             {
               "heading": "Seis marcas, quatro nomes de ficheiro",
               "paragraphs": [
-                "Issa pode marcar um ponto e teletransportar-se de volta para lá. Dois lutadores e três locais dão seis combinações. Experimentei cada uma delas com as duas regras que dão nome aos ficheiros de gravação. A regra dos testes automáticos deu-me seis nomes diferentes. A que o jogo usa durante uma partida deu-me quatro.",
+                "Aradu pode marcar um ponto e teletransportar-se de volta para lá. Dois lutadores e três locais dão seis combinações. Experimentei cada uma delas com as duas regras que dão nome aos ficheiros de gravação. A regra dos testes automáticos deu-me seis nomes diferentes. A que o jogo usa durante uma partida deu-me quatro.",
                 "O jogo mantém na memória marcas distintas para Tânger e para o porto, mas cada lutador tem um único ficheiro para os dois locais. Depois de guardar uma nova marca no porto, a antiga pode continuar a funcionar até sair do jogo. Quando voltar a abrir o jogo e carregar Tânger, as coordenadas do porto podem ser rejeitadas e posso ficar sem marca na cidade.",
                 "No próximo teste quero guardar uma marca em cada local, fechar o jogo e carregar os dois locais pela ordem inversa. Vou usar uma pasta vazia para o teste e o mesmo código que dá nome aos ficheiros quando alguém joga. A diferença entre quatro e seis estava escondida no próprio teste."
               ]
             }
           ],
-          "scope": "Usei registos de uma sessão de jogo na Demo 27, dois inícios de combate programados na Demo 28 e verificações isoladas dos controlos e da lógica de gravação. Ainda não medi o desempenho de uma versão com as atualizações do pátio suspensas. Ainda não sei quanto tempo se gasta com a fonte em cada fotograma."
+          "scope": "Usei registos de uma sessão de jogo na Demo 27, dois inícios de combate programados na Demo 28 e verificações isoladas dos controlos e da lógica de gravação. Nessa fase ainda não tinha isolado o custo da fonte por fotograma; as medições seguintes até MacDemo41 estão reunidas na nota de verificação complementar."
+        }
+      }
+    },
+    {
+      "slug": "aradu-zero-verification",
+      "project": "aradu-zero",
+      "published": "2026-12-18",
+      "modified": "2026-12-18",
+      "reviewed_source_date": "2026-12-18",
+      "locales": {
+        "it": {
+          "title": "Il combattente da 1,9 centimetri",
+          "summary": "Tutti i test di caricamento passavano mentre un combattente entrava a 1,9 centimetri e spariva. Come invarianti fisici e visivi reggono tra Unreal Engine 5.9 e Roblox.",
+          "sections": [
+            {
+              "heading": "Il combattente da 1,9 centimetri",
+              "paragraphs": [
+                "Nei giochi 3D in tempo reale, i test unitari e i controlli sul caricamento degli asset possono passare tutti mentre il fotogramma sullo schermo è rotto. Per avere build affidabili devo verificare invarianti fisici e percettivi all’importazione, prima del packaging e nel binario impacchettato.",
+                "Quando ho ricostruito Mawj come personaggio giocabile — 70.898 triangoli, 25 ossa allineate entro 0,000001 m in Blender e altezza di 191,8 centimetri — ogni controllo automatico di caricamento in Unreal Engine 5.9 è passato. Eppure il primo fotogramma 1080p prima del cook mostrava un cortile vuoto, senza neppure un’ombra.",
+                "Confrontando i bounding box con il resto del cast è emerso il guasto: Mawj era alto circa 1,9 centimetri invece di 191,8. Due percorsi FBX nello stesso motore interpretavano in modo diverso la stessa intestazione UnitScaleFactor = 100.0 quando esistevano asset obsoleti o lo stato della pipeline cambiava. Ora l’importatore elimina gli asset superati, impone Interchange FBX con conversione delle unità di scena, verifica un’altezza fisica compresa tra 170 e 220 centimetri e blocca il packaging senza un’ispezione visiva headless a 1080p."
+              ]
+            },
+            {
+              "heading": "Memoria liberata nel mezzo dello scontro",
+              "paragraphs": [
+                "Durante una prova reale contro un boss, l’evocazione di rinforzi — da SummonFrom a SetupModel fino a SetMaterial — ha dereferenziato un puntatore a un materiale già liberato dal garbage collector di Unreal. Il puntatore era salvato in una cache statica grezza dentro la funzione di setup, invisibile al tracciamento delle radici GC.",
+                "Finché la raccolta della memoria non interveniva tra un’ondata e l’altra, il percorso sembrava sano. Ho spostato le cache dei materiali su TStrongObjectPtr per mantenerle radicate al ciclo GC e ho aggiunto un controllo di regressione permanente nella suite QA impacchettata: forza una raccolta completa con CollectGarbage subito prima di SummonFrom e verifica che i nemici evocati sopravvivano senza errori."
+              ]
+            },
+            {
+              "heading": "Ginocchia anatomiche e separazione tra gli stili",
+              "paragraphs": [
+                "Un’animazione retargeted o procedurale può superare il controllo dello scheletro mentre piega un ginocchio all’indietro (prodotto scalare negativo) o appiattisce due combattenti diversi sulla stessa silhouette.",
+                "Ho inserito un validatore anatomico fotogramma per fotogramma nei test impacchettati: nell’audit delle gambe su 466 fotogrammi campionati il conteggio di ginocchia invertite è 0 con minKneeDot = 0,942, e nella suite con mocap ottico su 308 fotogrammi resta 0 con minKneeDot = 0,640. In parallelo, su 29 clip di combattimento a 60 fps misuro la distanza angolare RMS delle pose tra combattenti — compresa tra 39,5° e 98,2° — così la separazione visiva degli stili è verificabile prima ancora del playtest."
+              ]
+            },
+            {
+              "heading": "Sole di mezzogiorno e perdite elementali",
+              "paragraphs": [
+                "Aggiungere una seconda arena in piena luce diurna, Sunlit Kasbah Terrace, accanto al cortile notturno ha fatto emergere due ipotesi nascoste: i materiali emissivi di trasformazione tarati per la notte saturavano al bianco sotto il sole di mezzogiorno, e alcuni helper condivisi di scatto e colpo facevano scoccare i fulmini di Aradu su Mawj.",
+                "Ho ricalibrato albedo e risposta Fresnel sui due estremi di illuminazione e introdotto un contatore a tolleranza zero a runtime (LightningLeakCount = 0). Nei test impacchettati di MacDemo41, sia gli scatti in acqua sia i colpi di Mawj devono chiudersi con zero perdite elettriche."
+              ]
+            },
+            {
+              "heading": "Da 226 scatti a zero",
+              "paragraphs": [
+                "Nella nota precedente sulla Demo 27 avevo registrato 226 fotogrammi sopra i 25 millisecondi. Da allora la build ha aggiunto pelle Burley subsurface, particellari GPU Niagara, ceramiche frantumabili, 24 master audio (8 tracce radio da studio e 16 effetti di combattimento) e l’arena diurna completa.",
+                "In MacDemo41, una corsa impacchettata fuori schermo di 1.398 fotogrammi a 2304 × 1296 (scala di rendering dinamica tra 45% e 84%) ha registrato una media di 14,31 ms (69,9 fps), mediana 14,27 ms, p95 15,47 ms, p99 15,93 ms, picco massimo 20,02 ms e 0 fotogrammi sopra i 25 ms. Tutte le 11 suite QA headless impacchettate hanno chiuso senza errori."
+              ]
+            },
+            {
+              "heading": "Un solo contratto di combattimento su due motori",
+              "paragraphs": [
+                "ARADU ZERO gira su due runtime completamente diversi: Unreal Engine 5.9 in C++ su PC e Luau su Roblox. Per evitare che lo stesso eroe risponda in modo diverso, mantengo un contratto condiviso: finestra di 60 ms per gli accordi tra tasti, soglia di 200 ms per la pressione prolungata, budget di 10 punti su 4 slot nel Combo Lab con controllo di unicità del cast e specifiche comuni per mosse e audio."
+              ]
+            }
+          ],
+          "scope": "Le misure provengono da esecuzioni impacchettate fuori schermo di MacDemo41 su Apple Silicon (2304 × 1296, risoluzione dinamica 45–84%), 11 suite QA automatizzate e il manifest di 29 clip di animazione. Questi invarianti intercettano regressioni di scala, memoria, articolazioni, effetti e tempi di fotogramma, ma non sostituiscono il controllo con il pad in mano né il carico di rete multigiocatore, che restano aperti."
+        },
+        "en": {
+          "title": "The 1.9-centimetre fighter",
+          "summary": "Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox.",
+          "sections": [
+            {
+              "heading": "The 1.9-centimetre fighter",
+              "paragraphs": [
+                "In real-time 3D games, unit tests and asset-load checks routinely pass while the physical or visual output on screen is broken. Reliable builds depend on perceptual and physical invariants enforced automatically at import time, before packaging, and inside the packaged binary.",
+                "When I rebuilt Mawj as a playable fighter — 70,898 triangles, 25 bones verified within 0.000001 m in Blender, standing 191.8 centimetres tall — every automated mesh-load check in Unreal Engine 5.9 passed. Yet the first 1080p pre-cook frame showed an empty courtyard without even a shadow.",
+                "Auditing imported bounds against the rest of the roster revealed the cause: Mawj stood roughly 1.9 centimetres tall instead of 191.8. Two FBX import paths inside the same engine interpreted the exact same UnitScaleFactor = 100.0 header differently depending on pipeline state and stale assets. The importer now deletes stale assets before re-import, forces Interchange FBX with scene-unit conversion, asserts physical height between 170 and 220 centimetres, and gates packaging on mandatory 1080p headless visual inspection."
+              ]
+            },
+            {
+              "heading": "Memory reclaimed mid-fight",
+              "paragraphs": [
+                "During a live boss encounter, a summon path — SummonFrom into SetupModel and SetMaterial — dereferenced a cached material pointer that Unreal’s garbage collector had already freed. Raw static material caches inside model setup sat outside GC root tracking, so the build ran cleanly until collection fired mid-wave.",
+                "I moved the cached materials onto TStrongObjectPtr so Unreal tracks them as GC roots, then added a permanent regression check to the packaged QA suite: it forces a full CollectGarbage pass immediately before SummonFrom and asserts that the spawned units survive with zero crashes."
+              ]
+            },
+            {
+              "heading": "Anatomical hinges and measurable style separation",
+              "paragraphs": [
+                "Retargeted and procedural animations can pass skeleton-import validation while hyperextending a knee backward (negative dot product) or collapsing distinct fighters into shared silhouettes.",
+                "I added a per-frame anatomical validator to packaged QA. Across 466 sampled frames in the leg audit, backward knees stayed at 0 with a minimum knee hinge dot product of 0.942; across 308 optical-mocap frames, backward knees stayed at 0 with a minimum dot product of 0.640. Alongside that check, I measure cross-fighter pose RMS separation across 29 combat clips at 60 fps — ranging from 39.5° to 98.2° — so distinct martial styles are verified numerically before human playtesting."
+              ]
+            },
+            {
+              "heading": "Midday sun and leaking lightning",
+              "paragraphs": [
+                "Adding a bright midday arena, Sunlit Kasbah Terrace, alongside the starry night courtyard broke two unstated assumptions: emissive transformation materials calibrated for night blew out to flat white under direct sun, and shared dash and strike helpers spawned Aradu’s lightning onto Mawj.",
+                "I recalibrated material albedo and Fresnel response across both lighting extremes and wired a zero-tolerance runtime counter (LightningLeakCount = 0). Every packaged MacDemo41 QA run verifies that Mawj’s water sprint bursts and combat strikes complete with zero lightning leaks."
+              ]
+            },
+            {
+              "heading": "From 226 hitches to zero",
+              "paragraphs": [
+                "In the earlier Harbor note on Demo 27, I logged 226 frames longer than 25 milliseconds. Between Demo 27 and MacDemo41, the build added Burley subsurface skin shading, GPU Niagara effects, breakable pottery, 24 audio masters (8 studio radio tracks and 16 combat effects), and the full daylight arena.",
+                "In a 1,398-frame packaged offscreen run of MacDemo41 at 2304 × 1296 (dynamic resolution 45–84%), frame time averaged 14.31 ms (69.9 fps), with p50 = 14.27 ms, p95 = 15.47 ms, p99 = 15.93 ms, max = 20.02 ms, and 0 hitches over 25 ms. All 11 packaged headless QA suites passed with 0 errors."
+              ]
+            },
+            {
+              "heading": "One combat contract across two engines",
+              "paragraphs": [
+                "ARADU ZERO ships across two separate runtimes: Unreal Engine 5.9 in C++ on PC and Luau on Roblox. To keep the same fighter predictable across both builds, I enforce one shared contract: a 60 ms chord join window, a 200 ms hold threshold, a 10-point / 4-slot Combo Lab budget with roster uniqueness checks, and shared audio and move specifications."
+              ]
+            }
+          ],
+          "scope": "Measurements come from MacDemo41 packaged offscreen runs on Apple Silicon (2304 × 1296, dynamic resolution 45–84%), 11 automated QA suites, and the 29-clip animation manifest. Automated invariants catch scale, memory, knee-hinge, effect-leak, and frame-budget regressions, but they do not replace live controller feel or multi-player network testing, which remain open."
+        },
+        "fr": {
+          "title": "Le combattant de 1,9 centimètre",
+          "summary": "Les tests passaient alors qu’un combattant importé à 1,9 centimètre disparaissait. Comment des invariants physiques et visuels tiennent sous Unreal Engine 5.9 et Roblox.",
+          "sections": [
+            {
+              "heading": "Le combattant de 1,9 centimètre",
+              "paragraphs": [
+                "Dans un jeu 3D en temps réel, les tests unitaires et le chargement des ressources peuvent tous réussir alors que l’image affichée est cassée. Des builds fiables exigent des invariants physiques et perceptifs vérifiés automatiquement à l’import, avant l’empaquetage et dans le binaire final.",
+                "Lorsque j’ai reconstruit Mawj en combattant jouable — 70 898 triangles, 25 os vérifiés à 0,000001 m près dans Blender pour une taille de 191,8 centimètres — tous les contrôles automatiques de chargement sous Unreal Engine 5.9 ont réussi. Pourtant, la première image 1080p avant cuisson montrait une cour vide, sans même une ombre.",
+                "La comparaison des boîtes englobantes avec le reste du groupe a livré la cause : Mawj mesurait environ 1,9 centimètre au lieu de 191,8. Deux chemins d’import FBX dans le même moteur interprétaient différemment le même en-tête UnitScaleFactor = 100.0 selon l’état du pipeline et la présence d’anciens fichiers. L’importateur supprime désormais les anciens assets, impose Interchange FBX avec conversion d’unités de scène, vérifie une hauteur physique entre 170 et 220 centimètres et bloque l’empaquetage sans contrôle visuel headless en 1080p."
+              ]
+            },
+            {
+              "heading": "Mémoire libérée en plein combat",
+              "paragraphs": [
+                "Lors d’un affrontement contre un boss, un appel d’invocation — de SummonFrom vers SetupModel puis SetMaterial — a déréférencé un pointeur de matériau déjà libéré par le ramasse-miettes d’Unreal. Un cache statique brut à l’intérieur du setup échappait au suivi des racines GC, si bien que le jeu tournait sans erreur jusqu’au déclenchement d’une collecte en pleine vague.",
+                "J’ai déplacé ces caches sur TStrongObjectPtr afin qu’Unreal les conserve comme racines GC, puis ajouté un test de non-régression permanent dans la suite QA empaquetée : il force un passage complet de CollectGarbage juste avant SummonFrom et vérifie que les unités invoquées survivent sans plantage."
+              ]
+            },
+            {
+              "heading": "Genoux anatomiques et séparation mesurable des styles",
+              "paragraphs": [
+                "Une animation reciblée ou procédurale peut passer la validation du squelette tout en pliant un genou à l’envers (produit scalaire négatif) ou en ramenant deux combattants distincts à la même silhouette.",
+                "J’ai ajouté un validateur anatomique image par image aux tests empaquetés : sur 466 images échantillonnées dans l’audit des jambes, le nombre de genoux inversés reste à 0 avec un minimum de 0,942 ; sur 308 images issues de capture optique, il reste à 0 avec un minimum de 0,640. En parallèle, je mesure l’écart angulaire RMS entre combattants sur 29 séquences de combat à 60 images par seconde — de 39,5° à 98,2° — pour confirmer la distinction des styles avant les essais manette en main."
+              ]
+            },
+            {
+              "heading": "Soleil de midi et fuites d’éclairs",
+              "paragraphs": [
+                "L’ajout d’une arène en plein soleil, Sunlit Kasbah Terrace, à côté de la cour nocturne a révélé deux hypothèses implicites : les matériaux émissifs de transformation réglés pour la nuit saturaient au blanc sous le soleil de midi, et des fonctions partagées de course et de frappe faisaient apparaître la foudre d’Aradu sur Mawj.",
+                "J’ai recalibré l’albédo et la réponse Fresnel sur les deux extrêmes d’éclairage, puis ajouté un compteur à tolérance zéro à l’exécution (LightningLeakCount = 0). Chaque passe QA de MacDemo41 vérifie que les accélérations aquatiques et les attaques de Mawj s’exécutent sans aucune fuite d’éclair."
+              ]
+            },
+            {
+              "heading": "De 226 saccades à zéro",
+              "paragraphs": [
+                "Dans la note précédente sur la démo 27, j’avais relevé 226 images au-delà de 25 millisecondes. Depuis, le projet a intégré le rendu cutané Burley subsurface, des effets GPU Niagara, des poteries destructibles, 24 masters audio (8 pistes radio de studio et 16 effets de combat) ainsi que l’arène diurne complète.",
+                "Sur un parcours empaqueté hors écran de 1 398 images dans MacDemo41 en 2304 × 1296 (échelle dynamique de 45 % à 84 %), le temps moyen par image atteint 14,31 ms (69,9 ips), avec une médiane à 14,27 ms, p95 à 15,47 ms, p99 à 15,93 ms, un maximum à 20,02 ms et 0 image au-dessus de 25 ms. Les 11 suites QA headless ont réussi sans erreur."
+              ]
+            },
+            {
+              "heading": "Un seul contrat de combat pour deux moteurs",
+              "paragraphs": [
+                "ARADU ZERO repose sur deux environnements distincts : Unreal Engine 5.9 en C++ sur PC et Luau sur Roblox. Pour garder les mêmes repères de jeu d’un moteur à l’autre, je maintiens un contrat unique : fenêtre de 60 ms pour les accords de touches, seuil de 200 ms pour l’appui long, budget de 10 points sur 4 emplacements dans le Combo Lab avec contrôle d’unicité du groupe, ainsi que des spécifications audio et de coups partagées."
+              ]
+            }
+          ],
+          "scope": "Les mesures proviennent d’exécutions empaquetées hors écran de MacDemo41 sur Apple Silicon (2304 × 1296, résolution dynamique 45–84 %), de 11 suites QA automatisées et du manifeste de 29 séquences d’animation. Ces invariants détectent les régressions d’échelle, de mémoire, d’articulations, d’effets et de cadence, mais ne remplacent ni l’essai manette en main ni le réseau multijoueur, qui restent à éprouver."
+        },
+        "pt": {
+          "title": "O lutador de 1,9 centímetros",
+          "summary": "Todos os testes passavam enquanto um lutador importado a 1,9 centímetros desaparecia. Como invariantes físicos e visuais resistem entre Unreal Engine 5.9 e Roblox.",
+          "sections": [
+            {
+              "heading": "O lutador de 1,9 centímetros",
+              "paragraphs": [
+                "Nos jogos 3D em tempo real, os testes unitários e a verificação de carregamento de ficheiros passam muitas vezes enquanto a imagem no ecrã está avariada. Versões fiáveis exigem invariantes físicos e percetivos verificados automaticamente na importação, antes do empacotamento e no binário final.",
+                "Quando reconstruí Mawj como lutador jogável — 70 898 triângulos, 25 ossos validados com erro até 0,000001 m no Blender e 191,8 centímetros de altura — todos os testes automáticos de carregamento em Unreal Engine 5.9 passaram. No entanto, o primeiro fotograma 1080p antes do cook mostrava um pátio vazio, sem sequer uma sombra.",
+                "Ao comparar as caixas envolventes com o resto do elenco surgiu a causa: Mawj media cerca de 1,9 centímetros em vez de 191,8. Dois caminhos de importação FBX no mesmo motor interpretavam de forma diferente o mesmo cabeçalho UnitScaleFactor = 100.0 consoante o estado do pipeline e ativos antigos. Agora o importador apaga ativos antigos antes de reimportar, impõe Interchange FBX com conversão de unidades de cena, exige uma altura física entre 170 e 220 centímetros e bloqueia o empacotamento sem inspeção visual headless em 1080p."
+              ]
+            },
+            {
+              "heading": "Memória libertada a meio do combate",
+              "paragraphs": [
+                "Num confronto real contra um chefe, uma chamada de invocação — de SummonFrom para SetupModel e SetMaterial — acedeu a um ponteiro de material que o coletor de lixo do Unreal já tinha libertado. Uma cache estática simples dentro do setup ficava fora do rastreio de raízes GC, pelo que o jogo corria sem erros até a recolha disparar a meio de uma vaga.",
+                "Passei essas caches para TStrongObjectPtr para que o Unreal as mantenha enraizadas no GC e acrescentei um teste permanente na suite QA empacotada: força uma passagem completa de CollectGarbage imediatamente antes de SummonFrom e confirma que as unidades invocadas sobrevivem sem falhas."
+              ]
+            },
+            {
+              "heading": "Joelhos anatómicos e separação mensurável de estilos",
+              "paragraphs": [
+                "Animações retargeted ou procedurais podem passar a validação de esqueleto enquanto dobram um joelho para trás (produto interno negativo) ou reduzem lutadores distintos à mesma silhueta.",
+                "Incluí um validador anatómico fotograma a fotograma no QA empacotado: em 466 fotogramas amostrados na auditoria das pernas, os joelhos invertidos mantiveram-se em 0 com mínimo de 0,942; em 308 fotogramas de captura ótica, mantiveram-se em 0 com mínimo de 0,640. Em paralelo, meço a distância angular RMS de poses entre lutadores em 29 clipes de combate a 60 fps — entre 39,5° e 98,2° — para confirmar a distinção de estilos antes dos testes com comando."
+              ]
+            },
+            {
+              "heading": "Sol do meio-dia e fugas de relâmpago",
+              "paragraphs": [
+                "Juntar uma arena diurna sob sol forte, Sunlit Kasbah Terrace, ao pátio noturno expôs duas suposições ocultas: materiais emissivos de transformação calibrados para a noite estouravam para branco sob luz direta, e auxiliares partilhados de arranque e golpe geravam relâmpagos de Aradu sobre Mawj.",
+                "Recalibrei albedo e resposta Fresnel nos dois extremos de luz e acrescentei um contador de tolerância zero em tempo de execução (LightningLeakCount = 0). Cada corrida QA de MacDemo41 confirma que arranques de água e ataques de Mawj terminam com zero fugas elétricas."
+              ]
+            },
+            {
+              "heading": "De 226 soluços para zero",
+              "paragraphs": [
+                "Na nota anterior sobre a Demo 27 registei 226 fotogramas acima de 25 milissegundos. Até MacDemo41, a versão passou a incluir pele Burley subsurface, efeitos Niagara em GPU, cerâmica destrutível, 24 masters de áudio (8 faixas de rádio de estúdio e 16 efeitos de combate) e a arena diurna completa.",
+                "Numa corrida empacotada fora de ecrã de 1 398 fotogramas em MacDemo41 a 2304 × 1296 (resolução dinâmica de 45% a 84%), o tempo médio por fotograma foi de 14,31 ms (69,9 fps), com mediana de 14,27 ms, p95 de 15,47 ms, p99 de 15,93 ms, máximo de 20,02 ms e 0 fotogramas acima de 25 ms. Todas as 11 suites QA headless passaram sem erros."
+              ]
+            },
+            {
+              "heading": "Um só contrato de combate em dois motores",
+              "paragraphs": [
+                "ARADU ZERO corre em dois ambientes completamente diferentes: Unreal Engine 5.9 em C++ no PC e Luau no Roblox. Para manter a resposta coerente nos dois lados, imponho um contrato partilhado: janela de 60 ms para acordes de botões, limiar de 200 ms para pressão longa, orçamento de 10 pontos em 4 espaços no Combo Lab com validação de unicidade do elenco e especificações comuns de áudio e golpes."
+              ]
+            }
+          ],
+          "scope": "As medições vêm de corridas empacotadas fora de ecrã de MacDemo41 em Apple Silicon (2304 × 1296, resolução dinâmica 45–84%), 11 suites QA automatizadas e o manifesto de 29 clipes de animação. Estes invariantes apanham regressões de escala, memória, articulações, fugas visuais e orçamento de fotograma, mas não substituem a sensação real no comando nem testes multijogador em rede, que continuam em aberto."
         }
       }
     },
@@ -197,7 +402,7 @@
       "slug": "retry-identity",
       "project": "home",
       "published": "2026-11-10",
-      "modified": "2026-11-10",
+      "modified": "2026-12-18",
       "reviewed_source_date": "2026-10-27",
       "locales": {
         "it": {
@@ -207,20 +412,20 @@
             {
               "heading": "L’incertezza arriva dopo l’invio",
               "paragraphs": [
-                "Il dispositivo invia un’azione e perde la connessione prima di ricevere la conferma. Non sa se il hub l’abbia applicata. Ripetere la richiesta con un nuovo identificativo nasconderebbe questa incertezza e potrebbe produrre una seconda modifica."
+                "Quando il dispositivo invia un comando e perde la connessione prima della risposta, non può sapere se il hub lo abbia già applicato. Se il secondo tentativo genera un nuovo identificativo, quell’incertezza sparisce dal protocollo e può produrre una seconda modifica sullo stesso record."
               ]
             },
             {
               "heading": "Conservare l’identità",
               "paragraphs": [
-                "Il client registra l’operazione nella coda persistente prima dell’invio. I tentativi successivi conservano il suo identificativo. Il hub può così distinguere un’azione nuova da una già applicata, senza interpretare ogni messaggio come un nuovo intento.",
-                "Questo non rende la rete affidabile. Rende riconoscibile la stessa operazione nonostante una consegna incerta. La conferma deve descrivere l’esito, non soltanto l’arrivo del messaggio."
+                "In Home salvo l’operazione in una coda persistente sul client prima di inviarla e mantengo lo stesso identificativo su ogni ritentativo. Così il hub riconosce un’azione già applicata invece di trattare ogni pacchetto come una nuova intenzione.",
+                "Questo non rende affidabile la rete di casa; rende riconoscibile lo stesso comando nonostante una consegna incerta. Per questo la risposta del hub descrive l’esito dell’operazione, non la semplice ricezione del messaggio."
               ]
             },
             {
               "heading": "Non confondere duplicati e conflitti",
               "paragraphs": [
-                "Un’azione già applicata e un’azione basata su una revisione superata richiedono risposte diverse. Nel secondo caso il client deve mostrare il conflitto; assegnare un nuovo identificativo o sovrascrivere il record non lo risolve."
+                "Un comando già applicato e un comando costruito su una revisione superata chiedono risposte opposte. Nel primo caso il client chiude la voce in coda; nel secondo devo restituire il conflitto visibilmente. Generare un altro identificativo o sovrascrivere il record nasconderebbe soltanto il problema."
               ]
             }
           ]
@@ -232,20 +437,20 @@
             {
               "heading": "Uncertainty arrives after sending",
               "paragraphs": [
-                "A device sends an action and loses its connection before receiving an acknowledgement. It does not know whether the hub applied it. Retrying with a new identity would hide that uncertainty and could produce a second change."
+                "When a device sends a command and drops off the network before the reply arrives, it has no way to tell whether the hub applied the write. Minting a fresh operation ID on retry erases that uncertainty from the protocol and can apply the same change twice."
               ]
             },
             {
               "heading": "Keep the identity",
               "paragraphs": [
-                "The client records the operation in a persistent queue before sending it. Subsequent attempts retain its identity. The hub can then distinguish a new action from one already applied, rather than treating every message as a new intention.",
-                "This does not make the network reliable. It makes the same operation recognizable despite uncertain delivery. An acknowledgement needs to describe the outcome, not merely the arrival of a message."
+                "In Home, I write the command to a persistent client queue before sending it and reuse the same operation identity across every retry. The hub can then match a replay against an already-applied write instead of treating each packet as a fresh intent.",
+                "Keeping the identity does not make home Wi-Fi reliable; it makes the same command recognizable across uncertain delivery. For the same reason, an acknowledgement reports the command’s outcome rather than mere packet arrival."
               ]
             },
             {
               "heading": "Duplicates are not conflicts",
               "paragraphs": [
-                "An already-applied action and an action based on an outdated revision require different responses. In the latter case the client needs to show the conflict; assigning another identity or overwriting the record does not resolve it."
+                "An already-applied command and a command built on a stale revision need opposite handling. A duplicate closes the queued entry; a stale revision has to surface a conflict to the user. Assigning a new ID or overwriting the newer state only hides lost edits."
               ]
             }
           ]
@@ -257,20 +462,20 @@
             {
               "heading": "L’incertitude survient après l’envoi",
               "paragraphs": [
-                "Un appareil envoie une action et perd la connexion avant de recevoir la confirmation. Il ignore si le hub l’a appliquée. Réessayer avec un nouvel identifiant masquerait cette incertitude et pourrait produire une seconde modification."
+                "Quand un appareil envoie une commande et perd le réseau avant la réponse, il ignore si le hub a appliqué l’écriture. Créer un nouvel identifiant lors de la relance efface cette incertitude du protocole et risque d’appliquer deux fois la même modification."
               ]
             },
             {
               "heading": "Conserver l’identité",
               "paragraphs": [
-                "Le client enregistre l’opération dans une file persistante avant l’envoi. Les tentatives suivantes conservent son identifiant. Le hub peut ainsi distinguer une action nouvelle d’une action déjà appliquée, sans considérer chaque message comme une nouvelle intention.",
-                "Cela ne rend pas le réseau fiable. Cela rend la même opération reconnaissable malgré une livraison incertaine. La confirmation doit décrire le résultat, pas seulement l’arrivée d’un message."
+                "Dans Home, j’inscris l’opération dans une file persistante sur le client avant l’envoi et je réutilise le même identifiant à chaque nouvelle tentative. Le hub peut alors reconnaître une commande déjà appliquée au lieu de traiter chaque paquet comme une nouvelle intention.",
+                "Cela ne rend pas le réseau domestique fiable ; cela rend la même commande reconnaissable malgré une livraison incertaine. Pour la même raison, l’accusé de réception décrit le résultat de l’opération et non la simple arrivée du message."
               ]
             },
             {
               "heading": "Un doublon n’est pas un conflit",
               "paragraphs": [
-                "Une action déjà appliquée et une action fondée sur une révision dépassée exigent des réponses différentes. Dans le second cas, le client doit montrer le conflit ; changer l’identifiant ou écraser le registre ne le résout pas."
+                "Une commande déjà appliquée et une commande fondée sur une révision dépassée demandent des réponses opposées. Un doublon clôt l’entrée en file ; une révision dépassée doit renvoyer un conflit visible. Changer d’identifiant ou écraser l’état plus récent ne fait que masquer une perte de modification."
               ]
             }
           ]
@@ -282,20 +487,20 @@
             {
               "heading": "A incerteza surge depois do envio",
               "paragraphs": [
-                "Um dispositivo envia uma ação e perde a ligação antes de receber a confirmação. Não sabe se o hub a aplicou. Repetir com um novo identificador esconderia essa incerteza e poderia produzir uma segunda alteração."
+                "Quando um dispositivo envia um comando e perde a rede antes de chegar a resposta, não consegue saber se o hub aplicou a escrita. Gerar um novo identificador na repetição apaga essa incerteza do protocolo e pode aplicar duas vezes a mesma alteração."
               ]
             },
             {
               "heading": "Conservar a identidade",
               "paragraphs": [
-                "O cliente regista a operação numa fila persistente antes do envio. As tentativas seguintes mantêm o identificador. O hub pode assim distinguir uma ação nova de outra já aplicada, sem tratar cada mensagem como uma nova intenção.",
-                "Isto não torna a rede fiável. Torna a mesma operação reconhecível apesar de uma entrega incerta. A confirmação deve descrever o resultado, não apenas a chegada de uma mensagem."
+                "Em Home, gravo a operação numa fila persistente no cliente antes do envio e reutilizo o mesmo identificador em cada tentativa seguinte. O hub consegue assim reconhecer um comando já aplicado em vez de tratar cada pacote como uma intenção nova.",
+                "Manter a identidade não torna a rede doméstica fiável; torna o mesmo comando reconhecível apesar de uma entrega incerta. Pela mesma razão, a confirmação descreve o resultado da operação e não apenas a chegada da mensagem."
               ]
             },
             {
               "heading": "Duplicados não são conflitos",
               "paragraphs": [
-                "Uma ação já aplicada e uma ação baseada numa revisão ultrapassada exigem respostas diferentes. No segundo caso, o cliente deve mostrar o conflito; atribuir outro identificador ou substituir o registo não o resolve."
+                "Um comando já aplicado e um comando baseado numa revisão ultrapassada exigem respostas opostas. Um duplicado encerra o item na fila; uma revisão ultrapassada tem de devolver um conflito visível. Atribuir outro identificador ou substituir o estado mais recente apenas esconde alterações perdidas."
               ]
             }
           ]
@@ -306,7 +511,7 @@
       "slug": "receipts-and-inventory",
       "project": "home",
       "published": "2026-11-10",
-      "modified": "2026-11-10",
+      "modified": "2026-12-18",
       "reviewed_source_date": "2026-10-27",
       "locales": {
         "it": {
@@ -316,20 +521,20 @@
             {
               "heading": "Una fonte non è una vista corrente",
               "paragraphs": [
-                "Una ricevuta documenta un acquisto. L’inventario descrive ciò che resta, dove si trova e quali correzioni sono state apportate. Se entrambi condividono un solo record modificabile, un aggiornamento della dispensa può cambiare retroattivamente il significato della fonte."
+                "Una ricevuta documenta un acquisto. L’inventario descrive ciò che resta, dove si trova e quali correzioni sono state fatte. Se entrambi condividono lo stesso record modificabile, aggiornare la dispensa finisce per riscrivere retroattivamente il documento di partenza."
               ]
             },
             {
               "heading": "La conferma come confine",
               "paragraphs": [
-                "Nel codice esaminato, la ricevuta viene caricata come bozza. Le righe sono riviste prima dell’accettazione. L’importazione registra le righe e i relativi elementi, poi marca la ricevuta come accettata nello stesso percorso transazionale.",
-                "Lo stato impedisce una seconda importazione della stessa ricevuta. La revisione dell’inventario resta un’operazione distinta, con controllo della revisione attesa."
+                "In Home salvo ogni ricevuta caricata come bozza, così le righe vengono riviste prima dell’accettazione. L’importazione registra le righe e gli articoli associati e marca la ricevuta come accettata nella stessa transazione.",
+                "Quel cambio di stato blocca una seconda importazione della stessa ricevuta. Modificare l’inventario resta un’operazione separata, protetta da un controllo sulla revisione attesa."
               ]
             },
             {
-              "heading": "Cosa non dedurre",
+              "heading": "Cosa il sistema non inferisce",
               "paragraphs": [
-                "Accettare un’immagine non equivale a estrarne automaticamente il testo. Questa descrizione non attribuisce OCR al codice esaminato e non presenta stime di freschezza come osservazioni misurate. Il documento originale e le correzioni devono restare distinguibili."
+                "Caricare un’immagine o del testo non equivale a eseguire OCR automatico, e le stime di freschezza non sono letture di sensori. Tengo la ricevuta originale separata dalle correzioni successive proprio perché sia sempre chiaro che cosa viene dal documento e che cosa è stato aggiornato dopo."
               ]
             }
           ]
@@ -341,20 +546,20 @@
             {
               "heading": "A source is not a current view",
               "paragraphs": [
-                "A receipt documents a purchase. Inventory describes what remains, where it is and which corrections have been made. If both share a single mutable record, a pantry update can retrospectively change the meaning of the source."
+                "A receipt documents a purchase. Inventory describes what remains, where it sits and which adjustments happened later. If both share one mutable record, updating the pantry quietly rewrites the original purchase evidence."
               ]
             },
             {
               "heading": "Confirmation as a boundary",
               "paragraphs": [
-                "In the reviewed code, a receipt is uploaded as a draft. Its lines are reviewed before acceptance. Import records the lines and associated items, then marks the receipt accepted within the same transactional path.",
-                "That state prevents a second import of the same receipt. Editing inventory remains a separate operation with an expected-revision check."
+                "In Home, I store every uploaded receipt as a draft so its lines can be reviewed before acceptance. Importing writes the line items and corresponding pantry entries, then marks the receipt accepted inside the same database transaction.",
+                "That state transition blocks a second import of the same receipt. Editing inventory remains a separate operation guarded by an expected-revision check."
               ]
             },
             {
-              "heading": "What not to infer",
+              "heading": "What the system does not infer",
               "paragraphs": [
-                "Accepting an image is not the same as automatically extracting its text. This account does not attribute OCR to the reviewed code or present freshness estimates as measured observations. The original document and subsequent corrections must remain distinguishable."
+                "Accepting a receipt image or text note does not run automatic OCR, and freshness estimates are not sensor measurements. Keeping the source receipt separate from later inventory edits makes it obvious what came from the purchase record and what changed afterward."
               ]
             }
           ]
@@ -366,20 +571,20 @@
             {
               "heading": "Une source n’est pas une vue courante",
               "paragraphs": [
-                "Un reçu documente un achat. L’inventaire décrit ce qui reste, son emplacement et les corrections apportées. Si les deux partagent un seul registre modifiable, une mise à jour peut changer rétrospectivement le sens de la source."
+                "Un reçu documente un achat. L’inventaire décrit ce qu’il reste, son emplacement et les corrections effectuées par la suite. Si les deux partagent un même registre modifiable, mettre à jour les provisions réécrit silencieusement le document d’achat d’origine."
               ]
             },
             {
               "heading": "La confirmation comme frontière",
               "paragraphs": [
-                "Dans le code examiné, le reçu est chargé comme brouillon. Ses lignes sont relues avant validation. L’importation enregistre les lignes et les articles associés, puis marque le reçu comme accepté dans le même parcours transactionnel.",
-                "Cet état empêche une seconde importation du même reçu. Modifier l’inventaire reste une opération distincte avec contrôle de la révision attendue."
+                "Dans Home, j’enregistre chaque reçu envoyé comme brouillon afin que ses lignes soient relues avant validation. L’importation inscrit les lignes et les articles associés, puis marque le reçu comme accepté dans la même transaction.",
+                "Ce changement d’état empêche une seconde importation du même reçu. Modifier l’inventaire reste une opération distincte, protégée par un contrôle sur la révision attendue."
               ]
             },
             {
-              "heading": "Ce qu’il ne faut pas déduire",
+              "heading": "Ce que le système ne déduit pas",
               "paragraphs": [
-                "Accepter une image ne signifie pas en extraire automatiquement le texte. Cette note n’attribue pas d’OCR au code examiné et ne présente pas des estimations de fraîcheur comme des observations mesurées. Le document original et les corrections doivent rester distincts."
+                "Accepter une image ou du texte ne déclenche pas d’OCR automatique, et les estimations de fraîcheur ne sont pas des mesures de capteur. Séparer le reçu d’origine des corrections ultérieures permet de voir clairement ce qui vient du document d’achat et ce qui a changé ensuite."
               ]
             }
           ]
@@ -391,20 +596,20 @@
             {
               "heading": "Uma fonte não é uma vista atual",
               "paragraphs": [
-                "Um recibo documenta uma compra. O inventário descreve o que resta, onde está e que correções foram feitas. Se ambos partilharem um único registo mutável, uma atualização pode alterar retroativamente o significado da fonte."
+                "Um recibo documenta uma compra. O inventário descreve o que resta, onde está guardado e que correções foram feitas depois. Se ambos partilharem o mesmo registo mutável, atualizar a despensa reescreve silenciosamente o comprovativo original."
               ]
             },
             {
               "heading": "A confirmação como fronteira",
               "paragraphs": [
-                "No código examinado, o recibo é carregado como rascunho. As linhas são revistas antes da aceitação. A importação regista as linhas e os artigos associados, marcando depois o recibo como aceite no mesmo percurso transacional.",
-                "Esse estado impede uma segunda importação do mesmo recibo. A edição do inventário continua a ser uma operação distinta, com verificação da revisão esperada."
+                "Em Home, guardo cada recibo carregado como rascunho para que as linhas sejam revistas antes da aceitação. A importação regista as linhas e os artigos correspondentes e marca o recibo como aceite na mesma transação.",
+                "Essa mudança de estado impede uma segunda importação do mesmo recibo. Editar o inventário continua a ser uma operação separada, protegida por verificação da revisão esperada."
               ]
             },
             {
-              "heading": "O que não se deve inferir",
+              "heading": "O que o sistema não infere",
               "paragraphs": [
-                "Aceitar uma imagem não equivale a extrair automaticamente o texto. Esta nota não atribui OCR ao código examinado nem apresenta estimativas de frescura como observações medidas. O documento original e as correções devem continuar distinguíveis."
+                "Aceitar uma imagem ou texto não executa OCR automático, e as estimativas de frescura não são medições de sensores. Manter o recibo original separado das correções posteriores deixa claro o que veio do documento de compra e o que mudou depois."
               ]
             }
           ]
@@ -415,7 +620,7 @@
       "slug": "television-state-boundary",
       "project": "home",
       "published": "2026-11-10",
-      "modified": "2026-11-10",
+      "modified": "2026-12-18",
       "reviewed_source_date": "2026-10-27",
       "locales": {
         "it": {
@@ -425,20 +630,20 @@
             {
               "heading": "Due responsabilità",
               "paragraphs": [
-                "In Home, il hub locale conserva i registri autorevoli. Il client TV presenta una proiezione in cache e conserva le azioni ancora da confermare. Separare queste responsabilità evita di confondere lo stato mostrato con lo stato accettato dal sistema."
+                "In Home l’autorità sui record resta sul hub locale. Il client televisivo mostra una proiezione in cache e trattiene i comandi in attesa di conferma. Questa separazione impedisce di scambiare ciò che appare sullo schermo per stato già accettato dal sistema."
               ]
             },
             {
               "heading": "Offline non significa tutto consentito",
               "paragraphs": [
-                "Un client può continuare a mostrare ciò che conosce senza fingere che ogni operazione sia disponibile. Le azioni consentite vengono accodate; l’esito arriva dal hub. La revisione attesa rende esplicito su quale stato si basava la modifica.",
-                "Se il record è cambiato, il conflitto deve tornare al lettore. La continuità dell’interfaccia non giustifica una sovrascrittura silenziosa."
+                "Un client può continuare a mostrare ciò che conosce senza fingere che ogni operazione sia valida offline. Le azioni consentite entrano in coda, mentre l’esito arriva dal hub. La revisione attesa dichiara su quale versione del record si basava la modifica.",
+                "Se un altro dispositivo ha cambiato quel record nel frattempo, il conflitto torna visibile sullo schermo. La continuità dell’interfaccia non giustifica una sovrascrittura silenziosa."
               ]
             },
             {
               "heading": "Il confine della verifica",
               "paragraphs": [
-                "L’implementazione esaminata comprende un’interfaccia Android TV nativa, una coda persistente e un canale abbinato. I risultati registrati di test e compilazione riguardano quel codice: non sostituiscono una prova su una TV fisica con rete e input reali."
+                "Il client Android TV nativo, la coda persistente e il canale abbinato compilano e superano i test locali. Non li ho ancora validati su un televisore fisico con cadute reali della rete di casa e uso quotidiano del telecomando; quella verifica resta aperta."
               ]
             }
           ]
@@ -450,20 +655,20 @@
             {
               "heading": "Two responsibilities",
               "paragraphs": [
-                "In Home, the local hub retains authoritative records. The television client presents a cached projection and keeps actions awaiting acknowledgement. Separating those responsibilities avoids confusing displayed state with state accepted by the system."
+                "In Home, the local hub owns the authoritative records. The television client renders a cached projection and holds queued actions awaiting acknowledgement. Keeping those roles apart stops displayed state from masquerading as committed system state."
               ]
             },
             {
               "heading": "Offline does not mean everything is permitted",
               "paragraphs": [
-                "A client can continue showing what it knows without pretending every operation is available. Permitted actions enter a queue; the outcome comes from the hub. The expected revision makes the state behind a change explicit.",
-                "If the record has changed, the conflict needs to return to the reader. Interface continuity does not justify a silent overwrite."
+                "A disconnected client can keep showing what it last knew without pretending every action is safe offline. Permitted commands enter a persistent queue; the hub decides the outcome. Carrying an expected revision makes explicit which record version the edit assumed.",
+                "If another device updated that record first, the conflict returns to the screen instead of disappearing behind a silent overwrite."
               ]
             },
             {
               "heading": "The verification boundary",
               "paragraphs": [
-                "The reviewed implementation includes a native Android TV interface, a persistent queue and a paired channel. Recorded test/build results concern that code: they do not replace acceptance on a physical television with real network conditions and input."
+                "The native Android TV client, persistent queue and paired channel build and pass automated checks locally. I have not yet run acceptance testing on a physical television under real home network drops and remote-control input, and that gap remains open."
               ]
             }
           ]
@@ -475,20 +680,20 @@
             {
               "heading": "Deux responsabilités",
               "paragraphs": [
-                "Dans Home, le hub local conserve les registres de référence. Le client TV présente une projection en cache et garde les actions en attente de confirmation. Cette séparation évite de confondre l’état affiché avec l’état accepté par le système."
+                "Dans Home, le hub local détient les registres de référence. Le client TV affiche une projection en cache et retient les commandes en attente de confirmation. Cette séparation évite de prendre l’état affiché pour un état déjà validé par le système."
               ]
             },
             {
               "heading": "Hors ligne ne signifie pas tout autoriser",
               "paragraphs": [
-                "Un client peut continuer à montrer ce qu’il connaît sans prétendre que toute opération est disponible. Les actions autorisées entrent dans une file ; le résultat vient du hub. La révision attendue explicite l’état sur lequel repose la modification.",
-                "Si le registre a changé, le conflit doit revenir au lecteur. La continuité de l’interface ne justifie pas un écrasement silencieux."
+                "Un client déconnecté peut continuer à afficher ce qu’il connaît sans prétendre que toute opération reste sûre hors ligne. Les commandes permises entrent en file persistante et le hub tranche le résultat. La révision attendue indique explicitement sur quelle version du registre reposait la modification.",
+                "Si un autre appareil a modifié ce registre entre-temps, le conflit revient à l’écran plutôt que de disparaître dans un écrasement silencieux."
               ]
             },
             {
               "heading": "La limite de vérification",
               "paragraphs": [
-                "L’implémentation examinée comprend une interface Android TV native, une file persistante et un canal appairé. Les résultats enregistrés concernent ce code : ils ne remplacent pas une validation sur une télévision physique, avec un réseau et des entrées réels."
+                "Le client Android TV natif, la file persistante et le canal appairé compilent et passent les tests locaux. Je n’ai pas encore mené de validation sur un téléviseur physique soumis à de vraies coupures réseau et à la télécommande ; ce contrôle reste ouvert."
               ]
             }
           ]
@@ -500,20 +705,20 @@
             {
               "heading": "Duas responsabilidades",
               "paragraphs": [
-                "Em Home, o hub local conserva os registos de referência. O cliente de televisão apresenta uma projeção em cache e mantém ações à espera de confirmação. Separar essas responsabilidades evita confundir o estado apresentado com o estado aceite pelo sistema."
+                "Em Home, o hub local detém os registos de referência. O cliente de televisão mostra uma projeção em cache e guarda os comandos à espera de confirmação. Separar esses papéis impede que o estado apresentado se confunda com o estado já confirmado pelo sistema."
               ]
             },
             {
               "heading": "Offline não significa permitir tudo",
               "paragraphs": [
-                "Um cliente pode continuar a mostrar o que conhece sem fingir que todas as operações estão disponíveis. As ações permitidas entram numa fila; o resultado vem do hub. A revisão esperada explicita o estado em que a alteração se baseou.",
-                "Se o registo mudou, o conflito tem de voltar ao leitor. A continuidade da interface não justifica uma substituição silenciosa."
+                "Um cliente desligado pode continuar a mostrar o que conhecia sem fingir que todas as operações são seguras offline. Os comandos permitidos entram na fila persistente e o hub decide o resultado. A revisão esperada torna explícita a versão do registo em que a edição se baseou.",
+                "Se outro dispositivo tiver alterado esse registo primeiro, o conflito volta ao ecrã em vez de desaparecer numa substituição silenciosa."
               ]
             },
             {
               "heading": "O limite da verificação",
               "paragraphs": [
-                "A implementação examinada inclui uma interface Android TV nativa, uma fila persistente e um canal emparelhado. Os resultados registados dizem respeito a esse código: não substituem a validação numa televisão física com rede e entradas reais."
+                "O cliente Android TV nativo, a fila persistente e o canal emparelhado compilam e passam os testes locais. Ainda não fiz validação num televisor físico sob falhas reais de rede doméstica e uso diário do comando; essa verificação continua em aberto."
               ]
             }
           ]
@@ -524,7 +729,7 @@
       "slug": "research-leads-and-evidence",
       "project": "door-notes",
       "published": "2026-11-10",
-      "modified": "2026-11-10",
+      "modified": "2026-12-18",
       "reviewed_source_date": "2026-11-10",
       "locales": {
         "it": {
@@ -534,20 +739,20 @@
             {
               "heading": "Non tutti i collegamenti provano una relazione",
               "paragraphs": [
-                "Un annuncio mostra che un ruolo è stato pubblicizzato. Una sovvenzione documenta un finanziamento. Nessuno dei due, da solo, dimostra come una persona sia stata formata o assunta. Una corrispondenza nel nome dell’istituzione non colma quel vuoto."
+                "Un annuncio dimostra che un ruolo era aperto. Una sovvenzione documenta un finanziamento. Nessuno dei due prova come una persona specifica sia stata formata o assunta; trovare lo stesso nome di istituzione su due documenti non basta a chiudere quel passaggio."
               ]
             },
             {
               "heading": "Conservare la domanda e il limite",
               "paragraphs": [
-                "Il modello di ricerca tiene separati episodi storici, statistiche e piste non verificate. Una relazione con un luogo di lavoro deve corrispondere al ruolo selezionato e portare con sé il riferimento alla fonte e i suoi limiti.",
-                "Le date restano anch’esse distinte: pubblicazione della fonte, evento descritto e revisione del record non sono intercambiabili. Aggiornare un indice non rende recente un evento storico."
+                "Nel modello di Door Notes separo episodi storici documentati, statistiche di contesto e piste non ancora verificate. Ogni legame con un luogo di lavoro deve corrispondere al ruolo cercato e portare con sé riferimento alla fonte e portata reale.",
+                "Tengo separate anche tre date che spesso vengono fuse insieme: quando la fonte è stata pubblicata, quando è avvenuto il fatto descritto e quando il record è stato rivisto. Ricalcolare un indice oggi non rende recente un evento storico."
               ]
             },
             {
               "heading": "Rendere visibili le lacune",
               "paragraphs": [
-                "Una ricerca senza prova sufficiente deve mostrare la lacuna, non completare la storia per plausibilità. Le spiegazioni pubbliche restano leggibili; gli input personali non entrano nei link condivisi. L’interfaccia aiuta a seguire una fonte, non certifica una storia individuale."
+                "Quando mancano prove sufficienti, l’interfaccia mostra la lacuna aperta invece di colmarla per verosimiglianza. Le spiegazioni pubbliche restano leggibili e gli appunti personali del lettore non entrano mai nei collegamenti condivisi."
               ]
             }
           ]
@@ -559,20 +764,20 @@
             {
               "heading": "Not every link establishes a relationship",
               "paragraphs": [
-                "An advertisement shows that a role was advertised. A grant documents funding. Neither alone establishes how a person was trained or hired. A matching institution name does not close that gap."
+                "A job posting proves a role was advertised. A grant proves funds were awarded. Neither proves how a specific person was trained or hired; finding the same institution name in two documents does not bridge that step."
               ]
             },
             {
               "heading": "Keep the question and the limit",
               "paragraphs": [
-                "The research model separates historical episodes, statistics and unverified leads. A workplace relationship must fit the selected role and retain its source reference and limits.",
-                "Dates also remain distinct: source publication, the event described and record review are not interchangeable. Refreshing an index does not make a historical event recent."
+                "In Door Notes, I model documented historical episodes, background statistics and unverified leads as distinct types. A workplace link must match the selected role and carry both its source citation and its stated scope.",
+                "I also keep three dates separate that search indexes routinely conflate: when the source was published, when the described event occurred and when the record was reviewed. Refreshing an index today does not make a historical record recent."
               ]
             },
             {
               "heading": "Make gaps visible",
               "paragraphs": [
-                "A search without sufficient evidence needs to show the gap, not complete the story through plausibility. Public explanations remain readable; personal inputs do not enter shared links. The interface helps a reader follow a source, rather than certifying an individual history."
+                "When evidence stops short, the page exposes the open gap instead of filling it with plausible inference. Public explanations stay readable on their own, and a reader’s personal notes stay in their browser tab rather than leaking into shared links."
               ]
             }
           ]
@@ -584,20 +789,20 @@
             {
               "heading": "Un lien n’établit pas toujours une relation",
               "paragraphs": [
-                "Une annonce montre qu’un poste a été proposé. Une subvention documente un financement. Ni l’une ni l’autre ne prouve à elle seule comment une personne a été formée ou recrutée. Un nom d’établissement identique ne comble pas cette lacune."
+                "Une offre d’emploi prouve qu’un poste a été publié. Une subvention prouve qu’un financement a été accordé. Aucune des deux n’établit comment une personne précise a été formée ou recrutée ; retrouver le même nom d’établissement dans deux documents ne comble pas cet écart."
               ]
             },
             {
               "heading": "Conserver la question et la limite",
               "paragraphs": [
-                "Le modèle de recherche sépare épisodes historiques, statistiques et pistes non vérifiées. Une relation avec un employeur doit correspondre au rôle choisi et conserver sa référence et ses limites.",
-                "Les dates restent distinctes : publication de la source, événement décrit et revue du registre ne sont pas interchangeables. Actualiser un index ne rend pas un événement historique récent."
+                "Dans Door Notes, je sépare explicitement les épisodes historiques documentés, les statistiques de contexte et les pistes non vérifiées. Chaque lien vers un employeur doit correspondre au rôle choisi et conserver sa citation ainsi que sa portée exacte.",
+                "Je distingue aussi trois dates que les moteurs d’indexation mélangent souvent : la publication de la source, l’événement décrit et la revue du dossier. Actualiser un index aujourd’hui ne rend pas récent un fait historique."
               ]
             },
             {
               "heading": "Rendre les lacunes visibles",
               "paragraphs": [
-                "Une recherche sans preuve suffisante doit montrer la lacune, pas compléter le récit par vraisemblance. Les explications publiques restent lisibles ; les saisies personnelles ne figurent pas dans les liens partagés. L’interface aide à suivre une source, sans certifier une histoire individuelle."
+                "Lorsque la preuve s’arrête, la page laisse la lacune visible au lieu de combler le récit par vraisemblance. Les explications publiques restent lisibles telles quelles et les notes personnelles du lecteur restent dans son onglet sans entrer dans les liens partagés."
               ]
             }
           ]
@@ -609,20 +814,20 @@
             {
               "heading": "Nem todo o link estabelece uma relação",
               "paragraphs": [
-                "Um anúncio mostra que um cargo foi anunciado. Um subsídio documenta financiamento. Nenhum deles, por si só, demonstra como alguém foi formado ou contratado. Um nome de instituição coincidente não preenche essa lacuna."
+                "Um anúncio prova que uma vaga foi publicada. Um subsídio prova que houve financiamento. Nenhum dos dois prova como uma pessoa concreta foi formada ou contratada; encontrar o mesmo nome de instituição em dois documentos não fecha esse passo."
               ]
             },
             {
               "heading": "Conservar a pergunta e o limite",
               "paragraphs": [
-                "O modelo de investigação separa episódios históricos, estatísticas e pistas não verificadas. Uma relação com um empregador deve corresponder ao cargo escolhido e conservar a referência à fonte e os seus limites.",
-                "As datas também permanecem distintas: publicação da fonte, acontecimento descrito e revisão do registo não são intercambiáveis. Atualizar um índice não torna recente um acontecimento histórico."
+                "No Door Notes, modelo episódios históricos documentados, estatísticas de enquadramento e pistas não verificadas como tipos distintos. Cada ligação a um empregador tem de corresponder ao cargo escolhido e manter a citação da fonte e o seu alcance.",
+                "Também separo três datas que os índices misturam com frequência: a publicação da fonte, a data do acontecimento descrito e a data de revisão do registo. Atualizar um índice hoje não torna recente um acontecimento histórico."
               ]
             },
             {
               "heading": "Tornar as lacunas visíveis",
               "paragraphs": [
-                "Uma pesquisa sem evidência suficiente deve mostrar a lacuna, não completar a história por plausibilidade. As explicações públicas continuam legíveis; as entradas pessoais não integram links partilhados. A interface ajuda a seguir uma fonte, não certifica uma história individual."
+                "Quando a evidência termina, a página mostra a lacuna em aberto em vez de completar a narrativa por plausibilidade. As explicações públicas mantêm-se legíveis por si e as notas pessoais ficam no separador do leitor sem entrar nos links partilhados."
               ]
             }
           ]

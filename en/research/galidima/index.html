@@ -60,7 +60,7 @@
       "description": "Armel Tenkiang describes Galidima: local inference, bounded context, evidence verification, and read-only operational integrations.",
       "url": "https://armeltenkiang.com/en/research/galidima/",
       "datePublished": "2026-08-18",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-18",
       "inLanguage": "en",
       "author": {
         "@id": "https://armeltenkiang.com/#person"
@@ -253,43 +253,43 @@
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end -->
         <h2 id="section-1">Premise</h2>
-        <p>Galidima is a private, local-first system I am building to examine how model inference can sit inside operational software without becoming the source of record.</p>
-        <p>The central problem is not exposing a chat endpoint. It is deciding what may enter context, which records remain authoritative, what survives failure, and which claims can be verified after a response.</p>
+        <p>I am building Galidima as a private, local-first system to test how model inference can sit inside operational software without becoming the source of record.</p>
+        <p>The hard part is not exposing a chat box. It is deciding what may enter context, which records remain authoritative, what survives a failure, and which claims can be checked after the model answers.</p>
       </section>
 
       <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <h2 id="section-2">Inference boundary</h2>
-        <p>Model serving sits behind a provider interface. Local backends can change without leaking execution details into the rest of the system; health, failover, request modes, latency, and usage are measured at the same boundary.</p>
-        <p>Internal reasoning does not cross the user-interface boundary. Only final content enters the conversation and verification path.</p>
+        <p>I keep model serving behind a single provider interface. Swapping local backends does not leak runtime details into the rest of the system, and I measure health, failover, request modes, latency, and token usage at that same seam.</p>
+        <p>Internal reasoning stays behind the UI boundary. Only the final answer enters the conversation log and the verification pass.</p>
       </section>
 
       <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <h2 id="section-3">Context and evidence</h2>
-        <p>Recent history has explicit budgets. Retrieval and memory remain profile-scoped, while earlier model messages provide continuity rather than becoming evidence through repetition.</p>
-        <p>Calculations, dates, and financial totals use deterministic paths. Factual responses retain provenance and verification state; a contested answer is excluded from future factual context.</p>
+        <p>I give recent conversation history an explicit budget. Retrieval and memory stay scoped to a profile, while prior model turns carry continuity without turning into evidence just because they were repeated.</p>
+        <p>Calculations, dates, and financial totals run on deterministic code paths. Factual answers keep their provenance and verification state; once an answer is contested, I drop it from future factual context.</p>
       </section>
 
       <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <h2 id="section-4">Domain contracts</h2>
-        <p>Au Jour Le Jour supplies Galidima with a read-only finance contract reconciled in integer cents. Coverage and freshness remain visible when the system must use a local snapshot.</p>
-        <p>MyCasaPro does not yet have a live Galidima connector. The intended boundary is a separate, revocable, read-only projection. This keeps the source application authoritative and prevents the assistant from changing operational records.</p>
+        <p>Au Jour Le Jour feeds Galidima a read-only finance contract reconciled in integer cents. When Galidima falls back to a local snapshot, coverage limits and freshness remain visible.</p>
+        <p>MyCasaPro does not yet have a live connector. The planned boundary is a separate, revocable, read-only projection, which keeps the source application authoritative and prevents the assistant from mutating operational records.</p>
         <p class="research-links"><a class="card-link" href="/en/projects/au-jour-le-jour/">Au Jour Le Jour</a><a class="card-link" href="/en/projects/mycasapro/">MyCasaPro</a></p>
       </section>
 
       <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <h2 id="section-5">Operational durability</h2>
-        <p>Active state remains local in SQLite. Snapshots, exports, and backups use atomic writes, and integrity is checked before secondary retention.</p>
-        <p>The system is also exercised under degraded conditions: provider unavailability, offline integrations, incomplete financial coverage, duplicate retries, and contested answers.</p>
+        <p>Active state lives locally in SQLite. Snapshots, exports, and backups use atomic writes, and I check integrity before secondary retention.</p>
+        <p>I test degraded paths directly rather than assuming clean uptime: unreachable providers, offline integrations, partial financial coverage, duplicate retries, and contested answers.</p>
       </section>
 
       <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
         <h2 id="section-6">Method</h2>
-        <p>The method is to define invariants before interface work, separate deterministic execution from generation, preserve provenance, and treat recovery as normal system behaviour.</p>
+        <p>I write the invariants before the interface, separate deterministic execution from generation, preserve provenance, and treat recovery as normal system behaviour.</p>
       </section><!-- presentation:study-nav:start --><nav class="study-nav" aria-label="All projects">
         <a href="/en/projects/home/" rel="prev">
           <span aria-hidden="true"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>

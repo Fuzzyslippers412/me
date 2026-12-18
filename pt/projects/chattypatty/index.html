@@ -312,10 +312,10 @@
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
   <h2 id="section-1">O que resolve</h2>
   <ul>
-  <li>Recibos determinísticos e hash commitments criam trilhas auditáveis de liquidação.</li>
-  <li>Leasing e roteamento guiados pelo scheduler mantêm capacidade e alocação previsíveis.</li>
-  <li>Fluxos de heartbeat e atestação reforçam prova de liveness e trust scoring.</li>
-  <li>Gateway compatível com OpenAI aplica validação canônica de requisição, contabilidade de tokens e controles de taxa.</li>
+  <li>Recibos determinísticos e hash commitments vinculam pedido, resposta e contagem de tokens antes da liquidação.</li>
+  <li>O escalonador atribui concessões temporizadas e encaminha tarefas segundo a capacidade verificada.</li>
+  <li>Sinais heartbeat periódicos e atestações assinadas marcam nós inativos antes de novas atribuições.</li>
+  <li>O gateway compatível com OpenAI aplica validação canónica de pedidos, contabilidade de tokens e limites de taxa.</li>
 </ul>
 </section>
 <!-- project-evidence:chattypatty:start -->

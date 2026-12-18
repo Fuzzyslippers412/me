@@ -8,7 +8,7 @@
     "kinfolio": {
       "topic": "Family history",
       "title": "Who gets to write a family history?",
-      "detail": "A register lists “M. Vale” on Mill Lane. Is that Mara Vale? Kinfolio lets families use Codex or Claude Code to search archives, check the sources on a phone and decide which leads to keep.",
+      "detail": "A register lists “M. Vale” on Mill Lane. Is that Mara Vale? Kinfolio searches historical archives against family questions, attaches the source to each match and lets the family review leads from a phone.",
       "art": "An illustrated archive citation slip marked for review.",
       "source": "SOURCE NOTE",
       "lead": "Archive lead",
@@ -53,7 +53,7 @@
     "kinfolio": {
       "topic": "Storia familiare",
       "title": "Chi scrive la storia di una famiglia?",
-      "detail": "In un registro compare «M. Vale» a Mill Lane. È Mara Vale? Con Kinfolio le famiglie possono usare Codex o Claude Code per cercare negli archivi, verificare le fonti dal telefono e decidere quali piste seguire.",
+      "detail": "In un registro compare «M. Vale» a Mill Lane. È Mara Vale? Kinfolio cerca negli archivi storici a partire dalle domande di famiglia, collega ogni riscontro alla fonte e permette di rivedere le piste dal telefono.",
       "art": "Scheda illustrata con una fonte d’archivio in attesa di esame.",
       "source": "NOTA SULLA FONTE",
       "lead": "Pista d’archivio",
@@ -98,7 +98,7 @@
     "kinfolio": {
       "topic": "Histoire familiale",
       "title": "Qui écrit l’histoire d’une famille ?",
-      "detail": "Un registre mentionne « M. Vale » à Mill Lane. S’agit-il de Mara Vale ? Avec Kinfolio, les familles peuvent utiliser Codex ou Claude Code pour explorer les archives, vérifier les sources sur leur téléphone et choisir les pistes à suivre.",
+      "detail": "Un registre mentionne « M. Vale » à Mill Lane. S’agit-il de Mara Vale ? Kinfolio interroge les archives historiques à partir des questions familiales, relie chaque piste à sa source et permet de les examiner sur téléphone.",
       "art": "Fiche illustrée citant une source d’archives en cours d’examen.",
       "source": "NOTE DE SOURCE",
       "lead": "Piste d’archives",
@@ -143,7 +143,7 @@
     "kinfolio": {
       "topic": "História familiar",
       "title": "Quem escreve a história de uma família?",
-      "detail": "Um registo menciona «M. Vale» em Mill Lane. Será Mara Vale? Com o Kinfolio, as famílias podem usar o Codex ou o Claude Code para pesquisar arquivos, verificar as fontes no telemóvel e decidir que pistas guardar.",
+      "detail": "Um registo menciona «M. Vale» em Mill Lane. Será Mara Vale? O Kinfolio pesquisa arquivos históricos a partir das perguntas da família, liga cada pista à fonte e permite revê-las no telemóvel.",
       "art": "Ficha ilustrada com referência a uma fonte de arquivo em análise.",
       "source": "NOTA DA FONTE",
       "lead": "Pista de arquivo",

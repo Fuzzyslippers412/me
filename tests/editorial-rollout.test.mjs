@@ -198,11 +198,11 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.ok(article.includes('05:00') && article.includes('03:12'));
     assert.ok(article.includes(lang === "en" ? "1.37 ms" : "1,37 ms"));
     assert.ok(article.includes('120 Hz'));
-    for (const path of ["watch/put-me-through/", "watch/accounted-for/", "watch/already-checked-in/", "watch/shutdown/", "cast/noor/", "cast/fadi/", "cast/loic/"]) {
+    for (const path of ["watch/put-me-through/", "watch/accounted-for/", "watch/already-checked-in/", "watch/shutdown/", "cast/jauro/", "cast/fadi/", "cast/nformi/"]) {
       assert.ok(article.includes(`href="${project.site}${path}"`), path);
     }
     assert.equal(project.site, "https://araduzero.com/");
-    for (const part of ["watch/the-last-human-things/", "watch/two-taps/", "watch/you-picked-up/", "shorts/you-were-already-here/", "game/#teleport", "game/#roblox-dean", "merch/", "cast/", "cast/issa/", "cast/dean-owens/", "cast/hugh/", "cast/tony/", "cast/harlem/", "game/#issa-vs-colossus", "game/#game-trailer"]) {
+    for (const part of ["watch/the-last-human-things/", "watch/two-taps/", "watch/you-picked-up/", "shorts/you-were-already-here/", "game/#teleport", "game/#roblox-harmattan", "merch/", "cast/", "cast/aradu/", "cast/harmattan/", "cast/modibo/", "cast/ona/", "cast/harlem/", "game/#aradu-vs-colossus", "game/#game-trailer"]) {
       assert.ok(article.includes(`href="${project.site}${part}"`), part);
     }
     for (const document of [home, article]) {
@@ -247,6 +247,30 @@ test("ARADU ZERO links to the measured Harbor comparison and back in each langua
     const peak = lang === "en" ? "16.33 m · 5.33 s" : "16,33 m · 5,33 s";
     assert.ok(html.includes(`<title id="harbor-peak">${peak}</title>`));
     assert.equal(html.match(/<polyline points="([^"]+)"/)[1].split(" ").length, 15);
+    assert.doesNotMatch(html, /\/Users\/|pkg-port|\.cpp\b|\.log\b/);
+  }
+});
+
+test("ARADU ZERO links to the MacDemo41 verification note and back in each language", async () => {
+  const { notes } = JSON.parse(await read("data/research-notes.json", "utf8"));
+  const note = notes.find(n => n.slug === "aradu-zero-verification");
+  assert.equal(note.project, "aradu-zero");
+  for (const lang of ["it", "en", "fr", "pt"]) {
+    const prefix = lang === "it" ? "/" : `/${lang}/`;
+    const project = prefix + "projects/aradu-zero/";
+    const article = prefix + "research/aradu-zero-verification/";
+    const page = await read(project.slice(1) + "index.html", "utf8");
+    const html = await read(article.slice(1) + "index.html", "utf8");
+    const index = await read(prefix.slice(1) + "research/index.html", "utf8");
+    assert.ok(routes.includes(article), article);
+    const excerpt = page.split('id="aradu-zero-verification"')[1]?.split("</section>")[0];
+    assert.ok(excerpt?.includes(`href="${article}"`), lang);
+    assert.ok(index.includes(`href="${article}"><small>ARADU ZERO</small>`), lang);
+    assert.ok(html.includes(`href="${project}"`));
+    assert.ok(html.includes(`"@id": "${origin}/#project-aradu-zero"`));
+    const scope = html.split('class="page-section evidence-scope"')[1].split("</section>")[0];
+    assert.ok(scope.includes(note.locales[lang].scope) && scope.includes("ARADU ZERO"));
+    assert.ok(html.includes(lang === "en" ? "14.31 ms" : "14,31 ms"));
     assert.doesNotMatch(html, /\/Users\/|pkg-port|\.cpp\b|\.log\b/);
   }
 });

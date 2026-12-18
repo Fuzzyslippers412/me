@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The 1.9-centimetre fighter | Armel Tenkiang</title>
+    <meta name="description" content="Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Armel Tenkiang" />
+    <meta name="theme-color" content="#113E35" />
+    <link rel="canonical" href="https://armeltenkiang.com/en/research/aradu-zero-verification/" />
+    <link rel="author" href="/en/about/" />
+    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/research/aradu-zero-verification/" />
+    <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/research/aradu-zero-verification/" />
+    <meta property="og:site_name" content="Armel Tenkiang" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://armeltenkiang.com/en/research/aradu-zero-verification/" />
+    <meta property="og:title" content="The 1.9-centimetre fighter | Armel Tenkiang" />
+    <meta property="og:description" content="Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/editorial/social-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Armel Tenkiang — Computer scientist and researcher" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The 1.9-centimetre fighter | Armel Tenkiang" />
+    <meta name="twitter:description" content="Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox." />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/editorial/social-en.png" />
+    <meta name="twitter:image:alt" content="Armel Tenkiang — Computer scientist and researcher" />
+    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=44" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=8" />
+    <link rel="stylesheet" href="/styles/editorial-reading.css?v=8" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://armeltenkiang.com/en/research/aradu-zero-verification/#article",
+      "url": "https://armeltenkiang.com/en/research/aradu-zero-verification/",
+      "headline": "The 1.9-centimetre fighter",
+      "description": "Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://armeltenkiang.com/#person"
+      },
+      "about": {
+        "@id": "https://armeltenkiang.com/#project-aradu-zero"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://armeltenkiang.com/en/research/aradu-zero-verification/#webpage"
+      },
+      "articleBody": "Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox.\n\nIn real-time 3D games, unit tests and asset-load checks routinely pass while the physical or visual output on screen is broken. Reliable builds depend on perceptual and physical invariants enforced automatically at import time, before packaging, and inside the packaged binary.\n\nWhen I rebuilt Mawj as a playable fighter — 70,898 triangles, 25 bones verified within 0.000001 m in Blender, standing 191.8 centimetres tall — every automated mesh-load check in Unreal Engine 5.9 passed. Yet the first 1080p pre-cook frame showed an empty courtyard without even a shadow.\n\nAuditing imported bounds against the rest of the roster revealed the cause: Mawj stood roughly 1.9 centimetres tall instead of 191.8. Two FBX import paths inside the same engine interpreted the exact same UnitScaleFactor = 100.0 header differently depending on pipeline state and stale assets. The importer now deletes stale assets before re-import, forces Interchange FBX with scene-unit conversion, asserts physical height between 170 and 220 centimetres, and gates packaging on mandatory 1080p headless visual inspection.\n\nDuring a live boss encounter, a summon path — SummonFrom into SetupModel and SetMaterial — dereferenced a cached material pointer that Unreal’s garbage collector had already freed. Raw static material caches inside model setup sat outside GC root tracking, so the build ran cleanly until collection fired mid-wave.\n\nI moved the cached materials onto TStrongObjectPtr so Unreal tracks them as GC roots, then added a permanent regression check to the packaged QA suite: it forces a full CollectGarbage pass immediately before SummonFrom and asserts that the spawned units survive with zero crashes.\n\nRetargeted and procedural animations can pass skeleton-import validation while hyperextending a knee backward (negative dot product) or collapsing distinct fighters into shared silhouettes.\n\nI added a per-frame anatomical validator to packaged QA. Across 466 sampled frames in the leg audit, backward knees stayed at 0 with a minimum knee hinge dot product of 0.942; across 308 optical-mocap frames, backward knees stayed at 0 with a minimum dot product of 0.640. Alongside that check, I measure cross-fighter pose RMS separation across 29 combat clips at 60 fps — ranging from 39.5° to 98.2° — so distinct martial styles are verified numerically before human playtesting.\n\nAdding a bright midday arena, Sunlit Kasbah Terrace, alongside the starry night courtyard broke two unstated assumptions: emissive transformation materials calibrated for night blew out to flat white under direct sun, and shared dash and strike helpers spawned Aradu’s lightning onto Mawj.\n\nI recalibrated material albedo and Fresnel response across both lighting extremes and wired a zero-tolerance runtime counter (LightningLeakCount = 0). Every packaged MacDemo41 QA run verifies that Mawj’s water sprint bursts and combat strikes complete with zero lightning leaks.\n\nIn the earlier Harbor note on Demo 27, I logged 226 frames longer than 25 milliseconds. Between Demo 27 and MacDemo41, the build added Burley subsurface skin shading, GPU Niagara effects, breakable pottery, 24 audio masters (8 studio radio tracks and 16 combat effects), and the full daylight arena.\n\nIn a 1,398-frame packaged offscreen run of MacDemo41 at 2304 × 1296 (dynamic resolution 45–84%), frame time averaged 14.31 ms (69.9 fps), with p50 = 14.27 ms, p95 = 15.47 ms, p99 = 15.93 ms, max = 20.02 ms, and 0 hitches over 25 ms. All 11 packaged headless QA suites passed with 0 errors.\n\nARADU ZERO ships across two separate runtimes: Unreal Engine 5.9 in C++ on PC and Luau on Roblox. To keep the same fighter predictable across both builds, I enforce one shared contract: a 60 ms chord join window, a 200 ms hold threshold, a 10-point / 4-slot Combo Lab budget with roster uniqueness checks, and shared audio and move specifications.\n\nMeasurements come from MacDemo41 packaged offscreen runs on Apple Silicon (2304 × 1296, dynamic resolution 45–84%), 11 automated QA suites, and the 29-clip animation manifest. Automated invariants catch scale, memory, knee-hinge, effect-leak, and frame-budget regressions, but they do not replace live controller feel or multi-player network testing, which remain open.",
+      "workTranslation": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://armeltenkiang.com/research/aradu-zero-verification/#article",
+          "inLanguage": "it"
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://armeltenkiang.com/fr/research/aradu-zero-verification/#article",
+          "inLanguage": "fr"
+        },
+        {
+          "@type": "TechArticle",
+          "@id": "https://armeltenkiang.com/pt/research/aradu-zero-verification/#article",
+          "inLanguage": "pt"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://armeltenkiang.com/en/research/aradu-zero-verification/#webpage",
+      "url": "https://armeltenkiang.com/en/research/aradu-zero-verification/",
+      "name": "The 1.9-centimetre fighter | Armel Tenkiang",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://armeltenkiang.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://armeltenkiang.com/en/research/aradu-zero-verification/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://armeltenkiang.com/en/research/aradu-zero-verification/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Armel Tenkiang",
+          "item": "https://armeltenkiang.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Technical note",
+          "item": "https://armeltenkiang.com/en/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The 1.9-centimetre fighter",
+          "item": "https://armeltenkiang.com/en/research/aradu-zero-verification/"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
+  </head>
+  <body class="research-note-view">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="logo" href="/en/" aria-label="Armel Tenkiang — Home"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
+      <!-- river:menu:start -->
+<details class="mobile-menu"><summary>Menu<span aria-hidden="true">+</span></summary><nav class="mobile-nav" aria-label="Primary navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/projects/">Projects</a>
+        <a href="/en/research/" aria-current="location">Research</a>
+        <a href="/updates/">Updates</a>
+        <a href="/en/about/">About</a>
+      </nav></details>
+<!-- river:menu:end -->
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="/en/">Home</a>
+        <a href="/en/projects/">Projects</a>
+        <a href="/en/research/" aria-current="location">Research</a>
+        <a href="/updates/">Updates</a>
+        <a href="/en/about/">About</a>
+      </nav>
+      <details class="atlas-locales"><summary aria-label="Language">EN</summary><div class="lang-switch" aria-label="Language">
+        <a href="https://armeltenkiang.com/research/aradu-zero-verification/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
+        <a class="active" aria-current="page" href="https://armeltenkiang.com/en/research/aradu-zero-verification/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
+        <a href="https://armeltenkiang.com/fr/research/aradu-zero-verification/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
+        <a href="https://armeltenkiang.com/pt/research/aradu-zero-verification/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
+      </div></details>
+<!-- river:control:start -->
+<div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Flow: Motion off" data-motion-label="Flow" data-motion-on="Motion on" data-motion-off="Motion off" data-motion-reduced="Reduced motion" hidden>Flow</button></div>
+<!-- river:control:end -->
+    </header>
+    <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading"><!-- presentation:cover-open:end -->
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/en/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/en/research/">Research</a><span aria-hidden="true">/</span><span aria-current="page">The 1.9-centimetre fighter</span></nav>
+      <span class="eyebrow">Technical note</span><h1>The 1.9-centimetre fighter</h1>
+      <div class="page-meta"><time datetime="2026-12-18">December 18, 2026</time></div>
+      <p class="page-byline">Note by <a href="/en/about/" rel="author">Armel Tenkiang</a>.</p><!-- presentation:cover-close:start --></div></div><!-- presentation:cover-close:end -->
+<!-- presentation:contents:start -->
+      <details class="contents-disclosure"><summary>On this page</summary><nav class="page-contents" aria-label="On this page">
+        <ol><li><a href="#section-1">The 1.9-centimetre fighter</a></li><li><a href="#section-2">Memory reclaimed mid-fight</a></li><li><a href="#section-3">Anatomical hinges and measurable style separation</a></li><li><a href="#section-4">Midday sun and leaking lightning</a></li><li><a href="#section-5">From 226 hitches to zero</a></li><li><a href="#section-6">One combat contract across two engines</a></li><li><a href="#section-7">Scope of this note</a></li></ol>
+      </nav></details>
+<!-- presentation:contents:end -->
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox.</p></section>
+      <section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-1">The 1.9-centimetre fighter</h2><p>In real-time 3D games, unit tests and asset-load checks routinely pass while the physical or visual output on screen is broken. Reliable builds depend on perceptual and physical invariants enforced automatically at import time, before packaging, and inside the packaged binary.</p>
+<p>When I rebuilt Mawj as a playable fighter — 70,898 triangles, 25 bones verified within 0.000001 m in Blender, standing 191.8 centimetres tall — every automated mesh-load check in Unreal Engine 5.9 passed. Yet the first 1080p pre-cook frame showed an empty courtyard without even a shadow.</p>
+<p>Auditing imported bounds against the rest of the roster revealed the cause: Mawj stood roughly 1.9 centimetres tall instead of 191.8. Two FBX import paths inside the same engine interpreted the exact same UnitScaleFactor = 100.0 header differently depending on pipeline state and stale assets. The importer now deletes stale assets before re-import, forces Interchange FBX with scene-unit conversion, asserts physical height between 170 and 220 centimetres, and gates packaging on mandatory 1080p headless visual inspection.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-2">Memory reclaimed mid-fight</h2><p>During a live boss encounter, a summon path — SummonFrom into SetupModel and SetMaterial — dereferenced a cached material pointer that Unreal’s garbage collector had already freed. Raw static material caches inside model setup sat outside GC root tracking, so the build ran cleanly until collection fired mid-wave.</p>
+<p>I moved the cached materials onto TStrongObjectPtr so Unreal tracks them as GC roots, then added a permanent regression check to the packaged QA suite: it forces a full CollectGarbage pass immediately before SummonFrom and asserts that the spawned units survive with zero crashes.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-3">Anatomical hinges and measurable style separation</h2><p>Retargeted and procedural animations can pass skeleton-import validation while hyperextending a knee backward (negative dot product) or collapsing distinct fighters into shared silhouettes.</p>
+<p>I added a per-frame anatomical validator to packaged QA. Across 466 sampled frames in the leg audit, backward knees stayed at 0 with a minimum knee hinge dot product of 0.942; across 308 optical-mocap frames, backward knees stayed at 0 with a minimum dot product of 0.640. Alongside that check, I measure cross-fighter pose RMS separation across 29 combat clips at 60 fps — ranging from 39.5° to 98.2° — so distinct martial styles are verified numerically before human playtesting.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-4">Midday sun and leaking lightning</h2><p>Adding a bright midday arena, Sunlit Kasbah Terrace, alongside the starry night courtyard broke two unstated assumptions: emissive transformation materials calibrated for night blew out to flat white under direct sun, and shared dash and strike helpers spawned Aradu’s lightning onto Mawj.</p>
+<p>I recalibrated material albedo and Fresnel response across both lighting extremes and wired a zero-tolerance runtime counter (LightningLeakCount = 0). Every packaged MacDemo41 QA run verifies that Mawj’s water sprint bursts and combat strikes complete with zero lightning leaks.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-5">From 226 hitches to zero</h2><p>In the earlier Harbor note on Demo 27, I logged 226 frames longer than 25 milliseconds. Between Demo 27 and MacDemo41, the build added Burley subsurface skin shading, GPU Niagara effects, breakable pottery, 24 audio masters (8 studio radio tracks and 16 combat effects), and the full daylight arena.</p>
+<p>In a 1,398-frame packaged offscreen run of MacDemo41 at 2304 × 1296 (dynamic resolution 45–84%), frame time averaged 14.31 ms (69.9 fps), with p50 = 14.27 ms, p95 = 15.47 ms, p99 = 15.93 ms, max = 20.02 ms, and 0 hitches over 25 ms. All 11 packaged headless QA suites passed with 0 errors.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-6">One combat contract across two engines</h2><p>ARADU ZERO ships across two separate runtimes: Unreal Engine 5.9 in C++ on PC and Luau on Roblox. To keep the same fighter predictable across both builds, I enforce one shared contract: a 60 ms chord join window, a 200 ms hold threshold, a 10-point / 4-slot Combo Lab budget with roster uniqueness checks, and shared audio and move specifications.</p></section>
+      <section class="page-section evidence-scope" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-7">Scope of this note</h2><p>Measurements come from MacDemo41 packaged offscreen runs on Apple Silicon (2304 × 1296, dynamic resolution 45–84%), 11 automated QA suites, and the 29-clip animation manifest. Automated invariants catch scale, memory, knee-hinge, effect-leak, and frame-budget regressions, but they do not replace live controller feel or multi-player network testing, which remain open.</p><p><a href="/en/projects/aradu-zero/">Project context: ARADU ZERO</a></p></section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-signature">
+        <a href="/en/">Armel Tenkiang</a>
+        <span>Systems, research, and project notes.</span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/en/projects/">Projects</a>
+        <a href="/en/research/">Research</a>
+        <a href="/updates/">Updates</a>
+        <a href="/en/about/">About</a>
+        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-meta">© 2026 Armel Tenkiang</p>
+    </footer>
+<!-- river:script:start -->
+    <script src="/scripts/river.js?v=6" defer></script>
+<!-- river:script:end -->
+  </body>
+</html>
