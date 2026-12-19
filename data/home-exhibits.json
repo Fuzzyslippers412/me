@@ -1,6 +1,6 @@
 {
   "en": {
-    "heading": "Five projects",
+    "heading": "Selected systems",
     "select": "Select an exhibit",
     "choose": "Choose a project",
     "deck": "I build tools for family history and farm planning. For my M’muock community, I built a place to find work, ask for help and hear our language spoken back home.",
@@ -52,7 +52,7 @@
     "atlas": "Explore the research Atlas"
   },
   "it": {
-    "heading": "Cinque progetti",
+    "heading": "Sistemi e progetti",
     "select": "Seleziona un progetto",
     "choose": "Scegli un progetto",
     "deck": "Sviluppo strumenti per la storia familiare e la pianificazione agricola. Per la mia comunità M’muock ho creato uno spazio dove cercare lavoro, chiedere aiuto e ascoltare la nostra lingua nelle voci del villaggio.",
@@ -104,7 +104,7 @@
     "atlas": "Esplora l’Atlante della ricerca"
   },
   "fr": {
-    "heading": "Cinq projets",
+    "heading": "Systèmes et projets",
     "select": "Choisir un projet",
     "choose": "Choisir un projet",
     "deck": "Je développe des outils de recherche généalogique et de planification agricole. Pour ma communauté M’muock, j’ai créé un espace où trouver du travail, demander de l’aide et entendre notre langue dans les voix du village.",
@@ -156,7 +156,7 @@
     "atlas": "Explorer l’atlas de recherche"
   },
   "pt": {
-    "heading": "Cinco projetos",
+    "heading": "Sistemas e projetos",
     "select": "Escolha um projeto",
     "choose": "Escolha um projeto",
     "deck": "Desenvolvo ferramentas para pesquisar a história familiar e planear a atividade agrícola. Para a minha comunidade M’muock, criei um espaço onde se pode procurar emprego, pedir ajuda e ouvir a nossa língua nas vozes da aldeia.",

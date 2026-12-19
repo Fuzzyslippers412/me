@@ -2,13 +2,77 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://armeltenkiang.com/</id>
   <title>Armel Tenkiang — Technical Notes</title>
-  <updated>2026-09-01T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
   <author>
     <name>Armel Tenkiang</name>
     <uri>https://armeltenkiang.com/en/about/</uri>
   </author>
   <link rel="self" type="application/atom+xml" href="https://armeltenkiang.com/feed.xml" />
   <link rel="alternate" type="text/html" href="https://armeltenkiang.com/updates/" />
+  <entry>
+    <id>https://armeltenkiang.com/en/research/observatory/</id>
+    <title>AI Transformation Observatory (2022–Present)</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/observatory/" />
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary type="text">Longitudinal empirical research engine tracking 5 dossiers and 39 primary-source observations archived with SHA-256 provenance across video games, inference economics, hyperscaler CapEx, creative labor, and cybercrime.</summary>
+  </entry>
+  <entry>
+    <id>https://armeltenkiang.com/en/research/aradu-zero-harbor/</id>
+    <title>The fountain a kilometre from the fight</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/aradu-zero-harbor/" />
+    <published>2026-12-16T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary type="text">How much work can I take out of an ARADU ZERO fight before a player can tell? I started with a slow frame and ended up counting drops of water.</summary>
+  </entry>
+  <entry>
+    <id>https://armeltenkiang.com/en/research/aradu-zero-verification/</id>
+    <title>The 1.9-centimetre fighter</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/aradu-zero-verification/" />
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary type="text">Every mesh-load test passed while a fighter imported at 1.9 centimetres and vanished. How perceptual and physical invariants hold across Unreal Engine 5.9 and Roblox.</summary>
+  </entry>
+  <entry>
+    <id>https://armeltenkiang.com/en/research/retry-identity/</id>
+    <title>Retrying an action without duplicating it</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/retry-identity/" />
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary type="text">In Home, a lost response must not turn a second attempt into a second change.</summary>
+  </entry>
+  <entry>
+    <id>https://armeltenkiang.com/en/research/receipts-and-inventory/</id>
+    <title>Receipts and inventory are different records</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/receipts-and-inventory/" />
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary type="text">A purchase document and the current state of a pantry answer different questions. Home keeps them separate.</summary>
+  </entry>
+  <entry>
+    <id>https://armeltenkiang.com/en/research/television-state-boundary/</id>
+    <title>What a television client should own</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/television-state-boundary/" />
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary type="text">A cache makes a disconnected device useful. It does not give that device authority over all system data.</summary>
+  </entry>
+  <entry>
+    <id>https://armeltenkiang.com/en/research/research-leads-and-evidence/</id>
+    <title>A research lead is not evidence</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/research-leads-and-evidence/" />
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary type="text">Door Notes distinguishes what a source documents from what it suggests investigating.</summary>
+  </entry>
+  <entry>
+    <id>https://armeltenkiang.com/en/research/galidima/</id>
+    <title>Galidima: Private Intelligence Systems</title>
+    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/en/research/galidima/" />
+    <published>2026-08-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary type="text">Armel Tenkiang describes Galidima: local inference, bounded context, evidence verification, and read-only operational integrations.</summary>
+  </entry>
   <entry>
     <id>https://armeltenkiang.com/updates/2026-08-au-jour-localized-year-review/</id>
     <title>One language state across the ledger, advisor, and exports</title>
@@ -48,14 +112,6 @@
     <published>2026-03-06T07:33:49Z</published>
     <updated>2026-09-01T00:00:00Z</updated>
     <summary type="text">ChattyPatty separates provider leasing, execution, metering, receipt commitment, challenge, and settlement so distributed inference remains inspectable after completion.</summary>
-  </entry>
-  <entry>
-    <id>https://armeltenkiang.com/research/galidima/</id>
-    <title>Galidima: Private Intelligence Systems</title>
-    <link rel="alternate" type="text/html" href="https://armeltenkiang.com/research/galidima/" />
-    <published>2026-08-18T00:00:00Z</published>
-    <updated>2026-08-18T00:00:00Z</updated>
-    <summary type="text">Armel Tenkiang describes Galidima: local inference, bounded context, evidence verification, and read-only operational integrations.</summary>
   </entry>
   <entry>
     <id>https://armeltenkiang.com/updates/2026-07-liga-matchday-details/</id>

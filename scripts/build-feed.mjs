@@ -7,6 +7,27 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const siteUrl = "https://armeltenkiang.com";
 const updateNotes = JSON.parse(await fs.readFile(path.join(rootDir, "data/update-notes.json"), "utf8"));
 const expertise = JSON.parse(await fs.readFile(path.join(rootDir, "data/expertise.json"), "utf8"));
+const researchNotesData = JSON.parse(await fs.readFile(path.join(rootDir, "data/research-notes.json"), "utf8"));
+
+let observatoryEntry = null;
+try {
+  const obsManifest = JSON.parse(await fs.readFile(path.join(rootDir, "data/observatory/observatory-manifest.json"), "utf8"));
+  const exportedIso = obsManifest.exportedAt
+    ? `${String(obsManifest.exportedAt).slice(0, 10)}T00:00:00Z`
+    : "2026-12-18T00:00:00Z";
+  const topicCount = (obsManifest.topics || []).length;
+  const obsCount = (obsManifest.topics || []).reduce((s, t) => s + (t.observationCount || 0), 0);
+  observatoryEntry = {
+    id: `${siteUrl}/en/research/observatory/`,
+    url: `${siteUrl}/en/research/observatory/`,
+    title: "AI Transformation Observatory (2022–Present)",
+    summary: `Longitudinal empirical research engine tracking ${topicCount} dossiers and ${obsCount} primary-source observations archived with SHA-256 provenance across video games, inference economics, hyperscaler CapEx, creative labor, and cybercrime.`,
+    published: "2026-12-18T00:00:00Z",
+    updated: exportedIso
+  };
+} catch {
+  // Optional observatory entry
+}
 
 const escapeXml = (value) => String(value ?? "")
   .replaceAll("&", "&amp;")
@@ -15,14 +36,25 @@ const escapeXml = (value) => String(value ?? "")
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&apos;");
 
+const toIsoUtc = (d) => (/T\d{2}:\d{2}/.test(String(d || "")) ? String(d) : `${String(d).slice(0, 10)}T00:00:00Z`);
+
 const entries = [
+  ...(observatoryEntry ? [observatoryEntry] : []),
+  ...((researchNotesData.notes || []).map((note) => ({
+    id: `${siteUrl}/en/research/${note.slug}/`,
+    url: `${siteUrl}/en/research/${note.slug}/`,
+    title: note.locales?.en?.title || note.slug,
+    summary: note.locales?.en?.summary || "",
+    published: toIsoUtc(note.published),
+    updated: toIsoUtc(note.modified || note.published)
+  }))),
   {
-    id: `${siteUrl}/research/${expertise.slug}/`,
-    url: `${siteUrl}/research/${expertise.slug}/`,
+    id: `${siteUrl}/en/research/${expertise.slug}/`,
+    url: `${siteUrl}/en/research/${expertise.slug}/`,
     title: "Galidima: Private Intelligence Systems",
     summary: expertise.locales.en.article.description,
-    published: `${expertise.published}T00:00:00Z`,
-    updated: `${expertise.published}T00:00:00Z`
+    published: toIsoUtc(expertise.published),
+    updated: toIsoUtc(expertise.modified || expertise.published)
   },
   ...(updateNotes.items || []).filter((note) => !note.historical).map((note) => ({
     id: `${siteUrl}/updates/${note.slug}/`,

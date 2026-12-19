@@ -46,7 +46,6 @@ function expectedStyles(route) {
   if (path === "/") styles.push("/styles/four-project-home.css");
   if (path === "/updates/" || path === "/about/") styles.push("/styles/field-writing.css");
   if (path === "/research/observatory/") styles.push("/styles/observatory.css");
-  if (path === "/") styles.push("/styles/aradu-zero.css");
   return styles;
 }
 

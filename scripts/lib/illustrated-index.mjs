@@ -118,8 +118,12 @@ export function renderIllustratedIndex(html, { lang, config, projectData }) {
 }
 
 export function illustratedFooter(lang, config) {
+  const obsText = { en: "AI Observatory", it: "Osservatorio IA", fr: "Observatoire IA", pt: "Observatório IA" }[lang] || "AI Observatory";
   return `    <footer class="site-footer">
       <a href="${config.home}">Armel Tenkiang</a>
-      <a href="${config.research}#atlas-matrix">${e(illustratedCopy[lang].research)} <span aria-hidden="true">↗</span></a>
+      <div class="footer-links">
+        <a href="${config.research}observatory/">${e(obsText)} <span aria-hidden="true">↗</span></a>
+        <a href="${config.research}#atlas-matrix">${e(illustratedCopy[lang].research)} <span aria-hidden="true">↗</span></a>
+      </div>
     </footer>`;
 }

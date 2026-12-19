@@ -2235,10 +2235,11 @@
             },
             {
               "id": "aradu-zero-verification",
-              "heading": "Invarianti fisici e visivi fino a MacDemo41",
+              "heading": "Invarianti fisici, navigazione e verifiche fino a MacDemo58",
               "paragraphs": [
                 "Tra la Demo 29 e MacDemo41 ho spostato il lavoro dal singolo micro-intervento agli invarianti automatici: un combattente ricostruito (Mawj, 70.898 triangoli, 191,8 cm in Blender) superava tutti i test di caricamento ma entrava a 1,9 cm ed era invisibile; una cache statica di materiali liberata dal garbage collector faceva crashare l’evocazione di un boss; l’arena diurna bruciava gli emissivi notturni e lasciava filtrare i fulmini di Aradu su Mawj.",
-                "In MacDemo41 l’importatore verifica l’altezza fisica tra 170 e 220 cm, i materiali restano radicati su TStrongObjectPtr con un test che forza CollectGarbage prima dell’evocazione, il validatore anatomico mantiene 0 ginocchia invertite su 466 fotogrammi e 0 perdite elettriche, e una corsa di 1.398 fotogrammi a 2304 × 1296 chiude a 14,31 ms di media (69,9 fps, massimo 20,02 ms) con 0 scatti oltre i 25 ms e 11 suite QA su 11 senza errori."
+                "In MacDemo41 l’importatore verifica l’altezza fisica tra 170 e 220 cm, i materiali restano radicati su TStrongObjectPtr con un test che forza CollectGarbage prima dell’evocazione, il validatore anatomico mantiene 0 ginocchia invertite su 466 fotogrammi e 0 perdite elettriche, e una corsa di 1.398 fotogrammi a 2304 × 1296 chiude a 14,31 ms di media (69,9 fps, massimo 20,02 ms) con 0 scatti oltre i 25 ms e 11 suite QA su 11 senza errori.",
+                "Fino a MacDemo58 l’architettura si è estesa a quattro arene giocabili con navigazione Flow-Field precalcolata 64 × 64, 59 prove formali su proprietà fisiche e di inquadratura, una riduzione permanente del codice del 35% sotto le 36.000 righe e revisioni incrociate su più modelli prima di ogni compilazione degli asset."
               ]
             },
             {
@@ -2275,7 +2276,7 @@
               ]
             }
           ],
-          "status": "ARADU ZERO è una creazione di Root Research Group, dove lavoro come ricercatore. Le cinque parti della serie sono disponibili in inglese, con la Parte 5 che prosegue fino a Restored e Private Party. Sia il prototipo PC in Unreal Engine 5.9 (MacDemo41) sia la versione Roblox sono in sviluppo attivo; le misure provengono dalla build Mac, mentre il feeling con il pad e la rete multigiocatore restano aperti."
+          "status": "ARADU ZERO è una creazione di Root Research Group, dove lavoro come ricercatore. Le cinque parti della serie sono disponibili in inglese, con la Parte 5 che prosegue fino a Restored e Private Party. Sia il prototipo PC in Unreal Engine 5.9 (MacDemo41–MacDemo58) sia la versione Roblox sono in sviluppo attivo; le misure provengono dalla build Mac, mentre il feeling con il pad e la rete multigiocatore restano aperti."
         },
         "en": {
           "sections": [
@@ -2306,10 +2307,11 @@
             },
             {
               "id": "aradu-zero-verification",
-              "heading": "Physical and visual invariants through MacDemo41",
+              "heading": "Physical, spatial, and visual invariants through MacDemo58",
               "paragraphs": [
                 "Between Demo 29 and MacDemo41, I shifted from isolated tweaks to automated invariants: a rebuilt fighter (Mawj, 70,898 triangles, 191.8 cm in Blender) passed every mesh-load check yet imported at 1.9 cm and vanished; an unrooted static material cache freed by garbage collection crashed a boss summon; adding a bright daylight arena blew out night-tuned shaders and leaked Aradu’s lightning onto Mawj.",
-                "In MacDemo41, the importer asserts physical bounds between 170 and 220 cm, cached materials stay rooted via TStrongObjectPtr under a forced-GC summon test, the anatomical validator holds 0 backward knees across 466 frames alongside 0 lightning leaks, and a 1,398-frame offscreen run at 2304 × 1296 averages 14.31 ms (69.9 fps, max 20.02 ms) with 0 hitches over 25 ms and 11/11 passing QA suites."
+                "In MacDemo41, the importer asserts physical bounds between 170 and 220 cm, cached materials stay rooted via TStrongObjectPtr under a forced-GC summon test, the anatomical validator holds 0 backward knees across 466 frames alongside 0 lightning leaks, and a 1,398-frame offscreen run at 2304 × 1296 averages 14.31 ms (69.9 fps, max 20.02 ms) with 0 hitches over 25 ms and 11/11 passing QA suites.",
+                "Through MacDemo58, that discipline expanded across four playable arenas with a pre-baked 64 × 64 ground Flow-Field navigation grid, 59 executable property proofs covering letterbox-safe camera framing and combat state transitions, a 35% codebase reduction under a 36,000-line ceiling, and multi-pass adversarial plan audits run before each asset cook."
               ]
             },
             {
@@ -2346,7 +2348,7 @@
               ]
             }
           ],
-          "status": "ARADU ZERO is a creation of Root Research Group, where I work as a researcher. The five parts of the series are available in English, with Part 5 continuing through Restored and Private Party. Both the Unreal Engine 5.9 PC prototype (MacDemo41) and the Roblox build are in active development; measurements here come from the Mac build, while live controller feel and multi-player networking remain open."
+          "status": "ARADU ZERO is a creation of Root Research Group, where I work as a researcher. The five parts of the series are available in English, with Part 5 continuing through Restored and Private Party. Both the Unreal Engine 5.9 PC prototype (MacDemo41–MacDemo58) and the Roblox build are in active development; measurements here come from the Mac build, while live controller feel and multi-player networking remain open."
         },
         "fr": {
           "sections": [
@@ -2377,10 +2379,11 @@
             },
             {
               "id": "aradu-zero-verification",
-              "heading": "Invariants physiques et visuels jusqu’à MacDemo41",
+              "heading": "Invariants physiques, spatiaux et visuels jusqu’à MacDemo58",
               "paragraphs": [
                 "Entre la démo 29 et MacDemo41, je suis passé d’ajustements isolés à des invariants automatiques : un combattant reconstruit (Mawj, 70 898 triangles, 191,8 cm dans Blender) passait tous les tests de chargement mais entrait à 1,9 cm et disparaissait ; un cache statique de matériaux libéré par le ramasse-miettes faisait planter l’invocation d’un boss ; l’arène diurne saturait les matériaux nocturnes et laissait fuir les éclairs d’Aradu sur Mawj.",
-                "Dans MacDemo41, l’importateur impose une taille physique entre 170 et 220 cm, les matériaux restent enracinés via TStrongObjectPtr avec un test forçant CollectGarbage avant invocation, le validateur anatomique garde 0 genou inversé sur 466 images et 0 fuite d’éclair, et un parcours hors écran de 1 398 images en 2304 × 1296 atteint 14,31 ms en moyenne (69,9 ips, max 20,02 ms) avec 0 saccade au-delà de 25 ms et 11 suites QA sur 11 sans erreur."
+                "Dans MacDemo41, l’importateur impose une taille physique entre 170 et 220 cm, les matériaux restent enracinés via TStrongObjectPtr avec un test forçant CollectGarbage avant invocation, le validateur anatomique garde 0 genou inversé sur 466 images et 0 fuite d’éclair, et un parcours hors écran de 1 398 images en 2304 × 1296 atteint 14,31 ms en moyenne (69,9 ips, max 20,02 ms) avec 0 saccade au-delà de 25 ms et 11 suites QA sur 11 sans erreur.",
+                "Jusqu’à MacDemo58, cette méthode s’est étendue à quatre arènes jouables dotées d’une grille de navigation Flow-Field 64 × 64 précalculée, 59 preuves formelles vérifiant le cadrage caméra et les transitions d’état de combat, une réduction permanente de 35 % du code sous le seuil des 36 000 lignes et des audits contradictoires multi-modèles avant chaque cuisson d’assets."
               ]
             },
             {
@@ -2417,7 +2420,7 @@
               ]
             }
           ],
-          "status": "ARADU ZERO est une création de Root Research Group, où je travaille comme chercheur. Les cinq parties de la série sont disponibles en anglais, la partie 5 se poursuivant jusqu’à Restored et Private Party. Le prototype PC sous Unreal Engine 5.9 (MacDemo41) et la version Roblox sont en développement actif ; les mesures proviennent de la version Mac, tandis que le ressenti manette en main et le réseau multijoueur restent ouverts."
+          "status": "ARADU ZERO est une création de Root Research Group, où je travaille comme chercheur. Les cinq parties de la série sont disponibles en anglais, la partie 5 se poursuivant jusqu’à Restored et Private Party. Le prototype PC sous Unreal Engine 5.9 (MacDemo41–MacDemo58) et la version Roblox sont en développement actif ; les mesures proviennent de la version Mac, tandis que le ressenti manette en main et le réseau multijoueur restent ouverts."
         },
         "pt": {
           "sections": [
@@ -2448,10 +2451,11 @@
             },
             {
               "id": "aradu-zero-verification",
-              "heading": "Invariantes físicos e visuais até MacDemo41",
+              "heading": "Invariantes físicos, espaciais e visuais até MacDemo58",
               "paragraphs": [
                 "Entre a Demo 29 e MacDemo41, passei de ajustes pontuais para invariantes automáticos: um lutador reconstruído (Mawj, 70 898 triângulos, 191,8 cm no Blender) passava todos os testes de carregamento mas entrava com 1,9 cm e desaparecia; uma cache estática de materiais libertada pelo coletor de lixo fazia falhar a invocação de um chefe; a arena diurna estourava os materiais noturnos e deixava escapar relâmpagos de Aradu sobre Mawj.",
-                "Em MacDemo41, o importador exige altura física entre 170 e 220 cm, os materiais ficam enraizados em TStrongObjectPtr com um teste que força CollectGarbage antes da invocação, o validador anatómico mantém 0 joelhos invertidos em 466 fotogramas e 0 fugas elétricas, e uma corrida de 1 398 fotogramas a 2304 × 1296 fecha nos 14,31 ms de média (69,9 fps, máximo 20,02 ms) com 0 soluços acima de 25 ms e 11 em 11 suites QA sem erros."
+                "Em MacDemo41, o importador exige altura física entre 170 e 220 cm, os materiais ficam enraizados em TStrongObjectPtr com um teste que força CollectGarbage antes da invocação, o validador anatómico mantém 0 joelhos invertidos em 466 fotogramas e 0 fugas elétricas, e uma corrida de 1 398 fotogramas a 2304 × 1296 fecha nos 14,31 ms de média (69,9 fps, máximo 20,02 ms) com 0 soluços acima de 25 ms e 11 em 11 suites QA sem erros.",
+                "Até MacDemo58, esta disciplina estendeu-se a quatro arenas jogáveis com grelha de navegação Flow-Field 64 × 64 pré-calculada, 59 provas formais sobre enquadramento de câmara e transições de combate, uma redução de 35% do código abaixo das 36 000 linhas e auditorias contraditórias multi-modelo antes de cada compilação de recursos."
               ]
             },
             {
@@ -2488,7 +2492,7 @@
               ]
             }
           ],
-          "status": "ARADU ZERO é uma criação da Root Research Group, onde trabalho como investigador. As cinco partes da série estão disponíveis em inglês, com a Parte 5 a avançar até Restored e Private Party. Tanto o protótipo de PC em Unreal Engine 5.9 (MacDemo41) como a versão Roblox estão em desenvolvimento ativo; as medições vêm da versão Mac, enquanto a sensação no comando e a rede multijogador continuam em aberto."
+          "status": "ARADU ZERO é uma criação da Root Research Group, onde trabalho como investigador. As cinco partes da série estão disponíveis em inglês, com a Parte 5 a avançar até Restored e Private Party. Tanto o protótipo de PC em Unreal Engine 5.9 (MacDemo41–MacDemo58) como a versão Roblox estão em desenvolvimento ativo; as medições vêm da versão Mac, enquanto a sensação no comando e a rede multijogador continuam em aberto."
         }
       }
     }

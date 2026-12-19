@@ -1,5 +1,17 @@
 const loadProfileStats = async () => {
   try {
+    const statSelectors = [
+      "[data-github-quality]",
+      "[data-github-contribs]",
+      "[data-github-year]",
+      "[data-github-total-year]",
+      "[data-github-year-commits]",
+      "[data-tracked-year-commits]",
+      "[data-github-asof]"
+    ];
+    if (!statSelectors.some((sel) => document.querySelectorAll(sel).length > 0)) {
+      return;
+    }
     const response = await fetch("/data/profile.json", { cache: "no-store" });
     if (!response.ok) {
       return;

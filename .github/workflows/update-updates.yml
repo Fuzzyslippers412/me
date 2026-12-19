@@ -13,6 +13,7 @@ on:
       - "data/research-outputs.json"
       - "data/sources.json"
       - "data/update-notes.json"
+      - "data/observatory/**"
       - "data/update-translations/**"
       - "scripts/**"
   schedule:
@@ -63,6 +64,7 @@ jobs:
           node scripts/build-editorial-notes.mjs
           node scripts/build-expertise.mjs
           node scripts/build-research-pages.mjs
+          node scripts/build-observatory-pages.mjs
           node scripts/build-update-pages.mjs
           node scripts/build-update-indexes.mjs
           node scripts/build-feed.mjs
@@ -72,7 +74,7 @@ jobs:
           node scripts/render-static-data.mjs
           node scripts/build-sitemap.mjs
           node scripts/validate-site.mjs
-          node --test tests/site.test.mjs
+          node --test tests/site.test.mjs tests/editorial-rollout.test.mjs tests/research-edition.test.mjs
 
       - name: Commit and push if changed
         run: |
@@ -93,6 +95,7 @@ jobs:
             node scripts/build-editorial-notes.mjs
             node scripts/build-expertise.mjs
             node scripts/build-research-pages.mjs
+            node scripts/build-observatory-pages.mjs
             node scripts/build-update-pages.mjs
             node scripts/build-update-indexes.mjs
             node scripts/build-feed.mjs
@@ -103,7 +106,7 @@ jobs:
             node scripts/build-sitemap.mjs
             node scripts/validate-site.mjs
             node scripts/audit-search-surface.mjs --strict
-            node --test tests/site.test.mjs
+            node --test tests/site.test.mjs tests/editorial-rollout.test.mjs tests/research-edition.test.mjs
             stage_generated_files
           }
 

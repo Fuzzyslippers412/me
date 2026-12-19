@@ -13,8 +13,8 @@ const editions = {
       "To describe something simply as “built with AI” overlooks the thought, intention and decisions behind its creation.",
       "A sharper sword does not make someone a swordsman; it extends the capabilities of those who learn to wield it. I approach technology with that same philosophy: as a means of turning ideas into reality."
     ],
-    feature: ["One language,", "", "everywhere."],
-    question: "How does a local-first bill tracker keep its ledger, advisor and yearly exports in one consistent language across browser and desktop?",
+    feature: ["Technical notes", "& ", "updates."],
+    question: "Permanent engineering notes from verified commits and release evidence, paired with a rolling project activity feed — led by Au Jour Le Jour’s single-language ledger state.",
     read: "Read the field note", all: "All notes", notes: "Technical notes", activity: "Project activity",
     filter: "Filter technical notes by project", any: "All projects"
   },
@@ -29,8 +29,8 @@ const editions = {
       "Descrivere un’opera semplicemente come “costruita con l’IA” trascura il pensiero, l’intenzione e le decisioni che stanno dietro alla sua realizzazione.",
       "Una spada più affilata non fa di nessuno uno spadaccino; estende le capacità di chi impara a impugnarla. Mi avvicino alla tecnologia con la stessa filosofia: come un mezzo per trasformare le idee in realtà."
     ],
-    feature: ["Una lingua,", "", "ovunque."],
-    question: "Come fa un registro bollette local-first a mantenere coerente la lingua tra bilancio, assistente ed esportazioni annuali?",
+    feature: ["Note tecniche", "e ", "aggiornamenti."],
+    question: "Note ingegneristiche permanenti ricavate da commit verificati e prove di rilascio, affiancate dal flusso dei progetti — a partire dallo stato linguistico unico in Au Jour Le Jour.",
     read: "Leggi la nota", all: "Tutte le note", notes: "Note tecniche", activity: "Attività dei progetti",
     filter: "Filtra le note tecniche per progetto", any: "Tutti i progetti"
   },
@@ -45,8 +45,8 @@ const editions = {
       "Réduire un travail à la formule « fait avec l’IA » laisse de côté la réflexion, l’intention et les décisions qui ont guidé sa création.",
       "Une lame plus affûtée ne fait pas de quelqu’un un escrimeur ; elle prolonge les capacités de celui qui apprend à la manier. J’aborde la technologie avec cette même philosophie : comme un moyen de transformer des idées en réalité."
     ],
-    feature: ["Une langue,", "", "partout."],
-    question: "Comment un suivi de factures local-first garde-t-il la même langue entre le registre, l’assistant et les exports annuels ?",
+    feature: ["Notes techniques", "et ", "mises à jour."],
+    question: "Notes d’ingénierie permanentes tirées de commits vérifiés et de preuves de publication, accompagnées du flux d’activité des projets — à commencer par l’état linguistique unifié d’Au Jour Le Jour.",
     read: "Lire la note", all: "Toutes les notes", notes: "Notes techniques", activity: "Activité des projets",
     filter: "Filtrer les notes techniques par projet", any: "Tous les projets"
   },
@@ -61,8 +61,8 @@ const editions = {
       "Descrever algo simplesmente como “feito com IA” ignora o pensamento, a intenção e as decisões por trás da sua criação.",
       "Uma espada mais afiada não faz de ninguém um espadachim; amplia as capacidades de quem aprende a manejá-la. Encaro a tecnologia com essa mesma filosofia: como um meio de transformar ideias em realidade."
     ],
-    feature: ["Uma língua,", "", "em todo o lado."],
-    question: "Como mantém uma aplicação local-first a mesma língua entre o registo de contas, o assistente e as exportações anuais?",
+    feature: ["Notas técnicas", "e ", "atualizações."],
+    question: "Notas de engenharia permanentes baseadas em commits verificados e provas de publicação, acompanhadas pelo fluxo dos projetos — lideradas pelo estado linguístico único do Au Jour Le Jour.",
     read: "Ler a nota", all: "Todas as notas", notes: "Notas técnicas", activity: "Atividade dos projetos",
     filter: "Filtrar as notas técnicas por projeto", any: "Todos os projetos"
   }

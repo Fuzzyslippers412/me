@@ -26,9 +26,11 @@ export async function previewFiles() {
   for (const file of [...editionStyles, ...editionScripts, ...atlasImages, ...araduAssets, ...Object.values(editionSocialCovers)]) files.set(`/${file}`, file);
   files.set("/it/", "it/index.html");
   files.set("/it/about/", "it/about/index.html");
+  files.set("/en/updates/", "en/updates/index.html");
   try {
     const obsManifest = JSON.parse(await fs.readFile(path.join(root, "data/observatory/observatory-manifest.json"), "utf8"));
     files.set("/data/observatory/observatory-manifest.json", "data/observatory/observatory-manifest.json");
+    files.set("/data/observatory/sources-manifest.json", "data/observatory/sources-manifest.json");
     for (const t of obsManifest.topics || []) {
       for (const name of ["data.json", "dataset.csv", "chart-web.svg"]) {
         const rel = `data/observatory/${t.slug}/${name}`;

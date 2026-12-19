@@ -396,7 +396,7 @@ const alternates = {
   fr: `${siteUrl}/fr/research/observatory/`,
   pt: `${siteUrl}/pt/research/observatory/`,
   it: `${siteUrl}/research/observatory/`,
-  "x-default": `${siteUrl}/research/observatory/`
+  "x-default": `${siteUrl}/en/research/observatory/`
 };
 
 function badgeClassForClaim(claimType) {
@@ -693,8 +693,8 @@ const renderPage = (lang, page) => {
             ${renderEditorialSvg(s, topic.title)}
           </div>`).join("");
 
-    // Clean scannable Evidence Ledger rows
-    const obsRowsHtml = observations.map((o) => {
+    // Clean scannable Evidence Ledger rows (most recent 12 inline; older baseline rows in expandable archive when > 12)
+    const renderRow = (o) => {
       const claimLabel = page.labels.claims[o.claim_type] || o.claim_type;
       return `              <tr>
                 <td class="obs-date">${escapeHtml(o.observed_date)}</td>
@@ -720,7 +720,29 @@ const renderPage = (lang, page) => {
                   <span class="obs-locator">${escapeHtml(o.locator)}</span>
                 </td>
               </tr>`;
-    }).join("\n");
+    };
+    const sortedRecentFirst = [...observations].sort((a, b) => String(b.observed_date).localeCompare(String(a.observed_date)));
+    const inlineObs = sortedRecentFirst.slice(0, 12);
+    const archivedObs = sortedRecentFirst.slice(12);
+    const obsRowsHtml = inlineObs.map(renderRow).join("\n");
+    const moreLabel = {
+      en: `Show ${archivedObs.length} earlier baseline observations`,
+      it: `Mostra ${archivedObs.length} osservazioni storiche precedenti`,
+      fr: `Afficher ${archivedObs.length} observations historiques antérieures`,
+      pt: `Mostrar ${archivedObs.length} observações históricas anteriores`
+    }[lang] || `Show ${archivedObs.length} earlier observations`;
+    const archivedTableHtml = archivedObs.length
+      ? `            <details class="obs-method">
+              <summary>${escapeHtml(moreLabel)}</summary>
+              <div class="obs-ledger-wrap">
+                <table class="obs-table">
+                  <tbody${enAttr}>
+${archivedObs.map(renderRow).join("\n")}
+                  </tbody>
+                </table>
+              </div>
+            </details>`
+      : "";
 
     // Chronological Timeline spine
     const timelineHtml = timeline.length
@@ -810,6 +832,7 @@ ${obsRowsHtml}
                 </tbody>
               </table>
             </div>
+${archivedTableHtml}
           </div>
 
 ${timelineHtml}

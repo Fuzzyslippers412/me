@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+_site/
 reports/
 search-console-report*.json
 *service-account*.json

@@ -37,7 +37,7 @@ export function stylesForRoute(route, config) {
     if (route === config.projects + "aradu-zero/") out.push(aradu);
     return out;
   }
-  if (route === config.home) return [shell, landings, home, aradu];
+  if (route === config.home) return [shell, landings, home];
   if (route === config.about) return [shell, landings, writing];
   if (route === config.updates) return [shell, reading, writing];
   return [shell, route === config.research ? research : reading];
@@ -47,7 +47,7 @@ export function scriptsForRoute(route, config) {
   const [home, kinfolio, research, writing, recovery, aradu, directory, observatory] = editionScripts;
   if (route === config.projects) return [directory];
   if (route === config.research + "observatory/") return [observatory];
-  if (route === config.home) return [home, aradu];
+  if (route === config.home) return [home];
   if (route === config.projects + "kinfolio/") return [kinfolio];
   if (route === config.projects + "aradu-zero/") return [aradu];
   if (route === config.research) return [research];

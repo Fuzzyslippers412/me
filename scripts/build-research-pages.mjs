@@ -222,7 +222,7 @@ const alternates = {
   fr: `${siteUrl}/fr/research/`,
   pt: `${siteUrl}/pt/research/`,
   it: `${siteUrl}/research/`,
-  "x-default": `${siteUrl}/research/`
+  "x-default": `${siteUrl}/en/research/`
 };
 
 // The matrix and the reading sections share project associations and localized destinations.

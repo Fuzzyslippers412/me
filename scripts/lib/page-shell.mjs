@@ -5,7 +5,7 @@ export function pageShell({ lang, route, title, description, main, schema, media
   const social = media?.src
     ? { url: new URL(media.src, origin).href, width: media.width, height: media.height, alt: media.alt || title }
     : { url: `${origin}/og-image.png`, width: 1200, height: 630, alt: title };
-  const alternates = [...languages, "x-default"].map((code) => `<link rel="alternate" hreflang="${code}" href="${origin}${localizedPath(code === "x-default" ? "it" : code, route)}" />`).join("\n    ");
+  const alternates = [...languages, "x-default"].map((code) => `<link rel="alternate" hreflang="${code}" href="${origin}${localizedPath(code === "x-default" ? "en" : code, route)}" />`).join("\n    ");
   const switcher = languages.map((code) => `<a${code === lang ? ' class="active"' : ""} href="${origin}${localizedPath(code, route)}" lang="${code}">${code.toUpperCase()}</a>`).join("\n        ");
   return `<!doctype html>
 <html lang="${lang}">

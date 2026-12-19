@@ -1,7 +1,7 @@
 {
-  "exportedAt": "2026-12-19T07:57:19.917Z",
+  "exportedAt": "2026-12-19T08:27:59.194Z",
   "janitorScore": 100,
-  "sourceCount": 16,
+  "sourceCount": 17,
   "topics": [
     {
       "slug": "ai-accelerated-cybercrime-household-risk",
@@ -25,7 +25,7 @@
       "slug": "ai-inference-cost-collapse",
       "title": "The AI Inference Cost Collapse (2022–2026)",
       "domain": "AI Infrastructure & Compute Economics",
-      "observationCount": 2,
+      "observationCount": 4,
       "timelineCount": 2,
       "predictionCount": 0,
       "thesisCount": 1

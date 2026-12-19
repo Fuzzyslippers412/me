@@ -1,7 +1,22 @@
 {
   "schema": "observatory-sources-v1",
-  "sourceCount": 16,
+  "sourceCount": 17,
   "sources": [
+    {
+      "id": "src-aradu-macdemo58-audit-2026",
+      "title": "ARADU ZERO First-Party Agentic Build-Plan Audit Telemetry (MacDemo57 -> MacDemo58)",
+      "publisher": "ARADU ZERO Studio (First-Party Engineering Log)",
+      "author": "Armel Tenkiang / AI Transformation Observatory",
+      "sourceType": "primary_dataset",
+      "captureKind": "full_document",
+      "sourceUrl": "https://armeltenkiang.com/en/projects/aradu-zero/#aradu-zero-verification",
+      "publishedAt": "2026-12-19",
+      "retrievedAt": "2026-12-19",
+      "byteSize": 2106,
+      "sha256": "810e108c91392e956b1be2b1a1d5b17ed5b94b4aaff17670ef7ad56fc99108a5",
+      "usageRights": "First-party studio telemetry owned by Armel Tenkiang; anonymized metrics cleared for Observatory citation.",
+      "verbatimPreview": "FIRST-PARTY STUDIO ENGINEERING TELEMETRY SNAPSHOT (ANONYMIZED) PROJECT: ARADU ZERO Unreal Engine 5.9 PC Action Build (MacDemo57 -> MacDemo58) OBSERVATION WINDOW: 2026-12-17T09:48:35Z to 2026-12-19T08:15:22Z RECORDED: 2026-12-19 === SESSION VOLUME === Total agent steps: 7,738 Total explicit user prompts: 117 Friction/verification prompts: 60 / 117 (51.3%) [3"
+    },
     {
       "id": "src-gamalytic-cohorts-2025-2026",
       "title": "Gamalytic Steam 2025 vs. 2026 Publisher Class, Revenue & Price Cohort Dataset (Starter Export)",

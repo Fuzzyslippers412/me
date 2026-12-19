@@ -95,7 +95,7 @@ for (const group of groups) {
     const alternates = languages.map((alternateLang) =>
       `    <xhtml:link rel="alternate" hreflang="${alternateLang}" href="${siteUrl}${group[alternateLang]}" />`
     );
-    const defaultRoute = isUpdateArchive ? group.en : group.it;
+    const defaultRoute = group.en;
     alternates.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${defaultRoute}" />`);
 
     entries.push([
@@ -132,7 +132,7 @@ for (const note of researchNotes) {
       "  <url>",
       `    <loc>${siteUrl}${researchNotePath(note.slug, lang)}</loc>`,
       `    <lastmod>${note.modified}</lastmod>`,
-      ...[...languages, "x-default"].map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${researchNotePath(note.slug, code === "x-default" ? "it" : code)}" />`),
+      ...[...languages, "x-default"].map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${siteUrl}${researchNotePath(note.slug, code === "x-default" ? "en" : code)}" />`),
       "  </url>"
     ].join("\n"));
   }

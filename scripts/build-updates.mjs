@@ -74,10 +74,12 @@ const cleanUpdateTitle = (value) => {
   return title ? `${title[0].toUpperCase()}${title.slice(1)}` : "Update";
 };
 
+const HOUSEKEEPING_RE = /^(chore|ci|build|style|test|docs)(\([^)]+\))?:|^merge\b|^wip\b|^save (local|remaining)|^initial commit$|\b(css gradients?|thick borders|soften kicker|remove em-?dash(?:es)?|og share card|self-host (?:fontshare|newsreader|switzer|gambetta|satoshi))\b/i;
+
 const isPresentableUpdate = (item) => {
   if (!isUpdateItem(item)) return false;
   const title = item.title.trim();
-  return title.length >= 8 && !/^(chore|ci|build|style|test|docs)(\([^)]+\))?:|^merge\b|^wip\b|^save (local|remaining)|^initial commit$/i.test(title);
+  return title.length >= 8 && !HOUSEKEEPING_RE.test(title);
 };
 
 const dedupeItems = (items) => {

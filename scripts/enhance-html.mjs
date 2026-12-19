@@ -38,6 +38,7 @@ const localeConfig = {
     projectsLabel: "Progetti",
     researchLabel: "Ricerca",
     updatesLabel: "Aggiornamenti",
+    observatoryLabel: "Osservatorio IA",
     aboutLabel: "Profilo",
     primaryNavLabel: "Navigazione principale",
     footerNavLabel: "Piè di pagina",
@@ -67,6 +68,7 @@ const localeConfig = {
     projectsLabel: "Projects",
     researchLabel: "Research",
     updatesLabel: "Updates",
+    observatoryLabel: "Observatory",
     aboutLabel: "About",
     primaryNavLabel: "Primary navigation",
     footerNavLabel: "Footer",
@@ -96,6 +98,7 @@ const localeConfig = {
     projectsLabel: "Projets",
     researchLabel: "Recherche",
     updatesLabel: "Notes",
+    observatoryLabel: "Observatoire IA",
     aboutLabel: "Profil",
     primaryNavLabel: "Navigation principale",
     footerNavLabel: "Pied de page",
@@ -125,6 +128,7 @@ const localeConfig = {
     projectsLabel: "Projetos",
     researchLabel: "Investigação",
     updatesLabel: "Atualizações",
+    observatoryLabel: "Observatório IA",
     aboutLabel: "Perfil",
     primaryNavLabel: "Navegação principal",
     footerNavLabel: "Rodapé",
@@ -742,6 +746,7 @@ const renderFooter = (config) => [
   `      <nav class="footer-nav" aria-label="${escapeHtml(config.footerNavLabel)}">`,
   `        <a href="${config.projects}">${escapeHtml(config.projectsLabel)}</a>`,
   `        <a href="${config.research}">${escapeHtml(config.researchLabel)}</a>`,
+  `        <a href="${config.research}observatory/">${escapeHtml(config.observatoryLabel)}</a>`,
   `        <a href="${config.updates}">${escapeHtml(config.updatesLabel)}</a>`,
   `        <a href="${config.about}">${escapeHtml(config.aboutLabel)}</a>`,
   "        <a href=\"https://github.com/Fuzzyslippers412\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
@@ -907,8 +912,21 @@ const enhance = async (file) => {
       html = html.replace("</head>", `  <script src="/${file}?v=4" defer></script>\n  </head>`);
     }
   }
+  // Normalize hreflang="x-default" on static landing pages to match hreflang="en"
+  const enHrefMatch = html.match(/<link\s+rel="alternate"\s+hreflang="en"\s+href="([^"]+)"\s*\/>/i);
+  if (enHrefMatch) {
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]+"\s*\/>/i,
+      `<link rel="alternate" hreflang="x-default" href="${enHrefMatch[1]}" />`
+    );
+  }
+
+  // Strip unused legacy scripts from the homepage
+  if (route === config.home) {
+    html = html.replace(/\s*<script src="\/scripts\/(?:updates|profile-stats)\.js(?:\?v=\d+)?" defer><\/script>/g, "");
+  }
   html = html.replace(/\/scripts\/updates\.js(?:\?v=\d+)?/g, "/scripts/updates.js?v=5");
-  html = html.replace(/\/scripts\/profile-stats\.js(?:\?v=\d+)?/g, "/scripts/profile-stats.js?v=3");
+  html = html.replace(/\/scripts\/profile-stats\.js(?:\?v=\d+)?/g, "/scripts/profile-stats.js?v=4");
   html = html.replace(/<(?:div|a) class="logo"[^>]*>[\s\S]*?<\/(?:div|a)>/g, `<a class="logo" href="${config.home}" aria-label="Armel Tenkiang — ${config.homeLabel}"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>`);
   html = html.replace(/^[ \t]*<nav class="nav"(?:\s[^>]*)?>[\s\S]*?^[ \t]*<\/nav>/im, renderNavigation(config, route));
   // Localize generator defaults as well as missing labels; retain existing translations.

@@ -232,7 +232,7 @@ const renderArticle = (lang, locale) => {
   const canonical = `${siteUrl}${config.route}`;
   const languageLinks = Object.entries(routes)
     .map(([code, route]) => `    <link rel="alternate" hreflang="${code}" href="${siteUrl}${route}" />`)
-    .concat(`    <link rel="alternate" hreflang="x-default" href="${siteUrl}${routes.it}" />`)
+    .concat(`    <link rel="alternate" hreflang="x-default" href="${siteUrl}${routes.en}" />`)
     .join("\n");
   const switchLinks = Object.entries(routes)
     .map(([code, route]) => `        <a${code === lang ? ' class="active" aria-current="page"' : ""} href="${route}" lang="${code}">${code.toUpperCase()}</a>`)

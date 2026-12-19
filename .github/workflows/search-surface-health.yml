@@ -11,6 +11,7 @@ on:
       - "data/research-notes.json"
       - "data/update-translations/**"
       - "data/projects.json"
+      - "data/observatory/**"
       - "data/research-outputs.json"
       - "scripts/check-live-site.mjs"
       - "scripts/audit-search-surface.mjs"
@@ -60,7 +61,7 @@ jobs:
           node scripts/build-research-assets.mjs
           node scripts/validate-site.mjs
           node scripts/audit-search-surface.mjs --strict --json /tmp/search-surface-report.json
-          node --test tests/site.test.mjs
+          node --test tests/site.test.mjs tests/editorial-rollout.test.mjs tests/research-edition.test.mjs
 
       - name: Upload search-surface report
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0

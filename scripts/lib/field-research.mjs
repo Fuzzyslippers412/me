@@ -105,12 +105,50 @@ const observatoryLabels = {
   pt: "Observatório da Transformação IA"
 };
 
+const observatorySpotlights = {
+  en: {
+    kicker: "Longitudinal Engine",
+    title: "AI Transformation Observatory (2022–Present)",
+    copy: "Shared empirical research engine across my software systems and ARADU ZERO: primary sources archived with 64-character SHA-256 fingerprints, strict epistemic separation between audited facts and company-reported claims, steelmanned counter-evidence, and dated falsifiable predictions.",
+    cta: "Open the Observatory dossiers"
+  },
+  it: {
+    kicker: "Motore longitudinale",
+    title: "Osservatorio sulla Trasformazione IA (2022–presente)",
+    copy: "Motore di ricerca empirica condiviso tra i miei sistemi software e ARADU ZERO: fonti primarie archiviate con impronta SHA-256 a 64 caratteri, distinzione rigorosa tra fatti verificati e dichiarazioni aziendali, contro-evidenze e previsioni falsificabili.",
+    cta: "Apri i dossier dell’Osservatorio"
+  },
+  fr: {
+    kicker: "Moteur longitudinal",
+    title: "Observatoire de la Transformation IA (2022–présent)",
+    copy: "Socle empirique partagé par mes systèmes logiciels et ARADU ZERO : sources primaires archivées avec empreintes SHA-256 de 64 caractères, séparation stricte entre faits audités et déclarations d’entreprises, contre-preuves et prédictions réfutables.",
+    cta: "Ouvrir les dossiers de l’Observatoire"
+  },
+  pt: {
+    kicker: "Motor longitudinal",
+    title: "Observatório da Transformação IA (2022–presente)",
+    copy: "Motor empírico partilhado pelos meus sistemas de software e por ARADU ZERO: fontes primárias arquivadas com hashes SHA-256 de 64 caracteres, separação rigorosa entre factos auditados e declarações empresariais, contra-evidências e previsões falsificáveis.",
+    cta: "Abrir os dossiês do Observatório"
+  }
+};
+
 export function renderAtlasNotes(lang, updatesUrl) {
   const copy = atlasEditions[lang];
+  const obs = observatorySpotlights[lang];
   const obsRoute = (lang === "it" ? "" : "/" + lang) + "/research/observatory/";
   const items = researchNotes.toSorted((a, b) => Number(b.project === "door-notes") - Number(a.project === "door-notes"));
-  const entries = items.map(note => `<li><a href="${researchNotePath(note.slug, lang)}"><small>${e(researchProjectName(note))}</small><span>${e(note.locales[lang].title)}</span><span aria-hidden="true">↗</span></a></li>`).join("\n          ");
-  return `<section class="atlas-notes" id="technical-notes" aria-labelledby="section-8">
+  const entries = [
+    `<li><a href="${obsRoute}"><small>${e(obs.kicker)}</small><span>${e(obs.title)}</span><span aria-hidden="true">↗</span></a></li>`,
+    ...items.map(note => `<li><a href="${researchNotePath(note.slug, lang)}"><small>${e(researchProjectName(note))}</small><span>${e(note.locales[lang].title)}</span><span aria-hidden="true">↗</span></a></li>`)
+  ].join("\n          ");
+  return `<div class="research-opening" id="observatory-engine">
+        <h2>${e(observatoryLabels[lang])}</h2>
+        <div>
+          <p>${e(obs.copy)}</p>
+          <a class="research-note-link" href="${obsRoute}">${e(obs.cta)} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <section class="atlas-notes" id="technical-notes" aria-labelledby="section-8">
         <div>
           <h2 class="atlas-notes-title" id="section-8">${e(copy.notes)}</h2>
           <p>${e(copy.intro)}</p>
