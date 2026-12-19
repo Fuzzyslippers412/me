@@ -181,7 +181,7 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     const article = await read(route.slice(1) + "index.html", "utf8");
     assert.ok(routes.includes(route));
     assert.equal(home.split('id="aradu-zero"').length - 1, 1);
-    assert.match(home, /id="engineering"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero"/);
+    assert.match(home, /id="projects"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero"/);
     assert.ok(home.includes(`href="${route}#gameplay"`));
     assert.ok(home.includes(`href="${project.site}watch/accounted-for/"`));
     assert.ok(article.includes('id="gameplay"'));

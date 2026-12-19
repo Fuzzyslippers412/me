@@ -33,6 +33,13 @@ const listeningNotes = {
   }
 };
 
+const observatoryLabels = {
+  it: "Osservatorio sulla Trasformazione IA",
+  en: "AI Transformation Observatory",
+  fr: "Observatoire de la Transformation IA",
+  pt: "Observatório da Transformação IA"
+};
+
 const editionCopy = {
   it: { about: "Profilo", education: "Formazione e primi incarichi", practice: "Il mio lavoro oggi", study: "Leggi il caso di studio", links: "Risorse del progetto" },
   en: { about: "About", education: "Education and early work", practice: "Current practice", study: "Read the case study", links: "Project resources" },
@@ -208,6 +215,8 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
         <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
       </section>
 
+      ${araduFeature(lang, config.projects)}
+
       <section class="research-interlude" id="engineering" aria-labelledby="engineering-title">
         <div class="research-copy">
           <h2 id="engineering-title">${escape(text.engineering)}</h2>
@@ -219,13 +228,14 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
         </div>
       </section>
 
-      ${araduFeature(lang, config.projects)}
-
       <section class="atlas-reflection" aria-labelledby="reflection-title">
         <div class="research-copy">
           <div class="four-research">
             <div><h2 id="reflection-title">${escape(edition.question)}</h2><p>${escape(edition.prompt)}</p></div>
-            <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
+            <div>
+              <a class="four-index" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
+              <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
+            </div>
           </div>
           <div class="engineering-notes"><h3>${text.related}</h3>${renderResearchNotes(lang)}</div>
         </div>

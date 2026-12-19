@@ -1,6 +1,6 @@
 export const illustratedCopy = {
   en: {
-    groups: ["Featured", "Engineering", "More work"],
+    groups: ["Featured", "Creative computing", "Engineering", "Evidence and filings", "AI infrastructure and privacy", "Household and community"],
     study: "Case study",
     compare: "Compare the names",
     research: "Research across projects",
@@ -12,17 +12,17 @@ export const illustratedCopy = {
       home: "What can an Android TV client do when the household hub goes offline?",
       galidima: "Which facts should a private AI remember, and which calculations should run outside the model?",
       "au-jour-le-jour": "How can a household track bills and restore its records without connecting a bank account?",
-      "aradu-zero": "Follow Aradu from the animated series into the fighting game. How does a rival learn his moves?",
-      mycasapro: "Share repair requests, estimates and invoices with a contractor.",
+      "aradu-zero": "Follow Aradu from the animated series into the Unreal Engine fighting game. How does a rival learn his moves?",
+      mycasapro: "Go-based private home-repair operations for requests, estimates, visits, invoices, and expiring contractor access.",
       "liga-do-povo": "Find a nearby pitch and join a pickup football game.",
       respometer: "Follow how a judgment about an event changes as new sources appear.",
-      chattypatty: "Check what a receipt can establish about a distributed inference job.",
+      chattypatty: "Go distributed inference market with a Sonic-first trust plane, deterministic usage receipts, and exclusive leasing.",
       "soundcheck-ai": "Compare public claims from nonprofits and schools with their financial filings.",
       ghostprotocol: "Explore private transfers and selective disclosure of transaction records."
     }
   },
   fr: {
-    groups: ["Sélection", "Ingénierie", "Autres projets"],
+    groups: ["Sélection", "Informatique créative", "Ingénierie", "Preuves et comptes", "Infrastructure IA et vie privée", "Maison et communauté"],
     study: "Étude de cas",
     compare: "Comparer les noms",
     research: "Recherches communes aux projets",
@@ -34,17 +34,17 @@ export const illustratedCopy = {
       home: "Que peut faire l’application Android TV quand le serveur de la maison est hors ligne ?",
       galidima: "Que doit retenir une IA privée ? Quels calculs faut-il confier à un outil externe ?",
       "au-jour-le-jour": "Comment suivre ses factures et restaurer ses données sans connecter son compte bancaire ?",
-      "aradu-zero": "Suivez Aradu de la série animée au jeu de combat. Comment son adversaire apprend-il à lire ses gestes ?",
-      mycasapro: "Partagez demandes de réparation, devis et factures avec un artisan.",
+      "aradu-zero": "Suivez Aradu de la série animée au jeu de combat sous Unreal Engine. Comment son adversaire apprend-il à lire ses gestes ?",
+      mycasapro: "Système en Go pour gérer demandes de réparation, devis, visites, factures et accès temporaires des artisans.",
       "liga-do-povo": "Trouvez un terrain près de chez vous et rejoignez une partie de foot.",
       respometer: "Suivez l’évolution de l’analyse d’un événement à mesure que de nouvelles sources apparaissent.",
-      chattypatty: "Que permet de vérifier le reçu d’une tâche d’inférence distribuée ?",
+      chattypatty: "Marché d’inférence distribuée en Go avec plan de confiance Sonic, reçus déterministes et baux exclusifs.",
       "soundcheck-ai": "Comparez les déclarations publiques des associations et des écoles à leurs comptes.",
       ghostprotocol: "Explorez les transferts privés et le choix des informations à divulguer sur une transaction."
     }
   },
   it: {
-    groups: ["In evidenza", "Ingegneria", "Altri progetti"],
+    groups: ["In evidenza", "Informatica creativa", "Ingegneria", "Prove e bilanci", "Infrastruttura IA e privacy", "Casa e comunità"],
     study: "Caso di studio",
     compare: "Confronta i nomi",
     research: "Ricerche comuni ai progetti",
@@ -56,17 +56,17 @@ export const illustratedCopy = {
       home: "Cosa può fare l’app per Android TV quando l’hub di casa è offline?",
       galidima: "Cosa dovrebbe ricordare un’IA privata? Quali calcoli vanno eseguiti fuori dal modello?",
       "au-jour-le-jour": "Come tenere traccia delle bollette e recuperare i dati senza collegare un conto bancario?",
-      "aradu-zero": "Segui Aradu dalla serie animata al picchiaduro. Come impara l’avversario a riconoscere le sue mosse?",
-      mycasapro: "Condividi richieste di riparazione, preventivi e fatture con un artigiano.",
+      "aradu-zero": "Segui Aradu dalla serie animata al picchiaduro in Unreal Engine. Come impara l’avversario a riconoscere le sue mosse?",
+      mycasapro: "Sistema in Go per richieste di riparazione private, preventivi, visite, fatture e accessi temporanei per gli artigiani.",
       "liga-do-povo": "Trova un campo vicino e unisciti a una partita di calcio.",
       respometer: "Segui come cambia la valutazione di un evento quando emergono nuove fonti.",
-      chattypatty: "Cosa permette di verificare la ricevuta di un processo di inferenza distribuita?",
+      chattypatty: "Mercato di inferenza distribuita in Go con trust plane Sonic, ricevute deterministiche e lease esclusivi.",
       "soundcheck-ai": "Confronta le dichiarazioni pubbliche di enti non profit e scuole con i loro bilanci.",
       ghostprotocol: "Esplora i trasferimenti privati e la scelta dei dati da condividere per ogni transazione."
     }
   },
   pt: {
-    groups: ["Em destaque", "Engenharia", "Outros projetos"],
+    groups: ["Em destaque", "Computação criativa", "Engenharia", "Provas e contas", "Infraestrutura IA e privacidade", "Casa e comunidade"],
     study: "Estudo de caso",
     compare: "Comparar os nomes",
     research: "Investigação comum aos projetos",
@@ -78,11 +78,11 @@ export const illustratedCopy = {
       home: "O que pode fazer a aplicação para Android TV quando o servidor da casa fica indisponível?",
       galidima: "O que deve uma IA privada recordar? Que cálculos devem ser feitos fora do modelo?",
       "au-jour-le-jour": "Como acompanhar as despesas e recuperar os registos sem associar uma conta bancária?",
-      "aradu-zero": "Siga Aradu da série de animação ao jogo de luta. Como aprende o adversário a reconhecer os seus movimentos?",
-      mycasapro: "Partilhe pedidos de reparação, orçamentos e faturas com um empreiteiro.",
+      "aradu-zero": "Siga Aradu da série de animação ao jogo de luta em Unreal Engine. Como aprende o adversário a reconhecer os seus movimentos?",
+      mycasapro: "Sistema em Go para pedidos de reparação privados, orçamentos, visitas, faturas e acessos temporários para empreiteiros.",
       "liga-do-povo": "Encontre um campo perto de si e junte-se a um jogo de futebol.",
       respometer: "Acompanhe a evolução da análise de um acontecimento à medida que surgem novas fontes.",
-      chattypatty: "O que permite verificar o recibo de uma tarefa de inferência distribuída?",
+      chattypatty: "Mercado de inferência distribuída em Go com trust plane Sonic, recibos determinísticos e concessões exclusivas.",
       "soundcheck-ai": "Compare as declarações públicas de associações e escolas com as contas que apresentam.",
       ghostprotocol: "Explore as transferências privadas e a escolha dos dados a revelar em cada transação."
     }

@@ -3,7 +3,20 @@ import { exhibitInfo } from "./personal-home.mjs";
 import { renderExhibitArt } from "./home-exhibit-art.mjs";
 import { illustratedCopy } from "./illustrated-copy.mjs";
 
-const groups = ["flagship-projects", "engineering-projects", "further-projects"];
+const groups = [
+  "flagship-projects",
+  "creative-projects",
+  "engineering-projects",
+  "evidence-projects",
+  "infra-projects",
+  "community-projects"
+];
+
+const publicRepos = {
+  "au-jour-le-jour": "https://github.com/Fuzzyslippers412/AuJourLeJour",
+  chattypatty: "https://github.com/Fuzzyslippers412/ChattyPatty",
+  mycasapro: "https://github.com/Fuzzyslippers412/Mycasapro"
+};
 
 function featured(project, lang, config) {
   const { slug, name } = project;
@@ -29,20 +42,33 @@ function row(project, lang, config) {
   const note = slug === "galidima";
   const url = (note ? config.research : config.projects) + slug + "/";
   const summary = illustratedCopy[lang].summaries[slug] ?? project.summary[lang];
+  const repo = publicRepos[slug];
+  const repoLink = repo
+    ? `\n          <a class="card-link" href="${e(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
+    : "";
   return `<article class="index-row"${note ? "" : ` data-project="${e(slug)}"`}>
           <h3><a href="${url}">${e(name)}</a></h3>
-          <p>${e(summary)}</p>
+          <p>${e(summary)}</p>${repoLink}
         </article>`;
 }
 
 export function directoryGroups(projectData) {
   const records = new Map(projectData.projects.map(p => [p.slug, p]));
-  const systems = [records.get("home"), { slug: "galidima", name: "Galidima" }, records.get("au-jour-le-jour")];
-  const listed = new Set([...editorial.selectedProjects, ...systems.map(p => p.slug)]);
-  // Newly registered projects follow the curated order, even before an index blurb is added.
+  const pick = (slugs) => slugs.map(slug => slug === "galidima" ? { slug: "galidima", name: "Galidima" } : records.get(slug)).filter(Boolean);
+
+  const flagship = pick(editorial.selectedProjects);
+  const creative = pick(["aradu-zero"]);
+  const engineering = pick(["home", "galidima", "au-jour-le-jour"]);
+  const evidence = pick(["respometer", "soundcheck-ai"]);
+  const infra = pick(["chattypatty", "ghostprotocol"]);
+  const community = pick(["mycasapro", "liga-do-povo"]);
+
+  const listed = new Set([flagship, creative, engineering, evidence, infra, community].flat().map(p => p.slug));
   const order = new Set([...editorial.projectOrder, ...records.keys()]);
-  const more = [...order].filter(slug => records.has(slug) && !listed.has(slug));
-  return [editorial.selectedProjects.map(slug => records.get(slug)), systems, more.map(slug => records.get(slug))];
+  const extra = [...order].filter(slug => records.has(slug) && !listed.has(slug)).map(slug => records.get(slug));
+  if (extra.length) community.push(...extra);
+
+  return [flagship, creative, engineering, evidence, infra, community];
 }
 
 export function renderIllustratedIndex(html, { lang, config, projectData }) {

@@ -109,7 +109,8 @@ for (const lang of locales) {
     const html = await read(fileFor(config.home));
     assert.match(html, /<h1>Armel <em>Tenkiang<\/em><\/h1>/);
     const sections = [...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "aradu-feature", "atlas-reflection", "updates", "listening", "personal-end"]);
+    assert.deepEqual(sections, ["introduction", "selected-work", "aradu-feature", "research-interlude", "atlas-reflection", "updates", "listening", "personal-end"]);
+    assert.ok(html.includes(`href="${config.research}observatory/"`), `Missing homepage Observatory link for ${lang}`);
     assert.equal((html.match(/class="boundary-figure"/g) || []).length, 0);
     assert.equal((html.match(/class="project-aside"/g) || []).length, 1);
     assert.equal((html.match(/class="activity-stats"/g) || []).length, 1);
@@ -153,10 +154,10 @@ for (const lang of locales) {
     }
   });
 
-  test(lang + ": the illustrated directory works as three static groups before enhancement", async () => {
+  test(lang + ": the illustrated directory works as six categorized static groups before enhancement", async () => {
     const html = await read(fileFor(config.projects));
     const panels = [...html.matchAll(/<section class="index-group" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
-    const ids = ["flagship-projects", "engineering-projects", "further-projects"];
+    const ids = ["flagship-projects", "creative-projects", "engineering-projects", "evidence-projects", "infra-projects", "community-projects"];
     assert.deepEqual(panels.map(match => match[1]), ids);
     const paths = panels.map(([, id, body], i) => {
       const label = illustratedCopy[lang].groups[i];
@@ -166,8 +167,8 @@ for (const lang of locales) {
       return [...body.matchAll(/<h3><a href="([^"]+)">/g)].map(m => m[1]);
     });
     assert.deepEqual(paths[0], selectedProjects.map(slug => config.projects + slug + "/"));
-    assert.deepEqual(paths[1], [config.projects + "home/", config.research + "galidima/", config.projects + "au-jour-le-jour/"]);
-    assert.equal(paths[2][0], config.projects + "aradu-zero/");
+    assert.deepEqual(paths[1], [config.projects + "aradu-zero/"]);
+    assert.deepEqual(paths[2], [config.projects + "home/", config.research + "galidima/", config.projects + "au-jour-le-jour/"]);
     assert.equal(new Set(paths.flat()).size, projectData.projects.length + 1);
     assert.equal(paths.flat().length, projectData.projects.length + 1);
     assert.equal((html.match(/class="index-status"/g) || []).length, 4);
