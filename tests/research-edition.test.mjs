@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
-const projects = { Kinfolio: "projects/kinfolio/", "Door Notes": "projects/door-notes/", Home: "projects/home/", Galidima: "research/galidima/" };
+const projects = { Kinfolio: "projects/kinfolio/", "Door Notes": "projects/door-notes/", Home: "projects/home/", Galidima: "research/galidima/", "ARADU ZERO": "projects/aradu-zero/" };
 const topics = ["changing-evidence", "local-state", "private-state", "bounded-context", "local-inference"];
 
 for (const lang of ["it", "en", "fr", "pt"]) {

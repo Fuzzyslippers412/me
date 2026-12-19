@@ -1,0 +1,84 @@
+{
+  "topic": {
+    "id": "topic-inference-collapse",
+    "slug": "ai-inference-cost-collapse",
+    "title": "The AI Inference Cost Collapse (2022–2026)",
+    "domain": "AI Infrastructure & Compute Economics",
+    "summary": "Tracks the 280x+ decline in equivalent LLM inference pricing alongside open-weight competition and latency/verification economics relevant to ChattyPatty and Galidima.",
+    "start_year": 2022,
+    "updated_at": "2026-12-19 00:24:56"
+  },
+  "observations": [
+    {
+      "id": "obs-inf-cost-2022",
+      "observed_date": "2022-11-30",
+      "metric_name": "GPT-3.5-Level (64.8% MMLU) Inference Cost (Nov 2022)",
+      "claim_type": "verified_fact",
+      "locator": "Stanford AI Index 2025, Chapter 1 / Inference Cost Trend",
+      "methodology": "Published API list price normalized to USD per million tokens for models achieving >=64.8% MMLU.",
+      "sample_size": "Leading commercial LLM APIs tracked by Stanford HAI",
+      "geo_coverage": "Global API pricing (USD)",
+      "raw_value": 20,
+      "raw_value_text": "",
+      "unit": "USD per million tokens",
+      "derived_value": 20,
+      "transformation": "",
+      "limitations_coi": "List API price excludes enterprise volume discounts, latency SLAs, and multimodal token multipliers.",
+      "revision_no": 1,
+      "source_title": "The 2025 AI Index Report — Inference Cost Benchmarks",
+      "publisher": "Stanford Institute for Human-Centered AI (HAI)",
+      "author": "Stanford AI Index Steering Committee",
+      "source_type": "academic_paper",
+      "source_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+      "published_at": "2025-04-07",
+      "retrieved_at": "2026-12-18",
+      "usage_rights": "Creative Commons Attribution-NoDerivatives 4.0 (statistical citation permitted).",
+      "source_sha256": "6b4f6ab4c4fd1011ca6c3432b27b0d883359999dd0cfb4133e783c7c4158d403"
+    },
+    {
+      "id": "obs-inf-cost-2024",
+      "observed_date": "2024-10-31",
+      "metric_name": "GPT-3.5-Level (64.8% MMLU) Inference Cost (Oct 2024)",
+      "claim_type": "verified_fact",
+      "locator": "Stanford AI Index 2025, Chapter 1 / Inference Cost Trend",
+      "methodology": "Published API list price normalized to USD per million tokens (exemplified by Gemini 1.5 Flash-8B).",
+      "sample_size": "Leading commercial LLM APIs tracked by Stanford HAI",
+      "geo_coverage": "Global API pricing (USD)",
+      "raw_value": 0.07,
+      "raw_value_text": "",
+      "unit": "USD per million tokens",
+      "derived_value": 0.07,
+      "transformation": "",
+      "limitations_coi": "Measures fixed 2022 capability floor (64.8% MMLU); frontier reasoning models with long test-time compute remain far more expensive per task.",
+      "revision_no": 1,
+      "source_title": "The 2025 AI Index Report — Inference Cost Benchmarks",
+      "publisher": "Stanford Institute for Human-Centered AI (HAI)",
+      "author": "Stanford AI Index Steering Committee",
+      "source_type": "academic_paper",
+      "source_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+      "published_at": "2025-04-07",
+      "retrieved_at": "2026-12-18",
+      "usage_rights": "Creative Commons Attribution-NoDerivatives 4.0 (statistical citation permitted).",
+      "source_sha256": "6b4f6ab4c4fd1011ca6c3432b27b0d883359999dd0cfb4133e783c7c4158d403"
+    }
+  ],
+  "timeline": [
+    {
+      "id": "ev-2022-inf",
+      "event_date": "2022-11-30",
+      "title": "GPT-3.5-Level Baseline at $20/1M Tokens",
+      "summary": "Commercial LLM inference debuts at $20.00 per million tokens for 64.8% MMLU.",
+      "publisher": "Stanford Institute for Human-Centered AI (HAI)",
+      "source_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report"
+    },
+    {
+      "id": "ev-2024-inf",
+      "event_date": "2024-10-31",
+      "title": "280x Price Collapse Reaches $0.07/1M Tokens",
+      "summary": "Equivalent capability hits $0.07 per million tokens across compact frontier models.",
+      "publisher": "Stanford Institute for Human-Centered AI (HAI)",
+      "source_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report"
+    }
+  ],
+  "predictions": []
+}

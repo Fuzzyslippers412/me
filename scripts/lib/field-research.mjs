@@ -98,14 +98,23 @@ export function renderAtlasQuestions(lang) {
   }).join("\n          ");
 }
 
+const observatoryLabels = {
+  en: "AI Transformation Observatory",
+  it: "Osservatorio sulla Trasformazione IA",
+  fr: "Observatoire de la Transformation IA",
+  pt: "Observatório da Transformação IA"
+};
+
 export function renderAtlasNotes(lang, updatesUrl) {
   const copy = atlasEditions[lang];
+  const obsRoute = (lang === "it" ? "" : "/" + lang) + "/research/observatory/";
   const items = researchNotes.toSorted((a, b) => Number(b.project === "door-notes") - Number(a.project === "door-notes"));
   const entries = items.map(note => `<li><a href="${researchNotePath(note.slug, lang)}"><small>${e(researchProjectName(note))}</small><span>${e(note.locales[lang].title)}</span><span aria-hidden="true">↗</span></a></li>`).join("\n          ");
   return `<section class="atlas-notes" id="technical-notes" aria-labelledby="section-8">
         <div>
           <h2 class="atlas-notes-title" id="section-8">${e(copy.notes)}</h2>
           <p>${e(copy.intro)}</p>
+          <a class="research-note-link" href="${obsRoute}">${e(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
           <a class="research-note-link" href="${updatesUrl}">${e(copy.updates)} <span aria-hidden="true">→</span></a>
         </div>
         <ol>${entries}</ol>

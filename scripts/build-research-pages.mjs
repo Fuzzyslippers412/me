@@ -227,18 +227,19 @@ const alternates = {
 
 // The matrix and the reading sections share project associations and localized destinations.
 const topicProjects = {
-  "local-state": ["Home", "Au Jour Le Jour", "MyCasaPro"],
+  "local-state": ["Home", "Au Jour Le Jour", "MyCasaPro", "ARADU ZERO"],
   "private-state": ["GhostProtocol", "Galidima"],
   "bounded-context": ["Galidima", "ChattyPatty"],
   "local-inference": ["Galidima"],
-  "changing-evidence": ["Kinfolio", "Door Notes", "THEO", "Respometer", "Soundcheck.AI", "Liga do Povo"]
+  "changing-evidence": ["Kinfolio", "Door Notes", "THEO", "Respometer", "Soundcheck.AI", "Liga do Povo", "ARADU ZERO"]
 };
 const projectSlugs = {
   Home: "home", "Au Jour Le Jour": "au-jour-le-jour", MyCasaPro: "mycasapro", GhostProtocol: "ghostprotocol",
   Galidima: "galidima", ChattyPatty: "chattypatty", Kinfolio: "kinfolio", "Door Notes": "door-notes",
-  THEO: "theo-farm", Respometer: "respometer", "Soundcheck.AI": "soundcheck-ai", "Liga do Povo": "liga-do-povo"
+  THEO: "theo-farm", Respometer: "respometer", "Soundcheck.AI": "soundcheck-ai", "Liga do Povo": "liga-do-povo",
+  "ARADU ZERO": "aradu-zero"
 };
-const matrixColumns = ["Kinfolio", "Door Notes", "Home", "Galidima"];
+const matrixColumns = ["Kinfolio", "Door Notes", "Home", "Galidima", "ARADU ZERO"];
 
 function projectLink(name, page) {
   const base = name === "Galidima" ? page.route : page.projects;

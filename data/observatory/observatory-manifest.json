@@ -1,7 +1,31 @@
 {
-  "exportedAt": "2026-12-19T00:21:17.754Z",
+  "exportedAt": "2026-12-19T00:33:59.132Z",
   "janitorScore": 100,
   "topics": [
+    {
+      "slug": "ai-accelerated-cybercrime-household-risk",
+      "title": "AI-Accelerated Cybercrime & Household Financial Risk",
+      "domain": "Cybersecurity & Consumer Privacy",
+      "observationCount": 4,
+      "timelineCount": 1,
+      "predictionCount": 1
+    },
+    {
+      "slug": "ai-film-animation-hollywood-labor",
+      "title": "AI, Labor, and Production Economics in Film & Animation",
+      "domain": "Film, Animation & Creative Labor",
+      "observationCount": 3,
+      "timelineCount": 1,
+      "predictionCount": 0
+    },
+    {
+      "slug": "ai-inference-cost-collapse",
+      "title": "The AI Inference Cost Collapse (2022–2026)",
+      "domain": "AI Infrastructure & Compute Economics",
+      "observationCount": 2,
+      "timelineCount": 2,
+      "predictionCount": 0
+    },
     {
       "slug": "death-of-traditional-video-game-industry",
       "title": "The Death of the Traditional Video Game Industry",
@@ -9,6 +33,14 @@
       "observationCount": 13,
       "timelineCount": 4,
       "predictionCount": 2
+    },
+    {
+      "slug": "hyperscaler-ai-capex-surge",
+      "title": "Hyperscaler AI Infrastructure CapEx Surge (2022–2026)",
+      "domain": "Macro & Capital Markets",
+      "observationCount": 4,
+      "timelineCount": 2,
+      "predictionCount": 1
     }
   ]
 }
