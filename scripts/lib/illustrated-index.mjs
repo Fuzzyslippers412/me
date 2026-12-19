@@ -1,6 +1,7 @@
-import { editorial, escapeHtml as e } from "./editorial-content.mjs";
-import { exhibitInfo } from "./personal-home.mjs";
+import { editorial, escapeHtml as e, publicProjectSite } from "./editorial-content.mjs";
+import { exhibitInfo, homeCopy } from "./personal-home.mjs";
 import { renderExhibitArt } from "./home-exhibit-art.mjs";
+import { studyArt } from "./study-art.mjs";
 import { illustratedCopy } from "./illustrated-copy.mjs";
 
 const groups = [
@@ -12,6 +13,8 @@ const groups = [
 ];
 
 const publicRepos = {
+  kinfolio: "https://github.com/Fuzzyslippers412/kinfolio-skill",
+  "door-notes": "https://github.com/Fuzzyslippers412/pipeline-map-open",
   "au-jour-le-jour": "https://github.com/Fuzzyslippers412/AuJourLeJour",
   chattypatty: "https://github.com/Fuzzyslippers412/ChattyPatty",
   mycasapro: "https://github.com/Fuzzyslippers412/Mycasapro"
@@ -22,6 +25,10 @@ function featured(project, lang, config) {
   const { copy, status, url, action } = exhibitInfo(project, lang, config);
   const text = illustratedCopy[lang];
   const example = slug === "kinfolio" ? text.compare : copy.action;
+  const repo = publicRepos[slug];
+  const repoLink = repo
+    ? `\n            <a class="card-link" href="${e(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
+    : "";
   return `<article class="index-feature" data-project="${e(slug)}">
           <div class="directory-thumbnail">${renderExhibitArt(slug, copy)}</div>
           <div class="index-copy">
@@ -30,24 +37,48 @@ function featured(project, lang, config) {
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="${e(action)}">${e(example)}</a>
-            <a class="card-link card-note" href="${url}" aria-label="${e(text.study)} · ${e(name)}">${e(text.study)} <span aria-hidden="true">↗</span></a>
+            <a class="card-link card-note" href="${url}" aria-label="${e(text.study)} · ${e(name)}">${e(text.study)} <span aria-hidden="true">↗</span></a>${repoLink}
           </div>
         </article>`;
 }
 
-// Galidima is a research article and keeps its canonical research route.
-function row(project, lang, config) {
+// Every project across all categories gets the same illustrated card treatment.
+function illustratedCard(project, lang, config) {
   const { slug, name } = project;
   const note = slug === "galidima";
   const url = (note ? config.research : config.projects) + slug + "/";
-  const summary = illustratedCopy[lang].summaries[slug] ?? project.summary[lang];
+  const text = illustratedCopy[lang];
+  const homeText = homeCopy(lang);
+  const status = note ? homeText.galidimaLabel : (homeText.statuses[project.status] || project.status);
+  const summary = text.summaries[slug] ?? project.summary[lang];
+  const site = note ? null : publicProjectSite(project);
   const repo = publicRepos[slug];
-  const repoLink = repo
-    ? `\n          <a class="card-link" href="${e(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
+  let art;
+  try {
+    art = studyArt(slug, lang);
+  } catch {
+    art = `<svg class="study-print" viewBox="0 0 320 206" aria-hidden="true" focusable="false"><rect width="320" height="206" fill="#182734"/><text x="160" y="114" text-anchor="middle" font-size="36" fill="#d8efac" font-family="Georgia,serif">${e(name.slice(0, 2).toUpperCase())}</text></svg>`;
+  }
+
+  const primaryLink = site
+    ? `<a class="card-link try-source" href="${e(site)}" target="_blank" rel="noopener">${e(homeText.site)} <span aria-hidden="true">↗</span></a>`
+    : `<a class="card-link try-source" href="${url}">${e(note ? homeText.reading : text.study)} <span aria-hidden="true">↗</span></a>`;
+  const secondaryLink = site
+    ? `\n            <a class="card-link card-note" href="${url}" aria-label="${e(text.study)} · ${e(name)}">${e(text.study)} <span aria-hidden="true">↗</span></a>`
     : "";
-  return `<article class="index-row"${note ? "" : ` data-project="${e(slug)}"`}>
-          <h3><a href="${url}">${e(name)}</a></h3>
-          <p>${e(summary)}</p>${repoLink}
+  const repoLink = repo
+    ? `\n            <a class="card-link" href="${e(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
+    : "";
+
+  return `<article class="index-feature"${note ? "" : ` data-project="${e(slug)}"`}>
+          <div class="directory-thumbnail">${art}</div>
+          <div class="index-copy">
+            <div class="index-name"><h3><a href="${url}">${e(name)}</a></h3><span class="index-status">${e(status)}</span></div>
+            <p>${e(summary)}</p>
+          </div>
+          <div class="index-actions">
+            ${primaryLink}${secondaryLink}${repoLink}
+          </div>
         </article>`;
 }
 
@@ -72,7 +103,7 @@ export function directoryGroups(projectData) {
 export function renderIllustratedIndex(html, { lang, config, projectData }) {
   const text = illustratedCopy[lang];
   const sections = directoryGroups(projectData).map((projects, i) =>
-    projects.map(project => (i === 0 ? featured : row)(project, lang, config)));
+    projects.map(project => (i === 0 ? featured : illustratedCard)(project, lang, config)));
   const links = groups.map((id, i) => `<a href="#${id}" id="show-${id}">${e(text.groups[i])}</a>`);
   const panels = groups.map((id, i) => `<section class="index-group" id="${id}" aria-labelledby="title-${id}">
         <h2 id="title-${id}">${e(text.groups[i])}</h2>

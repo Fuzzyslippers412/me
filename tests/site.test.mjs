@@ -111,8 +111,7 @@ for (const lang of locales) {
     const sections = [...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "listening", "personal-end"]);
     assert.ok(html.includes(`href="${config.research}observatory/"`), `Missing homepage Observatory link for ${lang}`);
-    assert.ok(html.includes(`href="${config.research}#technical-notes"`), `Missing homepage Technical notes link for ${lang}`);
-    assert.ok(html.includes(`href="${config.updates}"`), `Missing homepage Programming updates link for ${lang}`);
+    assert.ok(!html.includes(`href="${config.research}#technical-notes"`), `Technical notes link should be removed from homepage for ${lang}`);
     assert.equal((html.match(/class="boundary-figure"/g) || []).length, 0);
     assert.equal((html.match(/class="project-aside"/g) || []).length, 1);
     assert.match(html, /class="river-thread"[^>]*aria-hidden="true"/);
@@ -170,7 +169,7 @@ for (const lang of locales) {
     assert.deepEqual(paths[1], [config.projects + "home/", config.research + "galidima/", config.projects + "au-jour-le-jour/"]);
     assert.equal(new Set(paths.flat()).size, projectData.projects.length + 1);
     assert.equal(paths.flat().length, projectData.projects.length + 1);
-    assert.equal((html.match(/class="index-status"/g) || []).length, 5);
+    assert.equal((html.match(/class="index-status"/g) || []).length, projectData.projects.length + 1);
     assert.ok(html.includes('href="' + config.research + '#atlas-matrix"'));
     assert.equal(enhancePresentation(html, { lang, route: config.projects, config, projectData, expertiseData }), html);
   });

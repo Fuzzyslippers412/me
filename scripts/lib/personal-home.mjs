@@ -104,6 +104,13 @@ const updatesLabels = {
   pt: "Atualizações de programação"
 };
 
+const pagerCopy = {
+  it: { nav: "Scorri i progetti", prev: "Progetti precedenti", next: "Progetti successivi", page: "Pagina" },
+  en: { nav: "Browse projects", prev: "Previous projects", next: "Next projects", page: "Page" },
+  fr: { nav: "Parcourir les projets", prev: "Projets précédents", next: "Projets suivants", page: "Page" },
+  pt: { nav: "Explorar projetos", prev: "Projetos anteriores", next: "Projetos seguintes", page: "Página" }
+};
+
 const researchAreaLabels = {
   it: "Area di ricerca",
   en: "Research area",
@@ -251,7 +258,7 @@ function renderHomeTab(item, lang) {
   const displayName = slug === "mudeca" ? "MUDECA" : name;
   const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
   return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}">
-        <span class="four-tab-label">${escape(displayName)}</span>
+        <span class="four-tab-label">${escape(displayName)} <span class="four-choice" aria-hidden="true">↓</span></span>
         <span class="four-topic">${escape(category)}</span>
       </a>`;
 }
@@ -326,18 +333,37 @@ function renderUnifiedPanel(item, lang, config) {
 export function renderPersonalHome(html, { lang, config, projectData }) {
   const text = homeCopy(lang);
   const edition = exhibitEditions[lang];
+  const pager = pagerCopy[lang];
   const bySlug = new Map(projectData.projects.map((p) => [p.slug, p]));
+  // Slide 1 highlights Kinfolio, Door Notes, ARADU ZERO, MUDECA; subsequent slides hold all remaining work.
   const orderedSlugs = [
-    ...selectedProjects,
-    "home",
-    "galidima",
-    "au-jour-le-jour",
-    ...editorial.projectOrder.filter((s) => !selectedProjects.includes(s) && !["home", "au-jour-le-jour"].includes(s))
+    "kinfolio", "door-notes", "aradu-zero", "mudeca",
+    "theo-farm", "home", "galidima", "au-jour-le-jour",
+    "respometer", "soundcheck-ai", "chattypatty", "ghostprotocol",
+    "mycasapro", "liga-do-povo",
+    ...editorial.projectOrder.filter((s) => ![
+      "kinfolio", "door-notes", "aradu-zero", "mudeca",
+      "theo-farm", "home", "galidima", "au-jour-le-jour",
+      "respometer", "soundcheck-ai", "chattypatty", "ghostprotocol",
+      "mycasapro", "liga-do-povo"
+    ].includes(s))
   ];
   const items = orderedSlugs
     .map((slug) => slug === "galidima" ? { slug: "galidima", name: "Galidima" } : bySlug.get(slug))
     .filter(Boolean);
   if (selectedProjects.some((s) => !bySlug.get(s)?.summary?.[lang])) throw new Error(`Missing selected-project content for ${lang}`);
+
+  const slides = [];
+  for (let i = 0; i < items.length; i += 4) slides.push(items.slice(i, i + 4));
+
+  const slidesHtml = slides.map((group, idx) => `
+              <div class="four-slide" data-slide="${idx}">
+                ${group.map((item, pos) => renderHomeTab(item, lang).replace('class="four-tab"', `class="four-tab four-slot-${pos}"`)).join("\n                ")}
+              </div>`).join("");
+
+  const dotsHtml = slides.map((_, idx) =>
+    `<button type="button" class="four-dot" data-go="${idx}" aria-label="${escape(pager.page)} ${idx + 1}"${idx === 0 ? ' aria-current="true"' : ""}></button>`
+  ).join("");
 
   const main = `<main id="main-content">
       <section class="introduction" id="intro">
@@ -345,11 +371,22 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
           <div class="four-masthead">
             <h1>Armel <em>Tenkiang</em></h1>
             <p class="four-role">${escape(text.role)}</p>
-            <p class="four-statement">${escape(edition.deck)}</p>
             <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
           </div>
           <div class="four-gallery" role="group" aria-label="${escape(edition.choose)}">
-            ${items.map((item) => renderHomeTab(item, lang)).join("\n            ")}
+            <div class="four-stage">
+              <div class="four-backdrop" aria-hidden="true">
+                <img src="/media/atlas/landscape.svg" width="860" height="512" alt="${escape(edition.landscape)}" fetchpriority="high" />
+              </div>
+              <div class="four-track" tabindex="0" aria-label="${escape(pager.nav)}">${slidesHtml}
+              </div>
+            </div>
+            <div class="four-pager" aria-label="${escape(pager.nav)}">
+              <button type="button" class="four-arrow" data-dir="-1" aria-label="${escape(pager.prev)}">←</button>
+              <div class="four-dots">${dotsHtml}</div>
+              <span class="four-counter" aria-live="polite">1 / ${slides.length}</span>
+              <button type="button" class="four-arrow" data-dir="1" aria-label="${escape(pager.next)}">→</button>
+            </div>
           </div>
         </div>
       </section>
@@ -367,15 +404,13 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
             <div class="four-research-links">
               <a class="four-index" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
               <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
-              <a class="four-index" href="${config.research}#technical-notes">${escape(text.related)} <span aria-hidden="true">→</span></a>
-              <a class="four-index" href="${config.updates}">${escape(updatesLabels[lang])} <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
       </section>
 
       <section class="listening" id="listening" aria-labelledby="listening-title">
-        <div class="listening-intro"><h2 id="listening-title">${text.listening}</h2><p>${text.music}</p></div>
+        <div class="listening-intro"><h2 id="listening-title">${text.listening}</h2></div>
         <nav class="listening-shelf" aria-label="${text.playlists}">
           <a class="listening-midi" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">${escape(listeningNotes[lang].midi)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
           <a class="listening-day" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">${escape(listeningNotes[lang].day)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>

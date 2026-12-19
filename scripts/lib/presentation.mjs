@@ -53,7 +53,7 @@ export function enhancePresentation(html, { lang, route, config, project, projec
 
   if (route === config.home) html = renderPersonalHome(html, { lang, config, projectData, expertiseData });
   if (route === config.about) html = refineAbout(html, lang);
-  if (route === config.about || project) {
+  if (project) {
     const notes = renderResearchNotes(lang, project?.slug);
     if (notes) {
       const region = `\n<!-- presentation:technical-notes:start -->\n<section class="page-section editorial-notes" id="technical-notes"><h2>${editorial.locales[lang].related}</h2>${notes}</section>\n<!-- presentation:technical-notes:end -->\n`;

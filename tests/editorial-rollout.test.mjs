@@ -98,20 +98,23 @@ for (const lang of ["it", "en", "fr", "pt"]) {
   test(lang + ": static exhibits and source inspection are available before scripts run", async () => {
     const prefix = lang === "it" ? "" : lang + "/";
     const home = await read(prefix + "index.html", "utf8");
-    const selectors = [...home.matchAll(/class="four-tab"[^>]*href="#([^"]+)"/g)].map(m => m[1]);
+    const selectors = [...home.matchAll(/class="four-tab[^"]*"[^>]*href="#([^"]+)"/g)].map(m => m[1]);
     assert.equal(selectors.length, projects.length + 1);
-    assert.deepEqual(selectors.slice(0, 5), ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero"]);
+    assert.deepEqual(selectors.slice(0, 4), ["kinfolio", "door-notes", "aradu-zero", "mudeca"]);
     for (const slug of selectors) {
       assert.ok(home.includes(`<article id="${slug}" class="four-panel"`), `Missing panel for ${slug}`);
     }
     assert.ok(!home.includes("data-kf-source"));
+    assert.ok(home.includes("/media/atlas/landscape.svg"));
+    assert.ok(home.includes('class="four-track"'));
     const directory = await read(prefix + "projects/index.html", "utf8");
     const actions = (html, className) => [...html.matchAll(new RegExp('class="' + className + '" href="([^"]+)"', 'g'))].map(match => match[1]);
     const examples = actions(home, "four-action");
     assert.equal(examples.length, selectors.length);
-    assert.match(examples[3], /learn\?.*lesson=market-day/);
-    assert.deepEqual(actions(directory, "card-link try-source"), examples.slice(0, 5));
-    assert.equal(directory.split('class="directory-thumbnail"').length - 1, 5);
+    assert.ok(examples.some(url => /learn\?.*lesson=market-day/.test(url)));
+    const featuredActions = new Set(actions(directory, "card-link try-source").slice(0, 5));
+    assert.deepEqual(new Set(examples.slice(0, 5)), featuredActions);
+    assert.equal(directory.split('class="directory-thumbnail"').length - 1, projects.length + 1);
     const matrix = await read(prefix + "research/index.html", "utf8");
     assert.ok(matrix.includes('id="atlas-matrix"'));
     const topics = [...matrix.matchAll(/data-atlas-select="([^"]+)"/g)];

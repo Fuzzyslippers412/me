@@ -283,7 +283,7 @@ for (const file of files) {
     if (!/"givenName": "Armel"/.test(html) || !/"familyName": "Tenkiang"/.test(html)) {
       errors.push(`${relative}: person identity is incomplete`);
     }
-    if (!html.includes("selected-technical-notes:start")) errors.push(`${relative}: missing visible technical-note links`);
+    if (html.includes("selected-technical-notes:start")) errors.push(`${relative}: selected-technical-notes should not appear on profile`);
     const expertisePrefix = pageLanguage === "it" ? "" : `/${pageLanguage}`;
     const localizedExpertiseUrl = `${siteUrl}${expertisePrefix}/research/${expertiseData.slug}/`;
     if (!html.includes(`"url": "${localizedExpertiseUrl}"`)) {

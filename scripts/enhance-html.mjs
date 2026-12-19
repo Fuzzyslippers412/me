@@ -899,11 +899,11 @@ const enhance = async (file) => {
   html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=9" />`
+      `    <link rel="stylesheet" href="/${file}?v=10" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
     for (const file of scriptsForRoute(route, config)) {
-      html = html.replace("</head>", `  <script src="/${file}?v=2" defer></script>\n  </head>`);
+      html = html.replace("</head>", `  <script src="/${file}?v=3" defer></script>\n  </head>`);
     }
   }
   html = html.replace(/\/scripts\/updates\.js(?:\?v=\d+)?/g, "/scripts/updates.js?v=5");
@@ -996,12 +996,6 @@ const enhance = async (file) => {
   }
 
   html = html.replace(/\s*<!-- selected-technical-notes:start -->[\s\S]*?<!-- selected-technical-notes:end -->/gi, "");
-  if (!isRedirect && route === config.about) {
-    const notesSection = renderProfileNotes(config, lang);
-    const sections = [...html.matchAll(/^[ \t]*<section class="page-section">[\s\S]*?<\/section>/gmi)];
-    const insertionPoint = sections.at(-1)?.index ?? -1;
-    if (insertionPoint >= 0) html = `${html.slice(0, insertionPoint)}${notesSection}${html.slice(insertionPoint)}`;
-  }
 
   if (!isRedirect) html = enhancePresentation(html, { lang, route, config, project, projectData, expertiseData });
   const schema = schemaForRoute(route, lang, html);
