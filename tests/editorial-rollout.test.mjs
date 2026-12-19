@@ -112,8 +112,10 @@ for (const lang of ["it", "en", "fr", "pt"]) {
     const examples = actions(home, "four-action");
     assert.equal(examples.length, selectors.length);
     assert.ok(examples.some(url => /learn\?.*lesson=market-day/.test(url)));
-    const featuredActions = new Set(actions(directory, "card-link try-source").slice(0, 5));
-    assert.deepEqual(new Set(examples.slice(0, 5)), featuredActions);
+    const directoryActions = new Set(actions(directory, "card-link try-source"));
+    for (const url of examples.slice(0, 5)) {
+      assert.ok(directoryActions.has(url), `Missing flagship action in directory: ${url}`);
+    }
     assert.equal(directory.split('class="directory-thumbnail"').length - 1, projects.length + 1);
     const matrix = await read(prefix + "research/index.html", "utf8");
     assert.ok(matrix.includes('id="atlas-matrix"'));

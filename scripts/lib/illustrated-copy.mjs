@@ -1,6 +1,6 @@
 export const illustratedCopy = {
   en: {
-    groups: ["Featured", "Engineering", "Evidence and filings", "AI infrastructure and privacy", "Household and community"],
+    groups: ["Information Retrieval & Knowledge Systems", "Distributed & ML Systems", "Security & Applied Cryptography", "Graphics, Game AI & HCI"],
     study: "Case study",
     compare: "Compare the names",
     research: "Research across projects",
@@ -22,7 +22,7 @@ export const illustratedCopy = {
     }
   },
   fr: {
-    groups: ["Sélection", "Ingénierie", "Preuves et comptes", "Infrastructure IA et vie privée", "Maison et communauté"],
+    groups: ["Recherche d’information et connaissances", "Systèmes distribués et ML", "Sécurité et cryptographie appliquée", "Graphisme, IA de jeu et IHM"],
     study: "Étude de cas",
     compare: "Comparer les noms",
     research: "Recherches communes aux projets",
@@ -44,7 +44,7 @@ export const illustratedCopy = {
     }
   },
   it: {
-    groups: ["In evidenza", "Ingegneria", "Prove e bilanci", "Infrastruttura IA e privacy", "Casa e comunità"],
+    groups: ["Information Retrieval e conoscenza", "Sistemi distribuiti e ML", "Sicurezza e crittografia applicata", "Grafica, Game AI e HCI"],
     study: "Caso di studio",
     compare: "Confronta i nomi",
     research: "Ricerche comuni ai progetti",
@@ -66,7 +66,7 @@ export const illustratedCopy = {
     }
   },
   pt: {
-    groups: ["Em destaque", "Engenharia", "Provas e contas", "Infraestrutura IA e privacidade", "Casa e comunidade"],
+    groups: ["Recuperação de informação e conhecimento", "Sistemas distribuídos e ML", "Segurança e criptografia aplicada", "Gráficos, IA de jogos e IHC"],
     study: "Estudo de caso",
     compare: "Comparar os nomes",
     research: "Investigação comum aos projetos",

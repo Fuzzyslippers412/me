@@ -153,20 +153,22 @@ for (const lang of locales) {
     }
   });
 
-  test(lang + ": the illustrated directory works as five categorized static groups before enhancement", async () => {
+  test(lang + ": the illustrated directory works as four CS-field static groups before enhancement", async () => {
     const html = await read(fileFor(config.projects));
     const panels = [...html.matchAll(/<section class="index-group" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
-    const ids = ["flagship-projects", "engineering-projects", "evidence-projects", "infra-projects", "community-projects"];
+    const ids = ["ir-knowledge", "distributed-ml", "security-crypto", "graphics-hci"];
     assert.deepEqual(panels.map(match => match[1]), ids);
     const paths = panels.map(([, id, body], i) => {
-      const label = illustratedCopy[lang].groups[i];
+      const label = escapeHtml(illustratedCopy[lang].groups[i]);
       assert.ok(html.includes('href="#' + id + '" id="show-' + id + '">' + label + '</a>'));
       assert.ok(body.includes('<h2 id="title-' + id + '">' + label + '</h2>'));
       assert.doesNotMatch(body, /\shidden\b(?!="true")/);
       return [...body.matchAll(/<h3><a href="([^"]+)">/g)].map(m => m[1]);
     });
-    assert.deepEqual(paths[0], selectedProjects.map(slug => config.projects + slug + "/"));
-    assert.deepEqual(paths[1], [config.projects + "home/", config.research + "galidima/", config.projects + "au-jour-le-jour/"]);
+    assert.deepEqual(paths[0], ["kinfolio", "door-notes", "theo-farm", "respometer", "soundcheck-ai"].map(slug => config.projects + slug + "/"));
+    assert.deepEqual(paths[1], [config.projects + "chattypatty/", config.research + "galidima/", config.projects + "home/", config.projects + "au-jour-le-jour/"]);
+    assert.deepEqual(paths[2], ["ghostprotocol", "mycasapro"].map(slug => config.projects + slug + "/"));
+    assert.deepEqual(paths[3], ["aradu-zero", "mudeca", "liga-do-povo"].map(slug => config.projects + slug + "/"));
     assert.equal(new Set(paths.flat()).size, projectData.projects.length + 1);
     assert.equal(paths.flat().length, projectData.projects.length + 1);
     assert.equal((html.match(/class="index-status"/g) || []).length, projectData.projects.length + 1);

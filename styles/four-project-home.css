@@ -380,7 +380,7 @@
   .four-gallery { width: 100%; max-width: 580px; margin: 0 auto; }
   .four-slide { grid-template-rows: 1fr 44.5cqw 1fr; }
   .four-tab { width: min(100%, 44cqw); min-height: 54px; padding: 8px 8px; }
-  .four-tab-label { font-size: clamp(20px, 5.2vw, 27px); }
+  .four-tab-label { font-size: clamp(17px, 4.6vw, 25px); white-space: nowrap; }
   .four-topic { font-size: clamp(12px,3.17vw,15px); line-height: 1.18; }
   .four-panel { grid-template-columns: minmax(0,1fr); padding-block: 36px 28px; gap: 24px; }
   .four-rubric h3 { font-size: clamp(37px,10.9vw,57px); }

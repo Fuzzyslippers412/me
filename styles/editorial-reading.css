@@ -303,7 +303,7 @@
 .edition-error:has([aria-current]) .recovery-panel:not([hidden]) {display:block}
 .project-mudeca .atlas-heading h1 {text-wrap:balance}
 @media (min-width:861px) {
-  .projects-index #flagship-projects {scroll-margin-top:120px}
+  .projects-index .index-group {scroll-margin-top:120px}
   .projects-index .cards>.card:has(.directory-thumbnail){position:relative}
 }
 @media(max-width:960px){

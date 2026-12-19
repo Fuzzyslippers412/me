@@ -5,11 +5,10 @@ import { studyArt } from "./study-art.mjs";
 import { illustratedCopy } from "./illustrated-copy.mjs";
 
 const groups = [
-  "flagship-projects",
-  "engineering-projects",
-  "evidence-projects",
-  "infra-projects",
-  "community-projects"
+  "ir-knowledge",
+  "distributed-ml",
+  "security-crypto",
+  "graphics-hci"
 ];
 
 const publicRepos = {
@@ -86,24 +85,24 @@ export function directoryGroups(projectData) {
   const records = new Map(projectData.projects.map(p => [p.slug, p]));
   const pick = (slugs) => slugs.map(slug => slug === "galidima" ? { slug: "galidima", name: "Galidima" } : records.get(slug)).filter(Boolean);
 
-  const flagship = pick(editorial.selectedProjects);
-  const engineering = pick(["home", "galidima", "au-jour-le-jour"]);
-  const evidence = pick(["respometer", "soundcheck-ai"]);
-  const infra = pick(["chattypatty", "ghostprotocol"]);
-  const community = pick(["mycasapro", "liga-do-povo"]);
+  const irKnowledge = pick(["kinfolio", "door-notes", "theo-farm", "respometer", "soundcheck-ai"]);
+  const distributedMl = pick(["chattypatty", "galidima", "home", "au-jour-le-jour"]);
+  const securityCrypto = pick(["ghostprotocol", "mycasapro"]);
+  const graphicsHci = pick(["aradu-zero", "mudeca", "liga-do-povo"]);
 
-  const listed = new Set([flagship, engineering, evidence, infra, community].flat().map(p => p.slug));
+  const listed = new Set([irKnowledge, distributedMl, securityCrypto, graphicsHci].flat().map(p => p.slug));
   const order = new Set([...editorial.projectOrder, ...records.keys()]);
   const extra = [...order].filter(slug => records.has(slug) && !listed.has(slug)).map(slug => records.get(slug));
-  if (extra.length) community.push(...extra);
+  if (extra.length) graphicsHci.push(...extra);
 
-  return [flagship, engineering, evidence, infra, community];
+  return [irKnowledge, distributedMl, securityCrypto, graphicsHci];
 }
 
 export function renderIllustratedIndex(html, { lang, config, projectData }) {
   const text = illustratedCopy[lang];
-  const sections = directoryGroups(projectData).map((projects, i) =>
-    projects.map(project => (i === 0 ? featured : illustratedCard)(project, lang, config)));
+  const flagshipSet = new Set(editorial.selectedProjects);
+  const sections = directoryGroups(projectData).map(projects =>
+    projects.map(project => (flagshipSet.has(project.slug) ? featured : illustratedCard)(project, lang, config)));
   const links = groups.map((id, i) => `<a href="#${id}" id="show-${id}">${e(text.groups[i])}</a>`);
   const panels = groups.map((id, i) => `<section class="index-group" id="${id}" aria-labelledby="title-${id}">
         <h2 id="title-${id}">${e(text.groups[i])}</h2>

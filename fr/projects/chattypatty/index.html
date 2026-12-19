@@ -53,9 +53,9 @@
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=44" />
-    <link rel="stylesheet" href="/styles/editorial-shell.css?v=10" />
-    <link rel="stylesheet" href="/styles/illustrated-shell.css?v=10" />
-    <link rel="stylesheet" href="/styles/illustrated-studies.css?v=10" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=11" />
+    <link rel="stylesheet" href="/styles/illustrated-shell.css?v=11" />
+    <link rel="stylesheet" href="/styles/illustrated-studies.css?v=11" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -428,40 +428,54 @@
           <span><small>Projet précédent</small>Soundcheck.AI</span>
         </a>
         <a href="/fr/projects/">Tous les projets</a>
-        <a href="/fr/projects/ghostprotocol/" rel="next">
+        <a href="/fr/research/galidima/" rel="next">
           <span aria-hidden="true"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
-  <pattern id="gp-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0v5" stroke="#784629" stroke-width="1" opacity=".5"/></pattern>
-  <pattern id="gp-dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#f9e5ff" opacity=".24"/></pattern>
+  <pattern id="galidima-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a5c1c4"/></pattern>
+  <pattern id="galidima-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0v5" stroke="#86a7a1"/></pattern>
+  <pattern id="galidima-grid" width="29" height="29" patternUnits="userSpaceOnUse">
+    <path d="M0 29V0h29" stroke="#779195" stroke-width=".85" fill="none"/>
+  </pattern>
+  <clipPath id="galidima-glass"><circle r="96"/></clipPath>
+  <circle id="galidima-node" r="4.5" stroke-width="1.6"/>
+  <g id="galidima-graph">
+    <path d="M-161-51h57l53-37 41 52 53-19 31 44 41-51 45 4M-168 4l64-55 46 56 48-41 27 58 57-33 47 45 76 8M-135 77l23-42 54-30 20 60 55-43 23 60 23-46 58-2 50-43M-112 35l-56-31m64-55-8 86m61-123-7 93m75 17 46 14 11-47m-112 76 78 17m3-137 72-7" fill="none" stroke-width="1.25"/>
+    <use href="#galidima-node" x="-161" y="-51"/><use href="#galidima-node" x="-104" y="-51"/><use href="#galidima-node" x="-51" y="-88"/><use href="#galidima-node" x="-10" y="-36"/><use href="#galidima-node" x="43" y="-55"/><use href="#galidima-node" x="74" y="-11"/><use href="#galidima-node" x="115" y="-62"/><use href="#galidima-node" x="160" y="-58"/><use href="#galidima-node" x="-168" y="4"/><use href="#galidima-node" x="-58" y="5"/><use href="#galidima-node" x="17" y="22"/><use href="#galidima-node" x="121" y="34"/><use href="#galidima-node" x="-135" y="77"/><use href="#galidima-node" x="-112" y="35"/><use href="#galidima-node" x="-38" y="65"/><use href="#galidima-node" x="197" y="42"/><use href="#galidima-node" x="40" y="82"/><use href="#galidima-node" x="63" y="36"/><use href="#galidima-node" x="171" y="-9"/>
+  </g>
 </defs>
-<rect width="480" height="300" fill="#42385d"/>
-<rect width="480" height="300" fill="url(#gp-dots)"/>
-<g fill="#f4c677" stroke="#efb86b" stroke-width="2">
-  <path d="M0 114h51l68-67h176M280 253h111l55-55h34" stroke-dasharray="5 5" fill="none"/>
-  <circle cx="51" cy="114" r="7"/><circle cx="119" cy="47" r="7"/><circle cx="391" cy="253" r="7"/><circle cx="446" cy="198" r="7"/>
-</g>
-<g transform="translate(297 22) rotate(13 59 91)" stroke="#25223a" fill="none">
-  <path d="M0 0H118V172l-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-10-10-10 10-8-10Z" stroke-width="2.4" fill="#b7dac3"/>
-  <path d="M10 12H107V160H10Z" stroke="#49745d"/>
-  <circle cx="60" cy="48" r="22" fill="#346456" stroke-width="1.7"/>
-  <path d="M48 49l9 9 16-20" stroke="#fff2ca" stroke-width="4"/>
-  <path d="M24 86h70m-70 10h48m7 0h15m-70 10h48m7 0h15M24 122h70" stroke-width="1.6"/>
-  <path d="M35 140h60" stroke-width="13" stroke-dasharray="2 2 1 2 3"/>
-</g>
-<g transform="translate(85 86) rotate(-11 133 81)" stroke="#30243b" stroke-linejoin="round">
-  <rect x="3" y="10" width="274" height="172" fill="#28223c"/>
-  <rect width="274" height="169" fill="#e4c190" stroke-width="2.7"/>
-  <path d="M0 0l130 97 144-97v169H0Z" fill="url(#gp-hatch)" stroke="none"/>
-  <path d="M0 169l124-95q13-9 25 0l125 95Z" fill="#f0d5a8" stroke-width="2"/>
-  <path d="M12 166l109-82m32 0 109 82M1 0l129 109q8 7 17 0L274 0" fill="none" stroke-width=".8"/>
-  <path d="M0 0h274L147 101q-10 9-20 0Z" fill="#ffebbd" stroke-width="2.1"/>
-  <path d="M22 9h230L137 97Z" fill="none" stroke-width=".8"/>
-  <path fill="#913e36" stroke-width="2.3" d="M103 106q-6-16 4-24 2-15 17-15 13-11 26-1 18 1 17 16 11 9 3 23-1 16-17 19-11 9-26 3-20 0-24-21Z"/>
-  <circle cx="137" cy="94" r="31" fill="#cf5c3c" stroke-width="2.2"/>
-  <circle cx="137" cy="94" r="24" fill="#ad4331" stroke="#ffb47a" stroke-width="1.3"/>
-  <path d="M125 94l12-14 12 14-12 14Zm12-14v28m-12-14h24" stroke="#f9bd80" stroke-width="2.2" fill="none"/>
-  <path d="M39 149h32M31 155h56M204 149h32M188 155h56" opacity=".55"/>
+<rect width="480" height="300" fill="#2e4053"/>
+<rect width="480" height="300" fill="url(#galidima-grid)" opacity=".72"/>
+<path d="M0 174 242 0H0zm183 126L480 83v217Z" fill="url(#galidima-dot)" opacity=".32"/>
+<use href="#galidima-graph" transform="translate(195 145)" stroke="#a4b9af" fill="#293844"/>
+<g transform="translate(193 146)" stroke="#1c2d35" stroke-width="2">
+  <g transform="rotate(24)">
+    <path d="M91 15h45l16-7h111q24 0 24 16t-24 16H152l-16-7H91Z" fill="#172632" opacity=".65"/>
+    <rect x="96" y="-13" width="71" height="26" rx="3" fill="#bf8b55"/>
+    <path d="M137-13q42 0 104-8 32-3 32 21t-32 21q-62-8-104-8Z" fill="#bc5b3b"/>
+    <path d="M139 2q104 2 132-10 5 28-26 28L139 13Z" fill="#903b30" stroke="none"/>
+    <path d="M158-7q49 0 92-7" stroke="#e29c6c" stroke-width="3"/>
+    <rect x="132" y="-17" width="21" height="34" rx="3" fill="#edbf77"/>
+    <path d="M138-16v32m8-32v32M111-5h20" stroke="#9c6c47"/>
+    <circle cx="249" r="6.5" fill="#e3ba73"/>
+  </g>
+  <circle cx="-4" cy="10" r="117" fill="#152330" stroke="none" opacity=".6"/>
+  <circle r="116" fill="#d3a163" stroke-width="3"/>
+  <circle r="111" fill="#f9d992" stroke="#7d5a3f"/>
+  <circle r="103" fill="#8e684c"/>
+  <circle r="99" fill="#daede1" stroke-width="4"/>
+  <g clip-path="url(#galidima-glass)" stroke-width="1.5">
+    <path d="M-108 41Q-43 84 64-55l35-34v189h-207Z" fill="url(#galidima-hatch)" stroke="none" opacity=".7"/>
+    <g transform="translate(6 5) scale(1.44)">
+      <use href="#galidima-graph" stroke="#284751" fill="#fff0c0"/>
+      <path d="m-112 35 54-30 48-41 27 58 57-33" fill="none" stroke="#b4422b" stroke-width="3.5"/>
+      <g fill="#d6623f" stroke="#682b21">
+        <circle cx="-58" cy="5" r="7"/><circle cx="-10" cy="-36" r="7"/><circle cx="17" cy="22" r="7"/>
+        <circle cx="17" cy="22" r="13" fill="none" stroke-width="1.25"/>
+      </g>
+    </g>
+    <path d="M-85-15a86 86 0 0 1 63-68" stroke="#fffcee" fill="none" stroke-width="7" stroke-linecap="round"/>
+  </g>
 </g></svg></span>
-          <span><small>Projet suivant</small>GhostProtocol</span>
+          <span><small>Projet suivant</small>Galidima</span>
         </a>
       </nav><!-- presentation:study-nav:end -->
     </main>
