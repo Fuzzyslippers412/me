@@ -739,10 +739,6 @@ const renderPage = (lang, page) => {
 ${systemsHtml}
           </div>
 
-          <div class="obs-signals">
-${signalsHtml}
-          </div>
-${thesisHtml}
           <div class="obs-chart-card">
             <div class="obs-chart-top">
               <h3>${escapeHtml(page.labels.chartHeading)}</h3>
@@ -750,6 +746,11 @@ ${thesisHtml}
             </div>
 ${chartPanelsHtml}
           </div>
+
+          <div class="obs-signals">
+${signalsHtml}
+          </div>
+${thesisHtml}
 
           <div class="obs-section-block">
             <h3>${escapeHtml(page.labels.observations)} (${observations.length})</h3>

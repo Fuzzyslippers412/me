@@ -900,7 +900,7 @@ const enhance = async (file) => {
   html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index|observatory)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=12" />`
+      `    <link rel="stylesheet" href="/${file}?v=13" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
     for (const file of scriptsForRoute(route, config)) {
