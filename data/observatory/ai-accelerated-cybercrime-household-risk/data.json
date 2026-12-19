@@ -25,6 +25,7 @@
   "observations": [
     {
       "id": "obs-ic3-2022",
+      "series_key": "fbi-ic3-annual-losses-usd-billions",
       "observed_date": "2022-12-31",
       "metric_name": "FBI IC3 Reported Annual Cybercrime Losses (2022)",
       "claim_type": "verified_fact",
@@ -47,10 +48,13 @@
       "published_at": "2026-03-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "U.S. federal government public domain work.",
-      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d"
+      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d",
+      "source_byte_size": 113,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-ic3-2023",
+      "series_key": "fbi-ic3-annual-losses-usd-billions",
       "observed_date": "2023-12-31",
       "metric_name": "FBI IC3 Reported Annual Cybercrime Losses (2023)",
       "claim_type": "verified_fact",
@@ -73,10 +77,13 @@
       "published_at": "2026-03-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "U.S. federal government public domain work.",
-      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d"
+      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d",
+      "source_byte_size": 113,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-ic3-2024",
+      "series_key": "fbi-ic3-annual-losses-usd-billions",
       "observed_date": "2024-12-31",
       "metric_name": "FBI IC3 Reported Annual Cybercrime Losses (2024)",
       "claim_type": "verified_fact",
@@ -99,10 +106,13 @@
       "published_at": "2026-03-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "U.S. federal government public domain work.",
-      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d"
+      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d",
+      "source_byte_size": 113,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-ic3-2025",
+      "series_key": "fbi-ic3-annual-losses-usd-billions",
       "observed_date": "2025-12-31",
       "metric_name": "FBI IC3 Reported Annual Cybercrime Losses (2025)",
       "claim_type": "verified_fact",
@@ -125,10 +135,13 @@
       "published_at": "2026-03-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "U.S. federal government public domain work.",
-      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d"
+      "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d",
+      "source_byte_size": 113,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-mxtsffoa",
+      "series_key": "ftc-imposter-scam-losses-usd-billions",
       "observed_date": "2025-12-31",
       "metric_name": "FTC Consumer Sentinel Reported Imposter Scam Losses (2025)",
       "claim_type": "verified_fact",
@@ -151,7 +164,9 @@
       "published_at": "2026-06-15",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Public domain U.S. federal government publication (17 U.S.C. § 105).",
-      "source_sha256": "dd88d3886addfbcf668414d68366b2dc06f45c8272844f073eec5f32ea7684e9"
+      "source_sha256": "dd88d3886addfbcf668414d68366b2dc06f45c8272844f073eec5f32ea7684e9",
+      "source_byte_size": 13416,
+      "source_capture_kind": "full_document"
     }
   ],
   "timeline": [

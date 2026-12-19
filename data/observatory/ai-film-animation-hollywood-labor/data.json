@@ -17,6 +17,7 @@
         "obs-wga-strike-2023"
       ],
       "contradictingIds": [
+        "obs-mxu44uhs",
         "obs-strike-econ-2023"
       ]
     }
@@ -24,6 +25,7 @@
   "observations": [
     {
       "id": "obs-wga-strike-2023",
+      "series_key": "wga-writers-strike-duration-calendar-days",
       "observed_date": "2023-09-27",
       "metric_name": "2023 WGA Writers Strike Duration",
       "claim_type": "verified_fact",
@@ -46,10 +48,13 @@
       "published_at": "2023-11-10",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public contract summaries and factual labor timeline citations.",
-      "source_sha256": "75df28c2d790e51c6264e76386b888a4d7d6379baff6ba9e361b9ca97d08d045"
+      "source_sha256": "75df28c2d790e51c6264e76386b888a4d7d6379baff6ba9e361b9ca97d08d045",
+      "source_byte_size": 275,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-sag-strike-2023",
+      "series_key": "sag-aftra-actors-strike-duration-calendar-days",
       "observed_date": "2023-11-09",
       "metric_name": "2023 SAG-AFTRA Actors Strike Duration",
       "claim_type": "verified_fact",
@@ -72,10 +77,13 @@
       "published_at": "2023-11-10",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public contract summaries and factual labor timeline citations.",
-      "source_sha256": "75df28c2d790e51c6264e76386b888a4d7d6379baff6ba9e361b9ca97d08d045"
+      "source_sha256": "75df28c2d790e51c6264e76386b888a4d7d6379baff6ba9e361b9ca97d08d045",
+      "source_byte_size": 275,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-strike-econ-2023",
+      "series_key": "estimated-southern-california-economic-impact-of",
       "observed_date": "2023-11-10",
       "metric_name": "Estimated Southern California Economic Impact of 2023 Dual Strikes",
       "claim_type": "independent_estimate",
@@ -98,7 +106,38 @@
       "published_at": "2023-11-10",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public contract summaries and factual labor timeline citations.",
-      "source_sha256": "75df28c2d790e51c6264e76386b888a4d7d6379baff6ba9e361b9ca97d08d045"
+      "source_sha256": "75df28c2d790e51c6264e76386b888a4d7d6379baff6ba9e361b9ca97d08d045",
+      "source_byte_size": 275,
+      "source_capture_kind": "curated_excerpt"
+    },
+    {
+      "id": "obs-mxu44uhs",
+      "series_key": "u-s-motion-picture-and-sound-recording-industrie",
+      "observed_date": "2026-11-30",
+      "metric_name": "U.S. Motion Picture and Sound Recording Industries Payroll Employment (Nov 2026)",
+      "claim_type": "verified_fact",
+      "locator": "BLS Current Employment Statistics (CES) National Payroll Survey, NAICS 512 (Series ID CES5051200001, All Employees, Seasonally Adjusted, Jan 2022 – Nov 2026; Industry at a Glance NAICS 512 & Nov 2026 Employment Situation Release)",
+      "methodology": "Monthly federal establishment payroll survey (BLS Current Employment Statistics, NAICS 512) sampling ~119,000 U.S. businesses and government agencies (~629,000 worksites), seasonally adjusted, counting paid nonfarm employees during the pay period including the 12th of the month.",
+      "sample_size": "National CES establishment survey (~119,000 businesses and government agencies / ~629,000 worksites; NAICS 512 subsector)",
+      "geo_coverage": "United States (national nonfarm payroll establishments)",
+      "raw_value": 331.7,
+      "raw_value_text": "331.7 thousand (preliminary Nov 2026; 326.0k final Sep 2026; down -27.3% from 456.1k Nov 2022 pre-strike peak and -12.1% below 377.5k Oct 2023 dual-strike trough)",
+      "unit": "thousand employees (seasonally adjusted)",
+      "derived_value": 331.7,
+      "transformation": "",
+      "limitations_coi": "November and October 2026 values (331.7k and 330.0k) are BLS preliminary estimates subject to two-month and annual QCEW benchmark revisions (September 2026 final = 326.0k). CES measures domestic W-2 payroll jobs across NAICS 512 (motion picture, video, and sound recording) and excludes pure 1099 independent contractors unless paid via loan-out payrolls; headcount contraction reflects combined effects of post-strike greenlight austerity, international tax-incentive offshoring, streaming consolidation, and AI/virtual-production pipeline shifts rather than generative AI displacement alone.",
+      "revision_no": 1,
+      "source_title": "U.S. Bureau of Labor Statistics Current Employment Statistics — Motion Picture and Sound Recording Industries (NAICS 512, Series CES5051200001)",
+      "publisher": "U.S. Bureau of Labor Statistics (BLS)",
+      "author": "BLS Division of Current Employment Statistics",
+      "source_type": "government_data",
+      "source_url": "https://www.bls.gov/iag/tgs/iag512.htm",
+      "published_at": "2026-12-04",
+      "retrieved_at": "2026-12-19",
+      "usage_rights": "Public domain U.S. federal government statistical release (17 U.S.C. § 105).",
+      "source_sha256": "cafe92241c8370f377bdfc5913fcdbaba94b0ff35673609f25d5a95e0473f06f",
+      "source_byte_size": 13003,
+      "source_capture_kind": "full_document"
     }
   ],
   "timeline": [

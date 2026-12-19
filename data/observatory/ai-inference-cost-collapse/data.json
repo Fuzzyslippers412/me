@@ -24,6 +24,7 @@
   "observations": [
     {
       "id": "obs-inf-cost-2022",
+      "series_key": "llm-inference-cost-per-1m-tokens-usd",
       "observed_date": "2022-11-30",
       "metric_name": "GPT-3.5-Level (64.8% MMLU) Inference Cost (Nov 2022)",
       "claim_type": "verified_fact",
@@ -46,10 +47,13 @@
       "published_at": "2025-04-07",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Creative Commons Attribution-NoDerivatives 4.0 (statistical citation permitted).",
-      "source_sha256": "6b4f6ab4c4fd1011ca6c3432b27b0d883359999dd0cfb4133e783c7c4158d403"
+      "source_sha256": "6b4f6ab4c4fd1011ca6c3432b27b0d883359999dd0cfb4133e783c7c4158d403",
+      "source_byte_size": 221,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-inf-cost-2024",
+      "series_key": "llm-inference-cost-per-1m-tokens-usd",
       "observed_date": "2024-10-31",
       "metric_name": "GPT-3.5-Level (64.8% MMLU) Inference Cost (Oct 2024)",
       "claim_type": "verified_fact",
@@ -72,7 +76,9 @@
       "published_at": "2025-04-07",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Creative Commons Attribution-NoDerivatives 4.0 (statistical citation permitted).",
-      "source_sha256": "6b4f6ab4c4fd1011ca6c3432b27b0d883359999dd0cfb4133e783c7c4158d403"
+      "source_sha256": "6b4f6ab4c4fd1011ca6c3432b27b0d883359999dd0cfb4133e783c7c4158d403",
+      "source_byte_size": 221,
+      "source_capture_kind": "curated_excerpt"
     }
   ],
   "timeline": [

@@ -17,7 +17,8 @@ const escapeHtml = (value) => String(value ?? "")
 const formatNum = (v) => {
   if (typeof v !== "number" || !Number.isFinite(v)) return String(v ?? "");
   if (Math.abs(v) >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 1 });
-  return String(v);
+  if (v !== 0 && Math.abs(v) < 1) return Number(v.toPrecision(3)).toString();
+  return Number(v.toFixed(2)).toString();
 };
 
 const slugifyKey = (str) =>
@@ -407,20 +408,24 @@ function badgeClassForClaim(claimType) {
 
 function extractSeries(observations) {
   const numeric = observations.filter((o) => typeof o.raw_value === "number" && Number.isFinite(o.raw_value));
-  const byUnit = new Map();
+  const byKey = new Map();
   for (const o of numeric) {
-    const u = o.unit || "value";
-    if (!byUnit.has(u)) byUnit.set(u, []);
-    byUnit.get(u).push(o);
+    const k = slugifyKey(o.series_key || o.unit || "value");
+    if (!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push(o);
   }
   const list = [];
-  for (const [unit, items] of byUnit.entries()) {
+  for (const [key, items] of byKey.entries()) {
     items.sort((a, b) => String(a.observed_date).localeCompare(String(b.observed_date)));
-    const label = (items[items.length - 1]?.metric_name || unit).replace(/\s*\(\d{4}[^)]*\)\s*$/, "");
-    list.push({ key: slugifyKey(unit), label, unit, items });
+    const unit = items[0]?.unit || "value";
+    const label = (items[items.length - 1]?.metric_name || unit)
+      .replace(/\s*\((?:19|20)\d{2}[^)]*\)\s*$/, "")
+      .replace(/\s*\(FY\d{2,4}\)\s*$/i, "");
+    list.push({ key, label, unit, items });
   }
   list.sort((a, b) => b.items.length - a.items.length);
-  return list;
+  const multi = list.filter((s) => s.items.length >= 2);
+  return multi.length ? [...multi, ...list.filter((s) => s.items.length < 2)] : list;
 }
 
 function renderEditorialSvg(series, topicTitle) {
@@ -435,59 +440,90 @@ function renderEditorialSvg(series, topicTitle) {
   const plotH = height - padT - padB;
 
   const vals = pts.map((o) => o.raw_value);
-  const rawMin = Math.min(0, ...vals);
-  const rawMax = Math.max(0, ...vals);
-  const minVal = rawMin < 0 ? rawMin * 1.12 : 0;
-  const maxVal = rawMax > 0 ? rawMax * 1.14 : (rawMin < 0 ? 0 : 1);
-  const span = Math.max(1e-9, maxVal - minVal);
-  const yOf = (v) => padT + ((maxVal - v) / span) * plotH;
-  const zeroY = yOf(0);
+  const allPositive = vals.length >= 2 && vals.every((v) => v > 0);
+  const posMin = allPositive ? Math.min(...vals) : 0;
+  const posMax = allPositive ? Math.max(...vals) : 0;
+  const useLogScale = allPositive && posMax / posMin >= 25;
 
-  const ticks = 4;
   const grid = [];
-  for (let i = 0; i <= ticks; i++) {
-    const val = minVal + (span / ticks) * i;
-    const y = yOf(val);
-    grid.push(
-      `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#d7d3c6" stroke-width="${Math.abs(val) < 1e-6 ? 1.4 : 1}" />` +
-      `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(Math.round(val * 100) / 100))}</text>`
-    );
+  let yOf;
+  let zeroY;
+
+  if (useLogScale) {
+    const logMin = Math.floor(Math.log10(posMin) - 0.15);
+    const logMax = Math.ceil(Math.log10(posMax) + 0.15);
+    const logSpan = Math.max(1, logMax - logMin);
+    yOf = (v) => padT + ((logMax - Math.log10(Math.max(v, 10 ** logMin))) / logSpan) * plotH;
+    zeroY = padT + plotH;
+    for (let exp = logMin; exp <= logMax; exp++) {
+      const val = 10 ** exp;
+      const y = yOf(val);
+      grid.push(
+        `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#d7d3c6" stroke-width="1" />` +
+        `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(val))}</text>`
+      );
+    }
+  } else {
+    const rawMin = Math.min(0, ...vals);
+    const rawMax = Math.max(0, ...vals);
+    const minVal = rawMin < 0 ? rawMin * 1.12 : 0;
+    const maxVal = rawMax > 0 ? rawMax * 1.14 : (rawMin < 0 ? 0 : 1);
+    const span = Math.max(1e-9, maxVal - minVal);
+    yOf = (v) => padT + ((maxVal - v) / span) * plotH;
+    zeroY = yOf(0);
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const val = minVal + (span / ticks) * i;
+      const y = yOf(val);
+      grid.push(
+        `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#d7d3c6" stroke-width="${Math.abs(val) < 1e-6 ? 1.4 : 1}" />` +
+        `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(Math.round(val * 100) / 100))}</text>`
+      );
+    }
   }
 
   const yearsSeen = pts.map((o) => String(o.observed_date).slice(0, 4));
   const duplicateYears = new Set(yearsSeen).size < yearsSeen.length;
   const slotW = pts.length > 0 ? plotW / pts.length : plotW;
-  const barW = Math.min(slotW * 0.54, 92);
+  const barW = Math.min(slotW * 0.52, 88);
+  const centers = [];
 
   const bars = pts.map((o, idx) => {
     const v = o.raw_value;
     const valY = yOf(v);
     const y = Math.min(valY, zeroY);
-    const h = Math.max(2, Math.abs(valY - zeroY));
+    const h = Math.max(useLogScale ? 4 : 2, Math.abs(valY - zeroY));
     const cx = padL + slotW * idx + slotW / 2;
     const x = cx - barW / 2;
-    const labelY = v >= 0 ? y - 10 : y + h + 16;
+    const labelY = v >= 0 ? Math.max(padT - 6, y - 10) : y + h + 16;
     const fill = o.claim_type === "verified_fact" ? "#113e35" : (o.claim_type === "company_reported" ? "#b95131" : "#3d6356");
     const xLabel = duplicateYears
       ? `${String(o.observed_date).slice(0, 7)}`
       : String(o.observed_date).slice(0, 4);
+    centers.push({ cx, cy: valY });
     return [
-      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"><title>${escapeHtml(`${o.metric_name}: ${formatNum(v)} ${o.unit} (${o.observed_date}, ${o.publisher})`)}</title></rect>`,
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}" fill-opacity="${useLogScale ? "0.84" : "1"}"><title>${escapeHtml(`${o.metric_name}: ${formatNum(v)} ${o.unit} (${o.observed_date}, ${o.publisher})`)}</title></rect>`,
       `<text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#16241f" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(v))}</text>`,
       `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 24).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(xLabel)}</text>`
     ].join("");
   }).join("");
 
+  const connector = useLogScale && centers.length >= 2
+    ? `<polyline fill="none" stroke="#16241f" stroke-width="1.8" stroke-dasharray="4 3" points="${centers.map((c) => `${c.cx.toFixed(1)},${c.cy.toFixed(1)}`).join(" ")}" />`
+    : "";
+
+  const subUnit = useLogScale ? `${series.unit} · Log10 scale` : series.unit;
   const publishers = [...new Set(pts.map((o) => o.publisher).filter(Boolean))].join(", ");
   const rawFooter = `${publishers} — armeltenkiang.com`;
   const footer = rawFooter.length > 98 ? `${rawFooter.slice(0, 95).trimEnd()}...` : rawFooter;
 
-  return `<svg class="obs-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(`${series.label} (${series.unit}) — ${topicTitle}`)}">
+  return `<svg class="obs-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(`${series.label} (${subUnit}) — ${topicTitle}`)}">
     <rect width="${width}" height="${height}" fill="#fbf8f1" rx="3" />
     <text x="${padL}" y="30" font-size="18.5" font-weight="500" fill="#16241f" font-family="Newsreader,Georgia,serif">${escapeHtml(series.label)}</text>
-    <text x="${padL}" y="50" font-size="13" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(series.unit)}</text>
+    <text x="${padL}" y="50" font-size="13" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(subUnit)}</text>
     ${grid.join("")}
     ${bars}
+    ${connector}
     <text x="${padL}" y="${height - 16}" font-size="11.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(footer)}</text>
   </svg>`;
 }
@@ -535,6 +571,9 @@ const totalPredictions = topicPayloads.reduce((sum, p) => sum + (p.predictions?.
 
 const renderPage = (lang, page) => {
   const canonical = `${siteUrl}${page.route}`;
+  const enAttr = lang === "en" ? "" : ' lang="en"';
+  const skipText = { it: "Vai al contenuto", en: "Skip to content", fr: "Aller au contenu", pt: "Saltar para o conteúdo" }[lang] || "Skip to content";
+  const rightsText = { it: "Tutti i diritti riservati.", en: "All rights reserved.", fr: "Tous droits réservés.", pt: "Todos os direitos reservados." }[lang] || "All rights reserved.";
   const languageLinks = Object.entries(alternates)
     .map(([code, href]) => `    <link rel="alternate" hreflang="${code}" href="${href}" />`)
     .join("\n");
@@ -622,19 +661,19 @@ const renderPage = (lang, page) => {
         <div class="obs-thesis-box">
           <div>
             <div class="obs-thesis-kicker">${escapeHtml(page.labels.thesisKicker)}</div>
-            <h3>${escapeHtml(primaryThesis.title)}</h3>
+            <h3${enAttr}>${escapeHtml(primaryThesis.title)}</h3>
           </div>
-          <p class="obs-thesis-stmt">${escapeHtml(primaryThesis.statement)}</p>
+          <p class="obs-thesis-stmt"${enAttr}>${escapeHtml(primaryThesis.statement)}</p>
           ${(supObs.length || conObs.length) ? `<div class="obs-dialectic">
             <div class="obs-stance obs-stance--support">
               <h4>${escapeHtml(page.labels.supporting)} (${supObs.length})</h4>
-              <ul>
+              <ul${enAttr}>
                 ${supObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong> — ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
               </ul>
             </div>
             <div class="obs-stance obs-stance--challenge">
               <h4>${escapeHtml(page.labels.challenging)} (${conObs.length})</h4>
-              <ul>
+              <ul${enAttr}>
                 ${conObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong> — ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
               </ul>
             </div>
@@ -667,7 +706,7 @@ const renderPage = (lang, page) => {
                       <div><strong>${escapeHtml(page.labels.methodLabel)}:</strong> ${escapeHtml(o.methodology)}</div>
                       ${(o.sample_size || o.geo_coverage) ? `<div><strong>${escapeHtml(page.labels.sampleLabel)}:</strong> ${escapeHtml([o.sample_size, o.geo_coverage].filter(Boolean).join(" · "))}</div>` : ""}
                       <div><strong>${escapeHtml(page.labels.limitsLabel)}:</strong> ${escapeHtml(o.limitations_coi)}</div>
-                      <div class="obs-hash"><strong>${escapeHtml(page.labels.rightsLabel)}:</strong> ${escapeHtml(o.usage_rights)} · SHA-256 ${escapeHtml(String(o.source_sha256 || "").slice(0, 12))} · v${escapeHtml(o.revision_no || 1)}</div>
+                      <div class="obs-hash"><strong>${escapeHtml(page.labels.rightsLabel)}:</strong> ${escapeHtml(o.usage_rights)} · <a class="obs-source-link" href="/data/observatory/sources-manifest.json" title="Full 64-char SHA-256: ${escapeHtml(o.source_sha256 || "")}">SHA-256 ${escapeHtml(String(o.source_sha256 || "").slice(0, 12))}</a> (${escapeHtml(o.source_capture_kind || "full_document")}) · v${escapeHtml(o.revision_no || 1)}</div>
                     </div>
                   </details>
                 </td>
@@ -732,10 +771,11 @@ const renderPage = (lang, page) => {
                 <a class="obs-dl-pill" href="/data/observatory/${escapeHtml(topic.slug)}/dataset.csv">CSV ↓</a>
                 <a class="obs-dl-pill" href="/data/observatory/${escapeHtml(topic.slug)}/data.json">JSON ↓</a>
                 <a class="obs-dl-pill" href="/data/observatory/${escapeHtml(topic.slug)}/chart-web.svg">SVG ↓</a>
+                <a class="obs-dl-pill" href="/data/observatory/sources-manifest.json">SHA-256 ↓</a>
               </div>
             </div>
-            <h2>${escapeHtml(topic.title)}</h2>
-            <p class="obs-summary">${escapeHtml(topic.summary)}</p>
+            <h2${enAttr}>${escapeHtml(topic.title)}</h2>
+            <p class="obs-summary"${enAttr}>${escapeHtml(topic.summary)}</p>
 ${systemsHtml}
           </div>
 
@@ -765,7 +805,7 @@ ${thesisHtml}
                     <th>${escapeHtml(page.labels.source)}</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody${enAttr}>
 ${obsRowsHtml}
                 </tbody>
               </table>
@@ -816,7 +856,7 @@ ${languageLinks}
     <script type="application/ld+json">${structuredData}</script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">${escapeHtml(skipText)}</a>
     <header class="site-header">
       <a class="logo" href="${page.home}" aria-label="Armel Tenkiang — Home">A</a>
       <nav class="nav" aria-label="Primary">
@@ -889,7 +929,7 @@ ${upcomingHtml}
 
     <footer class="site-footer">
       <p>${escapeHtml(page.footer)}</p>
-      <p>© 2026 Armel Tenkiang. All rights reserved.</p>
+      <p>© 2026 Armel Tenkiang. ${escapeHtml(rightsText)}</p>
     </footer>
   </body>
 </html>

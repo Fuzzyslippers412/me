@@ -18,13 +18,15 @@
         "obs-mxtsfgee"
       ],
       "contradictingIds": [
-        "obs-capex-2023"
+        "obs-capex-2023",
+        "obs-mxu44uhp"
       ]
     }
   ],
   "observations": [
     {
       "id": "obs-capex-2022",
+      "series_key": "big4-hyperscaler-capex-usd-billions",
       "observed_date": "2022-12-31",
       "metric_name": "Combined Big 4 Hyperscaler Annual CapEx (2022)",
       "claim_type": "verified_fact",
@@ -47,10 +49,13 @@
       "published_at": "2026-02-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public domain U.S. government filings.",
-      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d"
+      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d",
+      "source_byte_size": 217,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-capex-2023",
+      "series_key": "big4-hyperscaler-capex-usd-billions",
       "observed_date": "2023-12-31",
       "metric_name": "Combined Big 4 Hyperscaler Annual CapEx (2023)",
       "claim_type": "verified_fact",
@@ -73,10 +78,13 @@
       "published_at": "2026-02-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public domain U.S. government filings.",
-      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d"
+      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d",
+      "source_byte_size": 217,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-capex-2024",
+      "series_key": "big4-hyperscaler-capex-usd-billions",
       "observed_date": "2024-12-31",
       "metric_name": "Combined Big 4 Hyperscaler Annual CapEx (2024)",
       "claim_type": "verified_fact",
@@ -99,10 +107,13 @@
       "published_at": "2026-02-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public domain U.S. government filings.",
-      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d"
+      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d",
+      "source_byte_size": 217,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-capex-2025",
+      "series_key": "big4-hyperscaler-capex-usd-billions",
       "observed_date": "2025-12-31",
       "metric_name": "Combined Big 4 Hyperscaler Annual CapEx (2025)",
       "claim_type": "verified_fact",
@@ -125,10 +136,13 @@
       "published_at": "2026-02-15",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public domain U.S. government filings.",
-      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d"
+      "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d",
+      "source_byte_size": 217,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-mxtsfgee",
+      "series_key": "msft-annual-ppe-usd-millions",
       "observed_date": "2026-06-30",
       "metric_name": "Microsoft Audited Annual Cash Additions to Property and Equipment (FY2026)",
       "claim_type": "verified_fact",
@@ -151,7 +165,38 @@
       "published_at": "2026-07-29",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Public domain U.S. SEC regulatory filing.",
-      "source_sha256": "02afe5bdd8af324481b7aad4fc18b27dbca4386de698434040128f8aca02e123"
+      "source_sha256": "02afe5bdd8af324481b7aad4fc18b27dbca4386de698434040128f8aca02e123",
+      "source_byte_size": 120126,
+      "source_capture_kind": "full_document"
+    },
+    {
+      "id": "obs-mxu44uhp",
+      "series_key": "google-cloud-contracted-revenue-backlog-usd-bill",
+      "observed_date": "2026-09-30",
+      "metric_name": "Google Cloud Contracted Revenue Backlog (Remaining Performance Obligations, Q3 2026)",
+      "claim_type": "verified_fact",
+      "locator": "Form 10-Q (Q3 2026, Accession No. 0001652044-26-000084), Part I, Item 1 — Note 2 (Revenues — Revenue Backlog, p. 13) & Note 15 (Information about Segments, pp. 41–42)",
+      "methodology": "ASC 606 GAAP Remaining Performance Obligations (RPO) footnote disclosure measuring non-cancelable contracted customer revenue commitments not yet recognized as revenue as of September 30, 2026, paired with GAAP segment revenue and operating income.",
+      "sample_size": "Consolidated Alphabet Inc. non-cancelable enterprise contract portfolio ($567.7B total Alphabet RPO; $560.8B Google Cloud RPO; $30,709M Q3 2026 Google Cloud revenue)",
+      "geo_coverage": "Global (United States 53%, EMEA 26%, APAC 16%, Other Americas 5% of Q3 2026 Alphabet revenues)",
+      "raw_value": 560.8,
+      "raw_value_text": "$560.8B Google Cloud backlog ($567.7B total Alphabet RPO; >55% recognized within 24 months; Q3 Cloud revenue +102.6% YoY to $30.71B, operating income +209.4% YoY to $11.12B)",
+      "unit": "USD billions (contracted revenue backlog)",
+      "derived_value": 560.8,
+      "transformation": "",
+      "limitations_coi": "Interim Form 10-Q condensed financial statements are reviewed under PCAOB standards rather than audited annually. In Q1 2026, Alphabet expanded RPO reporting to include contracts with an original expected term of one year or less (reducing strict pre-2026 comparability). Backlog includes $16.8B from a related-party commercial agreement with unconsolidated equity-method joint venture Crux AI, and Google Cloud product revenue includes TPU system sales where certain arrangements carry multi-year repurchase options.",
+      "revision_no": 1,
+      "source_title": "Alphabet Inc. Form 10-Q for the Quarterly Period Ended September 30, 2026",
+      "publisher": "U.S. SEC EDGAR",
+      "author": "Alphabet Inc.",
+      "source_type": "audited_filing",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm",
+      "published_at": "2026-10-29",
+      "retrieved_at": "2026-12-19",
+      "usage_rights": "Public domain U.S. SEC EDGAR regulatory filing; fair-use statistical and financial citation.",
+      "source_sha256": "466711b89a749dfc3854fd8cd150bc3a0c8f0c3a8e951dfe4cc55f3867e83784",
+      "source_byte_size": 120127,
+      "source_capture_kind": "full_document"
     }
   ],
   "timeline": [

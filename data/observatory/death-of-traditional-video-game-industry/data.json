@@ -31,6 +31,7 @@
   "observations": [
     {
       "id": "obs-layoffs-2022",
+      "series_key": "gaming-annual-layoffs",
       "observed_date": "2022-12-31",
       "metric_name": "Estimated Video Game Industry Layoffs (2022)",
       "claim_type": "independent_estimate",
@@ -53,10 +54,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Publicly compiled tracker; attribute source and note estimation methodology.",
-      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a"
+      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a",
+      "source_byte_size": 140,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-steam-2022",
+      "series_key": "steam-annual-releases",
       "observed_date": "2022-12-31",
       "metric_name": "Annual Games Released on Steam (2022)",
       "claim_type": "verified_fact",
@@ -79,10 +83,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public factual storefront counts; attribute SteamDB.",
-      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c"
+      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c",
+      "source_byte_size": 101,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-cma-aaa-baseline-2023",
+      "series_key": "aaa-development-budget-usd-millions",
       "observed_date": "2023-04-26",
       "metric_name": "AAA Flagship Base Development Budget Floor (2024-2025 Slate)",
       "claim_type": "verified_fact",
@@ -105,10 +112,13 @@
       "published_at": "2023-04-26",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Open Government Licence v3.0 (UK Crown copyright).",
-      "source_sha256": "e8617b499844d5e2b40e93b8af0f0dc53387fbd0e83525440b9a158f2fd7ea70"
+      "source_sha256": "e8617b499844d5e2b40e93b8af0f0dc53387fbd0e83525440b9a158f2fd7ea70",
+      "source_byte_size": 272,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-cma-aaa-peak-2023",
+      "series_key": "aaa-development-budget-usd-millions",
       "observed_date": "2023-04-26",
       "metric_name": "Peak Single-Franchise Development Cost Reported to CMA",
       "claim_type": "company_reported",
@@ -131,10 +141,13 @@
       "published_at": "2023-04-26",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Open Government Licence v3.0 (UK Crown copyright).",
-      "source_sha256": "e8617b499844d5e2b40e93b8af0f0dc53387fbd0e83525440b9a158f2fd7ea70"
+      "source_sha256": "e8617b499844d5e2b40e93b8af0f0dc53387fbd0e83525440b9a158f2fd7ea70",
+      "source_byte_size": 272,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-layoffs-2023",
+      "series_key": "gaming-annual-layoffs",
       "observed_date": "2023-12-31",
       "metric_name": "Estimated Video Game Industry Layoffs (2023)",
       "claim_type": "independent_estimate",
@@ -157,10 +170,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Publicly compiled tracker; attribute source and note estimation methodology.",
-      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a"
+      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a",
+      "source_byte_size": 140,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-steam-2023",
+      "series_key": "steam-annual-releases",
       "observed_date": "2023-12-31",
       "metric_name": "Annual Games Released on Steam (2023)",
       "claim_type": "verified_fact",
@@ -183,10 +199,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public factual storefront counts; attribute SteamDB.",
-      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c"
+      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c",
+      "source_byte_size": 101,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-gdc-ai-use-2024",
+      "series_key": "gdc-dev-genai-usage-pct",
       "observed_date": "2024-01-18",
       "metric_name": "Game Developers Actively Using Generative AI Tools (2024)",
       "claim_type": "independent_estimate",
@@ -209,10 +228,13 @@
       "published_at": "2024-01-18",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Statistical citation with attribution; no full report redistribution.",
-      "source_sha256": "380111697bd4d6895c7ced8008234673e6c279664be3aa8303496af7f7543bb5"
+      "source_sha256": "380111697bd4d6895c7ced8008234673e6c279664be3aa8303496af7f7543bb5",
+      "source_byte_size": 231,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-layoffs-2024",
+      "series_key": "gaming-annual-layoffs",
       "observed_date": "2024-12-31",
       "metric_name": "Estimated Video Game Industry Layoffs (2024)",
       "claim_type": "independent_estimate",
@@ -235,10 +257,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Publicly compiled tracker; attribute source and note estimation methodology.",
-      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a"
+      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a",
+      "source_byte_size": 140,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-steam-2024",
+      "series_key": "steam-annual-releases",
       "observed_date": "2024-12-31",
       "metric_name": "Annual Games Released on Steam (2024)",
       "claim_type": "verified_fact",
@@ -261,10 +286,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public factual storefront counts; attribute SteamDB.",
-      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c"
+      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c",
+      "source_byte_size": 101,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-gdc-ai-neg-2025",
+      "series_key": "gdc-dev-negative-impact-pct",
       "observed_date": "2025-01-21",
       "metric_name": "Developers Expecting Negative Industry Impact from Generative AI (2025)",
       "claim_type": "independent_estimate",
@@ -287,10 +315,13 @@
       "published_at": "2025-01-21",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Statistical citation with attribution; no full report redistribution.",
-      "source_sha256": "2309623cec2f8b757c82d5e27f625f318f16daef5d1276542aa1bbec760a246d"
+      "source_sha256": "2309623cec2f8b757c82d5e27f625f318f16daef5d1276542aa1bbec760a246d",
+      "source_byte_size": 270,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-gdc-ai-use-2025",
+      "series_key": "gdc-dev-genai-usage-pct",
       "observed_date": "2025-01-21",
       "metric_name": "Game Developers Actively Using Generative AI Tools (2025)",
       "claim_type": "independent_estimate",
@@ -313,10 +344,13 @@
       "published_at": "2025-01-21",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Statistical citation with attribution; no full report redistribution.",
-      "source_sha256": "2309623cec2f8b757c82d5e27f625f318f16daef5d1276542aa1bbec760a246d"
+      "source_sha256": "2309623cec2f8b757c82d5e27f625f318f16daef5d1276542aa1bbec760a246d",
+      "source_byte_size": 270,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-gamalytic-aaa-cohort-2025",
+      "series_key": "aaa-share-of-new-release-steam-gross-revenue-per",
       "observed_date": "2025-12-31",
       "metric_name": "AAA Share of New-Release Steam Gross Revenue (2025 Cohort)",
       "claim_type": "independent_estimate",
@@ -339,10 +373,13 @@
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
-      "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916"
+      "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916",
+      "source_byte_size": 3607,
+      "source_capture_kind": "full_document"
     },
     {
       "id": "obs-gamalytic-median-rev-2025",
+      "series_key": "steam-median-revenue-usd",
       "observed_date": "2025-12-31",
       "metric_name": "Median Gross Revenue per Steam Game Released (2025)",
       "claim_type": "independent_estimate",
@@ -365,10 +402,13 @@
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
-      "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c"
+      "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c",
+      "source_byte_size": 4152,
+      "source_capture_kind": "full_document"
     },
     {
       "id": "obs-layoffs-2025",
+      "series_key": "gaming-annual-layoffs",
       "observed_date": "2025-12-31",
       "metric_name": "Estimated Video Game Industry Layoffs (2025)",
       "claim_type": "independent_estimate",
@@ -391,10 +431,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Publicly compiled tracker; attribute source and note estimation methodology.",
-      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a"
+      "source_sha256": "4a34b6504b823f67ab793a59c127d51a9744d0280f3a85377e03044312fdbb8a",
+      "source_byte_size": 140,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-steam-2025",
+      "series_key": "steam-annual-releases",
       "observed_date": "2025-12-31",
       "metric_name": "Annual Games Released on Steam (2025)",
       "claim_type": "verified_fact",
@@ -417,10 +460,13 @@
       "published_at": "2025-12-31",
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public factual storefront counts; attribute SteamDB.",
-      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c"
+      "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c",
+      "source_byte_size": 101,
+      "source_capture_kind": "curated_excerpt"
     },
     {
       "id": "obs-mxtsff28",
+      "series_key": "gdc-dev-negative-impact-pct",
       "observed_date": "2026-01-29",
       "metric_name": "Developers Expecting Negative Industry Impact from Generative AI (2026)",
       "claim_type": "independent_estimate",
@@ -443,11 +489,14 @@
       "published_at": "2026-01-29",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Citation and fair-use statistical reference to public GDC survey release.",
-      "source_sha256": "83382d7c0382df3a0569d839a99077eda585b21b13d78bb39bdd2da98d61af48"
+      "source_sha256": "83382d7c0382df3a0569d839a99077eda585b21b13d78bb39bdd2da98d61af48",
+      "source_byte_size": 7863,
+      "source_capture_kind": "full_document"
     },
     {
       "id": "obs-gamalytic-aaa-cohort-2026",
-      "observed_date": "2026-12-19",
+      "series_key": "aaa-share-of-new-release-steam-gross-revenue-per",
+      "observed_date": "2026-12-18",
       "metric_name": "AAA Share of New-Release Steam Gross Revenue (2026 Cohort)",
       "claim_type": "independent_estimate",
       "locator": "Gamalytic Steam Analytics (releasedAfter=2026-01-01), steam-analytics-summary_10.csv & _11.csv",
@@ -469,11 +518,14 @@
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
-      "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916"
+      "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916",
+      "source_byte_size": 3607,
+      "source_capture_kind": "full_document"
     },
     {
       "id": "obs-gamalytic-aaa-share-2026",
-      "observed_date": "2026-12-19",
+      "series_key": "steam-aaa-revenue-share-pct",
+      "observed_date": "2026-12-18",
       "metric_name": "AAA Publishers Share of Lifetime Steam Gross Revenue (2026)",
       "claim_type": "independent_estimate",
       "locator": "Gamalytic Steam Analytics (?publisherClass=AAA), Summary & steam-analytics-summary_4.csv",
@@ -495,11 +547,14 @@
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
-      "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c"
+      "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c",
+      "source_byte_size": 4152,
+      "source_capture_kind": "full_document"
     },
     {
       "id": "obs-gamalytic-indie-median-2026",
-      "observed_date": "2026-12-19",
+      "series_key": "commercial-indie-median-gross-revenue-per-releas",
+      "observed_date": "2026-12-18",
       "metric_name": "Commercial Indie Median Gross Revenue per Release (2026 Cohort)",
       "claim_type": "independent_estimate",
       "locator": "Gamalytic Steam Analytics (releasedAfter=2026-01-01, publisherClass=Indie), steam-analytics-summary_13.csv",
@@ -521,11 +576,14 @@
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
-      "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916"
+      "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916",
+      "source_byte_size": 3607,
+      "source_capture_kind": "full_document"
     },
     {
       "id": "obs-gamalytic-median-rev-2026",
-      "observed_date": "2026-12-19",
+      "series_key": "steam-median-revenue-usd",
+      "observed_date": "2026-12-18",
       "metric_name": "Median Gross Revenue per Steam Game Released (2026 YTD)",
       "claim_type": "independent_estimate",
       "locator": "Gamalytic Years (/years), Statistics by release year table & steam-years-analysis.csv (2026 row)",
@@ -547,7 +605,9 @@
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
       "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
-      "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c"
+      "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c",
+      "source_byte_size": 4152,
+      "source_capture_kind": "full_document"
     }
   ],
   "timeline": [
