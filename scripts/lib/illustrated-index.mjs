@@ -5,7 +5,6 @@ import { illustratedCopy } from "./illustrated-copy.mjs";
 
 const groups = [
   "flagship-projects",
-  "creative-projects",
   "engineering-projects",
   "evidence-projects",
   "infra-projects",
@@ -57,18 +56,17 @@ export function directoryGroups(projectData) {
   const pick = (slugs) => slugs.map(slug => slug === "galidima" ? { slug: "galidima", name: "Galidima" } : records.get(slug)).filter(Boolean);
 
   const flagship = pick(editorial.selectedProjects);
-  const creative = pick(["aradu-zero"]);
   const engineering = pick(["home", "galidima", "au-jour-le-jour"]);
   const evidence = pick(["respometer", "soundcheck-ai"]);
   const infra = pick(["chattypatty", "ghostprotocol"]);
   const community = pick(["mycasapro", "liga-do-povo"]);
 
-  const listed = new Set([flagship, creative, engineering, evidence, infra, community].flat().map(p => p.slug));
+  const listed = new Set([flagship, engineering, evidence, infra, community].flat().map(p => p.slug));
   const order = new Set([...editorial.projectOrder, ...records.keys()]);
   const extra = [...order].filter(slug => records.has(slug) && !listed.has(slug)).map(slug => records.get(slug));
   if (extra.length) community.push(...extra);
 
-  return [flagship, creative, engineering, evidence, infra, community];
+  return [flagship, engineering, evidence, infra, community];
 }
 
 export function renderIllustratedIndex(html, { lang, config, projectData }) {

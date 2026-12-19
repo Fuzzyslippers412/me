@@ -2084,6 +2084,35 @@
         "fr": "J’ai relâché la touche à 201 millisecondes dans les deux essais. Le jeu a enregistré un appui bref dans un cas et déclenché la visée dans l’autre. Tout dépendait de l’instant où le jeu avait vérifié l’état de la touche.",
         "pt": "Soltei o botão aos 201 milissegundos nos dois ensaios. Num deles, o jogo registou um toque breve. No outro, ativou a mira. A diferença estava no momento da última leitura do botão."
       },
+      "media": {
+        "src": "/media/projects/aradu-zero.png",
+        "width": 800,
+        "height": 450,
+        "href": "https://araduzero.com/",
+        "alt": {
+          "it": "Illustrazione principale di ARADU ZERO con Aradu davanti all’arco del porto",
+          "en": "ARADU ZERO key artwork featuring Aradu against the storm-lit harbor arc",
+          "fr": "Illustration principale d’ARADU ZERO montrant Aradu face à l’arc du port",
+          "pt": "Ilustração principal de ARADU ZERO com Aradu diante do arco do porto"
+        },
+        "caption": {
+          "it": "ARADU ZERO unisce la serie animata originale e il prototipo picchiaduro in Unreal Engine su araduzero.com.",
+          "en": "ARADU ZERO combines the original animated series and Unreal Engine fighting game prototype on araduzero.com.",
+          "fr": "ARADU ZERO réunit la série animée originale et le prototype de jeu de combat sous Unreal Engine sur araduzero.com.",
+          "pt": "ARADU ZERO reúne a série de animação original e o protótipo de jogo de luta em Unreal Engine em araduzero.com."
+        }
+      },
+      "links": [
+        {
+          "url": "https://araduzero.com/game/",
+          "labels": {
+            "it": "Gioco e anteprime",
+            "en": "Game and previews",
+            "fr": "Jeu et aperçus",
+            "pt": "Jogo e antevisões"
+          }
+        }
+      ],
       "seo": {
         "it": {
           "title": "ARADU ZERO — Serie animata e picchiaduro | Armel Tenkiang",

@@ -98,7 +98,7 @@ for (const lang of ["it", "en", "fr", "pt"]) {
     const prefix = lang === "it" ? "" : lang + "/";
     const home = await read(prefix + "index.html", "utf8");
     const selectors = [...home.matchAll(/class="four-tab"[^>]*href="#([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(selectors, ["kinfolio", "door-notes", "theo-farm", "mudeca"]);
+    assert.deepEqual(selectors, ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero"]);
     for (const slug of selectors) {
       assert.ok(home.includes(`<article id="${slug}" class="four-panel" data-project="${slug}"`));
     }
@@ -110,7 +110,7 @@ for (const lang of ["it", "en", "fr", "pt"]) {
     assert.equal(examples.length, selectors.length);
     assert.match(examples[3], /learn\?.*lesson=market-day/);
     assert.deepEqual(actions(directory, "card-link try-source"), examples);
-    assert.equal(directory.split('class="directory-thumbnail"').length - 1, 4);
+    assert.equal(directory.split('class="directory-thumbnail"').length - 1, 5);
     const matrix = await read(prefix + "research/index.html", "utf8");
     assert.ok(matrix.includes('id="atlas-matrix"'));
     const topics = [...matrix.matchAll(/data-atlas-select="([^"]+)"/g)];
@@ -181,7 +181,7 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     const article = await read(route.slice(1) + "index.html", "utf8");
     assert.ok(routes.includes(route));
     assert.equal(home.split('id="aradu-zero"').length - 1, 1);
-    assert.match(home, /id="projects"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero"/);
+    assert.match(home, /id="engineering"[\s\S]*?<\/section>\s*<section class="aradu-feature" id="aradu-zero-showcase"/);
     assert.ok(home.includes(`href="${route}#gameplay"`));
     assert.ok(home.includes(`href="${project.site}watch/accounted-for/"`));
     assert.ok(article.includes('id="gameplay"'));

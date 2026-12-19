@@ -43,7 +43,7 @@ for (const project of projects.filter((p) => p.pageContent)) {
     const media = renderProjectMedia(project, lang, "case-study");
     const sourceStudy = project.slug === "kinfolio" ? `\n      ${renderKinfolioSource(lang)}` : "";
     const mediaHeading = project.slug === "kinfolio" ? `\n      ${kinfolioPlanHeading(lang)}` : "";
-    const actions = aradu?.links ?? `${projectLinks}<a class="link" href="${hasNotes ? "#technical-notes" : localizedPath(lang, "/projects/")}">${hasNotes ? editorial.locales[lang].notes : editorial.locales[lang].index}</a>`;
+    const actions = aradu ? `${aradu.links}${projectLinks}` : `${projectLinks}<a class="link" href="${hasNotes ? "#technical-notes" : localizedPath(lang, "/projects/")}">${hasNotes ? editorial.locales[lang].notes : editorial.locales[lang].index}</a>`;
     const introduction = `<section class="page-section"><p>${e(project.summary[lang])}</p>${aradu ? araduGame(lang) : ""}</section>`;
     const main = `<span class="eyebrow">${kind}</span>
       <h1>${e(project.name)}</h1>

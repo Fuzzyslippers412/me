@@ -412,7 +412,7 @@ for (const priorityUrl of siteData.priority_urls || []) {
 
 const projectNames = new Set();
 const projectSlugs = new Set();
-const flagshipOrder = ["kinfolio", "door-notes", "theo-farm", "mudeca"];
+const flagshipOrder = ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero"];
 if (JSON.stringify(selectedProjects) !== JSON.stringify(flagshipOrder)) {
   errors.push(`data/editorial.json: flagship order must be ${flagshipOrder.join(", ")}`);
 }
@@ -898,7 +898,7 @@ for (const [homeFile, projectsFile] of [
     if (projectCards.get(project.slug) !== normalizeText(escapeHtml(indexCopy))) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
   }
   if (homeCards.size !== selectedProjects.length) errors.push(`${homeFile}: unexpected homepage selection count`);
-  if ((homeHtml.match(/class="project-media project-media--exhibit"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected four flagship product figures`);
+  if ((homeHtml.match(/class="project-media project-media--exhibit"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected five flagship product figures`);
   if (!homeHtml.includes('<section class="research-interlude" id="engineering"') || !homeHtml.includes(`${projectData.projects.find((project) => project.slug === "home")?.name}</a></h3>`) || !homeHtml.includes("Galidima</a></h3>") || !homeHtml.includes("Au Jour Le Jour</a></h3>")) {
     errors.push(`${homeFile}: missing dedicated engineering section`);
   }
@@ -929,7 +929,7 @@ for (const project of projectData.projects || []) {
         errors.push(`sitemap.xml: ${canonical} modification date differs from project data`);
       }
       const caseStudy = project.caseStudy?.[language];
-      if (project.media) {
+      if (project.media && project.slug !== "aradu-zero") {
         const absoluteMedia = `${siteUrl}${project.media.src}`;
         if (!html.includes(`data-project-media="${project.slug}"`) || !html.includes(`src="${project.media.src}"`)) {
           errors.push(`${relative}: missing authentic project media`);

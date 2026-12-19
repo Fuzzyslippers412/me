@@ -70,7 +70,16 @@ const illustrations = {
                 <path d="M1 55h5m3-5v10m5-17v24m5-18v12m5-29v43m5-33v22m5-16v12m5-19v26m5-18v10m4-5h6" fill="none" stroke="#914a31" stroke-width="2.1" stroke-linecap="round"/>
                 <path d="M2 83h50m-50 7h40m-40 7h46" fill="none" stroke="#8f7859"/>
               </g>
-            </g>`
+            </g>`,
+
+  "aradu-zero": () => `<defs><pattern id="az-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12h12M12 0v12" stroke="#2d4456" stroke-width=".6" fill="none"/></pattern></defs>
+            <rect width="320" height="206" fill="#182734"/><rect width="320" height="206" fill="url(#az-grid)"/>
+            <path d="M0 162h320v44H0z" fill="#101b24"/>
+            <path d="M24 162 92 78l44 34 62-64 54 46 44 68z" fill="#233748" stroke="#47667d" stroke-width="1.2"/>
+            <path d="M58 144c44-58 118-92 204-76" fill="none" stroke="#e9ab64" stroke-width="3" stroke-linecap="round"/>
+            <path d="M92 152c38-42 96-66 164-56" fill="none" stroke="#f6d8ad" stroke-width="1.3" stroke-dasharray="6 5"/>
+            <g fill="#f6d8ad" class="four-art-mono" letter-spacing="1.4"><text x="24" y="34" font-size="10">201 MS · FRAME CHECK</text></g>
+            <g stroke="#e9ab64" stroke-width="1.5"><path d="M24 182h272"/><path d="M72 176v12m72-12v12m72-12v12m64-12v12"/></g>`
 };
 
 export function renderExhibitArt(slug, copy) {

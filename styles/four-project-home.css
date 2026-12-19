@@ -95,6 +95,7 @@
 #tab-kinfolio, #tab-theo-farm { grid-column: 1; left: -2.9cqw; }
 #tab-door-notes, #tab-mudeca { grid-column: 2; left: -1.1cqw; }
 #tab-theo-farm, #tab-mudeca { grid-row: 3; }
+#tab-aradu-zero { grid-column: 1 / -1; grid-row: 4; width: 64cqw; margin-top: 4px; }
 .four-tab::after {
   content: "";
   width: 79%;
@@ -104,6 +105,7 @@
   top: 100%;
 }
 :is(#tab-theo-farm, #tab-mudeca)::after { top: auto; bottom: 100%; height: 19cqw; }
+#tab-aradu-zero::after { display: none; }
 .four-tab-label {
   font: 400 clamp(23px,2.2vw,34px)/1.06 var(--serif);
   letter-spacing: -.04em;
@@ -232,6 +234,7 @@
 }
 .four-research h3 { font: 400 clamp(38px,4vw,64px)/1.04 var(--serif); letter-spacing: -.045em; max-width: 22ch; }
 .four-research p { margin-top: 16px; max-width: 56ch; font-size: 1.06rem; line-height: 1.55; }
+.four-research-links { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .home .engineering-notes { margin: 0; padding: 0; border: none; }
 .home .engineering-notes .technical-notes { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .home .engineering-notes .technical-notes small { font: 400 .94rem/1.4 var(--sans); }
@@ -306,6 +309,7 @@
   .home .engineering-grid .engineering-card { gap: 2px; }
   .home .engineering-card p { max-width: 58ch; }
   .four-research { flex-direction: column; align-items: start; gap: 15px; }
+  .four-research-links { align-items: flex-start; }
   .home .engineering-notes .technical-notes { display: block; }
   .home .engineering-notes .technical-notes a { flex-wrap: wrap; gap: 4px 20px; }
   .home #main-content :is(.updates, .listening-intro, .personal-end) { display: block; }

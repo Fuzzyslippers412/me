@@ -119,7 +119,7 @@ function player(lang) {
 export function araduFeature(lang, projects) {
   const copy = editions[lang];
   const route = projects + "aradu-zero/";
-  return `<section class="aradu-feature" id="aradu-zero" aria-labelledby="aradu-title">
+  return `<section class="aradu-feature" id="aradu-zero-showcase" aria-labelledby="aradu-title">
         <div class="az-scene">
           <div class="az-art">${img("issa-arc.webp", 800, 450, true)}</div>
           <div class="az-copy">

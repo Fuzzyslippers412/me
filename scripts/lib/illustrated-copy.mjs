@@ -1,6 +1,6 @@
 export const illustratedCopy = {
   en: {
-    groups: ["Featured", "Creative computing", "Engineering", "Evidence and filings", "AI infrastructure and privacy", "Household and community"],
+    groups: ["Featured", "Engineering", "Evidence and filings", "AI infrastructure and privacy", "Household and community"],
     study: "Case study",
     compare: "Compare the names",
     research: "Research across projects",
@@ -22,7 +22,7 @@ export const illustratedCopy = {
     }
   },
   fr: {
-    groups: ["Sélection", "Informatique créative", "Ingénierie", "Preuves et comptes", "Infrastructure IA et vie privée", "Maison et communauté"],
+    groups: ["Sélection", "Ingénierie", "Preuves et comptes", "Infrastructure IA et vie privée", "Maison et communauté"],
     study: "Étude de cas",
     compare: "Comparer les noms",
     research: "Recherches communes aux projets",
@@ -44,7 +44,7 @@ export const illustratedCopy = {
     }
   },
   it: {
-    groups: ["In evidenza", "Informatica creativa", "Ingegneria", "Prove e bilanci", "Infrastruttura IA e privacy", "Casa e comunità"],
+    groups: ["In evidenza", "Ingegneria", "Prove e bilanci", "Infrastruttura IA e privacy", "Casa e comunità"],
     study: "Caso di studio",
     compare: "Confronta i nomi",
     research: "Ricerche comuni ai progetti",
@@ -66,7 +66,7 @@ export const illustratedCopy = {
     }
   },
   pt: {
-    groups: ["Em destaque", "Computação criativa", "Engenharia", "Provas e contas", "Infraestrutura IA e privacidade", "Casa e comunidade"],
+    groups: ["Em destaque", "Engenharia", "Provas e contas", "Infraestrutura IA e privacidade", "Casa e comunidade"],
     study: "Estudo de caso",
     compare: "Comparar os nomes",
     research: "Investigação comum aos projetos",

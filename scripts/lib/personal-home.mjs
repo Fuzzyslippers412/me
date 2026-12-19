@@ -215,8 +215,6 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
         <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
       </section>
 
-      ${araduFeature(lang, config.projects)}
-
       <section class="research-interlude" id="engineering" aria-labelledby="engineering-title">
         <div class="research-copy">
           <h2 id="engineering-title">${escape(text.engineering)}</h2>
@@ -228,11 +226,13 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
         </div>
       </section>
 
+      ${araduFeature(lang, config.projects)}
+
       <section class="atlas-reflection" aria-labelledby="reflection-title">
         <div class="research-copy">
           <div class="four-research">
             <div><h2 id="reflection-title">${escape(edition.question)}</h2><p>${escape(edition.prompt)}</p></div>
-            <div>
+            <div class="four-research-links">
               <a class="four-index" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
               <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
             </div>
