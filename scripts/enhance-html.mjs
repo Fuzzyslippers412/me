@@ -755,6 +755,7 @@ const bodyClassForRoute = (route, config, project, programmingNote) => {
   if (route === config.projects) return "projects-index";
   if (project) return `project-page project-${project.slug}`;
   if (route === config.research) return "research-view";
+  if (route === `${config.research}observatory/`) return "observatory-view";
   if (route.startsWith(config.research)) return "research-note-view";
   if (route === config.about) return "profile-view";
   if (route === config.updates) return "updates-view";
@@ -895,15 +896,15 @@ const enhance = async (file) => {
   );
 
   html = html.replace(/\/style\.css\?v=\d+/g, "/style.css?v=44");
-  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source|field-writing|aradu-zero|illustrated-(?:index|shell|studies))\.css(?:\?v=\d+)?" \/>/g, "");
-  html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index)\.js\?v=\d+" defer><\/script>/g, "");
+  html = html.replace(/\s*<link rel="stylesheet" href="\/styles\/(?:editorial-[a-z]+|four-project-home|kinfolio-source|field-writing|aradu-zero|illustrated-(?:index|shell|studies)|observatory)\.css(?:\?v=\d+)?" \/>/g, "");
+  html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index|observatory)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=11" />`
+      `    <link rel="stylesheet" href="/${file}?v=12" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
     for (const file of scriptsForRoute(route, config)) {
-      html = html.replace("</head>", `  <script src="/${file}?v=3" defer></script>\n  </head>`);
+      html = html.replace("</head>", `  <script src="/${file}?v=4" defer></script>\n  </head>`);
     }
   }
   html = html.replace(/\/scripts\/updates\.js(?:\?v=\d+)?/g, "/scripts/updates.js?v=5");

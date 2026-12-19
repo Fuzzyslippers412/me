@@ -8,6 +8,20 @@
     "start_year": 2022,
     "updated_at": "2026-12-19 00:24:56"
   },
+  "theses": [
+    {
+      "id": "thesis-capex-roi-gap",
+      "title": "The $360B Hyperscaler CapEx Wall",
+      "statement": "Combined Big 4 CapEx more than doubled from $152B (2022) to $360B+ (2025), creating massive near-term tailwinds for silicon suppliers while raising depreciation and ROI pressure if enterprise AI software revenue lags.",
+      "supportingIds": [
+        "obs-capex-2025",
+        "obs-mxtsfgee"
+      ],
+      "contradictingIds": [
+        "obs-capex-2023"
+      ]
+    }
+  ],
   "observations": [
     {
       "id": "obs-capex-2022",

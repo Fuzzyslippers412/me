@@ -8,6 +8,19 @@
     "start_year": 2022,
     "updated_at": "2026-12-19 00:24:56"
   },
+  "theses": [
+    {
+      "id": "thesis-hollywood-ai-guardrails",
+      "title": "Union AI Guardrails Slow Legacy Studios While Indie Animation Accelerates",
+      "statement": "Binding WGA and SAG-AFTRA AI clauses protect legacy unionized talent after $6.5B in strike disruption, while small independent animation teams outside AMPTP structures experiment faster with hybrid AI workflows.",
+      "supportingIds": [
+        "obs-wga-strike-2023"
+      ],
+      "contradictingIds": [
+        "obs-strike-econ-2023"
+      ]
+    }
+  ],
   "observations": [
     {
       "id": "obs-wga-strike-2023",

@@ -26,6 +26,18 @@ export async function previewFiles() {
   for (const file of [...editionStyles, ...editionScripts, ...atlasImages, ...araduAssets, ...Object.values(editionSocialCovers)]) files.set(`/${file}`, file);
   files.set("/it/", "it/index.html");
   files.set("/it/about/", "it/about/index.html");
+  try {
+    const obsManifest = JSON.parse(await fs.readFile(path.join(root, "data/observatory/observatory-manifest.json"), "utf8"));
+    files.set("/data/observatory/observatory-manifest.json", "data/observatory/observatory-manifest.json");
+    for (const t of obsManifest.topics || []) {
+      for (const name of ["data.json", "dataset.csv", "chart-web.svg"]) {
+        const rel = `data/observatory/${t.slug}/${name}`;
+        files.set(`/${rel}`, rel);
+      }
+    }
+  } catch {
+    // Optional observatory datasets
+  }
   for (const project of projectData.projects || []) {
     for (const media of [project.media, ...Object.values(project.sectionMedia || {})].filter(Boolean)) {
       if (!/^\/media\/projects\/[a-z0-9][a-z0-9-]*\.png$/.test(media.src)) throw new Error(`Unsafe preview media path for ${project.slug}`);

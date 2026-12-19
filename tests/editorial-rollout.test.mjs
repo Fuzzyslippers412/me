@@ -21,6 +21,7 @@ const requiredAssets = [
   "styles/four-project-home.css", "styles/kinfolio-source.css",
   "scripts/four-project-home.js", "scripts/kinfolio-source.js",
   "scripts/field-research.js", "scripts/field-writing.js", "scripts/field-recovery.js", "styles/field-writing.css",
+  "styles/observatory.css", "scripts/observatory.js",
   "media/atlas/landscape.svg", "media/atlas/journal-kinfolio.svg",
   "media/atlas/journal-about.svg", "media/atlas/journal-updates.svg"
 ];
@@ -44,6 +45,7 @@ function expectedStyles(route) {
   const styles = ["/style.css", "/styles/editorial-shell.css", "/styles/editorial-" + type + ".css"];
   if (path === "/") styles.push("/styles/four-project-home.css");
   if (path === "/updates/" || path === "/about/") styles.push("/styles/field-writing.css");
+  if (path === "/research/observatory/") styles.push("/styles/observatory.css");
   if (path === "/") styles.push("/styles/aradu-zero.css");
   return styles;
 }
@@ -151,7 +153,7 @@ for (const lang of ["it", "en", "fr", "pt"]) {
       const styles = stylesIn(html);
       assert.deepEqual(styles, expectedStyles(route), route + " styles and cascade order");
       const path = route.replace(/^\/(en|it|fr|pt)\//, "/");
-      for (const [scriptPath, expectedRoute] of [["illustrated-index", "/projects/"], ["four-project-home", "/"], ["kinfolio-source", "/projects/kinfolio/"], ["field-research", "/research/"], ["field-writing", "/updates/"]]) {
+      for (const [scriptPath, expectedRoute] of [["illustrated-index", "/projects/"], ["four-project-home", "/"], ["kinfolio-source", "/projects/kinfolio/"], ["field-research", "/research/"], ["field-writing", "/updates/"], ["observatory", "/research/observatory/"]]) {
         const count = html.split('src="/scripts/' + scriptPath + '.js?').length - 1;
         assert.equal(count, path === expectedRoute ? 1 : 0, route + " / " + scriptPath);
       }

@@ -14,6 +14,123 @@ const escapeHtml = (value) => String(value ?? "")
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&#39;");
 
+const formatNum = (v) => {
+  if (typeof v !== "number" || !Number.isFinite(v)) return String(v ?? "");
+  if (Math.abs(v) >= 1000) return v.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  return String(v);
+};
+
+const slugifyKey = (str) =>
+  String(str || "series")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 36) || "series";
+
+// Map each Observatory topic to the apps, systems, and productions in Armel's portfolio that draw on it
+const topicSystemsMap = {
+  "death-of-traditional-video-game-industry": [
+    { name: "ARADU ZERO", kind: "project", slug: "aradu-zero" }
+  ],
+  "ai-inference-cost-collapse": [
+    { name: "ChattyPatty", kind: "project", slug: "chattypatty" },
+    { name: "Galidima", kind: "research", slug: "galidima" }
+  ],
+  "hyperscaler-ai-capex-surge": [
+    { name: "ChattyPatty", kind: "project", slug: "chattypatty" },
+    { name: "Soundcheck.AI", kind: "project", slug: "soundcheck-ai" },
+    { name: "Respometer", kind: "project", slug: "respometer" }
+  ],
+  "ai-film-animation-hollywood-labor": [
+    { name: "ARADU ZERO", kind: "project", slug: "aradu-zero" },
+    { name: "MUDECA", kind: "project", slug: "mudeca" }
+  ],
+  "ai-accelerated-cybercrime-household-risk": [
+    { name: "GhostProtocol", kind: "project", slug: "ghostprotocol" },
+    { name: "Home", kind: "project", slug: "home" },
+    { name: "Au Jour Le Jour", kind: "project", slug: "au-jour-le-jour" },
+    { name: "MyCasaPro", kind: "project", slug: "mycasapro" }
+  ],
+  "ai-data-center-power-water-and-foundry-concentra": [
+    { name: "ChattyPatty", kind: "project", slug: "chattypatty" },
+    { name: "THEO", kind: "project", slug: "theo-farm" },
+    { name: "Soundcheck.AI", kind: "project", slug: "soundcheck-ai" }
+  ],
+  "entry-level-knowledge-work-compression-in-ai-exp": [
+    { name: "Door Notes", kind: "project", slug: "door-notes" },
+    { name: "MUDECA", kind: "project", slug: "mudeca" }
+  ],
+  "u-s-china-frontier-convergence-and-model-opacity": [
+    { name: "ChattyPatty", kind: "project", slug: "chattypatty" },
+    { name: "Galidima", kind: "research", slug: "galidima" },
+    { name: "Respometer", kind: "project", slug: "respometer" }
+  ]
+};
+
+function inferSystemsForTopic(topic) {
+  if (topicSystemsMap[topic.slug]) return topicSystemsMap[topic.slug];
+  const hay = `${topic.slug} ${topic.title} ${topic.domain} ${topic.summary}`.toLowerCase();
+  const out = [];
+  if (/game|steam|unreal|animation|film|studio/.test(hay)) out.push({ name: "ARADU ZERO", kind: "project", slug: "aradu-zero" });
+  if (/inference|compute|gpu|model|benchmark|capex|data center/.test(hay)) out.push({ name: "ChattyPatty", kind: "project", slug: "chattypatty" });
+  if (/local|memory|sqlite|opacity/.test(hay)) out.push({ name: "Galidima", kind: "research", slug: "galidima" });
+  if (/cyber|fraud|privacy|scam|security/.test(hay)) out.push({ name: "GhostProtocol", kind: "project", slug: "ghostprotocol" });
+  if (/labor|career|employment|education/.test(hay)) out.push({ name: "Door Notes", kind: "project", slug: "door-notes" });
+  if (/filing|sec|capex|financial/.test(hay)) out.push({ name: "Soundcheck.AI", kind: "project", slug: "soundcheck-ai" });
+  return out.slice(0, 4);
+}
+
+// Concise localized tab labels for flagship topics (falls back cleanly for future topics)
+const shortTopicTitles = {
+  en: {
+    "death-of-traditional-video-game-industry": "Video Games & AI",
+    "ai-inference-cost-collapse": "Inference Economics",
+    "hyperscaler-ai-capex-surge": "Hyperscaler CapEx",
+    "ai-film-animation-hollywood-labor": "Film & Animation Labor",
+    "ai-accelerated-cybercrime-household-risk": "Cybercrime & Home Risk",
+    "ai-data-center-power-water-and-foundry-concentra": "Data Center Power & Foundries",
+    "entry-level-knowledge-work-compression-in-ai-exp": "Entry-Level Labor Shift",
+    "u-s-china-frontier-convergence-and-model-opacity": "Frontier Convergence & Opacity"
+  },
+  it: {
+    "death-of-traditional-video-game-industry": "Videogiochi e IA",
+    "ai-inference-cost-collapse": "Economia dell’inferenza",
+    "hyperscaler-ai-capex-surge": "CapEx Hyperscaler",
+    "ai-film-animation-hollywood-labor": "Cinema e animazione",
+    "ai-accelerated-cybercrime-household-risk": "Cybercrimine e rischi",
+    "ai-data-center-power-water-and-foundry-concentra": "Energia Data Center e fonderie",
+    "entry-level-knowledge-work-compression-in-ai-exp": "Lavoro entry-level",
+    "u-s-china-frontier-convergence-and-model-opacity": "Convergenza e opacità modelli"
+  },
+  fr: {
+    "death-of-traditional-video-game-industry": "Jeu vidéo et IA",
+    "ai-inference-cost-collapse": "Économie de l’inférence",
+    "hyperscaler-ai-capex-surge": "CapEx Hyperscalers",
+    "ai-film-animation-hollywood-labor": "Cinéma et animation",
+    "ai-accelerated-cybercrime-household-risk": "Cybercriminalité",
+    "ai-data-center-power-water-and-foundry-concentra": "Énergie Data Centers et fonderies",
+    "entry-level-knowledge-work-compression-in-ai-exp": "Emploi junior et IA",
+    "u-s-china-frontier-convergence-and-model-opacity": "Convergence et opacité"
+  },
+  pt: {
+    "death-of-traditional-video-game-industry": "Videojogos e IA",
+    "ai-inference-cost-collapse": "Economia de inferência",
+    "hyperscaler-ai-capex-surge": "CapEx Hyperscalers",
+    "ai-film-animation-hollywood-labor": "Cinema e animação",
+    "ai-accelerated-cybercrime-household-risk": "Cibercrime doméstico",
+    "ai-data-center-power-water-and-foundry-concentra": "Energia de Data Centers",
+    "entry-level-knowledge-work-compression-in-ai-exp": "Emprego júnior e IA",
+    "u-s-china-frontier-convergence-and-model-opacity": "Convergência e opacidade"
+  }
+};
+
+function shortLabelForTopic(lang, topic) {
+  const mapped = shortTopicTitles[lang]?.[topic.slug];
+  if (mapped) return mapped;
+  const stripped = String(topic.title || "").replace(/\s*\([^)]*\)\s*$/g, "").trim();
+  return stripped.length > 36 ? `${stripped.slice(0, 34).trimEnd()}…` : stripped;
+}
+
 const locales = {
   it: {
     route: "/research/observatory/",
@@ -24,20 +141,57 @@ const locales = {
     about: "/about/",
     ogLocale: "it_IT",
     title: "Osservatorio sulla Trasformazione IA — Armel Tenkiang",
-    description: "Osservatorio longitudinale dal 2022 sulla trasformazione industriale guidata dall’IA: dataset scaricabili, grafici, previsioni e fonti ARADU ZERO.",
-    eyebrow: "Ricerca pubblica longitudinale",
+    description: "Motore di ricerca empirica longitudinale dal 2022: dataset scaricabili, grafici, previsioni verificabili e fonti primarie per sistemi software e ARADU ZERO.",
+    eyebrow: "Ricerca empirica longitudinale",
     heading: "AI Transformation Observatory",
-    intro: "Dataset longitudinali dal 2022, fonti primarie archiviate con impronta SHA-256, distinzione esplicita tra fatti verificati e dichiarazioni aziendali, previsioni tracciate e fonti degli episodi di ARADU ZERO.",
+    intro: "Dataset longitudinali dal 2022, fonti primarie archiviate con impronta SHA-256, distinzione rigorosa tra fatti verificati e dichiarazioni aziendali e previsioni falsificabili. Questo osservatorio è il motore empirico condiviso che alimenta i miei sistemi software, la ricerca tecnica e le produzioni di ARADU ZERO.",
     labels: {
-      datasets: "Scarica dataset",
-      observations: "Osservazioni verificate",
-      timeline: "Cronologia storica (dal 2022)",
-      predictions: "Registro delle previsioni",
-      methodology: "Metodologia e integrità accademica",
-      methodologyCopy: "Ogni osservazione quantitativa conserva editore, autore, URL originale, date di pubblicazione e acquisizione, riferimento esatto di pagina o tabella, metodologia di misura, campione, copertura geografica, valore e unità originali, limiti/conflitti di interesse e cronologia append-only delle revisioni. Le note private di ricerca non entrano mai in questo repository.",
-      araduNote: "I dati, i grafici e le fonti primarie di questa pagina supportano la produzione degli episodi di ARADU ZERO.",
-      date: "Data", metric: "Metrica", value: "Valore", claim: "Tipo", source: "Fonte e riferimento", limits: "Metodologia e limiti",
-      target: "Scadenza", forecast: "Previsione", confidence: "Confidenza", criteria: "Criterio di verifica", outcome: "Esito"
+      statTopics: "Dossier longitudinali",
+      statTopicsSub: "Serie storiche dal 2022",
+      statObs: "Osservazioni primarie",
+      statObsSub: "11 campi di provenienza",
+      statPreds: "Previsioni tracciate",
+      statPredsSub: "Criteri falsificabili",
+      statScore: "Integrità archivio",
+      statScoreSub: "Verifica SHA-256 attiva",
+      legendTitle: "Gerarchia epistemica:",
+      claims: {
+        verified_fact: "Fatto primario / revisionato",
+        independent_estimate: "Stima o indagine indipendente",
+        company_reported: "Dichiarazione aziendale",
+        analysis: "Analisi derivata"
+      },
+      tabsNav: "Seleziona dossier di ricerca",
+      since: "Dal",
+      datasets: "Dati grezzi:",
+      systemsLabel: "Sistemi e produzioni alimentati:",
+      latestSignal: "Ultimo dato rilevato",
+      baselineDelta: "Variazione storica",
+      thesisKicker: "Quadro di ricerca e verifica incrociata",
+      supporting: "Evidenze a supporto",
+      challenging: "Contro-evidenze e limiti di campo",
+      chartHeading: "Progressione longitudinale",
+      observations: "Registro delle osservazioni verificate",
+      timeline: "Cronologia strutturale (dal 2022)",
+      predictions: "Previsioni falsificabili tracciate",
+      methodology: "Metodologia, provenienza e motore condiviso",
+      methodologyCopy: "Ogni osservazione quantitativa conserva editore, autore, URL originale, date di pubblicazione e acquisizione, riferimento esatto di pagina o tabella, metodologia di misura, campione, copertura geografica, valore e unità originali, limiti o conflitti di interesse e cronologia append-only delle revisioni. Le note private restano isolate offline.",
+      engineCopy: "Questa base dati alimenta direttamente l’architettura dei miei progetti — dall’inferenza distribuita e locale (ChattyPatty, Galidima) alla sicurezza local-first e crittografica (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), ai sistemi di verifica documentale (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) fino agli episodi di ARADU ZERO.",
+      date: "Data",
+      metric: "Metrica",
+      value: "Valore",
+      claim: "Livello epistemico",
+      source: "Fonte primaria e riferimento",
+      inspectMethod: "Metodologia, campione e limiti",
+      methodLabel: "Metodologia",
+      sampleLabel: "Campione e area",
+      limitsLabel: "Limiti e conflitti d’interesse",
+      rightsLabel: "Diritti e hash SHA-256",
+      target: "Scadenza",
+      confidence: "Confidenza",
+      criteria: "Criterio oggettivo di verifica",
+      outcomes: { open: "Aperta", correct: "Corretta", incorrect: "Errata", partially_correct: "Parziale", invalidated: "Invalidata" },
+      upcomingHeading: "Nuove piste di ricerca aperte (raccolta fonti primarie in corso)"
     },
     nav: ["Home", "Progetti", "Ricerca", "Aggiornamenti", "Profilo"],
     footer: "Armel Tenkiang — sistemi, ricerca e note di progetto."
@@ -51,20 +205,57 @@ const locales = {
     about: "/en/about/",
     ogLocale: "en_US",
     title: "AI Transformation Observatory — Armel Tenkiang",
-    description: "Longitudinal public research (2022+) tracking AI industry transformation with downloadable datasets, charts, methodology, tracked predictions, and ARADU ZERO episode sources.",
-    eyebrow: "Longitudinal public research",
+    description: "Longitudinal empirical research engine (2022+) with SHA-256 primary sources, multi-series charts, tracked predictions, and datasets powering software systems and ARADU ZERO.",
+    eyebrow: "Longitudinal empirical research",
     heading: "AI Transformation Observatory",
-    intro: "Longitudinal datasets dating back to 2022, primary sources archived with SHA-256 fingerprints, strict separation between verified facts and company-reported claims, tracked predictions, and underlying research for ARADU ZERO episodes.",
+    intro: "Longitudinal datasets dating back to 2022, primary sources archived with SHA-256 fingerprints, strict separation between verified facts and company-reported claims, and tracked falsifiable predictions. This observatory serves as the shared empirical engine informing my software systems, technical research, and ARADU ZERO productions.",
     labels: {
-      datasets: "Download datasets",
-      observations: "Verified observations",
-      timeline: "Historical timeline (2022+)",
-      predictions: "Tracked prediction ledger",
-      methodology: "Methodology and academic provenance",
-      methodologyCopy: "Every quantitative observation retains original publisher, author, source URL, publication and retrieval dates, exact page or table locator, measurement methodology, sample size, geographical coverage, original value and unit, limitations/conflicts of interest, and append-only revision history. Private research notebooks never enter this public repository.",
-      araduNote: "The underlying data, methodology, charts, and primary citations on this page directly support ARADU ZERO episodes.",
-      date: "Date", metric: "Metric", value: "Value", claim: "Claim type", source: "Source and locator", limits: "Methodology and limits",
-      target: "Target date", forecast: "Prediction", confidence: "Confidence", criteria: "Resolution criteria", outcome: "Outcome"
+      statTopics: "Longitudinal dossiers",
+      statTopicsSub: "Tracked from 2022 onward",
+      statObs: "Primary observations",
+      statObsSub: "11-field academic provenance",
+      statPreds: "Tracked predictions",
+      statPredsSub: "Dated, falsifiable criteria",
+      statScore: "Provenance integrity",
+      statScoreSub: "SHA-256 vault verified",
+      legendTitle: "Epistemic tiers:",
+      claims: {
+        verified_fact: "Primary / Audited Fact",
+        independent_estimate: "Independent Survey / Estimate",
+        company_reported: "Company-Reported",
+        analysis: "Derived Analysis"
+      },
+      tabsNav: "Select research dossier",
+      since: "Since",
+      datasets: "Datasets:",
+      systemsLabel: "Informs systems & productions:",
+      latestSignal: "Latest verified reading",
+      baselineDelta: "Longitudinal shift",
+      thesisKicker: "Research framing & steelmanned dialectic",
+      supporting: "Supporting evidence",
+      challenging: "Counter-evidence & scope boundaries",
+      chartHeading: "Longitudinal progression",
+      observations: "Verified evidence ledger",
+      timeline: "Structural timeline (2022+)",
+      predictions: "Tracked prediction scorecard",
+      methodology: "Methodology, provenance & shared research engine",
+      methodologyCopy: "Every quantitative observation retains original publisher, author, source URL, publication and retrieval dates, exact page or table locator, measurement methodology, sample size, geographical coverage, original value and unit, limitations or conflicts of interest, and append-only revision history. Private research notebooks never enter this public repository.",
+      engineCopy: "Rather than living in isolation, this observatory acts as the shared empirical engine across my engineering and media work — informing distributed and local inference (ChattyPatty, Galidima), local-first and cryptographic privacy systems (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), provenance-gated retrieval tools (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer), and ARADU ZERO episodes.",
+      date: "Date",
+      metric: "Metric",
+      value: "Figure",
+      claim: "Epistemic tier",
+      source: "Primary source & locator",
+      inspectMethod: "Methodology, sample & limitations",
+      methodLabel: "Methodology",
+      sampleLabel: "Sample & coverage",
+      limitsLabel: "Limitations & conflicts of interest",
+      rightsLabel: "Usage rights & Vault SHA-256",
+      target: "Target",
+      confidence: "Confidence",
+      criteria: "Resolution criteria",
+      outcomes: { open: "Open", correct: "Correct", incorrect: "Incorrect", partially_correct: "Partially correct", invalidated: "Invalidated" },
+      upcomingHeading: "Newly opened research tracks (initial primary-source verification in progress)"
     },
     nav: ["Home", "Projects", "Research", "Updates", "About"],
     footer: "Armel Tenkiang — systems, research, and project notes."
@@ -78,20 +269,57 @@ const locales = {
     about: "/fr/about/",
     ogLocale: "fr_FR",
     title: "Observatoire de la Transformation IA — Armel Tenkiang",
-    description: "Observatoire longitudinal depuis 2022 sur la transformation industrielle par l’IA : données téléchargeables, graphiques, prédictions et sources ARADU ZERO.",
-    eyebrow: "Recherche publique longitudinale",
+    description: "Moteur de recherche empirique longitudinal depuis 2022 : données téléchargeables, graphiques, prédictions suivies et sources primaires pour mes systèmes logiciels et ARADU ZERO.",
+    eyebrow: "Recherche empirique longitudinale",
     heading: "AI Transformation Observatory",
-    intro: "Jeux de données longitudinaux depuis 2022, sources primaires archivées avec empreinte SHA-256, séparation stricte entre faits vérifiés et déclarations d’entreprises, prédictions suivies et sources des épisodes d’ARADU ZERO.",
+    intro: "Jeux de données longitudinaux depuis 2022, sources primaires archivées avec empreinte SHA-256, séparation stricte entre faits vérifiés et déclarations d’entreprises, et prédictions réfutables suivies. Cet observatoire constitue le moteur empirique commun qui alimente mes systèmes logiciels, mes travaux de recherche et les productions d’ARADU ZERO.",
     labels: {
-      datasets: "Télécharger les données",
-      observations: "Observations vérifiées",
-      timeline: "Chronologie historique (2022+)",
-      predictions: "Registre des prédictions",
-      methodology: "Méthodologie et provenance académique",
-      methodologyCopy: "Chaque observation quantitative conserve l’éditeur, l’auteur, l’URL d’origine, les dates de publication et de collecte, la référence exacte de page ou de tableau, la méthodologie, l’échantillon, la zone géographique, la valeur et l’unité d’origine, les limites/conflits d’intérêts et l’historique append-only des révisions.",
-      araduNote: "Les données, graphiques et sources primaires de cette page étayent directement les épisodes d’ARADU ZERO.",
-      date: "Date", metric: "Indicateur", value: "Valeur", claim: "Type", source: "Source et référence", limits: "Méthodologie et limites",
-      target: "Échéance", forecast: "Prédiction", confidence: "Confiance", criteria: "Critère de vérification", outcome: "Résultat"
+      statTopics: "Dossiers longitudinaux",
+      statTopicsSub: "Séries suivies depuis 2022",
+      statObs: "Observations primaires",
+      statObsSub: "Provenance à 11 champs",
+      statPreds: "Prédictions suivies",
+      statPredsSub: "Critères réfutables datés",
+      statScore: "Intégrité des sources",
+      statScoreSub: "Empreintes SHA-256 vérifiées",
+      legendTitle: "Niveaux de preuve :",
+      claims: {
+        verified_fact: "Fait primaire / audité",
+        independent_estimate: "Enquête ou estimation indépendante",
+        company_reported: "Déclaration d’entreprise",
+        analysis: "Analyse dérivée"
+      },
+      tabsNav: "Choisir un dossier de recherche",
+      since: "Depuis",
+      datasets: "Données :",
+      systemsLabel: "Alimente les systèmes et productions :",
+      latestSignal: "Dernière mesure vérifiée",
+      baselineDelta: "Évolution longitudinale",
+      thesisKicker: "Cadre d’analyse et contre-arguments",
+      supporting: "Éléments à l’appui",
+      challenging: "Contre-preuves et limites de périmètre",
+      chartHeading: "Progression longitudinale",
+      observations: "Registre des observations vérifiées",
+      timeline: "Chronologie structurelle (2022+)",
+      predictions: "Tableau des prédictions suivies",
+      methodology: "Méthodologie, provenance et moteur de recherche commun",
+      methodologyCopy: "Chaque observation quantitative conserve l’éditeur, l’auteur, l’URL d’origine, les dates de publication et de collecte, la référence exacte de page ou de tableau, la méthodologie, l’échantillon, la zone géographique, la valeur et l’unité d’origine, les limites ou conflits d’intérêts et l’historique append-only des révisions.",
+      engineCopy: "Cet observatoire sert de socle empirique commun à l’ensemble de mes logiciels et recherches — de l’inférence distribuée et locale (ChattyPatty, Galidima) à la sécurité local-first et cryptographique (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), aux outils de vérification documentaire (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) et aux épisodes d’ARADU ZERO.",
+      date: "Date",
+      metric: "Indicateur",
+      value: "Mesure",
+      claim: "Niveau de preuve",
+      source: "Source primaire et référence",
+      inspectMethod: "Méthodologie, échantillon et limites",
+      methodLabel: "Méthodologie",
+      sampleLabel: "Échantillon et périmètre",
+      limitsLabel: "Limites et conflits d’intérêts",
+      rightsLabel: "Droits et empreinte SHA-256",
+      target: "Échéance",
+      confidence: "Confiance",
+      criteria: "Critère de vérification",
+      outcomes: { open: "Ouverte", correct: "Correcte", incorrect: "Incorrecte", partially_correct: "Partielle", invalidated: "Invalidée" },
+      upcomingHeading: "Nouveaux axes ouverts (collecte et vérification primaire en cours)"
     },
     nav: ["Accueil", "Projets", "Recherche", "Notes", "Profil"],
     footer: "Armel Tenkiang — systèmes, recherche et notes de projet."
@@ -105,20 +333,57 @@ const locales = {
     about: "/pt/about/",
     ogLocale: "pt_PT",
     title: "Observatório da Transformação IA — Armel Tenkiang",
-    description: "Observatório longitudinal desde 2022 sobre a transformação industrial pela IA: dados descarregáveis, gráficos, previsões e fontes ARADU ZERO.",
-    eyebrow: "Investigação pública longitudinal",
+    description: "Motor de investigação empírica longitudinal desde 2022: dados descarregáveis, gráficos, previsões acompanhadas e fontes primárias para sistemas de software e ARADU ZERO.",
+    eyebrow: "Investigação empírica longitudinal",
     heading: "AI Transformation Observatory",
-    intro: "Conjuntos de dados longitudinais desde 2022, fontes primárias arquivadas com hash SHA-256, separação rigorosa entre factos verificados e declarações empresariais, previsões acompanhadas e fontes dos episódios de ARADU ZERO.",
+    intro: "Conjuntos de dados longitudinais desde 2022, fontes primárias arquivadas com hash SHA-256, separação rigorosa entre factos verificados e declarações empresariais, e previsões falsificáveis acompanhadas. Este observatório funciona como o motor empírico partilhado que fundamenta os meus sistemas de software, investigação técnica e produções de ARADU ZERO.",
     labels: {
-      datasets: "Descarregar dados",
-      observations: "Observações verificadas",
-      timeline: "Linha temporal histórica (2022+)",
-      predictions: "Registo de previsões",
-      methodology: "Metodologia e proveniência académica",
-      methodologyCopy: "Cada observação quantitativa preserva editora, autor, URL original, datas de publicação e recolha, referência exata de página ou tabela, metodologia, amostra, cobertura geográfica, valor e unidade originais, limitações/conflitos de interesse e histórico append-only de revisões.",
-      araduNote: "Os dados, gráficos e citações primárias desta página suportam diretamente os episódios de ARADU ZERO.",
-      date: "Data", metric: "Métrica", value: "Valor", claim: "Tipo", source: "Fonte e referência", limits: "Metodologia e limites",
-      target: "Prazo", forecast: "Previsão", confidence: "Confiança", criteria: "Critério de verificação", outcome: "Resultado"
+      statTopics: "Dossiês longitudinais",
+      statTopicsSub: "Séries acompanhadas desde 2022",
+      statObs: "Observações primárias",
+      statObsSub: "Proveniência de 11 campos",
+      statPreds: "Previsões acompanhadas",
+      statPredsSub: "Critérios falsificáveis",
+      statScore: "Integridade do arquivo",
+      statScoreSub: "Verificação SHA-256 ativa",
+      legendTitle: "Níveis epistémicos:",
+      claims: {
+        verified_fact: "Facto primário / auditado",
+        independent_estimate: "Inquérito ou estimativa independente",
+        company_reported: "Declaração empresarial",
+        analysis: "Análise derivada"
+      },
+      tabsNav: "Selecionar dossiê de investigação",
+      since: "Desde",
+      datasets: "Dados:",
+      systemsLabel: "Fundamenta sistemas e produções:",
+      latestSignal: "Última leitura verificada",
+      baselineDelta: "Evolução longitudinal",
+      thesisKicker: "Enquadramento e contraditório",
+      supporting: "Evidência a favor",
+      challenging: "Contra-evidência e limites de âmbito",
+      chartHeading: "Progressão longitudinal",
+      observations: "Registo de observações verificadas",
+      timeline: "Linha temporal estrutural (2022+)",
+      predictions: "Painel de previsões falsificáveis",
+      methodology: "Metodologia, proveniência e motor empírico partilhado",
+      methodologyCopy: "Cada observação quantitativa preserva editora, autor, URL original, datas de publicação e recolha, referência exata de página ou tabela, metodologia, amostra, cobertura geográfica, valor e unidade originais, limitações ou conflitos de interesse e histórico append-only de revisões.",
+      engineCopy: "Este observatório funciona como motor empírico partilhado por todos os meus sistemas e projetos — apoiando inferência distribuída e local (ChattyPatty, Galidima), privacidade local-first e criptográfica (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), recuperação de informação com proveniência (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) e os episódios de ARADU ZERO.",
+      date: "Data",
+      metric: "Métrica",
+      value: "Valor",
+      claim: "Nível epistémico",
+      source: "Fonte primária e referência",
+      inspectMethod: "Metodologia, amostra e limitações",
+      methodLabel: "Metodologia",
+      sampleLabel: "Amostra e cobertura",
+      limitsLabel: "Limitações e conflitos de interesse",
+      rightsLabel: "Direitos e hash SHA-256",
+      target: "Prazo",
+      confidence: "Confiança",
+      criteria: "Critério de verificação",
+      outcomes: { open: "Aberta", correct: "Correta", incorrect: "Incorreta", partially_correct: "Parcial", invalidated: "Invalidada" },
+      upcomingHeading: "Novas frentes abertas (recolha e verificação primária em curso)"
     },
     nav: ["Início", "Projetos", "Investigação", "Atualizações", "Perfil"],
     footer: "Armel Tenkiang — sistemas, investigação e notas de projeto."
@@ -133,22 +398,140 @@ const alternates = {
   "x-default": `${siteUrl}/research/observatory/`
 };
 
+function badgeClassForClaim(claimType) {
+  if (claimType === "verified_fact") return "obs-badge obs-badge--fact";
+  if (claimType === "company_reported") return "obs-badge obs-badge--company";
+  if (claimType === "analysis") return "obs-badge obs-badge--analysis";
+  return "obs-badge obs-badge--estimate";
+}
+
+function extractSeries(observations) {
+  const numeric = observations.filter((o) => typeof o.raw_value === "number" && Number.isFinite(o.raw_value));
+  const byUnit = new Map();
+  for (const o of numeric) {
+    const u = o.unit || "value";
+    if (!byUnit.has(u)) byUnit.set(u, []);
+    byUnit.get(u).push(o);
+  }
+  const list = [];
+  for (const [unit, items] of byUnit.entries()) {
+    items.sort((a, b) => String(a.observed_date).localeCompare(String(b.observed_date)));
+    const label = (items[items.length - 1]?.metric_name || unit).replace(/\s*\(\d{4}[^)]*\)\s*$/, "");
+    list.push({ key: slugifyKey(unit), label, unit, items });
+  }
+  list.sort((a, b) => b.items.length - a.items.length);
+  return list;
+}
+
+function renderEditorialSvg(series, topicTitle) {
+  const pts = series.items;
+  const width = 860;
+  const height = 390;
+  const padL = 86;
+  const padR = 36;
+  const padT = 76;
+  const padB = 72;
+  const plotW = width - padL - padR;
+  const plotH = height - padT - padB;
+
+  const vals = pts.map((o) => o.raw_value);
+  const rawMin = Math.min(0, ...vals);
+  const rawMax = Math.max(0, ...vals);
+  const minVal = rawMin < 0 ? rawMin * 1.12 : 0;
+  const maxVal = rawMax > 0 ? rawMax * 1.14 : (rawMin < 0 ? 0 : 1);
+  const span = Math.max(1e-9, maxVal - minVal);
+  const yOf = (v) => padT + ((maxVal - v) / span) * plotH;
+  const zeroY = yOf(0);
+
+  const ticks = 4;
+  const grid = [];
+  for (let i = 0; i <= ticks; i++) {
+    const val = minVal + (span / ticks) * i;
+    const y = yOf(val);
+    grid.push(
+      `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#d7d3c6" stroke-width="${Math.abs(val) < 1e-6 ? 1.4 : 1}" />` +
+      `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(Math.round(val * 100) / 100))}</text>`
+    );
+  }
+
+  const yearsSeen = pts.map((o) => String(o.observed_date).slice(0, 4));
+  const duplicateYears = new Set(yearsSeen).size < yearsSeen.length;
+  const slotW = pts.length > 0 ? plotW / pts.length : plotW;
+  const barW = Math.min(slotW * 0.54, 92);
+
+  const bars = pts.map((o, idx) => {
+    const v = o.raw_value;
+    const valY = yOf(v);
+    const y = Math.min(valY, zeroY);
+    const h = Math.max(2, Math.abs(valY - zeroY));
+    const cx = padL + slotW * idx + slotW / 2;
+    const x = cx - barW / 2;
+    const labelY = v >= 0 ? y - 10 : y + h + 16;
+    const fill = o.claim_type === "verified_fact" ? "#113e35" : (o.claim_type === "company_reported" ? "#b95131" : "#3d6356");
+    const xLabel = duplicateYears
+      ? `${String(o.observed_date).slice(0, 7)}`
+      : String(o.observed_date).slice(0, 4);
+    return [
+      `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"><title>${escapeHtml(`${o.metric_name}: ${formatNum(v)} ${o.unit} (${o.observed_date}, ${o.publisher})`)}</title></rect>`,
+      `<text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#16241f" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(v))}</text>`,
+      `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 24).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(xLabel)}</text>`
+    ].join("");
+  }).join("");
+
+  const publishers = [...new Set(pts.map((o) => o.publisher).filter(Boolean))].join(", ");
+  const rawFooter = `${publishers} — armeltenkiang.com`;
+  const footer = rawFooter.length > 98 ? `${rawFooter.slice(0, 95).trimEnd()}...` : rawFooter;
+
+  return `<svg class="obs-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(`${series.label} (${series.unit}) — ${topicTitle}`)}">
+    <rect width="${width}" height="${height}" fill="#fbf8f1" rx="3" />
+    <text x="${padL}" y="30" font-size="18.5" font-weight="500" fill="#16241f" font-family="Newsreader,Georgia,serif">${escapeHtml(series.label)}</text>
+    <text x="${padL}" y="50" font-size="13" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(series.unit)}</text>
+    ${grid.join("")}
+    ${bars}
+    <text x="${padL}" y="${height - 16}" font-size="11.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(footer)}</text>
+  </svg>`;
+}
+
 let manifest = { exportedAt: "2026-12-18", janitorScore: 100, topics: [] };
 try {
   manifest = JSON.parse(await fs.readFile(path.join(dataDir, "observatory-manifest.json"), "utf8"));
 } catch {
-  // No synced data yet; render clean empty shell
+  // Empty fallback
 }
 
-const topicPayloads = [];
+// Keep flagship gaming/AI topic first, followed by inference, CapEx, film, and cybercrime
+const preferredOrder = [
+  "death-of-traditional-video-game-industry",
+  "ai-inference-cost-collapse",
+  "hyperscaler-ai-capex-surge",
+  "ai-film-animation-hollywood-labor",
+  "ai-accelerated-cybercrime-household-risk"
+];
+
+const allTopicPayloads = [];
 for (const item of manifest.topics || []) {
   try {
     const payload = JSON.parse(await fs.readFile(path.join(dataDir, item.slug, "data.json"), "utf8"));
-    topicPayloads.push(payload);
+    allTopicPayloads.push(payload);
   } catch {
     // Skip incomplete topic
   }
 }
+allTopicPayloads.sort((a, b) => {
+  const ia = preferredOrder.indexOf(a.topic.slug);
+  const ib = preferredOrder.indexOf(b.topic.slug);
+  if (ia !== -1 && ib !== -1) return ia - ib;
+  if (ia !== -1) return -1;
+  if (ib !== -1) return 1;
+  return a.topic.slug.localeCompare(b.topic.slug);
+});
+
+// Active dossiers have >= 1 verified public observation; newly opened 0-observation tracks appear in an upcoming queue until populated
+const topicPayloads = allTopicPayloads.filter((p) => (p.observations?.length || 0) > 0);
+const upcomingPayloads = allTopicPayloads.filter((p) => (p.observations?.length || 0) === 0);
+
+const totalObservations = topicPayloads.reduce((sum, p) => sum + (p.observations?.length || 0), 0);
+const totalPredictions = topicPayloads.reduce((sum, p) => sum + (p.predictions?.length || 0), 0);
 
 const renderPage = (lang, page) => {
   const canonical = `${siteUrl}${page.route}`;
@@ -171,78 +554,227 @@ const renderPage = (lang, page) => {
     isPartOf: { "@id": `${siteUrl}/#website` }
   });
 
-  const topicsHtml = topicPayloads.map(({ topic, observations, timeline, predictions }) => `
-      <section class="content-section" id="${escapeHtml(topic.slug)}">
-        <h2>${escapeHtml(topic.title)}</h2>
-        <p>${escapeHtml(topic.summary)}</p>
-        <p class="section-links">
-          <strong>${escapeHtml(page.labels.datasets)}:</strong>
-          <a href="/data/observatory/${escapeHtml(topic.slug)}/dataset.csv">CSV</a> ·
-          <a href="/data/observatory/${escapeHtml(topic.slug)}/data.json">JSON</a> ·
-          <a href="/data/observatory/${escapeHtml(topic.slug)}/chart-web.svg">SVG</a>
-        </p>
-        <figure style="margin:1.5rem 0">
-          <img src="/data/observatory/${escapeHtml(topic.slug)}/chart-web.svg" width="860" height="420" alt="${escapeHtml(topic.title)}" style="max-width:100%;height:auto;display:block;border:1px solid rgba(0,0,0,0.1)" />
-        </figure>
+  const tabsHtml = topicPayloads.map(({ topic, observations }) => {
+    const shortTitle = shortLabelForTopic(lang, topic);
+    return `          <a class="obs-tab" id="tab-${escapeHtml(topic.slug)}" href="#${escapeHtml(topic.slug)}"><span>${escapeHtml(shortTitle)}</span><span class="obs-tab-count">${observations.length}</span></a>`;
+  }).join("\n");
 
-        <h3>${escapeHtml(page.labels.observations)} (${observations.length})</h3>
-        <div style="overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
-            <thead>
-              <tr>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.date)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.metric)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.value)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.claim)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.source)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.limits)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${observations.map((o) => `
-              <tr>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1);white-space:nowrap">${escapeHtml(o.observed_date)}</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)">${escapeHtml(o.metric_name)}</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1);white-space:nowrap"><strong>${escapeHtml(o.raw_value ?? o.raw_value_text)}</strong> ${escapeHtml(o.unit)}</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)"><code>${escapeHtml(o.claim_type)}</code></td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)"><a href="${escapeHtml(o.source_url)}">${escapeHtml(o.publisher)}</a> — ${escapeHtml(o.locator)}</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)">${escapeHtml(o.methodology)} (${escapeHtml(o.limitations_coi)})</td>
-              </tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
+  const upcomingHtml = upcomingPayloads.length
+    ? `        <section class="obs-upcoming" aria-label="${escapeHtml(page.labels.upcomingHeading)}">
+          <h3>${escapeHtml(page.labels.upcomingHeading)} (${upcomingPayloads.length})</h3>
+          <div class="obs-predictions">
+            ${upcomingPayloads.map(({ topic }) => {
+              const linked = inferSystemsForTopic(topic);
+              return `<article class="obs-pred-card">
+              <div class="obs-pred-top">
+                <span class="obs-pred-target">${escapeHtml(topic.domain)}</span>
+              </div>
+              <p class="obs-pred-stmt">${escapeHtml(topic.title)}</p>
+              <p class="obs-pred-crit">${escapeHtml(topic.summary)}</p>
+              ${linked.length ? `<div class="obs-systems">${linked.map((sys) => `<a class="obs-sys-link" href="${sys.kind === "research" ? `${page.research}${sys.slug}/` : `${page.projects}${sys.slug}/`}">${escapeHtml(sys.name)} →</a>`).join(" ")}</div>` : ""}
+            </article>`;
+            }).join("\n            ")}
+          </div>
+        </section>`
+    : "";
 
-        <h3>${escapeHtml(page.labels.timeline)}</h3>
-        <ul>
-          ${timeline.map((ev) => `<li><strong>${escapeHtml(ev.event_date)} — ${escapeHtml(ev.title)}:</strong> ${escapeHtml(ev.summary)} (<a href="${escapeHtml(ev.source_url)}">${escapeHtml(ev.publisher)}</a>)</li>`).join("\n          ")}
-        </ul>
+  const dossiersHtml = topicPayloads.map(({ topic, theses = [], observations = [], timeline = [], predictions = [] }) => {
+    const seriesList = extractSeries(observations);
+    const obsById = new Map(observations.map((o) => [o.id, o]));
 
-        <h3>${escapeHtml(page.labels.predictions)}</h3>
-        <div style="overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:0.9rem">
-            <thead>
-              <tr>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.target)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.forecast)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.confidence)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.criteria)}</th>
-                <th style="text-align:left;padding:0.5rem;border-bottom:1px solid currentColor">${escapeHtml(page.labels.outcome)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${predictions.map((p) => `
-              <tr>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1);white-space:nowrap">${escapeHtml(p.target_date)}</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)">${escapeHtml(p.statement)}</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)">${escapeHtml(p.confidence)}%</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)">${escapeHtml(p.resolution_criteria)}</td>
-                <td style="padding:0.5rem;border-bottom:1px solid rgba(0,0,0,0.1)"><code>${escapeHtml(p.outcome)}</code></td>
-              </tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
-      </section>
-  `).join("\n");
+    // Connected systems & productions pills
+    const linkedSystems = inferSystemsForTopic(topic);
+    const systemsHtml = linkedSystems.length
+      ? `          <div class="obs-systems">
+            <span class="obs-systems-label">${escapeHtml(page.labels.systemsLabel)}</span>
+            ${linkedSystems.map((sys) => {
+              const href = sys.kind === "research" ? `${page.research}${sys.slug}/` : `${page.projects}${sys.slug}/`;
+              return `<a class="obs-sys-link" href="${href}">${escapeHtml(sys.name)} <span aria-hidden="true">→</span></a>`;
+            }).join("\n            ")}
+          </div>`
+      : "";
+
+    // Key signal cards (up to 3 top series)
+    const signalsHtml = seriesList.slice(0, 3).map((s) => {
+      const first = s.items[0];
+      const latest = s.items[s.items.length - 1];
+      let deltaCopy = `${latest.observed_date.slice(0, 4)} · ${latest.publisher}`;
+      if (s.items.length >= 2 && first.raw_value !== 0) {
+        const pct = ((latest.raw_value - first.raw_value) / Math.abs(first.raw_value)) * 100;
+        const sign = pct >= 0 ? "+" : "";
+        deltaCopy = `${sign}${pct.toFixed(0)}% vs ${first.observed_date.slice(0, 4)} (${formatNum(first.raw_value)}) · ${latest.publisher}`;
+      }
+      return `          <div class="obs-signal-card">
+            <span class="obs-signal-kicker">${escapeHtml(page.labels.latestSignal)} · ${escapeHtml(latest.observed_date.slice(0, 4))}</span>
+            <div class="obs-signal-val">${escapeHtml(formatNum(latest.raw_value))}</div>
+            <div class="obs-signal-unit">${escapeHtml(s.label)} (${escapeHtml(s.unit)})</div>
+            <div class="obs-signal-delta">${escapeHtml(deltaCopy)}</div>
+          </div>`;
+    }).join("\n");
+
+    // Steelmanned public thesis box
+    const primaryThesis = theses[0] || null;
+    let thesisHtml = "";
+    if (primaryThesis) {
+      const supObs = (primaryThesis.supportingIds || []).map((id) => obsById.get(id)).filter(Boolean);
+      const conObs = (primaryThesis.contradictingIds || []).map((id) => obsById.get(id)).filter(Boolean);
+      thesisHtml = `
+        <div class="obs-thesis-box">
+          <div>
+            <div class="obs-thesis-kicker">${escapeHtml(page.labels.thesisKicker)}</div>
+            <h3>${escapeHtml(primaryThesis.title)}</h3>
+          </div>
+          <p class="obs-thesis-stmt">${escapeHtml(primaryThesis.statement)}</p>
+          ${(supObs.length || conObs.length) ? `<div class="obs-dialectic">
+            <div class="obs-stance obs-stance--support">
+              <h4>${escapeHtml(page.labels.supporting)} (${supObs.length})</h4>
+              <ul>
+                ${supObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong> — ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
+              </ul>
+            </div>
+            <div class="obs-stance obs-stance--challenge">
+              <h4>${escapeHtml(page.labels.challenging)} (${conObs.length})</h4>
+              <ul>
+                ${conObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong> — ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
+              </ul>
+            </div>
+          </div>` : ""}
+        </div>`;
+    }
+
+    // Multi-series interactive chart card
+    const pillsHtml = seriesList.length > 1
+      ? `<div class="obs-series-pills">
+              ${seriesList.map((s, idx) => `<button class="obs-series-btn" type="button" aria-pressed="${idx === 0 ? "true" : "false"}" data-series-target="chart-${escapeHtml(topic.slug)}-${escapeHtml(s.key)}">${escapeHtml(s.label)}</button>`).join("\n              ")}
+            </div>`
+      : "";
+
+    const chartPanelsHtml = seriesList.map((s, idx) => `
+          <div class="obs-chart-panel" id="chart-${escapeHtml(topic.slug)}-${escapeHtml(s.key)}"${idx > 0 ? " hidden" : ""}>
+            ${renderEditorialSvg(s, topic.title)}
+          </div>`).join("");
+
+    // Clean scannable Evidence Ledger rows
+    const obsRowsHtml = observations.map((o) => {
+      const claimLabel = page.labels.claims[o.claim_type] || o.claim_type;
+      return `              <tr>
+                <td class="obs-date">${escapeHtml(o.observed_date)}</td>
+                <td>
+                  <strong>${escapeHtml(o.metric_name)}</strong>
+                  <details class="obs-method">
+                    <summary>${escapeHtml(page.labels.inspectMethod)}</summary>
+                    <div class="obs-method-grid">
+                      <div><strong>${escapeHtml(page.labels.methodLabel)}:</strong> ${escapeHtml(o.methodology)}</div>
+                      ${(o.sample_size || o.geo_coverage) ? `<div><strong>${escapeHtml(page.labels.sampleLabel)}:</strong> ${escapeHtml([o.sample_size, o.geo_coverage].filter(Boolean).join(" · "))}</div>` : ""}
+                      <div><strong>${escapeHtml(page.labels.limitsLabel)}:</strong> ${escapeHtml(o.limitations_coi)}</div>
+                      <div class="obs-hash"><strong>${escapeHtml(page.labels.rightsLabel)}:</strong> ${escapeHtml(o.usage_rights)} · SHA-256 ${escapeHtml(String(o.source_sha256 || "").slice(0, 12))} · v${escapeHtml(o.revision_no || 1)}</div>
+                    </div>
+                  </details>
+                </td>
+                <td class="obs-figure-cell">
+                  <span class="obs-figure-num">${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))}</span>
+                  <span class="obs-figure-unit">${escapeHtml(o.unit)}</span>
+                </td>
+                <td><span class="${badgeClassForClaim(o.claim_type)}">${escapeHtml(claimLabel)}</span></td>
+                <td>
+                  <a class="obs-source-link" href="${escapeHtml(o.source_url)}" target="_blank" rel="noopener">${escapeHtml(o.publisher)}</a>
+                  <span class="obs-locator">${escapeHtml(o.locator)}</span>
+                </td>
+              </tr>`;
+    }).join("\n");
+
+    // Chronological Timeline spine
+    const timelineHtml = timeline.length
+      ? `        <div class="obs-section-block">
+          <h3>${escapeHtml(page.labels.timeline)}</h3>
+          <ol class="obs-timeline">
+            ${timeline.map((ev) => `<li>
+              <span class="obs-tl-date">${escapeHtml(ev.event_date)}</span>
+              <span class="obs-tl-title">${escapeHtml(ev.title)}</span>
+              <p class="obs-tl-copy">${escapeHtml(ev.summary)} <a class="obs-source-link" href="${escapeHtml(ev.source_url)}" target="_blank" rel="noopener">${escapeHtml(ev.publisher)} ↗</a></p>
+            </li>`).join("\n            ")}
+          </ol>
+        </div>`
+      : "";
+
+    // Falsifiable Prediction Forecast Cards
+    const predictionsHtml = predictions.length
+      ? `        <div class="obs-section-block">
+          <h3>${escapeHtml(page.labels.predictions)} (${predictions.length})</h3>
+          <div class="obs-predictions">
+            ${predictions.map((p) => {
+              const outcomeLabel = page.labels.outcomes[p.outcome] || p.outcome;
+              const statusCls = p.outcome === "correct" ? "obs-pred-status obs-pred-status--correct" : "obs-pred-status";
+              const conf = Math.max(0, Math.min(100, Number(p.confidence || 0)));
+              return `<article class="obs-pred-card">
+              <div class="obs-pred-top">
+                <span class="obs-pred-target">${escapeHtml(page.labels.target)}: ${escapeHtml(p.target_date)}</span>
+                <span class="${statusCls}">${escapeHtml(outcomeLabel)}</span>
+              </div>
+              <p class="obs-pred-stmt">${escapeHtml(p.statement)}</p>
+              <div class="obs-conf-meter">
+                <div class="obs-conf-row"><span>${escapeHtml(page.labels.confidence)}</span><span>${conf}%</span></div>
+                <div class="obs-conf-track" aria-hidden="true"><svg viewBox="0 0 100 6" preserveAspectRatio="none" class="obs-svg"><rect width="${conf}" height="6" fill="#113e35" rx="3" /></svg></div>
+              </div>
+              <p class="obs-pred-crit"><strong>${escapeHtml(page.labels.criteria)}:</strong> ${escapeHtml(p.resolution_criteria)}</p>
+            </article>`;
+            }).join("\n            ")}
+          </div>
+        </div>`
+      : "";
+
+    return `        <section class="obs-dossier" id="${escapeHtml(topic.slug)}">
+          <div class="obs-dossier-head">
+            <div class="obs-meta-bar">
+              <span class="obs-domain">${escapeHtml(topic.domain)} · ${escapeHtml(page.labels.since)} ${escapeHtml(topic.start_year || 2022)}</span>
+              <div class="obs-downloads">
+                <span>${escapeHtml(page.labels.datasets)}</span>
+                <a class="obs-dl-pill" href="/data/observatory/${escapeHtml(topic.slug)}/dataset.csv">CSV ↓</a>
+                <a class="obs-dl-pill" href="/data/observatory/${escapeHtml(topic.slug)}/data.json">JSON ↓</a>
+                <a class="obs-dl-pill" href="/data/observatory/${escapeHtml(topic.slug)}/chart-web.svg">SVG ↓</a>
+              </div>
+            </div>
+            <h2>${escapeHtml(topic.title)}</h2>
+            <p class="obs-summary">${escapeHtml(topic.summary)}</p>
+${systemsHtml}
+          </div>
+
+          <div class="obs-signals">
+${signalsHtml}
+          </div>
+${thesisHtml}
+          <div class="obs-chart-card">
+            <div class="obs-chart-top">
+              <h3>${escapeHtml(page.labels.chartHeading)}</h3>
+              ${pillsHtml}
+            </div>
+${chartPanelsHtml}
+          </div>
+
+          <div class="obs-section-block">
+            <h3>${escapeHtml(page.labels.observations)} (${observations.length})</h3>
+            <div class="obs-ledger-wrap">
+              <table class="obs-table">
+                <thead>
+                  <tr>
+                    <th>${escapeHtml(page.labels.date)}</th>
+                    <th>${escapeHtml(page.labels.metric)}</th>
+                    <th>${escapeHtml(page.labels.value)}</th>
+                    <th>${escapeHtml(page.labels.claim)}</th>
+                    <th>${escapeHtml(page.labels.source)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+${obsRowsHtml}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+${timelineHtml}
+${predictionsHtml}
+        </section>`;
+  }).join("\n\n");
 
   return `<!DOCTYPE html>
 <html lang="${lang}">
@@ -279,7 +811,7 @@ ${languageLinks}
     <meta name="twitter:image:alt" content="Armel Tenkiang — AI Transformation Observatory" />
 
     <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=30" />
+    <link rel="stylesheet" href="/style.css?v=44" />
     <script type="application/ld+json">${structuredData}</script>
   </head>
   <body>
@@ -306,13 +838,52 @@ ${switchLinks}
         <p class="page-byline">Armel Tenkiang · <time datetime="${escapeHtml((manifest.exportedAt || "2026-12-18").slice(0, 10))}">${escapeHtml((manifest.exportedAt || "2026-12-18").slice(0, 10))}</time></p>
       </header>
 
-${topicsHtml}
+      <div class="obs-shell">
+        <dl class="obs-scorecard">
+          <div class="obs-stat">
+            <dt>${escapeHtml(page.labels.statTopics)}</dt>
+            <dd>${topicPayloads.length}</dd>
+            <small>${escapeHtml(page.labels.statTopicsSub)}</small>
+          </div>
+          <div class="obs-stat">
+            <dt>${escapeHtml(page.labels.statObs)}</dt>
+            <dd>${totalObservations}</dd>
+            <small>${escapeHtml(page.labels.statObsSub)}</small>
+          </div>
+          <div class="obs-stat">
+            <dt>${escapeHtml(page.labels.statPreds)}</dt>
+            <dd>${totalPredictions}</dd>
+            <small>${escapeHtml(page.labels.statPredsSub)}</small>
+          </div>
+          <div class="obs-stat">
+            <dt>${escapeHtml(page.labels.statScore)}</dt>
+            <dd>${escapeHtml(manifest.janitorScore ?? 100)}/100</dd>
+            <small>${escapeHtml(page.labels.statScoreSub)}</small>
+          </div>
+        </dl>
 
-      <section class="content-section" id="methodology">
-        <h2>${escapeHtml(page.labels.methodology)}</h2>
-        <p>${escapeHtml(page.labels.methodologyCopy)}</p>
-        <p>${escapeHtml(page.labels.araduNote)} <a href="${page.projects}aradu-zero/">ARADU ZERO</a></p>
-      </section>
+        <div class="obs-legend" aria-label="${escapeHtml(page.labels.legendTitle)}">
+          <span class="obs-legend-label">${escapeHtml(page.labels.legendTitle)}</span>
+          <span class="obs-badge obs-badge--fact">${escapeHtml(page.labels.claims.verified_fact)}</span>
+          <span class="obs-badge obs-badge--estimate">${escapeHtml(page.labels.claims.independent_estimate)}</span>
+          <span class="obs-badge obs-badge--company">${escapeHtml(page.labels.claims.company_reported)}</span>
+          <span class="obs-badge obs-badge--analysis">${escapeHtml(page.labels.claims.analysis)}</span>
+        </div>
+
+        <nav class="obs-tabs" aria-label="${escapeHtml(page.labels.tabsNav)}">
+${tabsHtml}
+        </nav>
+
+${dossiersHtml}
+
+${upcomingHtml}
+
+        <section class="obs-methodology" id="methodology">
+          <h2>${escapeHtml(page.labels.methodology)}</h2>
+          <p>${escapeHtml(page.labels.methodologyCopy)}</p>
+          <p>${escapeHtml(page.labels.engineCopy)}</p>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">

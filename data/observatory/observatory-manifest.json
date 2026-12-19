@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-19T02:36:48.585Z",
+  "exportedAt": "2026-12-19T02:45:22.650Z",
   "janitorScore": 100,
   "topics": [
     {
@@ -9,6 +9,14 @@
       "observationCount": 5,
       "timelineCount": 1,
       "predictionCount": 1
+    },
+    {
+      "slug": "ai-data-center-power-water-and-foundry-concentra",
+      "title": "AI Data Center Power, Water, and Foundry Concentration (2024-2028)",
+      "domain": "AI Economics and Structural Research",
+      "observationCount": 0,
+      "timelineCount": 0,
+      "predictionCount": 0
     },
     {
       "slug": "ai-film-animation-hollywood-labor",
@@ -35,12 +43,28 @@
       "predictionCount": 2
     },
     {
+      "slug": "entry-level-knowledge-work-compression-in-ai-exp",
+      "title": "Entry-Level Knowledge-Work Compression in AI-Exposed Occupations (2022-2028)",
+      "domain": "AI Economics and Structural Research",
+      "observationCount": 0,
+      "timelineCount": 0,
+      "predictionCount": 0
+    },
+    {
       "slug": "hyperscaler-ai-capex-surge",
       "title": "Hyperscaler AI Infrastructure CapEx Surge (2022–2026)",
       "domain": "Macro & Capital Markets",
       "observationCount": 5,
       "timelineCount": 2,
       "predictionCount": 1
+    },
+    {
+      "slug": "u-s-china-frontier-convergence-and-model-opacity",
+      "title": "U.S.-China Frontier Convergence and Model Opacity (2024-2028)",
+      "domain": "AI Economics and Structural Research",
+      "observationCount": 0,
+      "timelineCount": 0,
+      "predictionCount": 0
     }
   ]
 }

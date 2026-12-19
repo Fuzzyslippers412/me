@@ -8,6 +8,20 @@
     "start_year": 2022,
     "updated_at": "2026-12-19 00:24:56"
   },
+  "theses": [
+    {
+      "id": "thesis-cyber-household-surge",
+      "title": "Doubling Cybercrime Losses Make Local-First Home Security Essential",
+      "statement": "Reported FBI IC3 losses doubled from $10.3B (2022) to $20.9B (2025), making consumer network hygiene, Wi-Fi segmentation, and local-first household data ownership urgent—though better reporting awareness explains part of the rise.",
+      "supportingIds": [
+        "obs-ic3-2025"
+      ],
+      "contradictingIds": [
+        "obs-ic3-2022",
+        "obs-mxtsffoa"
+      ]
+    }
+  ],
   "observations": [
     {
       "id": "obs-ic3-2022",

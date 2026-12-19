@@ -8,6 +8,23 @@
     "start_year": 2022,
     "updated_at": "2026-12-19 00:24:56"
   },
+  "theses": [
+    {
+      "id": "thesis-aaa-unbundling",
+      "title": "The Unbundling of the $200M+ AAA Studio Model",
+      "statement": "Traditional $200M+ AAA production is fracturing under runaway budgets and multi-year layoff waves while AI tooling spreads across studios—yet surging storefront supply (12,220 to 21,138 Steam releases) and rising developer backlash (30% negative sentiment) show that distribution moats and creative trust are becoming harder to replace.",
+      "supportingIds": [
+        "obs-cma-aaa-baseline-2023",
+        "obs-gdc-ai-use-2025",
+        "obs-layoffs-2024"
+      ],
+      "contradictingIds": [
+        "obs-gdc-ai-neg-2025",
+        "obs-mxtsff28",
+        "obs-steam-2025"
+      ]
+    }
+  ],
   "observations": [
     {
       "id": "obs-layoffs-2022",

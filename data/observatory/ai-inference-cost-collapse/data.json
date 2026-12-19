@@ -8,6 +8,19 @@
     "start_year": 2022,
     "updated_at": "2026-12-19 00:24:56"
   },
+  "theses": [
+    {
+      "id": "thesis-inference-commoditization",
+      "title": "Commodity Intelligence Shifts Value to Verification & Routing",
+      "statement": "A 280x collapse in baseline LLM token cost ($20.00 to $0.07/1M) commoditizes raw text generation, shifting differentiation toward verifiable receipts, local privacy, and latency-aware routing—though frontier test-time reasoning still commands premium pricing.",
+      "supportingIds": [
+        "obs-inf-cost-2024"
+      ],
+      "contradictingIds": [
+        "obs-inf-cost-2022"
+      ]
+    }
+  ],
   "observations": [
     {
       "id": "obs-inf-cost-2022",

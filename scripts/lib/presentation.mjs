@@ -80,7 +80,7 @@ export function enhancePresentation(html, { lang, route, config, project, projec
     html = html.replace(/\s*<\/main>/, `${related}    </main>`);
   }
 
-  const isReadingPage = project || (route !== config.research && route.includes("/research/")) || /class="update-note-view"/.test(html);
+  const isReadingPage = project || (route !== config.research && route !== `${config.research}observatory/` && route.includes("/research/")) || /class="update-note-view"/.test(html);
   // Introduce the project before its architecture. Keep the same order in the DOM
   // for sighted readers, keyboard navigation and assistive technology.
   if (project) {
