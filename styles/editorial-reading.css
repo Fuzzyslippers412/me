@@ -265,7 +265,7 @@
 /* Index heading and linked project prints. */
 .projects-index main.page {width:min(var(--width),calc(100% - var(--gutter) * 2));display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:30px;padding-top:clamp(30px,4vw,58px)}
 .projects-index main.page > h1 {font:italic 400 clamp(60px,7.65vw,109px)/.97 var(--serif);letter-spacing:-.055em;margin:0;padding-right:.1em}
-.projects-index .index-jumps {display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(18px,2.6vw,40px);justify-self:end}
+.projects-index .index-jumps {display:flex;flex-wrap:wrap;align-items:center;gap:4px clamp(18px,2.6vw,34px);justify-self:start}
 .index-jumps a {min-height:44px;display:inline-flex;align-items:center;font-size:16px;font-weight:500;text-decoration:none}
 .index-jumps a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:8px}
 .projects-index .page > :is(.breadcrumbs,.page-meta),.projects-index .directory-heading:first-child {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}

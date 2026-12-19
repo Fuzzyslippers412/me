@@ -30,6 +30,73 @@ const publicRepos = {
   mycasapro: "https://github.com/Fuzzyslippers412/Mycasapro"
 };
 
+const computingCategories = {
+  en: {
+    kinfolio: "Entity resolution & archives",
+    "door-notes": "Historical knowledge graphs",
+    "theo-farm": "Regulatory RAG & agronomy",
+    mudeca: "Multilingual civic platform",
+    "aradu-zero": "Unreal Engine & animation",
+    home: "Local-first hub & Android TV",
+    galidima: "Local LLM & SQLite memory",
+    "au-jour-le-jour": "Local-first personal finance",
+    mycasapro: "Go ops & scoped guest auth",
+    "liga-do-povo": "Geospatial directory & booking",
+    respometer: "Revision-aware event analysis",
+    chattypatty: "Distributed LLM inference (Go)",
+    "soundcheck-ai": "Financial filing analysis",
+    ghostprotocol: "Zero-knowledge private transfers"
+  },
+  it: {
+    kinfolio: "Risoluzione entità e archivi",
+    "door-notes": "Grafi di conoscenza storica",
+    "theo-farm": "RAG normativo e agronomia",
+    mudeca: "Piattaforma civica multilingue",
+    "aradu-zero": "Unreal Engine e animazione",
+    home: "Hub local-first e Android TV",
+    galidima: "LLM locale e memoria SQLite",
+    "au-jour-le-jour": "Finanza personale local-first",
+    mycasapro: "Operazioni in Go e inviti",
+    "liga-do-povo": "Directory geospaziale",
+    respometer: "Analisi eventi con revisioni",
+    chattypatty: "Inferenza LLM distribuita (Go)",
+    "soundcheck-ai": "Analisi bilanci e documenti",
+    ghostprotocol: "Trasferimenti privati ZK"
+  },
+  fr: {
+    kinfolio: "Résolution d’entités et archives",
+    "door-notes": "Graphes historiques",
+    "theo-farm": "RAG réglementaire et agronomie",
+    mudeca: "Plateforme civique multilingue",
+    "aradu-zero": "Unreal Engine et animation",
+    home: "Hub local-first et Android TV",
+    galidima: "LLM local et mémoire SQLite",
+    "au-jour-le-jour": "Finances personnelles locales",
+    mycasapro: "Opérations Go et accès invités",
+    "liga-do-povo": "Annuaire géospatial",
+    respometer: "Analyse d’événements révisable",
+    chattypatty: "Inférence LLM distribuée (Go)",
+    "soundcheck-ai": "Analyse de comptes publics",
+    ghostprotocol: "Transferts privés ZK"
+  },
+  pt: {
+    kinfolio: "Resolução de entidades e arquivos",
+    "door-notes": "Grafos de conhecimento histórico",
+    "theo-farm": "RAG regulamentar e agronomia",
+    mudeca: "Plataforma cívica multilingue",
+    "aradu-zero": "Unreal Engine e animação",
+    home: "Hub local-first e Android TV",
+    galidima: "LLM local e memória SQLite",
+    "au-jour-le-jour": "Finanças pessoais local-first",
+    mycasapro: "Operações em Go e convites",
+    "liga-do-povo": "Diretório geoespacial",
+    respometer: "Análise de eventos com revisões",
+    chattypatty: "Inferência LLM distribuída (Go)",
+    "soundcheck-ai": "Análise de relatórios financeiros",
+    ghostprotocol: "Transferências privadas ZK"
+  }
+};
+
 const researchAreaLabels = {
   it: "Area di ricerca",
   en: "Research area",
@@ -175,11 +242,10 @@ export function renderProjectCard(project, lang, route, feature = false, landing
 function renderHomeTab(item, lang) {
   const { slug, name } = item;
   const displayName = slug === "mudeca" ? "MUDECA" : name;
-  const topicId = projectResearchTopic[slug] || "changing-evidence";
-  const area = atlasEditions[lang].topics[topicId][0];
+  const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
   return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}">
         <span class="four-tab-label">${escape(displayName)}</span>
-        <span class="four-topic">${escape(area)}</span>
+        <span class="four-topic">${escape(category)}</span>
       </a>`;
 }
 
