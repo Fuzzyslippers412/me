@@ -112,6 +112,32 @@
       "retrieved_at": "2026-12-18",
       "usage_rights": "U.S. federal government public domain work.",
       "source_sha256": "52edb215f0343cd4603a25afefcffc08f86ffd622e77fd054617b1f169ea709d"
+    },
+    {
+      "id": "obs-mxtsffoa",
+      "observed_date": "2025-12-31",
+      "metric_name": "FTC Consumer Sentinel Reported Imposter Scam Losses (2025)",
+      "claim_type": "verified_fact",
+      "locator": "FTC Press Release (June 15, 2026), Paragraphs 1–3 (2025 Consumer Sentinel Network Imposter Scam & Total Fraud Summary)",
+      "methodology": "Aggregation of voluntary consumer fraud reports submitted to ReportFraud.ftc.gov and federal, state, and local Consumer Sentinel Network enforcement partners for calendar year 2025.",
+      "sample_size": "Full 2025 FTC Consumer Sentinel fraud intake (~1 in 3 fraud reports involved imposter scams; ~$16B total reported consumer fraud losses across all categories, +25% YoY)",
+      "geo_coverage": "United States",
+      "raw_value": 3.5,
+      "raw_value_text": "",
+      "unit": "USD billions (FTC imposter scams)",
+      "derived_value": 3.5,
+      "transformation": "",
+      "limitations_coi": "Captures voluntarily reported consumer losses only (undercounts unreported household victims) and partially overlaps with FBI IC3 complaints; losses stem primarily from social-engineering impersonation over phone, text, email, and search (~$1B business/bank impersonators, ~$920M government impersonators) rather than local network intrusion.",
+      "revision_no": 1,
+      "source_title": "FTC Data Show People Reported Losing $3.5 Billion to Imposter Scams in 2025",
+      "publisher": "Federal Trade Commission (FTC Consumer Sentinel Network)",
+      "author": "FTC Bureau of Consumer Protection",
+      "source_type": "government_data",
+      "source_url": "https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025",
+      "published_at": "2026-06-15",
+      "retrieved_at": "2026-12-19",
+      "usage_rights": "Public domain U.S. federal government publication (17 U.S.C. § 105).",
+      "source_sha256": "dd88d3886addfbcf668414d68366b2dc06f45c8272844f073eec5f32ea7684e9"
     }
   ],
   "timeline": [

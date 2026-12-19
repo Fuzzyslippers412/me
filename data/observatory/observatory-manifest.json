@@ -1,12 +1,12 @@
 {
-  "exportedAt": "2026-12-19T02:35:33.031Z",
+  "exportedAt": "2026-12-19T02:36:48.585Z",
   "janitorScore": 100,
   "topics": [
     {
       "slug": "ai-accelerated-cybercrime-household-risk",
       "title": "AI-Accelerated Cybercrime & Household Financial Risk",
       "domain": "Cybersecurity & Consumer Privacy",
-      "observationCount": 4,
+      "observationCount": 5,
       "timelineCount": 1,
       "predictionCount": 1
     },
@@ -30,7 +30,7 @@
       "slug": "death-of-traditional-video-game-industry",
       "title": "The Death of the Traditional Video Game Industry",
       "domain": "Video Games & Interactive Media",
-      "observationCount": 13,
+      "observationCount": 14,
       "timelineCount": 4,
       "predictionCount": 2
     },
@@ -38,7 +38,7 @@
       "slug": "hyperscaler-ai-capex-surge",
       "title": "Hyperscaler AI Infrastructure CapEx Surge (2022–2026)",
       "domain": "Macro & Capital Markets",
-      "observationCount": 4,
+      "observationCount": 5,
       "timelineCount": 2,
       "predictionCount": 1
     }

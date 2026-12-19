@@ -346,6 +346,32 @@
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public factual storefront counts; attribute SteamDB.",
       "source_sha256": "48ea6ddff545916518ce2e842e13efcaacc0f5c8b716039155d8eb0207b79d0c"
+    },
+    {
+      "id": "obs-mxtsff28",
+      "observed_date": "2026-01-29",
+      "metric_name": "Developers Expecting Negative Industry Impact from Generative AI (2026)",
+      "claim_type": "independent_estimate",
+      "locator": "GDC 2026 State of the Game Industry Official Release Summary, Section: 'Opinions on Generative AI Hit a New Low; Over Half of Game Industry Professionals Think it's Bad for the Industry'",
+      "methodology": "Annual GDC role-customized online survey of game industry professionals across development, art, design, programming, publishing, marketing, and executive roles.",
+      "sample_size": "N=2,300+ game industry professionals",
+      "geo_coverage": "Global (heaviest representation in North America and Europe)",
+      "raw_value": 52,
+      "raw_value_text": "",
+      "unit": "percent of respondents",
+      "derived_value": 52,
+      "transformation": "",
+      "limitations_coi": "Voluntary self-selected industry survey; unfavorable views were highest in visual/technical art (64%), game design/narrative (63%), and game programming (59%), while active workplace gen-AI usage remained 36% overall (30% inside game studios vs. 58% in publishing/marketing/business).",
+      "revision_no": 1,
+      "source_title": "GDC 2026 State of the Game Industry — Official Release Summary",
+      "publisher": "Game Developers Conference (GDC Festival of Gaming / Informa Tech)",
+      "author": "Beth Elderkin / GDC Research Team",
+      "source_type": "industry_report",
+      "source_url": "https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/",
+      "published_at": "2026-01-29",
+      "retrieved_at": "2026-12-19",
+      "usage_rights": "Citation and fair-use statistical reference to public GDC survey release.",
+      "source_sha256": "83382d7c0382df3a0569d839a99077eda585b21b13d78bb39bdd2da98d61af48"
     }
   ],
   "timeline": [

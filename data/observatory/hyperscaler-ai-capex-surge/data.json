@@ -112,6 +112,32 @@
       "retrieved_at": "2026-12-18",
       "usage_rights": "Public domain U.S. government filings.",
       "source_sha256": "c9904fa736d1233d9ee470cf9f767454977b2d3e139f588e15a5e886fd901d3d"
+    },
+    {
+      "id": "obs-mxtsfgee",
+      "observed_date": "2026-06-30",
+      "metric_name": "Microsoft Audited Annual Cash Additions to Property and Equipment (FY2026)",
+      "claim_type": "verified_fact",
+      "locator": "Form 10-K (FY2026, Accession No. 0001193125-26-323660), Part II, Item 8 — Cash Flows Statements (In millions): Investing — Additions to property and equipment",
+      "methodology": "U.S. GAAP audited Consolidated Statements of Cash Flows line item measuring cash outflows for property, equipment, and datacenter infrastructure during fiscal year ended June 30, 2026.",
+      "sample_size": "Consolidated global operations of Microsoft Corporation (FY2026 vs. $64,551M in FY2025 and $44,477M in FY2024)",
+      "geo_coverage": "Global infrastructure footprint (USD)",
+      "raw_value": 115948,
+      "raw_value_text": "",
+      "unit": "USD millions (cash PP&E additions)",
+      "derived_value": 115948,
+      "transformation": "",
+      "limitations_coi": "Microsoft fiscal year ends June 30 rather than December 31; represents cash PP&E additions excluding non-cash finance lease additions ($443,506M total future lease obligations and $194,060M purchase commitments disclosed in Part II, Item 7, p. 44) and combines AI training/inference clusters with general cloud and corporate facilities.",
+      "revision_no": 1,
+      "source_title": "Microsoft Corporation Form 10-K for the Fiscal Year Ended June 30, 2026",
+      "publisher": "U.S. SEC EDGAR",
+      "author": "Microsoft Corporation",
+      "source_type": "audited_filing",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "published_at": "2026-07-29",
+      "retrieved_at": "2026-12-19",
+      "usage_rights": "Public domain U.S. SEC regulatory filing.",
+      "source_sha256": "02afe5bdd8af324481b7aad4fc18b27dbca4386de698434040128f8aca02e123"
     }
   ],
   "timeline": [
