@@ -897,10 +897,10 @@ for (const [homeFile, projectsFile] of [
     }
     if (projectCards.get(project.slug) !== normalizeText(escapeHtml(indexCopy))) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
   }
-  if (homeCards.size !== selectedProjects.length) errors.push(`${homeFile}: unexpected homepage selection count`);
+  if (homeCards.size !== projectData.projects.length) errors.push(`${homeFile}: unexpected homepage selection count`);
   if ((homeHtml.match(/class="project-media project-media--exhibit"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected five flagship product figures`);
-  if (!homeHtml.includes('<section class="research-interlude" id="engineering"') || !homeHtml.includes(`${projectData.projects.find((project) => project.slug === "home")?.name}</a></h3>`) || !homeHtml.includes("Galidima</a></h3>") || !homeHtml.includes("Au Jour Le Jour</a></h3>")) {
-    errors.push(`${homeFile}: missing dedicated engineering section`);
+  if (!homeHtml.includes('<section class="research-interlude" id="research"') || !homeHtml.includes(`${projectData.projects.find((project) => project.slug === "home")?.name}</a></h3>`) || !homeHtml.includes("Galidima</a></h3>") || !homeHtml.includes("Au Jour Le Jour</a></h3>")) {
+    errors.push(`${homeFile}: missing unified research section or core projects`);
   }
   if (/\/Users\/|(?:^|\D)(?:10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.)|BEGIN [A-Z ]*PRIVATE KEY|ssh-(?:rsa|ed25519)/i.test(homeHtml)) errors.push(`${homeFile}: homepage exposes private information`);
   if (projectCards.size !== projectData.projects.length) errors.push(projectsFile + ": unexpected project count");

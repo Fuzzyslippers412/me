@@ -1,8 +1,41 @@
-import { araduFeature } from "./aradu-zero.mjs";
 import { editorial, publicProjectSite, readData } from "./editorial-content.mjs";
 import { renderResearchNotes } from "./research-notes.mjs";
+import { atlasEditions } from "./field-research.mjs";
+import { studyArt } from "./study-art.mjs";
 export const selectedProjects = editorial.selectedProjects;
 const exhibitEditions = await readData("home-exhibits");
+
+const projectResearchTopic = {
+  kinfolio: "changing-evidence",
+  "door-notes": "changing-evidence",
+  "theo-farm": "changing-evidence",
+  mudeca: "changing-evidence",
+  "aradu-zero": "changing-evidence",
+  home: "local-state",
+  galidima: "local-inference",
+  "au-jour-le-jour": "local-state",
+  mycasapro: "local-state",
+  "liga-do-povo": "changing-evidence",
+  respometer: "changing-evidence",
+  chattypatty: "bounded-context",
+  "soundcheck-ai": "changing-evidence",
+  ghostprotocol: "private-state"
+};
+
+const publicRepos = {
+  kinfolio: "https://github.com/Fuzzyslippers412/kinfolio-skill",
+  "door-notes": "https://github.com/Fuzzyslippers412/pipeline-map-open",
+  "au-jour-le-jour": "https://github.com/Fuzzyslippers412/AuJourLeJour",
+  chattypatty: "https://github.com/Fuzzyslippers412/ChattyPatty",
+  mycasapro: "https://github.com/Fuzzyslippers412/Mycasapro"
+};
+
+const researchAreaLabels = {
+  it: "Area di ricerca",
+  en: "Research area",
+  fr: "Axe de recherche",
+  pt: "Área de investigação"
+};
 
 export const homeCopy = (lang) => {
   if (!editorial.locales[lang]) throw new Error(`Missing homepage language: ${lang}`);
@@ -139,12 +172,14 @@ export function renderProjectCard(project, lang, route, feature = false, landing
       </article>`;
 }
 
-function renderExhibitTab(project, edition) {
-  const { slug } = project;
-  const name = slug === "mudeca" ? "MUDECA" : project.name;
+function renderHomeTab(item, lang) {
+  const { slug, name } = item;
+  const displayName = slug === "mudeca" ? "MUDECA" : name;
+  const topicId = projectResearchTopic[slug] || "changing-evidence";
+  const area = atlasEditions[lang].topics[topicId][0];
   return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}">
-        <span class="four-tab-label">${escape(name)} <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">${escape(edition[slug].topic)}</span>
+        <span class="four-tab-label">${escape(displayName)}</span>
+        <span class="four-topic">${escape(area)}</span>
       </a>`;
 }
 
@@ -161,40 +196,81 @@ export function exhibitInfo(project, lang, config) {
   return { copy, status, url, media, action };
 }
 
-function renderExhibitPanel(project, lang, config) {
-  const { slug } = project;
-  const { copy, status, url, media, action } = exhibitInfo(project, lang, config);
-  const resources = renderProjectLinks(project, lang, { className: "four-resource" });
-  const aside = project.feature ? renderFeatureAside(project, lang) : "";
-  return `<article id="${slug}" class="four-panel" data-project="${slug}" data-state="${escape(project.status.toLowerCase())}" aria-labelledby="story-${slug}">
+function renderUnifiedPanel(item, lang, config) {
+  const text = homeCopy(lang);
+  const { slug, name } = item;
+  const topicId = projectResearchTopic[slug] || "changing-evidence";
+  const topicName = atlasEditions[lang].topics[topicId][0];
+  const researchHref = `${config.research}#${topicId}`;
+  const isSelected = selectedProjects.includes(slug);
+  const isGalidima = slug === "galidima";
+
+  if (isSelected) {
+    const { copy, status, url, media, action } = exhibitInfo(item, lang, config);
+    const resources = renderProjectLinks(item, lang, { className: "four-resource" });
+    const aside = item.feature ? renderFeatureAside(item, lang) : "";
+    return `<article id="${slug}" class="four-panel" data-project="${slug}" data-state="${escape(item.status.toLowerCase())}" aria-labelledby="story-${slug}">
         <div class="four-panel-copy">
-          <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(project.name)}</a></h3><span>${escape(status)}</span></div>
+          <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3><span>${escape(status)}</span></div>
+          <p class="four-area"><span class="four-area-label">${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
           <p class="four-example">${escape(copy.detail)}</p>
           <div class="four-links"><a class="four-action" href="${escape(action)}">${escape(copy.action)}</a><a class="four-study" href="${url}">${editionCopy[lang].study} <span aria-hidden="true">→</span></a></div>
           <details class="four-resources"><summary>${editionCopy[lang].links}</summary>
-            <p>${escape(project.summary[lang])}</p>
+            <p>${escape(item.summary[lang])}</p>
             <div class="four-links">${resources}</div>${aside}
           </details>
         </div>
-        ${renderProjectMedia(project, lang, "exhibit", media)}
+        ${renderProjectMedia(item, lang, "exhibit", media)}
+      </article>`;
+  }
+
+  const url = isGalidima ? `${config.research}galidima/` : `${config.projects}${slug}/`;
+  const status = isGalidima ? text.galidimaLabel : (text.statuses[item.status] || item.status);
+  const summary = isGalidima ? (text.engineeringDetails?.galidima || text.galidimaDescription) : item.summary[lang];
+  const site = isGalidima ? null : publicProjectSite(item);
+  const repo = publicRepos[slug];
+  const primaryAction = site
+    ? `<a class="four-action" href="${escape(site)}" target="_blank" rel="noopener">${escape(text.site)} <span aria-hidden="true">↗</span></a>`
+    : `<a class="four-action" href="${url}">${escape(isGalidima ? text.reading : editionCopy[lang].study)} <span aria-hidden="true">→</span></a>`;
+  const secondaryAction = site
+    ? `<a class="four-study" href="${url}">${editionCopy[lang].study} <span aria-hidden="true">→</span></a>`
+    : "";
+  const repoAction = repo
+    ? `<a class="four-study" href="${escape(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
+    : "";
+
+  return `<article id="${slug}" class="four-panel"${isGalidima ? ' data-note="galidima"' : ` data-project="${slug}"`} aria-labelledby="story-${slug}">
+        <div class="four-panel-copy">
+          <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3><span>${escape(status)}</span></div>
+          <p class="four-area"><span class="four-area-label">${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
+          <p class="four-example">${escape(summary)}</p>
+          <div class="four-links">${primaryAction}${secondaryAction}${repoAction}</div>
+        </div>
+        <figure class="project-media project-media--print"><a href="${url}" aria-label="${escape(name)}">${studyArt(slug, lang)}</a></figure>
       </article>`;
 }
 
 export function renderPersonalHome(html, { lang, config, projectData }) {
   const text = homeCopy(lang);
   const edition = exhibitEditions[lang];
-  const projects = selectedProjects.map((slug) => projectData.projects.find((project) => project.slug === slug));
-  if (projects.some((project) => !project?.summary?.[lang])) throw new Error(`Missing selected-project content for ${lang}`);
+  const bySlug = new Map(projectData.projects.map((p) => [p.slug, p]));
+  const orderedSlugs = [
+    ...selectedProjects,
+    "home",
+    "galidima",
+    "au-jour-le-jour",
+    ...editorial.projectOrder.filter((s) => !selectedProjects.includes(s) && !["home", "au-jour-le-jour"].includes(s))
+  ];
+  const items = orderedSlugs
+    .map((slug) => slug === "galidima" ? { slug: "galidima", name: "Galidima" } : bySlug.get(slug))
+    .filter(Boolean);
+  if (selectedProjects.some((s) => !bySlug.get(s)?.summary?.[lang])) throw new Error(`Missing selected-project content for ${lang}`);
   const updates = html.match(/<section class="updates"[\s\S]*?<\/section>/)?.[0];
   const stats = [...html.matchAll(/<p class="section-note"[^>]*>[\s\S]*?<\/p>/g)].find(([paragraph]) => paragraph.includes("data-github-contribs"))?.[0];
   if (!updates || !stats) throw new Error(`Missing activity fallback in ${lang} homepage`);
-  const articleUrl = `${config.research}galidima/`;
-  const home = projectData.projects.find((project) => project.slug === "home");
-  const auJour = projectData.projects.find((project) => project.slug === "au-jour-le-jour");
-  if (!home?.summary?.[lang] || !auJour?.summary?.[lang]) throw new Error(`Missing engineering-project content for ${lang}`);
-  const engineeringDetails = text.engineeringDetails || {};
+
   const main = `<main id="main-content">
-      <section class="introduction" id="home">
+      <section class="introduction" id="intro">
         <div class="field-layout">
           <div class="four-masthead">
             <h1>Armel <em>Tenkiang</em></h1>
@@ -203,32 +279,18 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
             <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
           </div>
           <div class="four-gallery" role="group" aria-label="${escape(edition.choose)}">
-            <img src="/media/atlas/landscape.svg" width="860" height="512" alt="${escape(edition.landscape)}" fetchpriority="high" />
-            ${projects.map((project) => renderExhibitTab(project, edition)).join("\n")}
+            ${items.map((item) => renderHomeTab(item, lang)).join("\n            ")}
           </div>
         </div>
       </section>
 
       <section class="selected-work" id="projects" aria-labelledby="selected-work-title">
         <h2 id="selected-work-title">${escape(edition.heading)}</h2>
-        <div class="four-details">${projects.map((project) => renderExhibitPanel(project, lang, config)).join("\n")}</div>
+        <div class="four-details">${items.map((item) => renderUnifiedPanel(item, lang, config)).join("\n")}</div>
         <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
       </section>
 
-      <section class="research-interlude" id="engineering" aria-labelledby="engineering-title">
-        <div class="research-copy">
-          <h2 id="engineering-title">${escape(text.engineering)}</h2>
-          <div class="engineering-grid">
-            <article class="engineering-card"><span class="tag">${text.statuses[home.status] || escape(home.status)}</span><h3><a href="${config.projects}home/">Home</a></h3><p>${escape(engineeringDetails.home || home.summary[lang])}</p></article>
-            <article class="engineering-card"><span class="tag">${text.galidimaLabel}</span><h3><a href="${articleUrl}">Galidima</a></h3><p>${escape(engineeringDetails.galidima || text.galidimaDescription)}</p></article>
-            <article class="engineering-card"><span class="tag">${text.statuses[auJour.status] || escape(auJour.status)}</span><h3><a href="${config.projects}au-jour-le-jour/">Au Jour Le Jour</a></h3><p>${escape(engineeringDetails.auJourLeJour || auJour.summary[lang])}</p></article>
-          </div>
-        </div>
-      </section>
-
-      ${araduFeature(lang, config.projects)}
-
-      <section class="atlas-reflection" aria-labelledby="reflection-title">
+      <section class="research-interlude" id="research" aria-labelledby="reflection-title">
         <div class="research-copy">
           <div class="four-research">
             <div><h2 id="reflection-title">${escape(edition.question)}</h2><p>${escape(edition.prompt)}</p></div>

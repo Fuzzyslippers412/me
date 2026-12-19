@@ -105,11 +105,11 @@ test("page-copy preflight permits localized pages and deliberate non-indexable a
 
 for (const lang of locales) {
   const config = configFor(lang);
-  test(`${lang}: homepage presents four flagship projects and a dedicated engineering section`, async () => {
+  test(`${lang}: homepage presents unified project switcher and six clean sections`, async () => {
     const html = await read(fileFor(config.home));
     assert.match(html, /<h1>Armel <em>Tenkiang<\/em><\/h1>/);
     const sections = [...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "aradu-feature", "atlas-reflection", "updates", "listening", "personal-end"]);
+    assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "updates", "listening", "personal-end"]);
     assert.ok(html.includes(`href="${config.research}observatory/"`), `Missing homepage Observatory link for ${lang}`);
     assert.equal((html.match(/class="boundary-figure"/g) || []).length, 0);
     assert.equal((html.match(/class="project-aside"/g) || []).length, 1);
@@ -118,11 +118,11 @@ for (const lang of locales) {
     assert.equal((html.match(/class="update-date"/g) || []).length, 5);
     const cards = [...html.matchAll(/<article[^>]+data-project="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(selectedProjects, ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero"]);
-    assert.deepEqual(cards, selectedProjects);
+    assert.equal(cards.length, projectData.projects.length);
     assert.equal((html.match(/class="project-media project-media--exhibit"/g) || []).length, 5);
     for (const slug of selectedProjects) assert.ok(html.includes(`data-project-media="${slug}"`));
-    assert.match(html, /<section class="research-interlude" id="engineering"/);
-    for (const name of ["Home", "Galidima", "Au Jour Le Jour"]) assert.match(html, new RegExp(`<h3><a [^>]*>${name}<\\/a><\\/h3>`));
+    assert.match(html, /<section class="research-interlude" id="research"/);
+    for (const name of ["Home", "Galidima", "Au Jour Le Jour"]) assert.match(html, new RegExp(`<h3\\b[^>]*><a [^>]*>${name}<\\/a><\\/h3>`));
     assert.equal(enhancePresentation(html, { lang, route: config.home, config, projectData, expertiseData }), html);
     assert.doesNotMatch(html, /class="hero-panel"|class="now"|class="contact"/);
     const playlists = [...html.matchAll(/href="(https:\/\/soundcloud.com\/armel-tenkiang\/sets\/[^\"]+)"/g)].map((match) => match[1]);
