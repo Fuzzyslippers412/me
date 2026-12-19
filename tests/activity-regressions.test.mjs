@@ -231,8 +231,8 @@ test("a provider outage retains verified entries and reports the check attempt h
   assert.equal(after.latest_item_at, before.latest_item_at);
 });
 
-const pages = ["index.html", "en/index.html", "fr/index.html", "pt/index.html",
-  "about/index.html", "en/about/index.html", "fr/about/index.html", "pt/about/index.html", "updates/index.html"];
+const pages = ["it/updates/index.html", "updates/index.html", "fr/updates/index.html", "pt/updates/index.html",
+  "about/index.html", "en/about/index.html", "fr/about/index.html", "pt/about/index.html"];
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const literal = "Literal $1 $2 $& $` $' $$ <em>not markup</em>";
@@ -264,7 +264,9 @@ for (const translated of [false, true]) {
           const lang = ["it", "en", "fr", "pt"][index];
           assert.ok(html.includes(escape(translated ? titles[lang] : `${literal} 0`)), file);
           assert.equal((html.match(/<ul class="updates-list" data-updates>/g) || []).length, 1, file);
-          assert.equal((html.match(/class="update-date"/g) || []).length, 5, file);
+          const listBlock = html.match(/<ul class="updates-list" data-updates>[\s\S]*?<\/ul>/)?.[0] || "";
+          assert.equal((listBlock.match(/class="update-date"/g) || []).length, 5, file);
+        } else {
           assert.ok(html.includes('datetime="$1"'), file);
         }
         assert.ok(!html.includes('<span class="update-title">Literal <ul'), file);

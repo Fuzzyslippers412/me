@@ -36,8 +36,9 @@ function expectedStyles(route) {
   if (path === "/projects/") return [...base, "/styles/illustrated-shell.css", "/styles/illustrated-index.css"];
   if (path.startsWith("/projects/") || path === "/research/galidima/") {
     if (path === "/projects/kinfolio/") base.push("/styles/kinfolio-source.css");
-    if (path === "/projects/aradu-zero/") base.push("/styles/aradu-zero.css");
-    return [...base, "/styles/illustrated-shell.css", "/styles/illustrated-studies.css"];
+    const out = [...base, "/styles/illustrated-shell.css", "/styles/illustrated-studies.css"];
+    if (path === "/projects/aradu-zero/") out.push("/styles/aradu-zero.css");
+    return out;
   }
   const type = ["/", "/about/"].includes(path) ? "landings" : path === "/research/" ? "research" : "reading";
   const styles = ["/style.css", "/styles/editorial-shell.css", "/styles/editorial-" + type + ".css"];

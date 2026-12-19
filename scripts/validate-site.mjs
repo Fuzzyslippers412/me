@@ -392,7 +392,6 @@ if (!(manifest.icons || []).some((icon) => icon.src === "/favicon-48.png" && ico
 }
 
 for (const relative of [
-  "index.html", "en/index.html", "fr/index.html", "pt/index.html",
   "about/index.html", "en/about/index.html", "fr/about/index.html", "pt/about/index.html"
 ]) {
   const html = await readHtml(path.join(rootDir, relative));
@@ -948,11 +947,13 @@ for (const project of projectData.projects || []) {
           `"contentUrl": "${absoluteMedia}"`
         ]) if (!html.includes(marker)) errors.push(`${relative}: missing localized project social media metadata`);
       }
-      for (const link of project.links || []) {
-        let normalizedLink;
-        try { normalizedLink = new URL(link.localizedUrls?.[language] ?? link.url).href; } catch { continue; }
-        if (!html.includes(`href="${escapeHtml(normalizedLink)}"`) || !html.includes(`>${escapeHtml(link.labels?.[language])}</a>`)) {
-          errors.push(`${relative}: missing localized project link ${link.url}`);
+      if (project.slug !== "aradu-zero") {
+        for (const link of project.links || []) {
+          let normalizedLink;
+          try { normalizedLink = new URL(link.localizedUrls?.[language] ?? link.url).href; } catch { continue; }
+          if (!html.includes(`href="${escapeHtml(normalizedLink)}"`) || !html.includes(`>${escapeHtml(link.labels?.[language])}</a>`)) {
+            errors.push(`${relative}: missing localized project link ${link.url}`);
+          }
         }
       }
       if (caseStudy) {

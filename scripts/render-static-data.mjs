@@ -13,15 +13,14 @@ updates.items = (updates.items || []).map(withActivityTitles);
 await writeFileAtomically(path.join(rootDir, "data/updates.json"), `${JSON.stringify(updates, null, 2)}\n`, "utf8");
 
 const pages = [
-  ["index.html", "it-IT"],
-  ["en/index.html", "en-US"],
-  ["fr/index.html", "fr-FR"],
-  ["pt/index.html", "pt-PT"],
+  ["it/updates/index.html", "it-IT"],
+  ["updates/index.html", "en-US"],
+  ["fr/updates/index.html", "fr-FR"],
+  ["pt/updates/index.html", "pt-PT"],
   ["about/index.html", "it-IT"],
   ["en/about/index.html", "en-US"],
   ["fr/about/index.html", "fr-FR"],
-  ["pt/about/index.html", "pt-PT"],
-  ["updates/index.html", "en-US"]
+  ["pt/about/index.html", "pt-PT"]
 ];
 
 const escapeHtml = (value) => String(value ?? "")

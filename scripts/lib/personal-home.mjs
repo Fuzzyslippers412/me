@@ -97,6 +97,13 @@ const computingCategories = {
   }
 };
 
+const updatesLabels = {
+  it: "Aggiornamenti di programmazione",
+  en: "Programming updates",
+  fr: "Notes de programmation",
+  pt: "Atualizações de programação"
+};
+
 const researchAreaLabels = {
   it: "Area di ricerca",
   en: "Research area",
@@ -331,9 +338,6 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
     .map((slug) => slug === "galidima" ? { slug: "galidima", name: "Galidima" } : bySlug.get(slug))
     .filter(Boolean);
   if (selectedProjects.some((s) => !bySlug.get(s)?.summary?.[lang])) throw new Error(`Missing selected-project content for ${lang}`);
-  const updates = html.match(/<section class="updates"[\s\S]*?<\/section>/)?.[0];
-  const stats = [...html.matchAll(/<p class="section-note"[^>]*>[\s\S]*?<\/p>/g)].find(([paragraph]) => paragraph.includes("data-github-contribs"))?.[0];
-  if (!updates || !stats) throw new Error(`Missing activity fallback in ${lang} homepage`);
 
   const main = `<main id="main-content">
       <section class="introduction" id="intro">
@@ -363,13 +367,12 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
             <div class="four-research-links">
               <a class="four-index" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
               <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
+              <a class="four-index" href="${config.research}#technical-notes">${escape(text.related)} <span aria-hidden="true">→</span></a>
+              <a class="four-index" href="${config.updates}">${escape(updatesLabels[lang])} <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <div class="engineering-notes"><h3>${text.related}</h3>${renderResearchNotes(lang)}</div>
         </div>
       </section>
-
-      ${updates.replace(/\s*<a class="updates-archive"[^>]*>[\s\S]*?<\/a>/g, "").replace(/\s*<details class="activity-stats">[\s\S]*?<\/details>/g, "").replace("</section>", `  <a class="updates-archive" href="${config.updates}">${text.archive}</a>\n        <details class="activity-stats"><summary>${text.activity}</summary>${stats}</details>\n      </section>`)}
 
       <section class="listening" id="listening" aria-labelledby="listening-title">
         <div class="listening-intro"><h2 id="listening-title">${text.listening}</h2><p>${text.music}</p></div>

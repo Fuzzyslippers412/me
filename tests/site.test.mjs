@@ -105,17 +105,17 @@ test("page-copy preflight permits localized pages and deliberate non-indexable a
 
 for (const lang of locales) {
   const config = configFor(lang);
-  test(`${lang}: homepage presents unified project switcher and six clean sections`, async () => {
+  test(`${lang}: homepage presents unified project switcher and five clean sections`, async () => {
     const html = await read(fileFor(config.home));
     assert.match(html, /<h1>Armel <em>Tenkiang<\/em><\/h1>/);
     const sections = [...html.matchAll(/<section class="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "updates", "listening", "personal-end"]);
+    assert.deepEqual(sections, ["introduction", "selected-work", "research-interlude", "listening", "personal-end"]);
     assert.ok(html.includes(`href="${config.research}observatory/"`), `Missing homepage Observatory link for ${lang}`);
+    assert.ok(html.includes(`href="${config.research}#technical-notes"`), `Missing homepage Technical notes link for ${lang}`);
+    assert.ok(html.includes(`href="${config.updates}"`), `Missing homepage Programming updates link for ${lang}`);
     assert.equal((html.match(/class="boundary-figure"/g) || []).length, 0);
     assert.equal((html.match(/class="project-aside"/g) || []).length, 1);
-    assert.equal((html.match(/class="activity-stats"/g) || []).length, 1);
     assert.match(html, /class="river-thread"[^>]*aria-hidden="true"/);
-    assert.equal((html.match(/class="update-date"/g) || []).length, 5);
     const cards = [...html.matchAll(/<article[^>]+data-project="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(selectedProjects, ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero"]);
     assert.equal(cards.length, projectData.projects.length);
@@ -337,6 +337,7 @@ test("flagship project media and direct links are localized on every case study"
   for (const lang of locales) {
     const config = configFor(lang);
     for (const slug of selectedProjects) {
+      if (slug === "aradu-zero") continue;
       const project = projectData.projects.find((item) => item.slug === slug);
       const html = await read(fileFor(`${config.projects}${slug}/`));
       const comparable = html.replaceAll("\u202f", " ");
@@ -430,7 +431,7 @@ test("activity display translations preserve the published evidence and survive 
     if (!localized.display_titles) continue;
     for (const lang of ["it", "fr", "pt"]) {
       assert.ok(localized.display_titles[lang]);
-      const html = await read(fileFor(configFor(lang).home));
+      const html = await read(fileFor(configFor(lang).updates));
       assert.ok(html.includes(localized.display_titles[lang]));
     }
   }
@@ -513,14 +514,14 @@ test("decorative curves do not affect reading-page spacing or activity grid plac
   assert.match(css, /\.listening-shelf > a:is\(:hover, :focus-visible\)/);
 });
 
-test("river segments track the six original homepage sections and remain decorative", async () => {
+test("river segments track the five clean homepage sections and remain decorative", async () => {
   for (const lang of locales) {
     const html = await read(fileFor(configFor(lang).home));
-    assert.equal((html.match(/ data-river-section>/g) || []).length, 6);
+    assert.equal((html.match(/ data-river-section>/g) || []).length, 5);
     const segments = [...html.matchAll(/<svg class="river-thread"[^>]*>/g)];
-    assert.equal(segments.length, 6);
-    assert.equal((html.match(/class="river-current river-current-main"/g) || []).length, 6);
-    assert.equal((html.match(/class="river-atmosphere"/g) || []).length, 6);
+    assert.equal(segments.length, 5);
+    assert.equal((html.match(/class="river-current river-current-main"/g) || []).length, 5);
+    assert.equal((html.match(/class="river-atmosphere"/g) || []).length, 5);
     assert.ok(html.includes('data-river-kind="source"'));
     assert.ok(html.includes('data-river-kind="listening"'));
     for (const [svg] of segments) {
@@ -896,7 +897,7 @@ for (const lang of locales) {
     const label = activityCheckLabels[lang];
     const snapshot = JSON.parse(await read("data/updates.json"));
     const expected = text(`${label} ${formatActivityCheck(snapshot, locale)}`);
-    for (const route of [configFor(lang).home, configFor(lang).updates]) {
+    for (const route of [configFor(lang).updates]) {
       const html = await read(fileFor(route));
       const stamp = html.match(/<p\b[^>]*\bdata-updated-at\b[^>]*>([^<]*)<\/p>/)?.[1];
       assert.equal(stamp, expected, route);

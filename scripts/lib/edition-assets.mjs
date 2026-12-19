@@ -30,9 +30,10 @@ export function stylesForRoute(route, config) {
   if (route === config.projects) return [shell, paper, directory];
   if (isStudy(route, config)) {
     const styles = [shell];
-    if (route === config.projects + "aradu-zero/") styles.push(aradu);
     if (route === config.projects + "kinfolio/") styles.push(kinfolio);
-    return [...styles, paper, studies];
+    const out = [...styles, paper, studies];
+    if (route === config.projects + "aradu-zero/") out.push(aradu);
+    return out;
   }
   if (route === config.home) return [shell, landings, home, aradu];
   if (route === config.about) return [shell, landings, writing];

@@ -1,7 +1,14 @@
+body.projects-index {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
 .projects-index main.page {
+  flex: 1 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: 6px;
+  align-content: start;
   padding-top: clamp(28px, 4vw, 46px);
 }
 .projects-index .breadcrumbs:not(:focus-within), .index-group[role="tabpanel"] > h2 {
