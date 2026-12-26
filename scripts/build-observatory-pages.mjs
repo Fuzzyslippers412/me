@@ -7,6 +7,13 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const siteUrl = "https://armeltenkiang.com";
 const dataDir = path.join(rootDir, "data", "observatory");
 
+const normalizeObsSourceUrl = (url, pageRoute = "/en/research/observatory/") => {
+  const raw = String(url ?? "").trim();
+  const m = raw.match(/^https:\/\/armeltenkiang\.com\/(?:(en|fr|pt|it)\/)?research\/observatory\/([a-z0-9-]+)\/?(?:#.*)?$/i);
+  if (m) return `${siteUrl}${pageRoute}#${m[2].toLowerCase()}`;
+  return raw;
+};
+
 const escapeHtml = (value) => String(value ?? "")
   .replaceAll("&", "&amp;")
   .replaceAll("<", "&lt;")
@@ -141,11 +148,11 @@ const locales = {
     updates: "/it/updates/",
     about: "/about/",
     ogLocale: "it_IT",
-    title: "Osservatorio sulla Trasformazione IA — Armel Tenkiang",
-    description: "Motore di ricerca empirica longitudinale dal 2022: dataset scaricabili, grafici, previsioni verificabili e fonti primarie per sistemi software e ARADU ZERO.",
-    eyebrow: "Ricerca empirica longitudinale",
-    heading: "AI Transformation Observatory",
-    intro: "Dataset longitudinali dal 2022, fonti primarie archiviate con impronta SHA-256, distinzione rigorosa tra fatti verificati e dichiarazioni aziendali e previsioni falsificabili. Questo osservatorio è il motore empirico condiviso che alimenta i miei sistemi software, la ricerca tecnica e le produzioni di ARADU ZERO.",
+    title: "Osservatorio di Ricerca — Armel Tenkiang",
+    description: "Laboratorio di ricerca dal 2022 con aggiornamenti, commenti del ricercatore, dataset scaricabili, previsioni verificabili e fonti primarie SHA-256.",
+    eyebrow: "Laboratorio di ricerca ed evidenza longitudinale",
+    heading: "The Research Observatory",
+    intro: "Aggiornamenti sulle ricerche in corso, commenti diretti sui risultati che escono dal mio laboratorio, dataset longitudinali dal 2022 con fonti primarie archiviate in SHA-256 e previsioni falsificabili. Questo osservatorio è il laboratorio empirico che alimenta i miei sistemi software, le note tecniche e le produzioni di ARADU ZERO.",
     labels: {
       statTopics: "Dossier longitudinali",
       statTopicsSub: "Serie storiche dal 2022",
@@ -205,11 +212,11 @@ const locales = {
     updates: "/updates/",
     about: "/en/about/",
     ogLocale: "en_US",
-    title: "AI Transformation Observatory — Armel Tenkiang",
-    description: "Longitudinal empirical research engine (2022+) with SHA-256 primary sources, multi-series charts, tracked predictions, and datasets powering software systems and ARADU ZERO.",
-    eyebrow: "Longitudinal empirical research",
-    heading: "AI Transformation Observatory",
-    intro: "Longitudinal datasets dating back to 2022, primary sources archived with SHA-256 fingerprints, strict separation between verified facts and company-reported claims, and tracked falsifiable predictions. This observatory serves as the shared empirical engine informing my software systems, technical research, and ARADU ZERO productions.",
+    title: "The Research Observatory — Armel Tenkiang",
+    description: "Personal research lab (2022+) with researcher commentary, lab dispatches, SHA-256 primary sources, charts, and tracked predictions by Armel Tenkiang.",
+    eyebrow: "Personal research lab & empirical engine",
+    heading: "The Research Observatory",
+    intro: "Updates on active investigations, my first-person commentary on findings pushed out of the lab, longitudinal datasets dating back to 2022 with SHA-256 primary-source provenance, and tracked falsifiable predictions. The Research Observatory serves as the empirical lab informing my software systems, technical research, and ARADU ZERO productions.",
     labels: {
       statTopics: "Longitudinal dossiers",
       statTopicsSub: "Tracked from 2022 onward",
@@ -269,11 +276,11 @@ const locales = {
     updates: "/fr/updates/",
     about: "/fr/about/",
     ogLocale: "fr_FR",
-    title: "Observatoire de la Transformation IA — Armel Tenkiang",
-    description: "Moteur de recherche empirique longitudinal depuis 2022 : données téléchargeables, graphiques, prédictions suivies et sources primaires pour mes systèmes logiciels et ARADU ZERO.",
-    eyebrow: "Recherche empirique longitudinale",
-    heading: "AI Transformation Observatory",
-    intro: "Jeux de données longitudinaux depuis 2022, sources primaires archivées avec empreinte SHA-256, séparation stricte entre faits vérifiés et déclarations d’entreprises, et prédictions réfutables suivies. Cet observatoire constitue le moteur empirique commun qui alimente mes systèmes logiciels, mes travaux de recherche et les productions d’ARADU ZERO.",
+    title: "Observatoire de Recherche — Armel Tenkiang",
+    description: "Laboratoire personnel de recherche depuis 2022 : notes du laboratoire, commentaires, données longitudinales SHA-256 et prédictions réfutables suivies.",
+    eyebrow: "Laboratoire de recherche et moteur empirique",
+    heading: "The Research Observatory",
+    intro: "Notes sur mes recherches en cours, commentaires directs sur les résultats issus de mon laboratoire, jeux de données longitudinaux depuis 2022 avec sources primaires SHA-256 et prédictions réfutables suivies. Cet observatoire constitue le laboratoire empirique qui alimente mes systèmes logiciels, mes recherches et ARADU ZERO.",
     labels: {
       statTopics: "Dossiers longitudinaux",
       statTopicsSub: "Séries suivies depuis 2022",
@@ -333,11 +340,11 @@ const locales = {
     updates: "/pt/updates/",
     about: "/pt/about/",
     ogLocale: "pt_PT",
-    title: "Observatório da Transformação IA — Armel Tenkiang",
-    description: "Motor de investigação empírica longitudinal desde 2022: dados descarregáveis, gráficos, previsões acompanhadas e fontes primárias para sistemas de software e ARADU ZERO.",
-    eyebrow: "Investigação empírica longitudinal",
-    heading: "AI Transformation Observatory",
-    intro: "Conjuntos de dados longitudinais desde 2022, fontes primárias arquivadas com hash SHA-256, separação rigorosa entre factos verificados e declarações empresariais, e previsões falsificáveis acompanhadas. Este observatório funciona como o motor empírico partilhado que fundamenta os meus sistemas de software, investigação técnica e produções de ARADU ZERO.",
+    title: "Observatório de Investigação — Armel Tenkiang",
+    description: "Laboratório pessoal de investigação desde 2022: atualizações, comentários do investigador, dados longitudinais SHA-256 e previsões falsificáveis.",
+    eyebrow: "Laboratório de investigação e motor empírico",
+    heading: "The Research Observatory",
+    intro: "Atualizações sobre o que estou a investigar, os meus comentários diretos sobre os resultados publicados pelo laboratório, conjuntos de dados longitudinais desde 2022 com proveniência SHA-256 e previsões falsificáveis acompanhadas. Este observatório é o laboratório empírico que fundamenta os meus sistemas de software e ARADU ZERO.",
     labels: {
       statTopics: "Dossiês longitudinais",
       statTopicsSub: "Séries acompanhadas desde 2022",
@@ -460,7 +467,7 @@ function renderEditorialSvg(series, topicTitle) {
       const y = yOf(val);
       grid.push(
         `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#d7d3c6" stroke-width="1" />` +
-        `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(val))}</text>`
+        `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(formatNum(val))}</text>`
       );
     }
   } else {
@@ -477,7 +484,7 @@ function renderEditorialSvg(series, topicTitle) {
       const y = yOf(val);
       grid.push(
         `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#d7d3c6" stroke-width="${Math.abs(val) < 1e-6 ? 1.4 : 1}" />` +
-        `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(Math.round(val * 100) / 100))}</text>`
+        `<text x="${padL - 12}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12.5" fill="#54635c" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(formatNum(Math.round(val * 100) / 100))}</text>`
       );
     }
   }
@@ -503,8 +510,8 @@ function renderEditorialSvg(series, topicTitle) {
     centers.push({ cx, cy: valY });
     return [
       `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}" fill-opacity="${useLogScale ? "0.84" : "1"}"><title>${escapeHtml(`${o.metric_name}: ${formatNum(v)} ${o.unit} (${o.observed_date}, ${o.publisher})`)}</title></rect>`,
-      `<text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#16241f" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(formatNum(v))}</text>`,
-      `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 24).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(xLabel)}</text>`
+      `<text x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="600" fill="#16241f" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(formatNum(v))}</text>`,
+      `<text x="${cx.toFixed(1)}" y="${(padT + plotH + 24).toFixed(1)}" text-anchor="middle" font-size="12.5" fill="#54635c" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(xLabel)}</text>`
     ].join("");
   }).join("");
 
@@ -520,11 +527,11 @@ function renderEditorialSvg(series, topicTitle) {
   return `<svg class="obs-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(`${series.label} (${subUnit}) — ${topicTitle}`)}">
     <rect width="${width}" height="${height}" fill="#fbf8f1" rx="3" />
     <text x="${padL}" y="30" font-size="18.5" font-weight="500" fill="#16241f" font-family="Newsreader,Georgia,serif">${escapeHtml(series.label)}</text>
-    <text x="${padL}" y="50" font-size="13" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(subUnit)}</text>
+    <text x="${padL}" y="50" font-size="13" fill="#54635c" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(subUnit)}</text>
     ${grid.join("")}
     ${bars}
     ${connector}
-    <text x="${padL}" y="${height - 16}" font-size="11.5" fill="#54635c" font-family="Satoshi,system-ui,sans-serif">${escapeHtml(footer)}</text>
+    <text x="${padL}" y="${height - 16}" font-size="11.5" fill="#54635c" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(footer)}</text>
   </svg>`;
 }
 
@@ -534,6 +541,90 @@ try {
 } catch {
   // Empty fallback
 }
+
+let dispatches = [];
+try {
+  const dispRaw = JSON.parse(await fs.readFile(path.join(dataDir, "dispatches.json"), "utf8"));
+  dispatches = Array.isArray(dispRaw.dispatches) ? dispRaw.dispatches : [];
+} catch {
+  // Optional dispatches
+}
+
+const dispatchCopy = {
+  it: {
+    heading: "Dal laboratorio: aggiornamenti e commenti di ricerca",
+    sub: "Note in prima persona sulle indagini in corso e commenti sui risultati pubblicati dal Research Observatory.",
+    inlineKicker: "Nota del ricercatore dal laboratorio",
+    openDossier: "Apri dossier",
+    openSystem: "Sistema collegato",
+    appsHeading: "Protocolli e regole applicative derivate",
+    kinds: {
+      commentary: "Commento del ricercatore",
+      research_update: "Aggiornamento di ricerca",
+      finding_note: "Nota sul risultato",
+      forecast_note: "Nota sulla previsione"
+    }
+  },
+  en: {
+    heading: "Lab dispatches & researcher commentary",
+    sub: "First-person updates on active investigations and commentary on findings pushed out of The Research Observatory.",
+    inlineKicker: "Researcher commentary from the lab",
+    openDossier: "Inspect dossier",
+    openSystem: "Connected system",
+    appsHeading: "Grounded engineering & studio protocols",
+    kinds: {
+      commentary: "Researcher commentary",
+      research_update: "Research update",
+      finding_note: "Finding note",
+      forecast_note: "Forecast note"
+    }
+  },
+  fr: {
+    heading: "Notes du laboratoire et commentaires de recherche",
+    sub: "Mises à jour à la première personne sur mes recherches en cours et commentaires sur les résultats publiés par le laboratoire.",
+    inlineKicker: "Commentaire du chercheur",
+    openDossier: "Ouvrir le dossier",
+    openSystem: "Système lié",
+    appsHeading: "Protocoles et règles d’ingénierie dérivés",
+    kinds: {
+      commentary: "Commentaire de recherche",
+      research_update: "Point de recherche",
+      finding_note: "Note d’observation",
+      forecast_note: "Note de prédiction"
+    }
+  },
+  pt: {
+    heading: "Notas do laboratório e comentários de investigação",
+    sub: "Atualizações na primeira pessoa sobre investigações em curso e comentários sobre resultados publicados pelo laboratório.",
+    inlineKicker: "Comentário do investigador",
+    openDossier: "Abrir dossiê",
+    openSystem: "Sistema associado",
+    appsHeading: "Protocolos e regras de aplicação derivados",
+    kinds: {
+      commentary: "Comentário de investigação",
+      research_update: "Atualização de investigação",
+      finding_note: "Nota de resultado",
+      forecast_note: "Nota de previsão"
+    }
+  }
+};
+
+const projectDisplayNames = {
+  "aradu-zero": "ARADU ZERO",
+  kinfolio: "Kinfolio",
+  "door-notes": "Door Notes",
+  "theo-farm": "THEO",
+  mudeca: "MUDECA",
+  home: "Home",
+  galidima: "Galidima",
+  "au-jour-le-jour": "Au Jour Le Jour",
+  chattypatty: "ChattyPatty",
+  ghostprotocol: "GhostProtocol",
+  mycasapro: "MyCasaPro",
+  respometer: "Respometer",
+  "soundcheck-ai": "Soundcheck.AI",
+  "liga-do-povo": "Liga do Povo"
+};
 
 // Keep flagship gaming/AI topic first, followed by inference, CapEx, film, and cybercrime
 const preferredOrder = [
@@ -617,7 +708,45 @@ const renderPage = (lang, page) => {
         </section>`
     : "";
 
-  const dossiersHtml = topicPayloads.map(({ topic, theses = [], observations = [], timeline = [], predictions = [] }) => {
+  const dCopy = dispatchCopy[lang] || dispatchCopy.en;
+  const dispatchesHtml = dispatches.length
+    ? `        <section class="obs-dispatches" id="dispatches" aria-labelledby="obs-dispatches-title">
+          <div class="obs-dispatches-head">
+            <div>
+              <h2 id="obs-dispatches-title">${escapeHtml(dCopy.heading)}</h2>
+              <p>${escapeHtml(dCopy.sub)}</p>
+            </div>
+            <div class="obs-downloads">
+              <a class="obs-dl-pill" href="/data/observatory/dispatches.json">JSON ↓</a>
+              <a class="obs-dl-pill" href="/feed.xml">Atom ↗</a>
+            </div>
+          </div>
+          <div class="obs-dispatch-grid">
+            ${dispatches.map((d) => {
+              const kindLabel = dCopy.kinds[d.kind] || dCopy.kinds.commentary;
+              const topicLabel = d.topicSlug ? shortLabelForTopic(lang, { slug: d.topicSlug, title: d.topicTitle || d.topicSlug }) : "";
+              const projName = d.projectSlug ? (projectDisplayNames[d.projectSlug] || d.projectSlug) : "";
+              const projHref = d.projectSlug
+                ? (d.projectSlug === "galidima" ? `${page.research}galidima/` : `${page.projects}${d.projectSlug}/`)
+                : "";
+              return `<article class="obs-dispatch-card" id="dispatch-${escapeHtml(d.slug)}"${d.topicSlug ? ` data-topic-slug="${escapeHtml(d.topicSlug)}"` : ""}>
+              <div class="obs-dispatch-meta">
+                <time datetime="${escapeHtml(d.publishedDate)}">${escapeHtml(d.publishedDate)}</time>
+                <span class="obs-dispatch-kind">${escapeHtml(kindLabel)}</span>
+              </div>
+              <h3${enAttr}>${escapeHtml(d.title)}</h3>
+              <p class="obs-dispatch-body"${enAttr}>${escapeHtml(d.body)}</p>
+              ${(d.topicSlug || projHref) ? `<div class="obs-dispatch-links">
+                ${d.topicSlug ? `<a class="obs-sys-link" href="#${escapeHtml(d.topicSlug)}">${escapeHtml(dCopy.openDossier)}: ${escapeHtml(topicLabel)} ↓</a>` : ""}
+                ${projHref ? `<a class="obs-sys-link" href="${escapeHtml(projHref)}">${escapeHtml(projName)} →</a>` : ""}
+              </div>` : ""}
+            </article>`;
+            }).join("\n            ")}
+          </div>
+        </section>`
+    : "";
+
+  const dossiersHtml = topicPayloads.map(({ topic, theses = [], observations = [], timeline = [], predictions = [], applications = [] }) => {
     const seriesList = extractSeries(observations);
     const obsById = new Map(observations.map((o) => [o.id, o]));
 
@@ -716,7 +845,7 @@ const renderPage = (lang, page) => {
                 </td>
                 <td><span class="${badgeClassForClaim(o.claim_type)}">${escapeHtml(claimLabel)}</span></td>
                 <td>
-                  <a class="obs-source-link" href="${escapeHtml(o.source_url)}" target="_blank" rel="noopener">${escapeHtml(o.publisher)}</a>
+                  <a class="obs-source-link" href="${escapeHtml(normalizeObsSourceUrl(o.source_url, page.route))}" target="_blank" rel="noopener">${escapeHtml(o.publisher)}</a>
                   <span class="obs-locator">${escapeHtml(o.locator)}</span>
                 </td>
               </tr>`;
@@ -784,6 +913,32 @@ ${archivedObs.map(renderRow).join("\n")}
         </div>`
       : "";
 
+    const topicNotes = dispatches.filter((d) => d.topicSlug === topic.slug);
+    const topicCommentaryHtml = topicNotes.length
+      ? `        <div class="obs-commentary-box">
+          <div class="obs-thesis-kicker">${escapeHtml(dCopy.inlineKicker)}</div>
+          ${topicNotes.map((d) => `<div class="obs-commentary-entry">
+            <div class="obs-dispatch-meta"><time datetime="${escapeHtml(d.publishedDate)}">${escapeHtml(d.publishedDate)}</time><span class="obs-dispatch-kind">${escapeHtml(dCopy.kinds[d.kind] || dCopy.kinds.commentary)}</span></div>
+            <h3${enAttr}>${escapeHtml(d.title)}</h3>
+            <p${enAttr}>${escapeHtml(d.body)}</p>
+          </div>`).join("\n          ")}
+        </div>`
+      : "";
+
+    const applicationsHtml = applications.length
+      ? `        <div class="obs-section-block">
+          <h3>${escapeHtml(dCopy.appsHeading)} (${applications.length})</h3>
+          <div class="obs-predictions">
+            ${applications.map((a) => `<article class="obs-pred-card">
+              <div class="obs-pred-top"><span class="obs-pred-target">${escapeHtml(a.audience)}</span></div>
+              <p class="obs-pred-stmt"${enAttr}>${escapeHtml(a.title)}</p>
+              ${a.hook ? `<p class="obs-tl-copy"${enAttr}>${escapeHtml(a.hook)}</p>` : ""}
+              ${a.caveats ? `<p class="obs-pred-crit"${enAttr}>${escapeHtml(a.caveats)}</p>` : ""}
+            </article>`).join("\n            ")}
+          </div>
+        </div>`
+      : "";
+
     return `        <section class="obs-dossier" id="${escapeHtml(topic.slug)}">
           <div class="obs-dossier-head">
             <div class="obs-meta-bar">
@@ -800,6 +955,8 @@ ${archivedObs.map(renderRow).join("\n")}
             <p class="obs-summary"${enAttr}>${escapeHtml(topic.summary)}</p>
 ${systemsHtml}
           </div>
+
+${topicCommentaryHtml}
 
           <div class="obs-chart-card">
             <div class="obs-chart-top">
@@ -837,6 +994,7 @@ ${archivedTableHtml}
 
 ${timelineHtml}
 ${predictionsHtml}
+${applicationsHtml}
         </section>`;
   }).join("\n\n");
 
@@ -866,15 +1024,15 @@ ${languageLinks}
     <meta property="og:image" content="${siteUrl}/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Armel Tenkiang — AI Transformation Observatory" />
+    <meta property="og:image:alt" content="Armel Tenkiang — The Research Observatory" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escapeHtml(page.title)}" />
     <meta name="twitter:description" content="${escapeHtml(page.description)}" />
     <meta name="twitter:image" content="${siteUrl}/og-image.png" />
-    <meta name="twitter:image:alt" content="Armel Tenkiang — AI Transformation Observatory" />
+    <meta name="twitter:image:alt" content="Armel Tenkiang — The Research Observatory" />
 
-    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=44" />
     <script type="application/ld+json">${structuredData}</script>
   </head>
@@ -925,6 +1083,8 @@ ${switchLinks}
             <small>${escapeHtml(page.labels.statScoreSub)}</small>
           </div>
         </dl>
+
+${dispatchesHtml}
 
         <div class="obs-legend" aria-label="${escapeHtml(page.labels.legendTitle)}">
           <span class="obs-legend-label">${escapeHtml(page.labels.legendTitle)}</span>

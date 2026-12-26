@@ -195,7 +195,7 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.ok(article.includes('id="cast-title"'));
     assert.ok(article.includes('href="https://merch.araduzero.com/#compare"'));
     assert.equal(article.split('href="https://araduzero.com/shorts/').length - 1, 7);
-    assert.equal(article.split('href="https://araduzero.com/game/#roblox-').length - 1, 4);
+    assert.equal(article.split('href="https://araduzero.com/game/#roblox-').length - 1, 8);
     assert.ok(article.includes('you-picked-up.jpg'));
     assert.ok(article.includes('04:33'));
     assert.equal(article.split('href="https://araduzero.com/watch/').length - 1, 7);

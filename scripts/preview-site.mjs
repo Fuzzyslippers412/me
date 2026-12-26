@@ -31,6 +31,7 @@ export async function previewFiles() {
     const obsManifest = JSON.parse(await fs.readFile(path.join(root, "data/observatory/observatory-manifest.json"), "utf8"));
     files.set("/data/observatory/observatory-manifest.json", "data/observatory/observatory-manifest.json");
     files.set("/data/observatory/sources-manifest.json", "data/observatory/sources-manifest.json");
+    files.set("/data/observatory/dispatches.json", "data/observatory/dispatches.json");
     for (const t of obsManifest.topics || []) {
       for (const name of ["data.json", "dataset.csv", "chart-web.svg"]) {
         const rel = `data/observatory/${t.slug}/${name}`;

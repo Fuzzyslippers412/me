@@ -106,7 +106,7 @@ export function aboutOpening(lang, [identity, education, experience, practice]) 
           ])}
         </div>
         <dl class="writing-timeline">
-          <div><dt>University of Pittsburgh &amp; Carnegie Mellon</dt><dd><p>${education}</p></dd></div>
+          <div><dt>University of Pittsburgh &amp; School of Computer Science</dt><dd><p>${education}</p></dd></div>
           <div><dt>Siemens &amp; Google</dt><dd><p>${experience}</p></dd></div>
           <div><dt>TypeScript &amp; Python</dt><dd><p>${practice}</p></dd></div>
         </dl>

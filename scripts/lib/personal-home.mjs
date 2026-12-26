@@ -1,9 +1,124 @@
+import fs from "node:fs/promises";
 import { editorial, publicProjectSite, readData } from "./editorial-content.mjs";
 import { renderResearchNotes } from "./research-notes.mjs";
 import { atlasEditions } from "./field-research.mjs";
 import { studyArt } from "./study-art.mjs";
 export const selectedProjects = editorial.selectedProjects;
 const exhibitEditions = await readData("home-exhibits");
+
+let observatoryManifest = { janitorScore: 100, topics: [] };
+let observatoryDispatches = [];
+try {
+  observatoryManifest = JSON.parse(await fs.readFile(new URL("../../data/observatory/observatory-manifest.json", import.meta.url), "utf8"));
+} catch {
+  // Optional observatory manifest
+}
+try {
+  const rawDispatches = JSON.parse(await fs.readFile(new URL("../../data/observatory/dispatches.json", import.meta.url), "utf8"));
+  observatoryDispatches = Array.isArray(rawDispatches.dispatches) ? rawDispatches.dispatches : [];
+} catch {
+  // Optional observatory dispatches
+}
+
+const projectNature = {
+  kinfolio: "archive",
+  "door-notes": "archive",
+  "theo-farm": "archive",
+  respometer: "archive",
+  "soundcheck-ai": "archive",
+  "aradu-zero": "storm",
+  mudeca: "hearth",
+  "liga-do-povo": "hearth",
+  home: "pine",
+  galidima: "pine",
+  "au-jour-le-jour": "pine",
+  chattypatty: "pine",
+  ghostprotocol: "pine",
+  mycasapro: "pine"
+};
+
+const natureCopy = {
+  en: {
+    navLabel: "Jump to any system by computing domain",
+    groups: {
+      archive: "Provenance & Retrieval",
+      storm: "Real-Time & Game AI",
+      hearth: "Community & Language",
+      pine: "Local-First, ML & Crypto"
+    },
+    labKicker: "The Research Observatory · Live Lab",
+    labFeedHeading: "Latest dispatches & commentary from the lab",
+    labStats: ["Dossiers", "Primary observations", "Forecasts", "SHA-256 score"],
+    labPulse: "Research Observatory",
+    openDispatch: "Read commentary",
+    kinds: {
+      commentary: "Commentary",
+      research_update: "Lab update",
+      finding_note: "Finding note",
+      forecast_note: "Forecast"
+    }
+  },
+  it: {
+    navLabel: "Vai a un sistema per area informatica",
+    groups: {
+      archive: "Provenienza e retrieval",
+      storm: "Tempo reale e Game AI",
+      hearth: "Comunità e lingua",
+      pine: "Local-first, ML e crittografia"
+    },
+    labKicker: "The Research Observatory · Laboratorio",
+    labFeedHeading: "Ultimi aggiornamenti e commenti dal laboratorio",
+    labStats: ["Dossiers", "Osservazioni primarie", "Previsioni", "Integrità SHA-256"],
+    labPulse: "Research Observatory",
+    openDispatch: "Leggi il commento",
+    kinds: {
+      commentary: "Commento",
+      research_update: "Aggiornamento",
+      finding_note: "Nota dati",
+      forecast_note: "Previsione"
+    }
+  },
+  fr: {
+    navLabel: "Accéder à un système par domaine informatique",
+    groups: {
+      archive: "Provenance et recherche",
+      storm: "Temps réel et IA de jeu",
+      hearth: "Communauté et langue",
+      pine: "Local-first, ML et crypto"
+    },
+    labKicker: "The Research Observatory · Laboratoire",
+    labFeedHeading: "Dernières notes et commentaires du laboratoire",
+    labStats: ["Dossiers", "Observations primaires", "Prédictions", "Intégrité SHA-256"],
+    labPulse: "Research Observatory",
+    openDispatch: "Lire le commentaire",
+    kinds: {
+      commentary: "Commentaire",
+      research_update: "Recherche",
+      finding_note: "Observation",
+      forecast_note: "Prédiction"
+    }
+  },
+  pt: {
+    navLabel: "Ir para qualquer sistema por domínio",
+    groups: {
+      archive: "Proveniência e recuperação",
+      storm: "Tempo real e IA de jogos",
+      hearth: "Comunidade e língua",
+      pine: "Local-first, ML e cripto"
+    },
+    labKicker: "The Research Observatory · Laboratório",
+    labFeedHeading: "Últimas notas e comentários do laboratório",
+    labStats: ["Dossiês", "Observações primárias", "Previsões", "Integridade SHA-256"],
+    labPulse: "Research Observatory",
+    openDispatch: "Ler comentário",
+    kinds: {
+      commentary: "Comentário",
+      research_update: "Investigação",
+      finding_note: "Resultado",
+      forecast_note: "Previsão"
+    }
+  }
+};
 
 const projectResearchTopic = {
   kinfolio: "changing-evidence",
@@ -148,10 +263,10 @@ const listeningNotes = {
 };
 
 const observatoryLabels = {
-  it: "Osservatorio sulla Trasformazione IA",
-  en: "AI Transformation Observatory",
-  fr: "Observatoire de la Transformation IA",
-  pt: "Observatório da Transformação IA"
+  it: "Entra nel Research Observatory",
+  en: "Enter The Research Observatory",
+  fr: "Entrer dans The Research Observatory",
+  pt: "Entrar no Research Observatory"
 };
 
 const editionCopy = {
@@ -257,7 +372,8 @@ function renderHomeTab(item, lang) {
   const { slug, name } = item;
   const displayName = slug === "mudeca" ? "MUDECA" : name;
   const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
-  return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}">
+  const nature = projectNature[slug] || "pine";
+  return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}" data-nature="${nature}">
         <span class="four-tab-label">${escape(displayName)} <span class="four-choice" aria-hidden="true">↓</span></span>
         <span class="four-topic">${escape(category)}</span>
       </a>`;
@@ -279,6 +395,9 @@ export function exhibitInfo(project, lang, config) {
 function renderUnifiedPanel(item, lang, config) {
   const text = homeCopy(lang);
   const { slug, name } = item;
+  const nature = projectNature[slug] || "pine";
+  const natureLabel = (natureCopy[lang] || natureCopy.en).groups[nature];
+  const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
   const topicId = projectResearchTopic[slug] || "changing-evidence";
   const topicName = atlasEditions[lang].topics[topicId][0];
   const researchHref = `${config.research}#${topicId}`;
@@ -289,8 +408,9 @@ function renderUnifiedPanel(item, lang, config) {
     const { copy, status, url, media, action } = exhibitInfo(item, lang, config);
     const resources = renderProjectLinks(item, lang, { className: "four-resource" });
     const aside = item.feature ? renderFeatureAside(item, lang) : "";
-    return `<article id="${slug}" class="four-panel" data-project="${slug}" data-state="${escape(item.status.toLowerCase())}" aria-labelledby="story-${slug}">
+    return `<article id="${slug}" class="four-panel" data-project="${slug}" data-nature="${nature}" data-state="${escape(item.status.toLowerCase())}" aria-labelledby="story-${slug}">
         <div class="four-panel-copy">
+          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>${escape(natureLabel)} · ${escape(category)}</p>
           <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3><span>${escape(status)}</span></div>
           <p class="four-area"><span class="four-area-label">${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
           <p class="four-example">${escape(copy.detail)}</p>
@@ -319,8 +439,9 @@ function renderUnifiedPanel(item, lang, config) {
     ? `<a class="four-study" href="${escape(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
     : "";
 
-  return `<article id="${slug}" class="four-panel"${isGalidima ? ' data-note="galidima"' : ` data-project="${slug}"`} aria-labelledby="story-${slug}">
+  return `<article id="${slug}" class="four-panel"${isGalidima ? ' data-note="galidima"' : ` data-project="${slug}"`} data-nature="${nature}" aria-labelledby="story-${slug}">
         <div class="four-panel-copy">
+          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>${escape(natureLabel)} · ${escape(category)}</p>
           <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3><span>${escape(status)}</span></div>
           <p class="four-area"><span class="four-area-label">${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
           <p class="four-example">${escape(summary)}</p>
@@ -365,13 +486,50 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
     `<button type="button" class="four-dot" data-go="${idx}" aria-label="${escape(pager.page)} ${idx + 1}"${idx === 0 ? ' aria-current="true"' : ""}></button>`
   ).join("");
 
+  const nCopy = natureCopy[lang] || natureCopy.en;
+  const activeTopics = (observatoryManifest.topics || []).filter((t) => (t.observationCount || 0) > 0);
+  const totalObsCount = activeTopics.reduce((sum, t) => sum + (t.observationCount || 0), 0);
+  const totalPredCount = activeTopics.reduce((sum, t) => sum + (t.predictionCount || 0), 0);
+  const janitorScore = observatoryManifest.janitorScore ?? 100;
+  const enAttr = lang === "en" ? "" : ' lang="en"';
+
+  const natureGroupsHtml = ["archive", "storm", "hearth", "pine"].map((natureKey) => {
+    const groupItems = items.filter((it) => (projectNature[it.slug] || "pine") === natureKey);
+    const chips = groupItems.map((it) => {
+      const displayName = it.slug === "mudeca" ? "MUDECA" : it.name;
+      const isFirst = it.slug === items[0]?.slug;
+      return `<button type="button" class="nature-chip" data-nature="${natureKey}" data-select-project="${it.slug}" aria-pressed="${isFirst ? "true" : "false"}">${escape(displayName)}</button>`;
+    }).join("");
+    return `<div class="nature-group" data-nature="${natureKey}">
+              <span class="nature-group-title"><span class="nature-dot" aria-hidden="true"></span>${escape(nCopy.groups[natureKey])}</span>
+              <div class="nature-chips">${chips}</div>
+            </div>`;
+  }).join("\n            ");
+
+  const homeDispatchesHtml = observatoryDispatches.slice(0, 3).map((d) => {
+    const kindLabel = nCopy.kinds[d.kind] || nCopy.kinds.commentary;
+    const excerpt = String(d.body || "").length > 185 ? `${String(d.body).slice(0, 182).trimEnd()}…` : String(d.body || "");
+    return `<article class="home-dispatch-card">
+                  <div class="home-dispatch-meta">
+                    <time datetime="${escape(d.publishedDate)}">${escape(d.publishedDate)}</time>
+                    <span class="home-dispatch-kind">${escape(kindLabel)}</span>
+                  </div>
+                  <h3${enAttr}><a href="${config.research}observatory/#dispatch-${escape(d.slug)}">${escape(d.title)}</a></h3>
+                  <p class="home-dispatch-body"${enAttr}>${escape(excerpt)}</p>
+                </article>`;
+  }).join("\n                ");
+
   const main = `<main id="main-content">
-      <section class="introduction" id="intro">
+      <section class="introduction" id="intro" data-active-nature="archive">
         <div class="field-layout">
           <div class="four-masthead">
             <h1>Armel <em>Tenkiang</em></h1>
             <p class="four-role">${escape(text.role)}</p>
-            <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
+            <p class="four-orientation">${escape(text.orientation)}</p>
+            <div class="four-masthead-actions">
+              <a class="four-lab-pill" href="${config.research}observatory/#dispatches"><span class="lab-live-dot" aria-hidden="true"></span><span>${escape(nCopy.labPulse)}</span><small>${activeTopics.length} · ${totalObsCount}</small></a>
+              <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
+            </div>
           </div>
           <div class="four-gallery" role="group" aria-label="${escape(edition.choose)}">
             <div class="four-stage">
@@ -393,6 +551,9 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
 
       <section class="selected-work" id="projects" aria-labelledby="selected-work-title">
         <h2 id="selected-work-title">${escape(edition.heading)}</h2>
+        <div class="nature-matrix" role="group" aria-label="${escape(nCopy.navLabel)}">
+          ${natureGroupsHtml}
+        </div>
         <div class="four-details">${items.map((item) => renderUnifiedPanel(item, lang, config)).join("\n")}</div>
         <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
       </section>
@@ -400,11 +561,28 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
       <section class="research-interlude" id="research" aria-labelledby="reflection-title">
         <div class="research-copy">
           <div class="four-research">
-            <div><h2 id="reflection-title">${escape(edition.question)}</h2><p>${escape(edition.prompt)}</p></div>
-            <div class="four-research-links">
-              <a class="four-index" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
-              <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
+            <div class="four-research-lead">
+              <p class="four-lab-kicker"><span class="lab-live-dot" aria-hidden="true"></span>${escape(nCopy.labKicker)}</p>
+              <h2 id="reflection-title">${escape(edition.question)}</h2>
+              <p>${escape(edition.prompt)}</p>
+              <dl class="four-lab-stats">
+                <div><dt>${escape(nCopy.labStats[0])}</dt><dd>${activeTopics.length}</dd></div>
+                <div><dt>${escape(nCopy.labStats[1])}</dt><dd>${totalObsCount}</dd></div>
+                <div><dt>${escape(nCopy.labStats[2])}</dt><dd>${totalPredCount}</dd></div>
+                <div><dt>${escape(nCopy.labStats[3])}</dt><dd>${janitorScore}/100</dd></div>
+              </dl>
+              <div class="four-research-links">
+                <a class="four-index four-index--primary" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
+                <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
+                <a class="four-index" href="${config.updates}">${escape(updatesLabels[lang])} <span aria-hidden="true">→</span></a>
+              </div>
             </div>
+            ${homeDispatchesHtml ? `<div class="four-lab-stream" aria-label="${escape(nCopy.labFeedHeading)}">
+              <p class="four-stream-heading">${escape(nCopy.labFeedHeading)}</p>
+              <div class="home-dispatch-list">
+                ${homeDispatchesHtml}
+              </div>
+            </div>` : ""}
           </div>
         </div>
       </section>

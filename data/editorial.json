@@ -64,8 +64,8 @@
       "delivery": "Se l’email non arriva?",
       "about": [
         "Sono un informatico e ricercatore portoghese-americano di origine fulani e bamiléké.",
-        "Ho conseguito una laurea in biologia all’Università di Pittsburgh, prima di entrare nel programma di biologia computazionale della Carnegie Mellon University.",
-        "Durante gli studi alla CMU ho lavorato nell’ingegneria dei saggi analitici presso Siemens. Sono anche entrato in Google come stagista, dove in seguito ho lavorato come ingegnere del software.",
+        "Ho conseguito una laurea in biologia all’Università di Pittsburgh, prima di entrare nel programma di biologia computazionale presso la School of Computer Science.",
+        "Durante gli studi presso la School of Computer Science ho lavorato nell’ingegneria dei saggi analitici in Siemens. Sono anche entrato in Google come stagista, dove in seguito ho lavorato come ingegnere del software.",
         "Oggi mi occupo di software local-first, sistemi distribuiti e privacy. Lavoro nel software da oltre vent’anni, principalmente in TypeScript e Python."
       ],
       "redundant": [
@@ -135,8 +135,8 @@
       "delivery": "What if the email fails?",
       "about": [
         "I’m a Portuguese-American computer scientist and researcher of Fulani and Bamileke origin.",
-        "I earned a degree in biology from the University of Pittsburgh before entering the computational biology programme at Carnegie Mellon University.",
-        "While at CMU, I worked in assay engineering at Siemens. I also joined Google as an intern and later worked there as a software engineer.",
+        "I earned a degree in biology from the University of Pittsburgh before entering the computational biology programme in the School of Computer Science.",
+        "During my studies in the School of Computer Science, I worked in assay engineering at Siemens. I also joined Google as an intern and later worked there as a software engineer.",
         "My current work centres on local-first software, distributed systems and privacy. I’ve worked in software for more than twenty years, primarily in TypeScript and Python."
       ],
       "redundant": [
@@ -206,8 +206,8 @@
       "delivery": "Et si l’email échoue ?",
       "about": [
         "Je suis informaticien et chercheur portugais-américain, d’origine peule et bamiléké.",
-        "J’ai obtenu un diplôme en biologie à l’Université de Pittsburgh avant d’intégrer le programme de biologie computationnelle de Carnegie Mellon University.",
-        "Pendant mes études à CMU, j’ai travaillé dans l’ingénierie des essais analytiques chez Siemens. J’ai également rejoint Google comme stagiaire, avant d’y travailler comme ingénieur logiciel.",
+        "J’ai obtenu un diplôme en biologie à l’Université de Pittsburgh avant d’intégrer le programme de biologie computationnelle au sein de la School of Computer Science.",
+        "Pendant mes études à la School of Computer Science, j’ai travaillé dans l’ingénierie des essais analytiques chez Siemens. J’ai également rejoint Google comme stagiaire, avant d’y travailler comme ingénieur logiciel.",
         "Mon travail actuel porte sur les logiciels local-first, les systèmes distribués et la protection de la vie privée. Je travaille dans le logiciel depuis plus de vingt ans, principalement en TypeScript et Python."
       ],
       "redundant": [
@@ -278,8 +278,8 @@
       "delivery": "E se o email falhar?",
       "about": [
         "Sou cientista da computação e investigador português-americano, de origem fula e bamiléké.",
-        "Obtive um diploma em biologia na Universidade de Pittsburgh antes de ingressar no programa de biologia computacional da Carnegie Mellon University.",
-        "Durante os estudos na CMU, trabalhei em engenharia de ensaios analíticos na Siemens. Também entrei na Google como estagiário e, mais tarde, trabalhei lá como engenheiro de software.",
+        "Obtive um diploma em biologia na Universidade de Pittsburgh antes de ingressar no programa de biologia computacional na School of Computer Science.",
+        "Durante os estudos na School of Computer Science, trabalhei em engenharia de ensaios analíticos na Siemens. Também entrei na Google como estagiário e, mais tarde, trabalhei lá como engenheiro de software.",
         "O meu trabalho atual centra-se em software local-first, sistemas distribuídos e privacidade. Trabalho em software há mais de vinte anos, sobretudo em TypeScript e Python."
       ],
       "redundant": [

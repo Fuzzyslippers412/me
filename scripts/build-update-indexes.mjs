@@ -12,6 +12,40 @@ const siteUrl = "https://armeltenkiang.com";
 const notes = JSON.parse(await fs.readFile(path.join(rootDir, "data/update-notes.json"), "utf8")).items || [];
 const updates = JSON.parse(await fs.readFile(path.join(rootDir, "data/updates.json"), "utf8"));
 updates.items = (updates.items || []).map(withActivityTitles);
+let dispatches = [];
+try {
+  const dispData = JSON.parse(await fs.readFile(path.join(rootDir, "data/observatory/dispatches.json"), "utf8"));
+  dispatches = Array.isArray(dispData.dispatches) ? dispData.dispatches : [];
+} catch {
+  // Optional observatory dispatches
+}
+
+const obsDispatchesCopy = {
+  it: {
+    heading: "Dal Research Observatory",
+    openLab: "Apri l’Osservatorio",
+    note: "Aggiornamenti di ricerca e commenti in prima persona pubblicati dal Research Observatory.",
+    sourceLabel: "Research Observatory"
+  },
+  en: {
+    heading: "From The Research Observatory",
+    openLab: "Open Observatory",
+    note: "Research updates and first-person commentary pushed directly from The Research Observatory.",
+    sourceLabel: "Research Observatory"
+  },
+  fr: {
+    heading: "Depuis The Research Observatory",
+    openLab: "Ouvrir l’Observatoire",
+    note: "Mises à jour de recherche et commentaires à la première personne publiés depuis The Research Observatory.",
+    sourceLabel: "Research Observatory"
+  },
+  pt: {
+    heading: "Do Research Observatory",
+    openLab: "Abrir o Observatório",
+    note: "Atualizações de investigação e comentários na primeira pessoa publicados a partir do Research Observatory.",
+    sourceLabel: "Research Observatory"
+  }
+};
 
 const routes = {
   it: "/it/updates/",
@@ -82,6 +116,26 @@ const safeUrl = (value) => {
 const formatDate = (value, locale, options) => new Intl.DateTimeFormat(locale, {
   timeZone: "UTC", ...options
 }).format(new Date(value));
+
+const renderObservatoryItems = (lang, config) => {
+  if (!dispatches.length) return "";
+  const copy = obsDispatchesCopy[lang] || obsDispatchesCopy.en;
+  const obsRoute = `${config.research}observatory/`;
+  const enAttr = lang === "en" ? "" : ' lang="en"';
+  const rows = dispatches.slice(0, 5).map((d) =>
+    `          <li><a href="${obsRoute}#dispatch-${escapeHtml(d.slug)}"><time class="update-date" datetime="${escapeHtml(d.publishedDate)}">${escapeHtml(formatDate(`${d.publishedDate}T00:00:00Z`, config.locale, { day: "numeric", month: "short", year: "numeric" }))}</time><span class="update-project">${escapeHtml(copy.sourceLabel)}</span><span class="update-title"${enAttr}>${escapeHtml(d.title)}</span></a></li>`
+  ).join("\n");
+  return `      <section class="page-section writing-archive" id="observatory-dispatches">
+        <div class="writing-archive-head">
+          <h2>${escapeHtml(copy.heading)}</h2>
+          <a href="${obsRoute}">${escapeHtml(copy.openLab)} <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="updates-list">
+${rows}
+        </ul>
+        <p class="section-note">${escapeHtml(copy.note)}</p>
+      </section>\n`;
+};
 
 const renderNoteItems = (lang, config) => notes.map((note) => {
   const title = getLocalizedNote(note, lang).title;
@@ -154,7 +208,7 @@ ${renderAlternates()}
     <meta name="twitter:description" content="${escapeHtml(config.description)}" />
     <meta name="twitter:image" content="${siteUrl}/og-image.png" />
     <meta name="twitter:image:alt" content="Armel Tenkiang — systems, research, and software" />
-    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=30" />
     <script src="/scripts/updates.js" defer></script>
     <script type="application/ld+json">
@@ -176,7 +230,7 @@ ${renderLanguageSwitch(lang)}
     <main id="main-content" class="page">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${config.home}">Armel Tenkiang</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(config.nav[3])}</span></nav>
       ${intro.hero}
-      <section class="page-section writing-archive" id="notes">
+${renderObservatoryItems(lang, config)}      <section class="page-section writing-archive" id="notes">
         <div class="writing-archive-head">
           <h2>${escapeHtml(intro.heading)}</h2>
           ${intro.filter}

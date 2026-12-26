@@ -1,0 +1,51 @@
+{
+  "schema": "observatory-dispatches-v1",
+  "count": 3,
+  "dispatches": [
+    {
+      "id": "disp-cross-engine-invariants-2026",
+      "slug": "2026-12-26-cross-engine-invariant-suites",
+      "kind": "finding_note",
+      "title": "Cheaper token generation shifts engineering value to deterministic invariants",
+      "body": "Across two separate game runtimes in ARADU ZERO (Unreal Engine 5.9 C++ and Roblox Luau), falling inference costs made code synthesis fast while leaving state transitions fragile. Five pre-code adversarial plan audits caught 27 architecture defects in Unreal, and 31 deterministic gameplay, VFX, audio, and DataStore outage invariants caught 30 pre-ship failures in Roblox Luau that manual inspection missed.",
+      "publishedDate": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "topicSlug": "ai-inference-cost-collapse",
+      "topicTitle": "The AI Inference Cost Collapse (2022–2026)",
+      "topicDomain": "AI Infrastructure & Compute Economics",
+      "observationId": "obs-aradu-roblox-invariant-bugs-2026",
+      "observationMetric": "Live Gameplay, Multiplayer & DataStore Bugs Caught by Automated Invariant Suite (Roblox Luau Case Study)",
+      "projectSlug": "aradu-zero"
+    },
+    {
+      "id": "disp-steam-cohort-denominators-2026",
+      "slug": "2026-12-24-matching-steam-release-cohorts",
+      "kind": "commentary",
+      "title": "Why game-market comparisons fail when release cohorts and catalog windows mix",
+      "body": "A single-year Steam release share and a lifetime back-catalog revenue estimate measure different denominators over different windows. With annual Steam launches crossing 18,900 titles while median per-title revenue compresses, studio planning requires comparing matched 90-day post-release cohorts under identical publisher definitions before concluding whether discovery is worsening.",
+      "publishedDate": "2026-12-24",
+      "updatedAt": "2026-12-26",
+      "topicSlug": "death-of-traditional-video-game-industry",
+      "topicTitle": "The Death of the Traditional Video Game Industry",
+      "topicDomain": "Video Games & Interactive Media",
+      "observationId": null,
+      "observationMetric": null,
+      "projectSlug": "aradu-zero"
+    },
+    {
+      "id": "disp-evidence-boundaries-local-first-2026",
+      "slug": "2026-12-22-evidence-boundaries-outside-model-context",
+      "kind": "research_update",
+      "title": "Keeping authoritative state and source provenance outside model context",
+      "body": "As reported U.S. cybercrime and imposter-scam losses climb ($16.6B IC3 and $3.5B FTC), software handling household records or archival history cannot treat model prose as an authoritative ledger. In Kinfolio, Door Notes, Home, and Galidima, deterministic SQLite contracts own state and arithmetic while every proposed match stays visibly marked as an unverified lead until tied to a primary source.",
+      "publishedDate": "2026-12-22",
+      "updatedAt": "2026-12-26",
+      "topicSlug": "ai-accelerated-cybercrime-household-risk",
+      "topicTitle": "AI-Accelerated Cybercrime & Household Financial Risk",
+      "topicDomain": "Cybersecurity & Consumer Privacy",
+      "observationId": null,
+      "observationMetric": null,
+      "projectSlug": "kinfolio"
+    }
+  ]
+}

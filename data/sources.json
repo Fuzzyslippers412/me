@@ -33,6 +33,12 @@
       "site": "https://doornotes.org/",
       "repo": "Fuzzyslippers412/pipeline-map-open",
       "visibility": "public"
+    },
+    {
+      "name": "Kinfolio",
+      "site": "https://kinfolio.xyz/",
+      "repo": "Fuzzyslippers412/kinfolio-skill",
+      "visibility": "public"
     }
   ],
   "profile": {

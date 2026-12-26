@@ -224,8 +224,8 @@ for (const lang of locales) {
     const html = await read(fileFor(config.about));
     assert.equal((html.match(/class="page-section about-intro"/g) || []).length, 1);
     assert.match(html, /Pittsburgh/);
-    assert.match(html, /Carnegie Mellon University/);
-    assert.doesNotMatch(html, /School of Computer Science \(SCS\)/);
+    assert.match(html, /School of Computer Science/);
+    assert.doesNotMatch(html, /Carnegie Mellon|\bCMU\b|School of Computer Science \(SCS\)/i);
     assert.ok(html.includes(expertiseData.locales[lang].about.paragraphs[0]));
     const content = resetRiverPresentation(html);
     assert.equal(refineAbout(content, lang), content);
@@ -1056,4 +1056,40 @@ test("ResizeObserver follows content changes without installing the resize fallb
   assert.equal(h.rivers[0].style.height, '575px');
   assert.equal(h.root.dataset.riverWidth, '1440');
   assert.equal(h.frames.length, 2);
+});
+
+test("The Research Observatory is in primary nav and renders dispatches across Home, Observatory, Updates, and Atom feed", async () => {
+  const homeCss = await read("styles/four-project-home.css");
+  assert.doesNotMatch(homeCss, /:is\(\.river-thread,\s*\.heritage-mark\)\s*\{\s*display:\s*none/);
+  const dispatchesRaw = JSON.parse(await read("data/observatory/dispatches.json"));
+  assert.ok(Array.isArray(dispatchesRaw.dispatches) && dispatchesRaw.dispatches.length >= 1);
+  const firstDispatch = dispatchesRaw.dispatches[0];
+  const feed = await read("feed.xml");
+  assert.ok(feed.includes(`#dispatch-${firstDispatch.slug}`));
+  assert.ok(feed.includes("The Research Observatory"));
+
+  for (const lang of locales) {
+    const config = configFor(lang);
+    const home = await read(fileFor(config.home));
+    const obs = await read(fileFor(`${config.research}observatory/`));
+    const updatesPage = await read(fileFor(config.updates));
+
+    // Primary nav includes Observatory with aria-current on the Observatory page
+    const obsNav = obs.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || "";
+    assert.ok(obsNav.includes(`href="${config.research}observatory/" aria-current="page"`), `${lang}: missing active Observatory nav item`);
+    assert.ok(!obsNav.includes(`href="${config.research}" aria-current=`), `${lang}: Research should not also be marked current on Observatory`);
+
+    // Homepage exposes all 14 systems in the 4-nature matrix and renders live Observatory dispatches
+    const chips = [...home.matchAll(/class="nature-chip"[^>]*data-select-project="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(chips.length, projectData.projects.length + 1);
+    for (const nature of ["archive", "storm", "hearth", "pine"]) {
+      assert.ok(home.includes(`class="nature-group" data-nature="${nature}"`), `${lang}: missing nature group ${nature}`);
+    }
+    assert.ok(home.includes(`#dispatch-${firstDispatch.slug}`), `${lang}: homepage missing latest Observatory dispatch`);
+    assert.ok(obs.includes(`id="dispatch-${firstDispatch.slug}"`), `${lang}: Observatory page missing dispatch card`);
+    assert.ok(obs.includes('class="obs-commentary-box"'), `${lang}: Observatory dossier missing inline researcher commentary`);
+    assert.ok(updatesPage.includes(`#dispatch-${firstDispatch.slug}`), `${lang}: Updates page missing Observatory dispatch`);
+    assert.equal((home.match(/rel="preload" href="\/fonts\/hanken-grotesk-latin\.woff2"/g) || []).length, 1);
+    assert.equal((home.match(/rel="preload" href="\/fonts\/satoshi-variable\.woff2"/g) || []).length, 0);
+  }
 });

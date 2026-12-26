@@ -22,8 +22,14 @@
       }
 
       function restoreFromHash() {
-        const target = tabs.find((tab) => tab.hash === location.hash) || tabs[0];
-        selectTopic(target);
+        const hash = location.hash;
+        let target = tabs.find((tab) => tab.hash === hash);
+        if (!target && hash.length > 1) {
+          const el = document.getElementById(hash.slice(1));
+          const topicSlug = el?.dataset?.topicSlug || el?.closest(".obs-dossier")?.id;
+          if (topicSlug) target = tabs.find((tab) => tab.hash === `#${topicSlug}`);
+        }
+        selectTopic(target || tabs[0]);
       }
 
       function activateTopic(tab, replace = false) {

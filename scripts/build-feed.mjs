@@ -10,6 +10,7 @@ const expertise = JSON.parse(await fs.readFile(path.join(rootDir, "data/expertis
 const researchNotesData = JSON.parse(await fs.readFile(path.join(rootDir, "data/research-notes.json"), "utf8"));
 
 let observatoryEntry = null;
+let dispatchEntries = [];
 try {
   const obsManifest = JSON.parse(await fs.readFile(path.join(rootDir, "data/observatory/observatory-manifest.json"), "utf8"));
   const exportedIso = obsManifest.exportedAt
@@ -20,11 +21,24 @@ try {
   observatoryEntry = {
     id: `${siteUrl}/en/research/observatory/`,
     url: `${siteUrl}/en/research/observatory/`,
-    title: "AI Transformation Observatory (2022–Present)",
-    summary: `Longitudinal empirical research engine tracking ${topicCount} dossiers and ${obsCount} primary-source observations archived with SHA-256 provenance across video games, inference economics, hyperscaler CapEx, creative labor, and cybercrime.`,
+    title: "The Research Observatory (2022–Present)",
+    summary: `Personal research lab and longitudinal empirical engine tracking ${topicCount} dossiers and ${obsCount} primary-source observations archived with SHA-256 provenance across video games, inference economics, hyperscaler CapEx, creative labor, and cybercrime.`,
     published: "2026-12-18T00:00:00Z",
     updated: exportedIso
   };
+  try {
+    const dispatchesPayload = JSON.parse(await fs.readFile(path.join(rootDir, "data/observatory/dispatches.json"), "utf8"));
+    dispatchEntries = (dispatchesPayload.dispatches || []).map((d) => ({
+      id: `${siteUrl}/en/research/observatory/#dispatch-${d.slug}`,
+      url: `${siteUrl}/en/research/observatory/#dispatch-${d.slug}`,
+      title: `Research Observatory: ${d.title}`,
+      summary: d.body,
+      published: `${String(d.publishedDate || "2026-12-26").slice(0, 10)}T00:00:00Z`,
+      updated: `${String(d.updatedAt || d.publishedDate || "2026-12-26").slice(0, 10)}T00:00:00Z`
+    }));
+  } catch {
+    // Optional dispatches payload
+  }
 } catch {
   // Optional observatory entry
 }
@@ -40,6 +54,7 @@ const toIsoUtc = (d) => (/T\d{2}:\d{2}/.test(String(d || "")) ? String(d) : `${S
 
 const entries = [
   ...(observatoryEntry ? [observatoryEntry] : []),
+  ...dispatchEntries,
   ...((researchNotesData.notes || []).map((note) => ({
     id: `${siteUrl}/en/research/${note.slug}/`,
     url: `${siteUrl}/en/research/${note.slug}/`,

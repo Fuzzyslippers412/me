@@ -7,6 +7,8 @@
   const counter = gallery.querySelector('.four-counter');
   const tabs = [...gallery.querySelectorAll('[data-panel]')];
   const panels = tabs.map(tab => document.getElementById(tab.dataset.panel));
+  const introSection = document.getElementById('intro');
+  const natureChips = [...document.querySelectorAll('.nature-chip[data-select-project]')];
   if (!tabs.length || panels.some(panel => !panel)) return;
 
   gallery.setAttribute('role', 'tablist');
@@ -46,11 +48,17 @@
   }
 
   function choose(index, syncSlide = false) {
+    const activeSlug = panels[index]?.id || '';
+    const activeNature = panels[index]?.dataset?.nature || tabs[index]?.dataset?.nature || 'archive';
+    if (introSection) introSection.dataset.activeNature = activeNature;
     tabs.forEach((tab, position) => {
       const selected = position === index;
       tab.tabIndex = selected ? 0 : -1;
       tab.setAttribute('aria-selected', String(selected));
       panels[position].hidden = !selected;
+    });
+    natureChips.forEach(chip => {
+      chip.setAttribute('aria-pressed', String(chip.dataset.selectProject === activeSlug));
     });
     if (syncSlide) goToSlide(slideForTab(tabs[index]), true);
   }
@@ -115,6 +123,14 @@
   dots.forEach(dot => {
     dot.addEventListener('click', () => {
       goToSlide(Number(dot.dataset.go || 0), true);
+    });
+  });
+
+  natureChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const idx = panels.findIndex(panel => panel.id === chip.dataset.selectProject);
+      if (idx < 0) return;
+      activate(idx, true);
     });
   });
 

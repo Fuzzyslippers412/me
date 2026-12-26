@@ -18,6 +18,7 @@
       ],
       "contradictingIds": [
         "obs-aradu-plan-landmines-2026",
+        "obs-aradu-roblox-invariant-bugs-2026",
         "obs-inf-cost-2022"
       ]
     }
@@ -138,6 +139,64 @@
       "source_sha256": "810e108c91392e956b1be2b1a1d5b17ed5b94b4aaff17670ef7ad56fc99108a5",
       "source_byte_size": 2106,
       "source_capture_kind": "full_document"
+    },
+    {
+      "id": "obs-aradu-roblox-invariant-bugs-2026",
+      "series_key": "live-gameplay-multiplayer-datastore-bugs-caught-",
+      "observed_date": "2026-12-19",
+      "metric_name": "Live Gameplay, Multiplayer & DataStore Bugs Caught by Automated Invariant Suite (Roblox Luau Case Study)",
+      "claim_type": "company_reported",
+      "locator": "ARADU ZERO Roblox Invariant Test Log (2026-12-19), Before/After Suite Summary (T1a–T11)",
+      "methodology": "Direct count of failing deterministic automated assertions on first run (21 FAIL across combat math, super-armor, boss DR, multiplayer state sync, and DataStore outage recovery) resolved to 22/22 PASS (failed=0).",
+      "sample_size": "N=22 deterministic gameplay/state invariant tests on 1 production Roblox Luau game codebase",
+      "geo_coverage": "Internal studio case study (United States)",
+      "raw_value": 21,
+      "raw_value_text": "21 failing invariants caught -> 22/22 PASS (0 failures) after targeted fixes",
+      "unit": "invariant failures caught before ship",
+      "derived_value": 21,
+      "transformation": "",
+      "limitations_coi": "First-party self-reported studio case study (N=1 Roblox Luau codebase; potential author/COI bias); complements the Unreal 5.9 C++ case study as cross-engine evidence that deterministic test suites catch high-severity state bugs missed by manual inspection.",
+      "revision_no": 1,
+      "source_title": "ARADU ZERO First-Party Roblox Invariant Test Log (21 Failures -> 22/22 Pass)",
+      "publisher": "ARADU ZERO Studio (First-Party Engineering Log)",
+      "author": "Armel Tenkiang / AI Transformation Observatory",
+      "source_type": "primary_dataset",
+      "source_url": "https://armeltenkiang.com/en/research/observatory/#ai-inference-cost-collapse#case-study-roblox-invariants",
+      "published_at": "2026-12-19",
+      "retrieved_at": "2026-12-19",
+      "usage_rights": "First-party studio test telemetry owned by Armel Tenkiang; cleared for Observatory citation.",
+      "source_sha256": "145459b913627e8659c5449f713df8631c8daf6d2994f8881cbe6288857f6ed8",
+      "source_byte_size": 3053,
+      "source_capture_kind": "full_document"
+    },
+    {
+      "id": "obs-aradu-roblox-slice2-bugs-2026",
+      "series_key": "live-vfx-audio-localization-ui-race-bugs-caught-",
+      "observed_date": "2026-12-19",
+      "metric_name": "Live VFX, Audio, Localization & UI Race Bugs Caught by Invariant Suite Slice 2 (Roblox Luau)",
+      "claim_type": "company_reported",
+      "locator": "ARADU ZERO Roblox Invariant Test Log Slice 2 (2026-12-19), T1–T9 Summary",
+      "methodology": "Direct count of failing deterministic assertions on first run across HighlightPool, WaterFx, AudioPlayer API crash, 30/31 3D audio cues, EN/FR localization, ImpactFrames preemption, and RadioTicker yield race (resolved to 9/9 PASS; 31/31 combined with Slice 1).",
+      "sample_size": "N=9 deterministic VFX/Audio/UI/Localization invariant tests (31 combined with Slice 1)",
+      "geo_coverage": "Internal studio case study (United States)",
+      "raw_value": 9,
+      "raw_value_text": "9 failing invariants caught -> 9/9 PASS (31/31 combined with Slice 1; 30 total live Roblox bugs caught)",
+      "unit": "invariant failures caught before ship",
+      "derived_value": 9,
+      "transformation": "",
+      "limitations_coi": "First-party self-reported studio case study (N=1 Roblox Luau codebase); automated unit/invariant suites catch API/state/race bugs reliably but still require live Roblox Studio playtesting for visual rendering and network latency.",
+      "revision_no": 1,
+      "source_title": "ARADU ZERO First-Party Roblox Invariant Test Log — Slice 2 (9 VFX/Audio/UI Failures -> 31/31 Combined Pass)",
+      "publisher": "ARADU ZERO Studio (First-Party Engineering Log)",
+      "author": "Armel Tenkiang / AI Transformation Observatory",
+      "source_type": "primary_dataset",
+      "source_url": "https://armeltenkiang.com/en/research/observatory/#ai-inference-cost-collapse#case-study-roblox-invariants-slice2",
+      "published_at": "2026-12-19",
+      "retrieved_at": "2026-12-19",
+      "usage_rights": "First-party studio test telemetry owned by Armel Tenkiang; cleared for Observatory citation.",
+      "source_sha256": "3e144fef3dc4ff7c2f6eedb4c35b584fe36704a879cf0430710ac62a862b6901",
+      "source_byte_size": 1800,
+      "source_capture_kind": "full_document"
     }
   ],
   "timeline": [
@@ -158,5 +217,6 @@
       "source_url": "https://hai.stanford.edu/ai-index/2025-ai-index-report"
     }
   ],
-  "predictions": []
+  "predictions": [],
+  "applications": []
 }

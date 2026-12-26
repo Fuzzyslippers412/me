@@ -59,7 +59,7 @@ const locales = {
       {
         heading: "Metodo",
         paragraphs: ["Il metodo comune è definire prima gli invarianti, rendere visibile l'incertezza, conservare le fonti e verificare le modalità degradate oltre al percorso ideale."],
-        links: [["/research/observatory/", "AI Transformation Observatory"], ["/it/updates/", "Note di programmazione"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
+        links: [["/research/observatory/", "The Research Observatory"], ["/it/updates/", "Note di programmazione"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
       }
     ],
     nav: ["Home", "Progetti", "Ricerca", "Aggiornamenti", "Profilo"],
@@ -109,7 +109,7 @@ const locales = {
       {
         heading: "Method",
         paragraphs: ["The common method is to define invariants first, expose uncertainty, preserve source evidence, and test degraded modes rather than only the happy path."],
-        links: [["/en/research/observatory/", "AI Transformation Observatory"], ["/updates/", "Programming notes"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
+        links: [["/en/research/observatory/", "The Research Observatory"], ["/updates/", "Programming notes"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
       }
     ],
     nav: ["Home", "Projects", "Research", "Updates", "About"],
@@ -159,7 +159,7 @@ const locales = {
       {
         heading: "Méthode",
         paragraphs: ["La méthode commune consiste à définir d’abord les invariants, rendre l’incertitude visible, conserver les sources et tester les modes dégradés plutôt que le seul parcours idéal."],
-        links: [["/fr/research/observatory/", "AI Transformation Observatory"], ["/fr/updates/", "Notes de programmation"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
+        links: [["/fr/research/observatory/", "The Research Observatory"], ["/fr/updates/", "Notes de programmation"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
       }
     ],
     nav: ["Accueil", "Projets", "Recherche", "Notes", "Profil"],
@@ -209,7 +209,7 @@ const locales = {
       {
         heading: "Método",
         paragraphs: ["O método comum é definir primeiro os invariantes, tornar a incerteza visível, preservar as fontes e testar modos degradados em vez de apenas o percurso ideal."],
-        links: [["/pt/research/observatory/", "AI Transformation Observatory"], ["/pt/updates/", "Notas de programação"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
+        links: [["/pt/research/observatory/", "The Research Observatory"], ["/pt/updates/", "Notas de programação"], ["https://github.com/Fuzzyslippers412", "GitHub"]]
       }
     ],
     nav: ["Início", "Projetos", "Investigação", "Atualizações", "Perfil"],
@@ -341,7 +341,7 @@ ${languageLinks}
     <meta name="twitter:image" content="${siteUrl}/og-image.png" />
     <meta name="twitter:image:alt" content="Armel Tenkiang — systems, research, and software" />
 
-    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=30" />
   </head>
   <body>

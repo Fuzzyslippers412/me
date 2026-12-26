@@ -91,8 +91,8 @@ for (const lang of languages) {
       const expected = `<p>${paragraph}</p>`;
       assert.ok(intro.includes(lang === "fr" ? frenchTypography(expected) : expected));
     }
-    for (const name of ["Pittsburgh", "Carnegie Mellon University", "Siemens", "Google"]) assert.ok(intro.includes(name));
-    assert.doesNotMatch(intro, /2018|School of Computer Science|\bSCS\b|\bmaster\b|\bmestrado\b|\bmagistrale\b/i);
+    for (const name of ["Pittsburgh", "School of Computer Science", "Siemens", "Google"]) assert.ok(intro.includes(name));
+    assert.doesNotMatch(intro, /2018|Carnegie Mellon|\bCMU\b|\bSCS\b|\bmaster\b|\bmestrado\b|\bmagistrale\b/i);
     const short = `<p>${editorial.locales[lang].background}</p>`;
     assert.ok(home.includes(lang === "fr" ? frenchTypography(short) : short));
     assert.doesNotMatch(home, /School of Computer Science|Siemens|Pittsburgh/);

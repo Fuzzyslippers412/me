@@ -38,7 +38,7 @@ const localeConfig = {
     projectsLabel: "Progetti",
     researchLabel: "Ricerca",
     updatesLabel: "Aggiornamenti",
-    observatoryLabel: "Osservatorio IA",
+    observatoryLabel: "Osservatorio",
     aboutLabel: "Profilo",
     primaryNavLabel: "Navigazione principale",
     footerNavLabel: "Piè di pagina",
@@ -98,7 +98,7 @@ const localeConfig = {
     projectsLabel: "Projets",
     researchLabel: "Recherche",
     updatesLabel: "Notes",
-    observatoryLabel: "Observatoire IA",
+    observatoryLabel: "Observatoire",
     aboutLabel: "Profil",
     primaryNavLabel: "Navigation principale",
     footerNavLabel: "Pied de page",
@@ -128,7 +128,7 @@ const localeConfig = {
     projectsLabel: "Projetos",
     researchLabel: "Investigação",
     updatesLabel: "Atualizações",
-    observatoryLabel: "Observatório IA",
+    observatoryLabel: "Observatório",
     aboutLabel: "Perfil",
     primaryNavLabel: "Navegação principal",
     footerNavLabel: "Rodapé",
@@ -574,9 +574,12 @@ const renderNavigation = (config, route) => {
     const current = state ? ` aria-current="${state}"` : "";
     return `        <a href="${href}"${current}>${label}</a>`;
   };
+  const observatoryRoute = `${config.research}observatory/`;
+  const isObservatory = route === observatoryRoute;
   const homeState = route === config.home ? "page" : "";
   const projectsState = route === config.projects ? "page" : route.startsWith(config.projects) ? "location" : "";
-  const researchState = route === config.research ? "page" : route.startsWith(config.research) ? "location" : "";
+  const researchState = isObservatory ? "" : route === config.research ? "page" : route.startsWith(config.research) ? "location" : "";
+  const observatoryState = isObservatory ? "page" : "";
   const updatesState = route === config.updates ? "page" : route.startsWith(config.updates) ? "location" : "";
   const aboutState = route === config.about ? "page" : "";
 
@@ -585,6 +588,7 @@ const renderNavigation = (config, route) => {
     navItem(config.home, config.homeLabel, homeState),
     navItem(config.projects, config.projectsLabel, projectsState),
     navItem(config.research, config.researchLabel, researchState),
+    navItem(observatoryRoute, config.observatoryLabel, observatoryState),
     navItem(config.updates, config.updatesLabel, updatesState),
     navItem(config.about, config.aboutLabel, aboutState),
     "      </nav>"
@@ -883,7 +887,7 @@ const enhance = async (file) => {
   html = html.replace(/(<meta\s+name="twitter:description"[^>]*>)/i, `$1\n    <meta name="twitter:image" content="${escapeHtml(socialImage)}" />\n    <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}" />`);
 
   const fontPreloads = [
-    '    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />',
+    '    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />',
     '    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />',
     '    <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />',
   ].join("\n");
@@ -905,11 +909,11 @@ const enhance = async (file) => {
   html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index|observatory)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=13" />`
+      `    <link rel="stylesheet" href="/${file}?v=14" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
     for (const file of scriptsForRoute(route, config)) {
-      html = html.replace("</head>", `  <script src="/${file}?v=4" defer></script>\n  </head>`);
+      html = html.replace("</head>", `  <script src="/${file}?v=5" defer></script>\n  </head>`);
     }
   }
   // Normalize hreflang="x-default" on static landing pages to match hreflang="en"
