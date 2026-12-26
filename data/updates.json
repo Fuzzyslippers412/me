@@ -1,8 +1,29 @@
 {
-  "generated_at": "2026-12-26T05:46:48.369Z",
-  "checked_at": "2026-12-26T05:46:48.369Z",
-  "latest_item_at": "2026-12-08T05:00:18Z",
+  "generated_at": "2026-12-26T10:52:01.622Z",
+  "checked_at": "2026-12-26T10:52:01.622Z",
+  "latest_item_at": "2026-12-10T02:35:51Z",
   "items": [
+    {
+      "source": "Kinfolio",
+      "title": "Update README.md",
+      "date": "2026-12-10T02:35:51Z",
+      "url": "https://github.com/Fuzzyslippers412/kinfolio-skill/commit/e13040c12e1cb5712b49f20edee96f9523f4818c",
+      "verified_commit": "e13040c"
+    },
+    {
+      "source": "Kinfolio",
+      "title": "Update README.md",
+      "date": "2026-12-10T01:57:44Z",
+      "url": "https://github.com/Fuzzyslippers412/kinfolio-skill/commit/3142245dcf0a24fb0c25a32dcbd212256cff72f6",
+      "verified_commit": "3142245"
+    },
+    {
+      "source": "Kinfolio",
+      "title": "Update plugin.json",
+      "date": "2026-12-10T01:57:18Z",
+      "url": "https://github.com/Fuzzyslippers412/kinfolio-skill/commit/3322df21c0014fc1d29cf8a9a91287fa34b7d4ea",
+      "verified_commit": "3322df2"
+    },
     {
       "source": "Door Notes",
       "title": "Add the DC patient care technician training guide",
@@ -25,62 +46,6 @@
         "it": "Studio documentato sulla medicina negli Stati Uniti e in Camerun e percorsi professionali",
         "fr": "Étude documentée de la médecine aux États-Unis et au Cameroun et découverte des métiers",
         "pt": "Estudo documentado da medicina nos EUA e nos Camarões e exploração de profissões"
-      }
-    },
-    {
-      "source": "Door Notes",
-      "title": "Expand six career histories and exact workplace connections",
-      "date": "2026-11-04T20:23:24Z",
-      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/f38895633c8813b35fc715b643b19b08a26693a7",
-      "verified_commit": "f388956",
-      "display_titles": {
-        "it": "Ampliamento di sei storie professionali e dei legami documentati con i luoghi di lavoro",
-        "fr": "Enrichissement de six histoires professionnelles et des liens précis avec les lieux de travail",
-        "pt": "Ampliação de seis histórias profissionais e das ligações documentadas a locais de trabalho"
-      }
-    },
-    {
-      "source": "Au Jour Le Jour",
-      "title": "One language state across the ledger, advisor, and exports",
-      "date": "2026-08-16T23:00:44Z",
-      "url": "/updates/2026-08-au-jour-localized-year-review/",
-      "source_url": "https://github.com/Fuzzyslippers412/AuJourLeJour/commit/e90b82b5e4195cfa7371165832c4ded4ed384ca1",
-      "summary": "Au Jour Le Jour now carries one explicit language choice through the interface, Mamdou responses, annual receipts, and shareable year-review images.",
-      "verified_commit": "e90b82b",
-      "editorial": true,
-      "display_titles": {
-        "it": "Un solo stato linguistico per registro, assistente ed esportazioni",
-        "en": "One language state across the ledger, advisor, and exports",
-        "fr": "Une langue commune au registre, à l’assistant et aux exports",
-        "pt": "Uma língua comum ao registo, ao assistente e às exportações"
-      },
-      "display_urls": {
-        "it": "/it/updates/2026-08-au-jour-localized-year-review/",
-        "en": "/updates/2026-08-au-jour-localized-year-review/",
-        "fr": "/fr/updates/2026-08-au-jour-localized-year-review/",
-        "pt": "/pt/updates/2026-08-au-jour-localized-year-review/"
-      }
-    },
-    {
-      "source": "MyCasaPro",
-      "title": "Private contractor links with durable email delivery",
-      "date": "2026-07-29T18:50:12Z",
-      "url": "/updates/2026-07-mycasapro-durable-invitations/",
-      "source_url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/a454540abb0508e79f822c0657081ef296b85f4b",
-      "summary": "MyCasaPro now creates narrowly scoped contractor invitations and commits their email delivery to a durable outbox before an SMTP provider is contacted.",
-      "verified_commit": "a454540",
-      "editorial": true,
-      "display_titles": {
-        "it": "Link privati per fornitori con consegna email durevole",
-        "en": "Private contractor links with durable email delivery",
-        "fr": "Liens privés pour les prestataires et envoi durable des emails",
-        "pt": "Ligações privadas para prestadores com envio durável de email"
-      },
-      "display_urls": {
-        "it": "/it/updates/2026-07-mycasapro-durable-invitations/",
-        "en": "/updates/2026-07-mycasapro-durable-invitations/",
-        "fr": "/fr/updates/2026-07-mycasapro-durable-invitations/",
-        "pt": "/pt/updates/2026-07-mycasapro-durable-invitations/"
       }
     }
   ]
