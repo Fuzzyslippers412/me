@@ -1079,12 +1079,24 @@ test("The Research Observatory is in primary nav and renders dispatches across H
     assert.ok(obsNav.includes(`href="${config.research}observatory/" aria-current="page"`), `${lang}: missing active Observatory nav item`);
     assert.ok(!obsNav.includes(`href="${config.research}" aria-current=`), `${lang}: Research should not also be marked current on Observatory`);
 
-    // Homepage exposes all 14 systems in the 4-nature matrix and renders live Observatory dispatches
-    const chips = [...home.matchAll(/class="nature-chip"[^>]*data-select-project="([^"]+)"/g)].map((m) => m[1]);
-    assert.equal(chips.length, projectData.projects.length + 1);
-    for (const nature of ["archive", "storm", "hearth", "pine"]) {
-      assert.ok(home.includes(`class="nature-group" data-nature="${nature}"`), `${lang}: missing nature group ${nature}`);
+    // Homepage exposes all 14 systems across the unified 4 CS disciplines, Proof Press bench, and Observatory dispatches
+    const disciplinedPlates = [...home.matchAll(/data-discipline="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(disciplinedPlates.length, projectData.projects.length + 1);
+    for (const disc of ["ir-knowledge", "distributed-ml", "security-crypto", "graphics-hci"]) {
+      assert.ok(home.includes(`data-filter-discipline="${disc}"`), `${lang}: missing discipline filter ${disc}`);
     }
+    assert.ok(home.includes("data-proof-bench"), `${lang}: missing interactive Proof Press bench`);
+    assert.ok(home.includes("data-reading-lens-bar"), `${lang}: homepage missing Reader's Lens bar`);
+    assert.ok(home.includes('class="what-i-do-ledger"'), `${lang}: homepage missing plain-language What I Do map`);
+    assert.equal((home.match(/class="what-i-do-card"/g) || []).length, 4, `${lang}: homepage must render 4 plain-language pillars`);
+    assert.ok(obs.includes("data-reading-lens-bar"), `${lang}: Observatory missing Reader's Lens bar`);
+    assert.ok(obs.includes('class="obs-welcome-box"'), `${lang}: Observatory missing plain-language welcome box`);
+    assert.ok(obs.includes('class="obs-dossier-plain"'), `${lang}: Observatory missing plain-language dossier takeaway`);
+    const projIndex = await read(fileFor(config.projects));
+    assert.ok(projIndex.includes("data-reading-lens-bar"), `${lang}: Projects directory missing Reader's Lens bar`);
+    assert.equal((projIndex.match(/class="index-group-plain"/g) || []).length, 4, `${lang}: Projects directory missing plain-language group guides`);
+    const obsSwitcher = obs.match(/<div class="lang-switch"[^>]*>[\s\S]*?<\/div>/)?.[0] || "";
+    assert.equal((obsSwitcher.match(/title="/g) || []).length, 4, `${lang}: Observatory language switcher missing full titles`);
     assert.ok(home.includes(`#dispatch-${firstDispatch.slug}`), `${lang}: homepage missing latest Observatory dispatch`);
     assert.ok(obs.includes(`id="dispatch-${firstDispatch.slug}"`), `${lang}: Observatory page missing dispatch card`);
     assert.ok(obs.includes('class="obs-commentary-box"'), `${lang}: Observatory dossier missing inline researcher commentary`);

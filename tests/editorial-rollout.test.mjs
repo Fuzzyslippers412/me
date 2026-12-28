@@ -99,19 +99,17 @@ for (const lang of ["it", "en", "fr", "pt"]) {
   test(lang + ": static exhibits and source inspection are available before scripts run", async () => {
     const prefix = lang === "it" ? "" : lang + "/";
     const home = await read(prefix + "index.html", "utf8");
-    const selectors = [...home.matchAll(/class="four-tab[^"]*"[^>]*href="#([^"]+)"/g)].map(m => m[1]);
-    assert.equal(selectors.length, projects.length + 1);
-    assert.deepEqual(selectors.slice(0, 4), ["kinfolio", "door-notes", "aradu-zero", "mudeca"]);
-    for (const slug of selectors) {
-      assert.ok(home.includes(`<article id="${slug}" class="four-panel"`), `Missing panel for ${slug}`);
-    }
+    const plates = [...home.matchAll(/<article id="([^"]+)" class="(?:exhibit-plate|cabinet-plate)[^"]*"/g)].map(m => m[1]);
+    assert.equal(plates.length, projects.length + 1);
+    assert.deepEqual(plates.slice(0, 5), ["kinfolio", "door-notes", "aradu-zero", "mudeca", "theo-farm"]);
     assert.ok(!home.includes("data-kf-source"));
-    assert.ok(home.includes("/media/atlas/landscape.svg"));
-    assert.ok(home.includes('class="four-track"'));
+    assert.ok(home.includes("data-proof-bench"));
+    assert.equal((home.match(/class="proof-specimen"/g) || []).length, 3);
+    assert.equal((home.match(/data-filter-discipline="/g) || []).length, 5);
     const directory = await read(prefix + "projects/index.html", "utf8");
     const actions = (html, className) => [...html.matchAll(new RegExp('class="' + className + '" href="([^"]+)"', 'g'))].map(match => match[1]);
     const examples = actions(home, "four-action");
-    assert.equal(examples.length, selectors.length);
+    assert.equal(examples.length, plates.length);
     assert.ok(examples.some(url => /learn\?.*lesson=market-day/.test(url)));
     const directoryActions = new Set(actions(directory, "card-link try-source"));
     for (const url of examples.slice(0, 5)) {
@@ -148,7 +146,7 @@ for (const lang of ["it", "en", "fr", "pt"]) {
       assert.ok(html.includes('<html lang="' + lang + '"'), route + " language mismatch");
       assert.ok(html.includes('<link rel="canonical" href="' + origin + route + '"'), route + " canonical mismatch");
       assert.equal(html.split('class="atlas-locales"').length - 1, 1, route);
-      assert.equal(meta(html, "theme-color", route), "#113E35", route);
+      assert.equal(meta(html, "theme-color", route), "#F2EDE2", route);
       const styles = stylesIn(html);
       assert.deepEqual(styles, expectedStyles(route), route + " styles and cascade order");
       const path = route.replace(/^\/(en|it|fr|pt)\//, "/");

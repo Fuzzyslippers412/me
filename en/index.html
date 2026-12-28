@@ -7,7 +7,7 @@
     <meta name="description" content="Computer scientist and researcher building practical software for AI-assisted family-history research, agriculture, distributed systems, and public-interest technology." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Armel Tenkiang" />
-    <meta name="theme-color" content="#113E35" />
+    <meta name="theme-color" content="#F2EDE2" />
     <link rel="canonical" href="https://armeltenkiang.com/en/" />
     <link rel="author" href="/en/about/" />
     <link rel="me" href="https://github.com/Fuzzyslippers412" />
@@ -49,9 +49,9 @@
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=44" />
-    <link rel="stylesheet" href="/styles/editorial-shell.css?v=14" />
-    <link rel="stylesheet" href="/styles/editorial-landings.css?v=14" />
-    <link rel="stylesheet" href="/styles/four-project-home.css?v=14" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=15" />
+    <link rel="stylesheet" href="/styles/editorial-landings.css?v=15" />
+    <link rel="stylesheet" href="/styles/four-project-home.css?v=15" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,7 +128,7 @@
   ]
 }
     </script>
-    <script src="/scripts/four-project-home.js?v=5" defer></script>
+    <script src="/scripts/four-project-home.js?v=6" defer></script>
   </head>
   <body class="home">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -165,96 +165,146 @@
     </header>
 
     <main id="main-content">
-      <section class="introduction" id="intro" data-active-nature="archive" data-river-section>
+      <section class="introduction" id="intro" data-river-section>
         <svg class="river-thread" data-river-kind="source" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 78 70 78 120S23 190 23 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 71 70 71 120S16 190 16 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 78 70 78 120S23 190 23 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 85 70 85 120S30 190 30 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 78 70 78 120S23 190 23 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 78 70 78 120S23 190 23 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 85 70 85 120S30 190 30 240 57 300 57 360"/></svg>
         <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end -->
-        <div class="field-layout">
-          <div class="four-masthead">
+        <div class="reading-lens-bar" data-reading-lens-bar role="region" aria-label="Choose reading register: everyday plain language, technical depth, or both">
+        <div class="reading-lens-meta">
+          <span class="reading-lens-kicker">READER’S LENS</span>
+          <span class="reading-lens-status" data-lens-status data-note-both="Showing human purpose + engineering proof" data-note-plain="Jargon hidden · Everyday purpose &amp; real-world stakes" data-note-technical="Systems architecture, invariants &amp; primary-source proofs">Showing human purpose + engineering proof</span>
+        </div>
+        <div class="reading-lens-group" role="group" aria-label="READER’S LENS">
+          <button type="button" class="reading-lens-btn" data-set-lens="both" aria-pressed="true">Both eyes</button>
+          <button type="button" class="reading-lens-btn" data-set-lens="plain" aria-pressed="false">Plain language</button>
+          <button type="button" class="reading-lens-btn" data-set-lens="technical" aria-pressed="false">Technical depth</button>
+        </div>
+      </div>
+        <div class="broadsheet-front">
+          <div class="broadsheet-masthead">
+            <p class="folio-stamp">FOLIO I · COMPUTING &amp; VERIFIABLE EVIDENCE</p>
             <h1>Armel <em>Tenkiang</em></h1>
-            <p class="four-role">Computer scientist and researcher</p>
-            <p class="four-orientation">Artificial intelligence · Private data · Verifiable evidence</p>
-            <div class="four-masthead-actions">
-              <a class="four-lab-pill" href="/en/research/observatory/#dispatches"><span class="lab-live-dot" aria-hidden="true"></span><span>Research Observatory</span><small>5 · 41</small></a>
-              <a class="four-index" href="/en/projects/">All projects <span aria-hidden="true">→</span></a>
-            </div>
+            <p class="broadsheet-role">Computer scientist and researcher</p>
+            <p class="broadsheet-lede">I build intelligent software that helps people investigate their history, manage complex systems and make better-informed decisions.</p>
+            <p class="broadsheet-human-deck">I build tools for family history and farm planning. For my M’muock community, I built a place to find work, ask for help and hear our language spoken back home.</p>
+            <p class="broadsheet-sublede" data-register="technical">My work explores how AI, private data and verifiable evidence can work together.</p>
+            <nav class="broadsheet-index-links" aria-label="Choose a project">
+              <a class="broadsheet-jump" href="#projects"><span>I. Explore all 14 projects</span><small>Family history, farms, games &amp; privacy ↓</small></a>
+              <a class="broadsheet-jump" href="/en/research/observatory/#dispatches"><span>II. Visit The Research Observatory</span><small>5 real-world AI investigations since 2022 →</small></a>
+              <a class="broadsheet-jump" href="/en/research/#atlas-matrix"><span>III. Five questions behind the work</span><small>How the projects connect →</small></a>
+            </nav>
           </div>
-          <div class="four-gallery" role="group" aria-label="Choose a project">
-            <div class="four-stage">
-              <div class="four-backdrop" aria-hidden="true">
-                <img src="/media/atlas/landscape.svg" width="860" height="512" alt="An orchard tree, a school arch, cultivated fields and village rooftops." fetchpriority="high" />
+          <div class="proof-bench" data-proof-bench data-proof-mode="verified" role="region" aria-label="PROOF PRESS · LEAD VS. PRIMARY RECORD">
+              <div class="proof-bench-head">
+                <span class="proof-bench-kicker">PROOF PRESS · LEAD VS. PRIMARY RECORD</span>
+                <span class="proof-bench-caption">3 interactive proofs</span>
               </div>
-              <div class="four-track" tabindex="0" aria-label="Browse projects">
-              <div class="four-slide" data-slide="0">
-                <a class="four-tab four-slot-0" id="tab-kinfolio" href="#kinfolio" data-panel="kinfolio" data-nature="archive">
-        <span class="four-tab-label">Kinfolio <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Information Retrieval &amp; Entity Resolution</span>
-      </a>
-                <a class="four-tab four-slot-1" id="tab-door-notes" href="#door-notes" data-panel="door-notes" data-nature="archive">
-        <span class="four-tab-label">Door Notes <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Knowledge Representation &amp; Provenance</span>
-      </a>
-                <a class="four-tab four-slot-2" id="tab-aradu-zero" href="#aradu-zero" data-panel="aradu-zero" data-nature="storm">
-        <span class="four-tab-label">ARADU ZERO <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Real-Time Graphics &amp; Game AI</span>
-      </a>
-                <a class="four-tab four-slot-3" id="tab-mudeca" href="#mudeca" data-panel="mudeca" data-nature="hearth">
-        <span class="four-tab-label">MUDECA <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">HCI &amp; Low-Resource Language Tech</span>
-      </a>
+              <p class="proof-bench-intro" data-register="plain-only">Most AI tools sound confident even when they guess. Click each real example below to see how my software separates an unverified guess from something you can actually trust.</p>
+              <div class="proof-tabs" role="tablist" aria-label="3 interactive proofs">
+                <button type="button" class="proof-tab" id="proof-tab-kinfolio" data-proof-target="kinfolio" aria-selected="true">
+                  <small>SPECIMEN 01</small>
+                  <strong>Kinfolio</strong>
+                  <span class="proof-tab-role">Family history &amp; archives</span>
+                </button>
+                <button type="button" class="proof-tab" id="proof-tab-aradu-zero" data-proof-target="aradu-zero" aria-selected="false">
+                  <small>SPECIMEN 02</small>
+                  <strong>ARADU ZERO</strong>
+                  <span class="proof-tab-role">Animated thriller &amp; fighting game</span>
+                </button>
+                <button type="button" class="proof-tab" id="proof-tab-galidima" data-proof-target="galidima" aria-selected="false">
+                  <small>SPECIMEN 03</small>
+                  <strong>Galidima</strong>
+                  <span class="proof-tab-role">Private home AI assistant</span>
+                </button>
               </div>
-              <div class="four-slide" data-slide="1">
-                <a class="four-tab four-slot-0" id="tab-theo-farm" href="#theo-farm" data-panel="theo-farm" data-nature="archive">
-        <span class="four-tab-label">THEO <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Retrieval-Augmented Generation</span>
-      </a>
-                <a class="four-tab four-slot-1" id="tab-home" href="#home" data-panel="home" data-nature="pine">
-        <span class="four-tab-label">Home <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Fault-Tolerant &amp; Local-First Systems</span>
-      </a>
-                <a class="four-tab four-slot-2" id="tab-galidima" href="#galidima" data-panel="galidima" data-nature="pine">
-        <span class="four-tab-label">Galidima <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">ML Systems &amp; Hybrid Memory</span>
-      </a>
-                <a class="four-tab four-slot-3" id="tab-au-jour-le-jour" href="#au-jour-le-jour" data-panel="au-jour-le-jour" data-nature="pine">
-        <span class="four-tab-label">Au Jour Le Jour <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Local-First Storage &amp; Data Durability</span>
-      </a>
-              </div>
-              <div class="four-slide" data-slide="2">
-                <a class="four-tab four-slot-0" id="tab-respometer" href="#respometer" data-panel="respometer" data-nature="archive">
-        <span class="four-tab-label">Respometer <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Data Provenance &amp; Temporal Modeling</span>
-      </a>
-                <a class="four-tab four-slot-1" id="tab-soundcheck-ai" href="#soundcheck-ai" data-panel="soundcheck-ai" data-nature="archive">
-        <span class="four-tab-label">Soundcheck.AI <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Document Intelligence &amp; Info Extraction</span>
-      </a>
-                <a class="four-tab four-slot-2" id="tab-chattypatty" href="#chattypatty" data-panel="chattypatty" data-nature="pine">
-        <span class="four-tab-label">ChattyPatty <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Distributed Systems &amp; ML Inference</span>
-      </a>
-                <a class="four-tab four-slot-3" id="tab-ghostprotocol" href="#ghostprotocol" data-panel="ghostprotocol" data-nature="pine">
-        <span class="four-tab-label">GhostProtocol <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Applied Cryptography &amp; Privacy</span>
-      </a>
-              </div>
-              <div class="four-slide" data-slide="3">
-                <a class="four-tab four-slot-0" id="tab-mycasapro" href="#mycasapro" data-panel="mycasapro" data-nature="pine">
-        <span class="four-tab-label">MyCasaPro <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Systems Security &amp; Access Control</span>
-      </a>
-                <a class="four-tab four-slot-1" id="tab-liga-do-povo" href="#liga-do-povo" data-panel="liga-do-povo" data-nature="hearth">
-        <span class="four-tab-label">Liga do Povo <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">Spatial &amp; Social Computing</span>
-      </a>
-              </div>
+              <div class="proof-specimens">
+                <div class="proof-specimen" id="proof-panel-kinfolio" data-proof-panel="kinfolio">
+                  <p class="proof-human-question" data-register="plain-only">Everyday question: When AI finds an old census line with a similar name, should it rewrite your family tree automatically?</p>
+                  <div class="proof-stage-grid">
+                    <div class="proof-slip proof-slip--lead">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">01 · UNVERIFIED LEAD</span></div>
+                      <p class="proof-slip-claim">“M. Vale, 14 Mill Lane” (1912 Directory) → Assumed match for Mara Vale.</p>
+                      <p class="proof-slip-detail">An automated archive search proposes adding the directory line straight into Mara Vale’s family tree.</p>
+                    </div>
+                    <div class="proof-slip proof-slip--verified">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">02 · PRIMARY PROOF &amp; BOUNDARY</span><svg class="proof-redline-mark" viewBox="0 0 68 18" fill="none" aria-hidden="true" focusable="false"><path d="M2 14C16 4 46 3 65 9M10 16C28 11 49 11 62 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M56 4l7 5-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                      <p class="proof-slip-claim">Held for family review — 1910 Bellwick Census lists Martin Vale and Mara Vale as two different people.</p>
+                      <p class="proof-slip-detail">Every AI suggestion stays pinned to the original page scan until a family member reviews and confirms it.</p>
+                    </div>
+                  </div>
+                  <p class="proof-tech-spec" data-register="technical"><strong>UNDER THE HOOD:</strong> Entity resolution · primary-scan provenance lock before any family tree merge</p>
+                  <div class="proof-controls">
+                    <button type="button" class="proof-lever" data-proof-toggle aria-pressed="true" aria-label="Toggle primary-source redline verification" data-label-on="Redline proof: Active" data-label-off="Redline proof: Isolation view">Redline proof: Active</button>
+                    <a class="proof-open-link" href="/en/projects/kinfolio/#source">Inspect the Bellwick register <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+                <div class="proof-specimen" id="proof-panel-aradu-zero" data-proof-panel="aradu-zero" hidden>
+                  <p class="proof-human-question" data-register="plain-only">Everyday question: Why did pressing the exact same game button feel like a quick jab once and an aimed shot the next time?</p>
+                  <div class="proof-stage-grid">
+                    <div class="proof-slip proof-slip--lead">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">01 · UNVERIFIED LEAD</span></div>
+                      <p class="proof-slip-claim">Holding a button for a fifth of a second → Assumed to trigger the same quick jab every time.</p>
+                      <p class="proof-slip-detail">Looking only at the stopwatch makes two identical button presses seem like they should always do the same move.</p>
+                    </div>
+                    <div class="proof-slip proof-slip--verified">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">02 · PRIMARY PROOF &amp; BOUNDARY</span><svg class="proof-redline-mark" viewBox="0 0 68 18" fill="none" aria-hidden="true" focusable="false"><path d="M2 14C16 4 46 3 65 9M10 16C28 11 49 11 62 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M56 4l7 5-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                      <p class="proof-slip-claim">Frame-by-frame receipt — Whether a press lands just before or after a frame check flips jab into aim.</p>
+                      <p class="proof-slip-detail">Our game engines record the exact frame a button was read so fights stay fair and consistent across PC and Roblox.</p>
+                    </div>
+                  </div>
+                  <p class="proof-tech-spec" data-register="technical"><strong>UNDER THE HOOD:</strong> 120 Hz integer frame-tick receipts across Unreal Engine C++ &amp; Roblox Luau (1.37 ms vs. 14.31 ms)</p>
+                  <div class="proof-controls">
+                    <button type="button" class="proof-lever" data-proof-toggle aria-pressed="true" aria-label="Toggle primary-source redline verification" data-label-on="Redline proof: Active" data-label-off="Redline proof: Isolation view">Redline proof: Active</button>
+                    <a class="proof-open-link" href="/en/projects/aradu-zero/">Inspect the paired frame study <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+                <div class="proof-specimen" id="proof-panel-galidima" data-proof-panel="galidima" hidden>
+                  <p class="proof-human-question" data-register="plain-only">Everyday question: If you ask a private home AI about an electric bill or a rule, how do you know it isn’t guessing the math?</p>
+                  <div class="proof-stage-grid">
+                    <div class="proof-slip proof-slip--lead">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">01 · UNVERIFIED LEAD</span></div>
+                      <p class="proof-slip-claim">A typical AI chatbot summarizes household bills and local rules in one confident paragraph.</p>
+                      <p class="proof-slip-detail">Chatbots blend your notes and rough mental math together, sounding sure of themselves even when the total is wrong.</p>
+                    </div>
+                    <div class="proof-slip proof-slip--verified">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">02 · PRIMARY PROOF &amp; BOUNDARY</span><svg class="proof-redline-mark" viewBox="0 0 68 18" fill="none" aria-hidden="true" focusable="false"><path d="M2 14C16 4 46 3 65 9M10 16C28 11 49 11 62 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M56 4l7 5-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                      <p class="proof-slip-claim">Exact calculator boundary — Real databases and calculators run the numbers outside the AI.</p>
+                      <p class="proof-slip-detail">The AI is never allowed to guess arithmetic or overwrite your records; it only explains verified figures and cites the rule.</p>
+                    </div>
+                  </div>
+                  <p class="proof-tech-spec" data-register="technical"><strong>UNDER THE HOOD:</strong> Read-only SQLite contracts &amp; deterministic calculators outside LLM token generation</p>
+                  <div class="proof-controls">
+                    <button type="button" class="proof-lever" data-proof-toggle aria-pressed="true" aria-label="Toggle primary-source redline verification" data-label-on="Redline proof: Active" data-label-off="Redline proof: Isolation view">Redline proof: Active</button>
+                    <a class="proof-open-link" href="/en/research/galidima/">Inspect the Galidima boundary <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="four-pager" aria-label="Browse projects">
-              <button type="button" class="four-arrow" data-dir="-1" aria-label="Previous projects">←</button>
-              <div class="four-dots"><button type="button" class="four-dot" data-go="0" aria-label="Page 1" aria-current="true"></button><button type="button" class="four-dot" data-go="1" aria-label="Page 2"></button><button type="button" class="four-dot" data-go="2" aria-label="Page 3"></button><button type="button" class="four-dot" data-go="3" aria-label="Page 4"></button></div>
-              <span class="four-counter" aria-live="polite">1 / 4</span>
-              <button type="button" class="four-arrow" data-dir="1" aria-label="Next projects">→</button>
+        </div>
+        <div class="what-i-do-ledger" data-register="plain-only" aria-label="WHAT I ACTUALLY DO · IN PLAIN TERMS">
+          <div class="what-i-do-top">
+            <span class="folio-stamp">WHAT I ACTUALLY DO · IN PLAIN TERMS</span>
+            <p class="what-i-do-headline">I build practical software for families, farms, and everyday homes — alongside an original animated universe and an empirical AI research lab.</p>
+          </div>
+          <div class="what-i-do-grid">
+            <div class="what-i-do-card">
+              <div class="what-i-do-head"><span>01</span><strong>Family History &amp; Community</strong></div>
+              <p class="what-i-do-plain">Tools that help families trace ancestors without AI inventing relatives (Kinfolio), follow Black educators’ history (Door Notes), and help my M’muock community find work, enroll in school, and hear our language (MUDECA).</p>
+              <p class="what-i-do-tech" data-register="technical">Information retrieval · entity resolution · low-resource language HCI</p>
+            </div>
+            <div class="what-i-do-card">
+              <div class="what-i-do-head"><span>02</span><strong>Homes, Farms &amp; Everyday Life</strong></div>
+              <p class="what-i-do-plain">Software for dairy farmers (THEO), private bill tracking without linking a bank account (Au Jour Le Jour), home TVs that still work when Wi-Fi drops (Home), home repairs (MyCasaPro), and local pickup football (Liga do Povo).</p>
+              <p class="what-i-do-tech" data-register="technical">Local-first sync · fault-tolerant state · scoped capability tokens</p>
+            </div>
+            <div class="what-i-do-card">
+              <div class="what-i-do-head"><span>03</span><strong>Animated Series &amp; Fighting Games</strong></div>
+              <p class="what-i-do-plain">Creating ARADU ZERO — an original animated thriller series, radio world, live Roblox fighting game, and Unreal Engine fighter.</p>
+              <p class="what-i-do-tech" data-register="technical">120 Hz cross-engine combat simulation (Unreal C++ &amp; Roblox Luau)</p>
+            </div>
+            <div class="what-i-do-card">
+              <div class="what-i-do-head"><span>04</span><strong>Honest AI &amp; Research Lab</strong></div>
+              <p class="what-i-do-plain">Running The Research Observatory (tracking AI’s real-world impact since 2022) and building guardrails so AI shows its sources, keeps private life private, and never guesses math (Galidima, GhostProtocol, ChattyPatty, Soundcheck.AI).</p>
+              <p class="what-i-do-tech" data-register="technical">Hybrid SQLite/ML memory · distributed compute receipts · SHA-256 provenance</p>
             </div>
           </div>
         </div>
@@ -263,115 +313,128 @@
       <section class="selected-work" id="projects" aria-labelledby="selected-work-title" data-river-section>
         <svg class="river-thread" data-river-kind="work" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 24 70 24 120S72 190 72 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 17 70 17 120S65 190 65 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 24 70 24 120S72 190 72 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 31 70 31 120S79 190 79 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 24 70 24 120S72 190 72 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 24 70 24 120S72 190 72 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 31 70 31 120S79 190 79 240 57 300 57 360"/></svg>
         <!-- river:heritage:start --><svg class="heritage-mark" data-weave="lattice" viewBox="0 0 64 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g></svg><!-- river:heritage:end -->
-        <h2 id="selected-work-title">Selected systems</h2>
-        <div class="nature-matrix" role="group" aria-label="Jump to any system by computing domain">
-          <div class="nature-group" data-nature="archive">
-              <span class="nature-group-title"><span class="nature-dot" aria-hidden="true"></span>Provenance &amp; Retrieval</span>
-              <div class="nature-chips"><button type="button" class="nature-chip" data-nature="archive" data-select-project="kinfolio" aria-pressed="true">Kinfolio</button><button type="button" class="nature-chip" data-nature="archive" data-select-project="door-notes" aria-pressed="false">Door Notes</button><button type="button" class="nature-chip" data-nature="archive" data-select-project="theo-farm" aria-pressed="false">THEO</button><button type="button" class="nature-chip" data-nature="archive" data-select-project="respometer" aria-pressed="false">Respometer</button><button type="button" class="nature-chip" data-nature="archive" data-select-project="soundcheck-ai" aria-pressed="false">Soundcheck.AI</button></div>
-            </div>
-            <div class="nature-group" data-nature="storm">
-              <span class="nature-group-title"><span class="nature-dot" aria-hidden="true"></span>Real-Time &amp; Game AI</span>
-              <div class="nature-chips"><button type="button" class="nature-chip" data-nature="storm" data-select-project="aradu-zero" aria-pressed="false">ARADU ZERO</button></div>
-            </div>
-            <div class="nature-group" data-nature="hearth">
-              <span class="nature-group-title"><span class="nature-dot" aria-hidden="true"></span>Community &amp; Language</span>
-              <div class="nature-chips"><button type="button" class="nature-chip" data-nature="hearth" data-select-project="mudeca" aria-pressed="false">MUDECA</button><button type="button" class="nature-chip" data-nature="hearth" data-select-project="liga-do-povo" aria-pressed="false">Liga do Povo</button></div>
-            </div>
-            <div class="nature-group" data-nature="pine">
-              <span class="nature-group-title"><span class="nature-dot" aria-hidden="true"></span>Local-First, ML &amp; Crypto</span>
-              <div class="nature-chips"><button type="button" class="nature-chip" data-nature="pine" data-select-project="home" aria-pressed="false">Home</button><button type="button" class="nature-chip" data-nature="pine" data-select-project="galidima" aria-pressed="false">Galidima</button><button type="button" class="nature-chip" data-nature="pine" data-select-project="au-jour-le-jour" aria-pressed="false">Au Jour Le Jour</button><button type="button" class="nature-chip" data-nature="pine" data-select-project="chattypatty" aria-pressed="false">ChattyPatty</button><button type="button" class="nature-chip" data-nature="pine" data-select-project="ghostprotocol" aria-pressed="false">GhostProtocol</button><button type="button" class="nature-chip" data-nature="pine" data-select-project="mycasapro" aria-pressed="false">MyCasaPro</button></div>
-            </div>
+        <div class="contact-sheet-head">
+          <h2 id="selected-work-title">Selected systems</h2>
+          <p class="contact-sheet-sub">14 plates · 4 computing disciplines</p>
         </div>
-        <div class="four-details"><article id="kinfolio" class="four-panel" data-project="kinfolio" data-nature="archive" data-state="live" aria-labelledby="story-kinfolio">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Provenance &amp; Retrieval · Information Retrieval &amp; Entity Resolution</p>
-          <div class="four-rubric"><h3 id="story-kinfolio"><a href="/en/projects/kinfolio/">Kinfolio</a></h3><span>Public pilot</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">A register lists “M. Vale” on Mill Lane. Is that Mara Vale? Kinfolio searches historical archives against family questions, attaches the source to each match and lets the family review leads from a phone.</p>
-          <div class="four-links"><a class="four-action" href="/en/projects/kinfolio/#source">Try the fictional example</a><a class="four-study" href="/en/projects/kinfolio/">Read the case study <span aria-hidden="true">→</span></a></div>
-          <details class="four-resources"><summary>Project resources</summary>
-            <p>Organizes family names, places and open questions to search historical catalogues and archives. Every candidate match stays bound to its source so a family can check the record before adding it to their notebook.</p>
-            <div class="four-links"><a class="four-resource" href="https://kinfolio.xyz/" target="_blank" rel="noopener">Project website</a>
+        <div class="discipline-bar" role="group" aria-label="Filter contact sheet by computing discipline">
+          <button type="button" class="discipline-btn" data-filter-discipline="all" aria-pressed="true"><span class="disc-btn-copy"><strong>All plates</strong></span><small>14</small></button>
+          <button type="button" class="discipline-btn" data-filter-discipline="ir-knowledge" aria-pressed="false"><span class="disc-btn-copy"><strong>Archives, Farms &amp; Public Records</strong><em data-register="technical">Information Retrieval &amp; Knowledge Systems</em></span><small>5</small></button>
+          <button type="button" class="discipline-btn" data-filter-discipline="distributed-ml" aria-pressed="false"><span class="disc-btn-copy"><strong>Home Software &amp; Private AI</strong><em data-register="technical">Distributed &amp; ML Systems</em></span><small>4</small></button>
+          <button type="button" class="discipline-btn" data-filter-discipline="security-crypto" aria-pressed="false"><span class="disc-btn-copy"><strong>Household Privacy &amp; Repairs</strong><em data-register="technical">Security &amp; Applied Cryptography</em></span><small>2</small></button>
+          <button type="button" class="discipline-btn" data-filter-discipline="graphics-hci" aria-pressed="false"><span class="disc-btn-copy"><strong>Animation, Games &amp; Community</strong><em data-register="technical">Graphics, Game AI &amp; HCI</em></span><small>3</small></button>
+        </div>
+        <div class="exhibit-ledger">
+          <article id="kinfolio" class="exhibit-plate exhibit-plate--lead" data-project="kinfolio" data-discipline="ir-knowledge" data-state="live" aria-labelledby="story-kinfolio">
+          <div class="exhibit-plate-copy">
+            <div class="plate-folio-line"><a class="plate-folio-num" href="#kinfolio">FIG. 01</a><span class="plate-human-badge">Family history</span><span class="plate-status">Public pilot</span></div>
+            <h3 id="story-kinfolio"><a href="/en/projects/kinfolio/">Kinfolio</a></h3>
+            <p class="plate-human-title">Who gets to write a family history?</p>
+            <p class="plate-example">A register lists “M. Vale” on Mill Lane. Is that Mara Vale? Kinfolio searches historical archives against family questions, attaches the source to each match and lets the family review leads from a phone.</p>
+            <div class="plate-tech-box" data-register="technical">
+              <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Information Retrieval &amp; Entity Resolution · Entity resolution · primary-source citation lock · mobile review workflow</p>
+              <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="four-links"><a class="four-action" href="/en/projects/kinfolio/#source">Try the fictional example</a><a class="four-study" href="/en/projects/kinfolio/">Read the case study <span aria-hidden="true">→</span></a></div>
+            <details class="four-resources"><summary>Project resources</summary>
+              <p>Organizes family names, places and open questions to search historical catalogues and archives. Every candidate match stays bound to its source so a family can check the record before adding it to their notebook.</p>
+              <div class="four-links"><a class="four-resource" href="https://kinfolio.xyz/" target="_blank" rel="noopener">Project website</a>
           <a class="four-resource" href="https://kinfolio.xyz/help" target="_blank" rel="noopener">Kinfolio help</a>
           <a class="four-resource" href="https://github.com/Fuzzyslippers412/kinfolio-skill" target="_blank" rel="noopener">Public repository</a></div><details class="project-aside"><summary>When does a lead become family history?</summary><p>Automated archive search proposes queries and candidate records; family review controls inclusion, and primary sources establish identity and relationships.</p></details>
-          </details>
-        </div>
-        <figure class="project-media project-media--exhibit" data-project-media="kinfolio"><a href="https://kinfolio.xyz/" target="_blank" rel="noopener" aria-label="In this fictional example, the family can keep its current plan or adopt the suggestion to search a city directory and compare a census entry."><img src="/media/projects/kinfolio-review.png" width="1084" height="682" alt="Kinfolio shows three current research steps for Mara Example beside two suggested steps, with buttons to choose which plan to keep" loading="lazy" decoding="async" /></a><figcaption>In this fictional example, the family can keep its current plan or adopt the suggestion to search a city directory and compare a census entry.</figcaption></figure>
-      </article>
-<article id="door-notes" class="four-panel" data-project="door-notes" data-nature="archive" data-state="live" aria-labelledby="story-door-notes">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Provenance &amp; Retrieval · Knowledge Representation &amp; Provenance</p>
-          <div class="four-rubric"><h3 id="story-door-notes"><a href="/en/projects/door-notes/">Door Notes</a></h3><span>Live</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Follow the people and institutions that opened teaching jobs to Black educators. In the Atlanta example, documented history sits alongside connections to a school that still need a source.</p>
-          <div class="four-links"><a class="four-action" href="https://doornotes.org/p/k12-teacher/?example=1#path-preview">Trace a teacher’s path</a><a class="four-study" href="/en/projects/door-notes/">Read the case study <span aria-hidden="true">→</span></a></div>
-          <details class="four-resources"><summary>Project resources</summary>
-            <p>A research tool for tracing the people, institutions and decisions that opened professional opportunities for Black workers, while separating documented history from unresolved connections.</p>
-            <div class="four-links"><a class="four-resource" href="https://doornotes.org/" target="_blank" rel="noopener">Project website</a>
+            </details>
+          </div>
+          <figure class="project-media project-media--exhibit" data-project-media="kinfolio"><a href="https://kinfolio.xyz/" target="_blank" rel="noopener" aria-label="In this fictional example, the family can keep its current plan or adopt the suggestion to search a city directory and compare a census entry."><img src="/media/projects/kinfolio-review.png" width="1084" height="682" alt="Kinfolio shows three current research steps for Mara Example beside two suggested steps, with buttons to choose which plan to keep" loading="lazy" decoding="async" /></a><figcaption>In this fictional example, the family can keep its current plan or adopt the suggestion to search a city directory and compare a census entry.</figcaption></figure>
+        </article>
+          <article id="door-notes" class="exhibit-plate" data-project="door-notes" data-discipline="ir-knowledge" data-state="live" aria-labelledby="story-door-notes">
+          <div class="exhibit-plate-copy">
+            <div class="plate-folio-line"><a class="plate-folio-num" href="#door-notes">FIG. 02</a><span class="plate-human-badge">Black professional history</span><span class="plate-status">Live</span></div>
+            <h3 id="story-door-notes"><a href="/en/projects/door-notes/">Door Notes</a></h3>
+            <p class="plate-human-title">Who opened the door?</p>
+            <p class="plate-example">Follow the people and institutions that opened teaching jobs to Black educators. In the Atlanta example, documented history sits alongside connections to a school that still need a source.</p>
+            <div class="plate-tech-box" data-register="technical">
+              <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Knowledge Representation &amp; Provenance · Provenance-typed knowledge graph · verified vs. open edge distinction</p>
+              <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="four-links"><a class="four-action" href="https://doornotes.org/p/k12-teacher/?example=1#path-preview">Trace a teacher’s path</a><a class="four-study" href="/en/projects/door-notes/">Read the case study <span aria-hidden="true">→</span></a></div>
+            <details class="four-resources"><summary>Project resources</summary>
+              <p>A research tool for tracing the people, institutions and decisions that opened professional opportunities for Black workers, while separating documented history from unresolved connections.</p>
+              <div class="four-links"><a class="four-resource" href="https://doornotes.org/" target="_blank" rel="noopener">Project website</a>
           <a class="four-resource" href="https://doornotes.org/career-map/" target="_blank" rel="noopener">Career map</a>
           <a class="four-resource" href="https://doornotes.org/p/k12-teacher/?example=1#path-preview" target="_blank" rel="noopener">Atlanta teacher example</a>
           <a class="four-resource" href="https://doornotes.org/method/" target="_blank" rel="noopener">Method and sources</a>
           <a class="four-resource" href="https://github.com/Fuzzyslippers412/pipeline-map-open" target="_blank" rel="noopener">Public repository</a></div>
-          </details>
-        </div>
-        <figure class="project-media project-media--exhibit" data-project-media="door-notes"><a href="https://doornotes.org/p/k12-teacher/?example=1#path-preview" target="_blank" rel="noopener" aria-label="Public Atlanta teacher example: documented sources and remaining gaps stay visibly distinct."><img src="/media/projects/door-notes-atlanta-teacher.png" width="1280" height="800" alt="Door Notes Atlanta teacher example showing documented steps and unresolved connections" loading="lazy" decoding="async" /></a><figcaption>Public Atlanta teacher example: documented sources and remaining gaps stay visibly distinct.</figcaption></figure>
-      </article>
-<article id="aradu-zero" class="four-panel" data-project="aradu-zero" data-nature="storm" data-state="active" aria-labelledby="story-aradu-zero">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Real-Time &amp; Game AI · Real-Time Graphics &amp; Game AI</p>
-          <div class="four-rubric"><h3 id="story-aradu-zero"><a href="/en/projects/aradu-zero/">ARADU ZERO</a></h3><span>Active</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">ARADU ZERO spans an original animated series, a live Roblox fighting experience across eight character guides and an Unreal Engine prototype where a 201-millisecond button release depends on when the frame checked input.</p>
-          <div class="four-links"><a class="four-action" href="https://araduzero.com/">Explore ARADU ZERO</a><a class="four-study" href="/en/projects/aradu-zero/">Read the case study <span aria-hidden="true">→</span></a></div>
-          <details class="four-resources"><summary>Project resources</summary>
-            <p>I released the button at 201 milliseconds in both tests. The game registered a tap in one and started aiming in the other. What mattered was when the game last checked the button.</p>
-            <div class="four-links"><a class="four-resource" href="https://araduzero.com/" target="_blank" rel="noopener">Project website</a>
+            </details>
+          </div>
+          <figure class="project-media project-media--exhibit" data-project-media="door-notes"><a href="https://doornotes.org/p/k12-teacher/?example=1#path-preview" target="_blank" rel="noopener" aria-label="Public Atlanta teacher example: documented sources and remaining gaps stay visibly distinct."><img src="/media/projects/door-notes-atlanta-teacher.png" width="1280" height="800" alt="Door Notes Atlanta teacher example showing documented steps and unresolved connections" loading="lazy" decoding="async" /></a><figcaption>Public Atlanta teacher example: documented sources and remaining gaps stay visibly distinct.</figcaption></figure>
+        </article>
+          <article id="aradu-zero" class="exhibit-plate" data-project="aradu-zero" data-discipline="graphics-hci" data-state="active" aria-labelledby="story-aradu-zero">
+          <div class="exhibit-plate-copy">
+            <div class="plate-folio-line"><a class="plate-folio-num" href="#aradu-zero">FIG. 03</a><span class="plate-human-badge">Animated series &amp; games</span><span class="plate-status">Active</span></div>
+            <h3 id="story-aradu-zero"><a href="/en/projects/aradu-zero/">ARADU ZERO</a></h3>
+            <p class="plate-human-title">From animated thriller to playable combat.</p>
+            <p class="plate-example">ARADU ZERO spans an original animated series, a live Roblox fighting experience across eight character guides and an Unreal Engine prototype where a 201-millisecond button release depends on when the frame checked input.</p>
+            <div class="plate-tech-box" data-register="technical">
+              <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Real-Time Graphics &amp; Game AI · Unreal Engine C++ &amp; Roblox Luau · 120 Hz input-boundary telemetry &amp; invariant suite</p>
+              <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="four-links"><a class="four-action" href="https://araduzero.com/">Explore ARADU ZERO</a><a class="four-study" href="/en/projects/aradu-zero/">Read the case study <span aria-hidden="true">→</span></a></div>
+            <details class="four-resources"><summary>Project resources</summary>
+              <p>I released the button at 201 milliseconds in both tests. The game registered a tap in one and started aiming in the other. What mattered was when the game last checked the button.</p>
+              <div class="four-links"><a class="four-resource" href="https://araduzero.com/" target="_blank" rel="noopener">Project website</a>
           <a class="four-resource" href="https://araduzero.com/game/" target="_blank" rel="noopener">Game and previews</a></div>
-          </details>
-        </div>
-        <figure class="project-media project-media--exhibit" data-project-media="aradu-zero"><a href="https://araduzero.com/" target="_blank" rel="noopener" aria-label="ARADU ZERO combines the original animated series and Unreal Engine fighting game prototype on araduzero.com."><img src="/media/projects/aradu-zero.png" width="800" height="450" alt="ARADU ZERO key artwork featuring Aradu against the storm-lit harbor arc" loading="lazy" decoding="async" /></a><figcaption>ARADU ZERO combines the original animated series and Unreal Engine fighting game prototype on araduzero.com.</figcaption></figure>
-      </article>
-<article id="mudeca" class="four-panel" data-project="mudeca" data-nature="hearth" data-state="live" aria-labelledby="story-mudeca">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Community &amp; Language · HCI &amp; Low-Resource Language Tech</p>
-          <div class="four-rubric"><h3 id="story-mudeca"><a href="/en/projects/mudeca/">MUDECA Tri-State</a></h3><span>Live</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">I built this platform for MUDECA Tri-State, our M’muock community association. Families can look for work, prepare for school enrollment, reach a volunteer and teach their children our language using recordings from the village.</p>
-          <div class="four-links"><a class="four-action" href="https://mudecatristate.org/learn?lang=en&amp;lesson=market-day">Hear the word “Faah”</a><a class="four-study" href="/en/projects/mudeca/">Read the case study <span aria-hidden="true">→</span></a></div>
-          <details class="four-resources"><summary>Project resources</summary>
-            <p>I built this platform for MUDECA Tri-State, our M’muock community association. I wanted families living in the United States to be able to turn to people they know and pass our language on to their children.</p>
-            <div class="four-links"><a class="four-resource" href="https://mudecatristate.org/" target="_blank" rel="noopener">Project website</a>
+            </details>
+          </div>
+          <figure class="project-media project-media--exhibit" data-project-media="aradu-zero"><a href="https://araduzero.com/" target="_blank" rel="noopener" aria-label="ARADU ZERO combines the original animated series and Unreal Engine fighting game prototype on araduzero.com."><img src="/media/projects/aradu-zero.png" width="800" height="450" alt="ARADU ZERO key artwork featuring Aradu against the storm-lit harbor arc" loading="lazy" decoding="async" /></a><figcaption>ARADU ZERO combines the original animated series and Unreal Engine fighting game prototype on araduzero.com.</figcaption></figure>
+        </article>
+          <article id="mudeca" class="exhibit-plate" data-project="mudeca" data-discipline="graphics-hci" data-state="live" aria-labelledby="story-mudeca">
+          <div class="exhibit-plate-copy">
+            <div class="plate-folio-line"><a class="plate-folio-num" href="#mudeca">FIG. 04</a><span class="plate-human-badge">M’muock community</span><span class="plate-status">Live</span></div>
+            <h3 id="story-mudeca"><a href="/en/projects/mudeca/">MUDECA Tri-State</a></h3>
+            <p class="plate-human-title">A place for M’muock families.</p>
+            <p class="plate-example">I built this platform for MUDECA Tri-State, our M’muock community association. Families can look for work, prepare for school enrollment, reach a volunteer and teach their children our language using recordings from the village.</p>
+            <div class="plate-tech-box" data-register="technical">
+              <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> HCI &amp; Low-Resource Language Tech · Community service workflows · native audio lexicon for a low-resource language</p>
+              <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="four-links"><a class="four-action" href="https://mudecatristate.org/learn?lang=en&amp;lesson=market-day">Hear the word “Faah”</a><a class="four-study" href="/en/projects/mudeca/">Read the case study <span aria-hidden="true">→</span></a></div>
+            <details class="four-resources"><summary>Project resources</summary>
+              <p>I built this platform for MUDECA Tri-State, our M’muock community association. I wanted families living in the United States to be able to turn to people they know and pass our language on to their children.</p>
+              <div class="four-links"><a class="four-resource" href="https://mudecatristate.org/" target="_blank" rel="noopener">Project website</a>
           <a class="four-resource" href="https://mudecatristate.org/guides/school-enrollment?lang=en" target="_blank" rel="noopener">Open the school guide</a>
           <a class="four-resource" href="https://mudecatristate.org/jobs?lang=en" target="_blank" rel="noopener">Browse job openings</a>
           <a class="four-resource" href="https://mudecatristate.org/help?lang=en" target="_blank" rel="noopener">Ask a volunteer for help</a>
           <a class="four-resource" href="https://mudecatristate.org/learn?lang=en" target="_blank" rel="noopener">Listen to the family lessons</a></div>
-          </details>
+            </details>
+          </div>
+          <figure class="project-media project-media--exhibit" data-project-media="mudeca"><a href="https://mudecatristate.org/learn?lang=en&amp;lesson=market-day" target="_blank" rel="noopener" aria-label="In the market lesson, a voice from the village says “Faah,” the name for the small market day. A child can replay the word and say it back."><img src="/media/projects/mudeca-market-day-lesson.png" width="1280" height="800" alt="MUDECA’s Market Day lesson shows a market stall, the word “Faah” and a button to hear it spoken." loading="lazy" decoding="async" /></a><figcaption>In the market lesson, a voice from the village says “Faah,” the name for the small market day. A child can replay the word and say it back.</figcaption></figure>
+        </article>
+          <article id="theo-farm" class="exhibit-plate" data-project="theo-farm" data-discipline="ir-knowledge" data-state="live" aria-labelledby="story-theo-farm">
+          <div class="exhibit-plate-copy">
+            <div class="plate-folio-line"><a class="plate-folio-num" href="#theo-farm">FIG. 05</a><span class="plate-human-badge">Farm planning</span><span class="plate-status">Live</span></div>
+            <h3 id="story-theo-farm"><a href="/en/projects/theo-farm/">THEO</a></h3>
+            <p class="plate-human-title">From soil records to a draft plan.</p>
+            <p class="plate-example">THEO combines a dairy’s records, soil data and local rules. A grower can check the official citations, see which details are missing and bring the draft plan to a specialist.</p>
+            <div class="plate-tech-box" data-register="technical">
+              <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Retrieval-Augmented Generation · Citation-grounded RAG · missing-field detection · regulatory rule grounding</p>
+              <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="four-links"><a class="four-action" href="https://www.theo.farm/about">See the dairy example</a><a class="four-study" href="/en/projects/theo-farm/">Read the case study <span aria-hidden="true">→</span></a></div>
+            <details class="four-resources"><summary>Project resources</summary>
+              <p>Farm-specific AI assistance that combines records, soil data and cited regulatory research to prepare a draft nutrient management plan for specialist review.</p>
+              <div class="four-links"><a class="four-resource" href="https://www.theo.farm/about" target="_blank" rel="noopener">Public example and about</a></div>
+            </details>
+          </div>
+          <figure class="project-media project-media--exhibit" data-project-media="theo-farm"><a href="https://www.theo.farm/about" target="_blank" rel="noopener" aria-label="The public example connects cited Rulebook findings to the Build my plan workflow; the resulting draft requires human review."><img src="/media/projects/theo-washington-rulebook.png" width="1280" height="800" alt="THEO public Washington dairy example showing Rulebook findings and the Build my plan workflow" loading="lazy" decoding="async" /></a><figcaption>The public example connects cited Rulebook findings to the Build my plan workflow; the resulting draft requires human review.</figcaption></figure>
+        </article>
         </div>
-        <figure class="project-media project-media--exhibit" data-project-media="mudeca"><a href="https://mudecatristate.org/learn?lang=en&amp;lesson=market-day" target="_blank" rel="noopener" aria-label="In the market lesson, a voice from the village says “Faah,” the name for the small market day. A child can replay the word and say it back."><img src="/media/projects/mudeca-market-day-lesson.png" width="1280" height="800" alt="MUDECA’s Market Day lesson shows a market stall, the word “Faah” and a button to hear it spoken." loading="lazy" decoding="async" /></a><figcaption>In the market lesson, a voice from the village says “Faah,” the name for the small market day. A child can replay the word and say it back.</figcaption></figure>
-      </article>
-<article id="theo-farm" class="four-panel" data-project="theo-farm" data-nature="archive" data-state="live" aria-labelledby="story-theo-farm">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Provenance &amp; Retrieval · Retrieval-Augmented Generation</p>
-          <div class="four-rubric"><h3 id="story-theo-farm"><a href="/en/projects/theo-farm/">THEO</a></h3><span>Live</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">THEO combines a dairy’s records, soil data and local rules. A grower can check the official citations, see which details are missing and bring the draft plan to a specialist.</p>
-          <div class="four-links"><a class="four-action" href="https://www.theo.farm/about">See the dairy example</a><a class="four-study" href="/en/projects/theo-farm/">Read the case study <span aria-hidden="true">→</span></a></div>
-          <details class="four-resources"><summary>Project resources</summary>
-            <p>Farm-specific AI assistance that combines records, soil data and cited regulatory research to prepare a draft nutrient management plan for specialist review.</p>
-            <div class="four-links"><a class="four-resource" href="https://www.theo.farm/about" target="_blank" rel="noopener">Public example and about</a></div>
-          </details>
+        <div class="cabinet-head" data-cabinet-head>
+          <h3>Engraved Systems &amp; Research Cabinet</h3>
+          <p>FIG. 06 – FIG. 14 · Linocut &amp; screenprint studies</p>
         </div>
-        <figure class="project-media project-media--exhibit" data-project-media="theo-farm"><a href="https://www.theo.farm/about" target="_blank" rel="noopener" aria-label="The public example connects cited Rulebook findings to the Build my plan workflow; the resulting draft requires human review."><img src="/media/projects/theo-washington-rulebook.png" width="1280" height="800" alt="THEO public Washington dairy example showing Rulebook findings and the Build my plan workflow" loading="lazy" decoding="async" /></a><figcaption>The public example connects cited Rulebook findings to the Build my plan workflow; the resulting draft requires human review.</figcaption></figure>
-      </article>
-<article id="home" class="four-panel" data-project="home" data-nature="pine" aria-labelledby="story-home">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Local-First, ML &amp; Crypto · Fault-Tolerant &amp; Local-First Systems</p>
-          <div class="four-rubric"><h3 id="story-home"><a href="/en/projects/home/">Home</a></h3><span>Private development</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#local-state">Local-first recovery <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">A local household platform with a native television interface. A hub owns the records; devices keep a cache and queue permitted changes.</p>
-          <div class="four-links"><a class="four-action" href="/en/projects/home/">Read the case study <span aria-hidden="true">→</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/home/" aria-label="Home"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+        <div class="woodcut-cabinet">
+          <article id="home" class="cabinet-plate" data-project="home" data-discipline="distributed-ml" aria-labelledby="story-home">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#home">FIG. 06</a><span class="plate-status">Private development</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/home/" aria-label="Home"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
   <pattern id="home-dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a2c1a7"/></pattern>
   <pattern id="home-grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><path d="M1 0v5" stroke="#743f2a"/></pattern>
   <pattern id="home-scan" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><path d="M1 0v4" stroke="#fff3c5"/></pattern>
@@ -438,16 +501,18 @@
   <circle cx="-3" cy="40" r="7" fill="#434a42"/>
   <path d="M-15 68h8m7 0h8m-23 12h8m7 0h8m-23 12h8m7 0h8" stroke="#e6dcb7" stroke-width="5" stroke-linecap="round"/>
 </g></svg></a></figure>
-      </article>
-<article id="galidima" class="four-panel" data-note="galidima" data-nature="pine" aria-labelledby="story-galidima">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Local-First, ML &amp; Crypto · ML Systems &amp; Hybrid Memory</p>
-          <div class="four-rubric"><h3 id="story-galidima"><a href="/en/research/galidima/">Galidima</a></h3><span>Local inference</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#local-inference">Local inference <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Which facts should a private AI remember, and which calculations should run outside the model?</p>
-          <div class="four-links"><a class="four-action" href="/en/research/galidima/">Read the Galidima note <span aria-hidden="true">→</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/research/galidima/" aria-label="Galidima"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-home"><a href="/en/projects/home/">Home</a></h3>
+          <p class="plate-human-role">Offline-ready household TV</p>
+          <p class="cabinet-summary">Keeps a family’s living-room Android TV app useful when the home server or internet drops, saving actions safely until the connection returns.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Fault-Tolerant &amp; Local-First Systems · Local-first Android TV state boundary · idempotent offline retry queue</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#local-state">Local-first recovery <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="/en/projects/home/">Read the case study <span aria-hidden="true">→</span></a></div>
+        </article>
+          <article id="galidima" class="cabinet-plate" data-note="galidima" data-discipline="distributed-ml" aria-labelledby="story-galidima">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#galidima">FIG. 07</a><span class="plate-status">Local inference</span></div>
+          <figure class="project-media project-media--print"><a href="/en/research/galidima/" aria-label="Galidima"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
   <pattern id="galidima-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a5c1c4"/></pattern>
   <pattern id="galidima-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0v5" stroke="#86a7a1"/></pattern>
   <pattern id="galidima-grid" width="29" height="29" patternUnits="userSpaceOnUse">
@@ -493,16 +558,18 @@
     <path d="M-85-15a86 86 0 0 1 63-68" stroke="#fffcee" fill="none" stroke-width="7" stroke-linecap="round"/>
   </g>
 </g></svg></a></figure>
-      </article>
-<article id="au-jour-le-jour" class="four-panel" data-project="au-jour-le-jour" data-nature="pine" aria-labelledby="story-au-jour-le-jour">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Local-First, ML &amp; Crypto · Local-First Storage &amp; Data Durability</p>
-          <div class="four-rubric"><h3 id="story-au-jour-le-jour"><a href="/en/projects/au-jour-le-jour/">Au Jour Le Jour</a></h3><span>Live</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#local-state">Local-first recovery <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Private recurring-bill and essentials tracker with monthly planning, due-state views, readable backups, and optional household sharing. It never connects to a bank or moves money.</p>
-          <div class="four-links"><a class="four-action" href="https://aujourlejour.xyz/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/au-jour-le-jour/">Read the case study <span aria-hidden="true">→</span></a><a class="four-study" href="https://github.com/Fuzzyslippers412/AuJourLeJour" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/au-jour-le-jour/" aria-label="Au Jour Le Jour"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-galidima"><a href="/en/research/galidima/">Galidima</a></h3>
+          <p class="plate-human-role">Private home AI assistant</p>
+          <p class="cabinet-summary">Which facts should a private AI remember, and which calculations should run outside the model? A private AI assistant designed so it only remembers what belongs in long-term memory and hands every real calculation to an exact calculator.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> ML Systems &amp; Hybrid Memory · Bounded context compression · SQLite authoritative ledger · external tool execution</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#local-inference">Local inference <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="/en/research/galidima/">Read the Galidima note <span aria-hidden="true">→</span></a></div>
+        </article>
+          <article id="au-jour-le-jour" class="cabinet-plate" data-project="au-jour-le-jour" data-discipline="distributed-ml" aria-labelledby="story-au-jour-le-jour">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#au-jour-le-jour">FIG. 08</a><span class="plate-status">Live</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/au-jour-le-jour/" aria-label="Au Jour Le Jour"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
   <pattern id="au-jour-le-jour-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#99412b"/></pattern>
   <pattern id="au-jour-le-jour-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(0)"><path d="M1 0v4" stroke="#955032"/></pattern>
   <g id="au-jour-le-jour-coin" stroke="#693f29" stroke-width="1.8">
@@ -569,16 +636,18 @@
 <use href="#au-jour-le-jour-coin" x="65" y="237"/>
 <use href="#au-jour-le-jour-coin" x="65" y="228"/>
 <use href="#au-jour-le-jour-coin" x="116" y="259"/></svg></a></figure>
-      </article>
-<article id="respometer" class="four-panel" data-project="respometer" data-nature="archive" aria-labelledby="story-respometer">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Provenance &amp; Retrieval · Data Provenance &amp; Temporal Modeling</p>
-          <div class="four-rubric"><h3 id="story-respometer"><a href="/en/projects/respometer/">Respometer</a></h3><span>Live</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Current-event analysis system with harm assessment, actor scoring, evidence updates, comparison, and revision-aware public pages.</p>
-          <div class="four-links"><a class="four-action" href="https://www.respometer.com/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/respometer/">Read the case study <span aria-hidden="true">→</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/respometer/" aria-label="Respometer"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-au-jour-le-jour"><a href="/en/projects/au-jour-le-jour/">Au Jour Le Jour</a></h3>
+          <p class="plate-human-role">Bank-free household bill tracker</p>
+          <p class="cabinet-summary">Lets a household track recurring bills and restore years of financial records from readable backups without ever connecting a bank login.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Local-First Storage &amp; Data Durability · Local-first storage · human-readable backup snapshots · deterministic restore checks</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#local-state">Local-first recovery <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="https://aujourlejour.xyz/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/au-jour-le-jour/">Read the case study <span aria-hidden="true">→</span></a><a class="four-study" href="https://github.com/Fuzzyslippers412/AuJourLeJour" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+          <article id="respometer" class="cabinet-plate" data-project="respometer" data-discipline="ir-knowledge" aria-labelledby="story-respometer">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#respometer">FIG. 09</a><span class="plate-status">Live</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/respometer/" aria-label="Respometer"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
       <pattern id="respometer-grain" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1" fill="#eab78f"/></pattern>
       <pattern id="respometer-print" width="7" height="16" patternUnits="userSpaceOnUse"><path d="M0 2h7M0 6h7M0 10h7M0 14h7" stroke="#473d3a" stroke-width="1.35"/></pattern>
       <pattern id="respometer-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M1 0v5" stroke="#542c30" stroke-width="1.5"/></pattern>
@@ -637,16 +706,18 @@
       <path d="M190-6h17" stroke="#fff2c2" stroke-width="3"/>
       <path d="M192-11v22m3-22v22m7-22v22m3-22v22" stroke-width="1"/>
     </g></svg></a></figure>
-      </article>
-<article id="soundcheck-ai" class="four-panel" data-project="soundcheck-ai" data-nature="archive" aria-labelledby="story-soundcheck-ai">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Provenance &amp; Retrieval · Document Intelligence &amp; Info Extraction</p>
-          <div class="four-rubric"><h3 id="story-soundcheck-ai"><a href="/en/projects/soundcheck-ai/">Soundcheck.AI</a></h3><span>Active</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Filing analysis system for nonprofits and schools, built to inspect spending patterns against public claims.</p>
-          <div class="four-links"><a class="four-action" href="https://sound-check.ai/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/soundcheck-ai/">Read the case study <span aria-hidden="true">→</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/soundcheck-ai/" aria-label="Soundcheck.AI"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-respometer"><a href="/en/projects/respometer/">Respometer</a></h3>
+          <p class="plate-human-role">Tracking how a story changes</p>
+          <p class="cabinet-summary">Follows a public event over time so readers can see how conclusions shift as stronger primary documents replace early rumors.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Data Provenance &amp; Temporal Modeling · Temporal evidence ledger · revision-tracked claim lineage</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="https://www.respometer.com/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/respometer/">Read the case study <span aria-hidden="true">→</span></a></div>
+        </article>
+          <article id="soundcheck-ai" class="cabinet-plate" data-project="soundcheck-ai" data-discipline="ir-knowledge" aria-labelledby="story-soundcheck-ai">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#soundcheck-ai">FIG. 10</a><span class="plate-status">Active</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/soundcheck-ai/" aria-label="Soundcheck.AI"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
       <pattern id="soundcheck-ai-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#46675e"/></pattern>
       <pattern id="soundcheck-ai-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M2 0v6" stroke="#2c4d46" stroke-width="1.5"/></pattern>
       <pattern id="soundcheck-ai-table" width="112" height="11" patternUnits="userSpaceOnUse">
@@ -712,16 +783,18 @@
       </g>
       <path d="M-50-32q15-24 43-27" stroke="#ffefae" stroke-width="2.4" stroke-linecap="round" fill="none"/>
     </g></svg></a></figure>
-      </article>
-<article id="chattypatty" class="four-panel" data-project="chattypatty" data-nature="pine" aria-labelledby="story-chattypatty">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Local-First, ML &amp; Crypto · Distributed Systems &amp; ML Inference</p>
-          <div class="four-rubric"><h3 id="story-chattypatty"><a href="/en/projects/chattypatty/">ChattyPatty</a></h3><span>In the lab</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#bounded-context">Bounded context <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Distributed inference market with gateway routing, lease assignment, usage receipts, and provider attestations.</p>
-          <div class="four-links"><a class="four-action" href="/en/projects/chattypatty/">Read the case study <span aria-hidden="true">→</span></a><a class="four-study" href="https://github.com/Fuzzyslippers412/ChattyPatty" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/chattypatty/" aria-label="ChattyPatty"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-soundcheck-ai"><a href="/en/projects/soundcheck-ai/">Soundcheck.AI</a></h3>
+          <p class="plate-human-role">Nonprofit &amp; school accountability</p>
+          <p class="cabinet-summary">Compares what nonprofits and schools promise in public announcements against what their official financial filings actually report.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Document Intelligence &amp; Info Extraction · Document intelligence · cross-filing financial extraction &amp; discrepancy audit</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="https://sound-check.ai/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/soundcheck-ai/">Read the case study <span aria-hidden="true">→</span></a></div>
+        </article>
+          <article id="chattypatty" class="cabinet-plate" data-project="chattypatty" data-discipline="distributed-ml" aria-labelledby="story-chattypatty">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#chattypatty">FIG. 11</a><span class="plate-status">In the lab</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/chattypatty/" aria-label="ChattyPatty"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
       <pattern id="chattypatty-peg" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#759ba7"/></pattern>
       <pattern id="chattypatty-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M1 0v5" stroke="#162c3a" stroke-width="1.8"/></pattern>
       <pattern id="chattypatty-vents" width="7" height="5" patternUnits="userSpaceOnUse"><path d="M1 0v5" stroke="#162c3a" stroke-width="2"/></pattern>
@@ -785,16 +858,18 @@
     </g>
     <use href="#chattypatty-port" x="26" y="86"/><use href="#chattypatty-port" x="270" y="54"/><use href="#chattypatty-port" x="415" y="54"/>
     <use href="#chattypatty-port" x="32" y="216"/><use href="#chattypatty-port" x="448" y="236"/></svg></a></figure>
-      </article>
-<article id="ghostprotocol" class="four-panel" data-project="ghostprotocol" data-nature="pine" aria-labelledby="story-ghostprotocol">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Local-First, ML &amp; Crypto · Applied Cryptography &amp; Privacy</p>
-          <div class="four-rubric"><h3 id="story-ghostprotocol"><a href="/en/projects/ghostprotocol/">GhostProtocol</a></h3><span>Research</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#private-state">Selective verification <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Private transaction interface for shielding, transfer, unshielding, and payment linkage on supported chains.</p>
-          <div class="four-links"><a class="four-action" href="/en/projects/ghostprotocol/">Read the case study <span aria-hidden="true">→</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/ghostprotocol/" aria-label="GhostProtocol"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-chattypatty"><a href="/en/projects/chattypatty/">ChattyPatty</a></h3>
+          <p class="plate-human-role">Shared AI computing with receipts</p>
+          <p class="cabinet-summary">Lets people rent spare AI computing power across independent machines, issuing a tamper-proof receipt that proves the work was run honestly.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Distributed Systems &amp; ML Inference · Go distributed inference market · Sonic trust plane · deterministic usage receipts</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#bounded-context">Bounded context <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="/en/projects/chattypatty/">Read the case study <span aria-hidden="true">→</span></a><a class="four-study" href="https://github.com/Fuzzyslippers412/ChattyPatty" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+          <article id="ghostprotocol" class="cabinet-plate" data-project="ghostprotocol" data-discipline="security-crypto" aria-labelledby="story-ghostprotocol">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#ghostprotocol">FIG. 12</a><span class="plate-status">Research</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/ghostprotocol/" aria-label="GhostProtocol"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
   <pattern id="gp-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0v5" stroke="#784629" stroke-width="1" opacity=".5"/></pattern>
   <pattern id="gp-dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#f9e5ff" opacity=".24"/></pattern>
 </defs>
@@ -826,16 +901,18 @@
   <path d="M125 94l12-14 12 14-12 14Zm12-14v28m-12-14h24" stroke="#f9bd80" stroke-width="2.2" fill="none"/>
   <path d="M39 149h32M31 155h56M204 149h32M188 155h56" opacity=".55"/>
 </g></svg></a></figure>
-      </article>
-<article id="mycasapro" class="four-panel" data-project="mycasapro" data-nature="pine" aria-labelledby="story-mycasapro">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Local-First, ML &amp; Crypto · Systems Security &amp; Access Control</p>
-          <div class="four-rubric"><h3 id="story-mycasapro"><a href="/en/projects/mycasapro/">MyCasaPro</a></h3><span>In the lab</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#local-state">Local-first recovery <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Private home-repair operations: secure requests, protected attachments, contractor estimates, appointments, invoices, and expiring guest invitations.</p>
-          <div class="four-links"><a class="four-action" href="https://mycasapro.com/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/mycasapro/">Read the case study <span aria-hidden="true">→</span></a><a class="four-study" href="https://github.com/Fuzzyslippers412/Mycasapro" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/mycasapro/" aria-label="MyCasaPro"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-ghostprotocol"><a href="/en/projects/ghostprotocol/">GhostProtocol</a></h3>
+          <p class="plate-human-role">Private transfers &amp; selective proof</p>
+          <p class="cabinet-summary">Lets someone prove a payment or rule was satisfied during an audit without exposing the rest of their private transaction history.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Applied Cryptography &amp; Privacy · Applied cryptography · selective-disclosure proofs · private transfer state</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#private-state">Selective verification <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="/en/projects/ghostprotocol/">Read the case study <span aria-hidden="true">→</span></a></div>
+        </article>
+          <article id="mycasapro" class="cabinet-plate" data-project="mycasapro" data-discipline="security-crypto" aria-labelledby="story-mycasapro">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#mycasapro">FIG. 13</a><span class="plate-status">In the lab</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/mycasapro/" aria-label="MyCasaPro"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
   <pattern id="mycasapro-roof" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0v5" stroke="#7ea3ac"/></pattern>
   <pattern id="mycasapro-grid" width="21" height="21" patternUnits="userSpaceOnUse">
     <path d="M0 21V0h21" fill="none" stroke="#a2c2c7" stroke-width=".75"/>
@@ -885,16 +962,18 @@
 <path d="m394 45 28 5-80 190-225 49-13-27 205-43Z" fill="#183c53" opacity=".7"/>
 <use href="#mycasapro-rule" transform="translate(333 236) rotate(-67)"/>
 <use href="#mycasapro-rule" transform="translate(333 236) rotate(171)"/></svg></a></figure>
-      </article>
-<article id="liga-do-povo" class="four-panel" data-project="liga-do-povo" data-nature="hearth" aria-labelledby="story-liga-do-povo">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>Community &amp; Language · Spatial &amp; Social Computing</p>
-          <div class="four-rubric"><h3 id="story-liga-do-povo"><a href="/en/projects/liga-do-povo/">Liga do Povo</a></h3><span>Live</span></div>
-          <p class="four-area"><span class="four-area-label">Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">Pickup-football directory for finding public fields and real games by place, time, intensity, and availability, with recurring listings, guest RSVPs, gear coordination, and field reports.</p>
-          <div class="four-links"><a class="four-action" href="https://ligadopovo.com/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/liga-do-povo/">Read the case study <span aria-hidden="true">→</span></a></div>
-        </div>
-        <figure class="project-media project-media--print"><a href="/en/projects/liga-do-povo/" aria-label="Liga do Povo"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
+          <h3 id="story-mycasapro"><a href="/en/projects/mycasapro/">MyCasaPro</a></h3>
+          <p class="plate-human-role">Home repairs without oversharing</p>
+          <p class="cabinet-summary">Lets a homeowner invite a plumber or contractor to view one repair request and submit an estimate through an expiring link — without exposing private home files.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Systems Security &amp; Access Control · Go service · SHA-256 hashed expiring capability tokens · scoped contractor access</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#local-state">Local-first recovery <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="https://mycasapro.com/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/mycasapro/">Read the case study <span aria-hidden="true">→</span></a><a class="four-study" href="https://github.com/Fuzzyslippers412/Mycasapro" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
+        </article>
+          <article id="liga-do-povo" class="cabinet-plate" data-project="liga-do-povo" data-discipline="graphics-hci" aria-labelledby="story-liga-do-povo">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#liga-do-povo">FIG. 14</a><span class="plate-status">Live</span></div>
+          <figure class="project-media project-media--print"><a href="/en/projects/liga-do-povo/" aria-label="Liga do Povo"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
       <pattern id="liga-do-povo-dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".75" fill="#ae5a2f"/></pattern>
       <pattern id="liga-do-povo-net" width="8" height="7" patternUnits="userSpaceOnUse" patternTransform="skewX(-8)"><path d="M0 0l8 7m0-7L0 7" fill="none" stroke="#f8e7b7" stroke-width=".75"/></pattern>
       <pattern id="liga-do-povo-shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M2 0v5" stroke="#183c3a" stroke-width="1.3"/></pattern>
@@ -943,56 +1022,76 @@
     </g>
     <path d="M223 300l78-20-10-10 21 6 3-17 8 15 25-6-9 13 25-1 16 8 35-7 9-16 4 13 25-14-7 14 34-6v28z" fill="#1a4338"/>
     <path d="M17 245l13 3m44-29-4-9m4 9 10-5m49-5 17-1m-10 52 8 1m79 16 17-1m182-34 12-3m-170 9-7-9m7 9 10-5" stroke="#cbce79" stroke-width="2"/></svg></a></figure>
-      </article></div>
-        <a class="four-index" href="/en/projects/">All projects <span aria-hidden="true">→</span></a>
+          <h3 id="story-liga-do-povo"><a href="/en/projects/liga-do-povo/">Liga do Povo</a></h3>
+          <p class="plate-human-role">Neighborhood pickup football</p>
+          <p class="cabinet-summary">Helps players find a nearby pitch, check matchday details even on spotty mobile data, and join a local pickup football game.</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>UNDER THE HOOD:</strong> Spatial &amp; Social Computing · Offline-resilient mobile web · recurring match discovery &amp; spatial pitch index</p>
+            <p class="plate-research-line"><span>Research area:</span> <a href="/en/research/#changing-evidence">Changing evidence <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="four-links"><a class="four-action" href="https://ligadopovo.com/" target="_blank" rel="noopener">Project website <span aria-hidden="true">↗</span></a><a class="four-study" href="/en/projects/liga-do-povo/">Read the case study <span aria-hidden="true">→</span></a></div>
+        </article>
+        </div>
+        <div class="contact-sheet-foot">
+          <a class="broadsheet-all-link" href="/en/projects/">All projects <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <section class="research-interlude" id="research" aria-labelledby="reflection-title" data-river-section>
         <svg class="river-thread" data-river-kind="research" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 62 70 62 120S37 190 37 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 55 70 55 120S30 190 30 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 62 70 62 120S37 190 37 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 69 70 69 120S44 190 44 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 62 70 62 120S37 190 37 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 62 70 62 120S37 190 37 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 69 70 69 120S44 190 44 240 57 300 57 360"/></svg>
         <div class="research-copy">
-          <div class="four-research">
-            <div class="four-research-lead">
-              <p class="four-lab-kicker"><span class="lab-live-dot" aria-hidden="true"></span>The Research Observatory · Live Lab</p>
+          <div class="observatory-broadsheet">
+            <div class="obs-folio-lead">
+              <p class="folio-stamp">FOLIO III · THE RESEARCH OBSERVATORY (SINCE 2022)</p>
               <h2 id="reflection-title">When does a lead become evidence?</h2>
               <p>A family record and a career history can point in the right direction without settling the question. How should software show the difference?</p>
-              <dl class="four-lab-stats">
-                <div><dt>Dossiers</dt><dd>5</dd></div>
-                <div><dt>Primary observations</dt><dd>41</dd></div>
+              <dl class="obs-colophon-line">
+                <div><dt>Investigations</dt><dd>5</dd></div>
+                <div><dt>Verified sources</dt><dd>41</dd></div>
                 <div><dt>Forecasts</dt><dd>4</dd></div>
-                <div><dt>SHA-256 score</dt><dd>100/100</dd></div>
+                <div><dt>Source check</dt><dd>100/100</dd></div>
               </dl>
-              <div class="four-research-links">
-                <a class="four-index four-index--primary" href="/en/research/observatory/">Enter The Research Observatory <span aria-hidden="true">→</span></a>
-                <a class="four-index" href="/en/research/">Explore the research Atlas <span aria-hidden="true">→</span></a>
-                <a class="four-index" href="/updates/">Programming updates <span aria-hidden="true">→</span></a>
+              <div class="obs-folio-actions">
+                <a class="obs-enter-btn" href="/en/research/observatory/">Enter The Research Observatory <span aria-hidden="true">→</span></a>
+                <a class="obs-secondary-link" href="/en/research/">Explore the research Atlas <span aria-hidden="true">→</span></a>
+                <a class="obs-secondary-link" href="/updates/">Programming updates <span aria-hidden="true">→</span></a>
               </div>
             </div>
-            <div class="four-lab-stream" aria-label="Latest dispatches &amp; commentary from the lab">
-              <p class="four-stream-heading">Latest dispatches &amp; commentary from the lab</p>
+            <div class="obs-dispatch-ledger" aria-label="DATED LAB DISPATCHES &amp; COMMENTARY">
+              <div class="obs-ledger-head">
+                <span>DATED LAB DISPATCHES &amp; COMMENTARY</span>
+                
+              </div>
               <div class="home-dispatch-list">
-                <article class="home-dispatch-card">
+                <article class="home-dispatch-entry">
                   <div class="home-dispatch-meta">
+                    <span>01</span>
                     <time datetime="2026-12-26">2026-12-26</time>
-                    <span class="home-dispatch-kind">Finding note</span>
+                    <span class="home-dispatch-kind">FINDING NOTE</span>
                   </div>
                   <h3><a href="/en/research/observatory/#dispatch-2026-12-26-cross-engine-invariant-suites">Cheaper token generation shifts engineering value to deterministic invariants</a></h3>
-                  <p class="home-dispatch-body">Across two separate game runtimes in ARADU ZERO (Unreal Engine 5.9 C++ and Roblox Luau), falling inference costs made code synthesis fast while leaving state transitions fragile. Fiv…</p>
+                  <p class="home-dispatch-plain" data-register="plain-only">In plain terms: AI now writes game code quickly and cheaply, which means bugs pile up faster too. On ARADU ZERO, building automatic rule-checkers caught 57 hidden gameplay and save-data bugs across PC and Roblox before players ever touched them.</p>
+                  <p class="home-dispatch-body" data-register="technical">Across two separate game runtimes in ARADU ZERO (Unreal Engine 5.9 C++ and Roblox Luau), falling inference costs made code synthesis fast while leaving state transitions fragile. Fiv…</p>
                 </article>
-                <article class="home-dispatch-card">
+                <article class="home-dispatch-entry">
                   <div class="home-dispatch-meta">
+                    <span>02</span>
                     <time datetime="2026-12-24">2026-12-24</time>
-                    <span class="home-dispatch-kind">Commentary</span>
+                    <span class="home-dispatch-kind">COMMENTARY</span>
                   </div>
                   <h3><a href="/en/research/observatory/#dispatch-2026-12-24-matching-steam-release-cohorts">Why game-market comparisons fail when release cohorts and catalog windows mix</a></h3>
-                  <p class="home-dispatch-body">A single-year Steam release share and a lifetime back-catalog revenue estimate measure different denominators over different windows. With annual Steam launches crossing 18,900 title…</p>
+                  <p class="home-dispatch-plain" data-register="plain-only">In plain terms: Over 18,900 games now launch on Steam in a single year. To tell whether new independent games are truly harder to discover, you have to compare new releases over the same 90-day window instead of mixing them with decade-old hits.</p>
+                  <p class="home-dispatch-body" data-register="technical">A single-year Steam release share and a lifetime back-catalog revenue estimate measure different denominators over different windows. With annual Steam launches crossing 18,900 title…</p>
                 </article>
-                <article class="home-dispatch-card">
+                <article class="home-dispatch-entry">
                   <div class="home-dispatch-meta">
+                    <span>03</span>
                     <time datetime="2026-12-22">2026-12-22</time>
-                    <span class="home-dispatch-kind">Lab update</span>
+                    <span class="home-dispatch-kind">LAB UPDATE</span>
                   </div>
                   <h3><a href="/en/research/observatory/#dispatch-2026-12-22-evidence-boundaries-outside-model-context">Keeping authoritative state and source provenance outside model context</a></h3>
-                  <p class="home-dispatch-body">As reported U.S. cybercrime and imposter-scam losses climb ($16.6B IC3 and $3.5B FTC), software handling household records or archival history cannot treat model prose as an authorit…</p>
+                  <p class="home-dispatch-plain" data-register="plain-only">In plain terms: With online scams costing U.S. households over $16.6B a year, family and home apps cannot let an AI chatbot rewrite records on its own. My tools keep real numbers locked in a database and mark AI suggestions as unverified leads.</p>
+                  <p class="home-dispatch-body" data-register="technical">As reported U.S. cybercrime and imposter-scam losses climb ($16.6B IC3 and $3.5B FTC), software handling household records or archival history cannot treat model prose as an authorit…</p>
                 </article>
               </div>
             </div>
@@ -1002,11 +1101,14 @@
 
       <section class="listening" id="listening" aria-labelledby="listening-title" data-river-section>
         <svg class="river-thread" data-river-kind="listening" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 75 70 75 120S31 190 31 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 68 70 68 120S24 190 24 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 75 70 75 120S31 190 31 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 82 70 82 120S38 190 38 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 75 70 75 120S31 190 31 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 75 70 75 120S31 190 31 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 82 70 82 120S38 190 38 240 57 300 57 360"/></svg>
-        <div class="listening-intro"><h2 id="listening-title">Listening</h2></div>
+        <div class="listening-intro">
+          <h2 id="listening-title">Listening</h2>
+          <span class="listening-folio-tag">FOLIO IV · STUDIO PRESSINGS</span>
+        </div>
         <nav class="listening-shelf" aria-label="SoundCloud playlists">
-          <a class="listening-midi" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">Synth sketches and sequenced grooves</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-day" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">Steady mixes for studio hours</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-night" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-note">Slower sets for late sessions</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-midi" data-side="SIDE A · 01" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">Synth sketches and sequenced grooves</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-day" data-side="SIDE B · 02" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">Steady mixes for studio hours</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-night" data-side="SIDE C · 03" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-note">Slower sets for late sessions</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
         </nav>
       </section>
 

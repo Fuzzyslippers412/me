@@ -3,6 +3,7 @@ import { exhibitInfo, homeCopy } from "./personal-home.mjs";
 import { renderExhibitArt } from "./home-exhibit-art.mjs";
 import { studyArt } from "./study-art.mjs";
 import { illustratedCopy } from "./illustrated-copy.mjs";
+import { dualRegisterCopy, renderReadingLensBar } from "./dual-register-copy.mjs";
 
 const groups = [
   "ir-knowledge",
@@ -28,11 +29,14 @@ function featured(project, lang, config) {
   const repoLink = repo
     ? `\n            <a class="card-link" href="${e(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
     : "";
+  const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
+  const pDual = dCopy.projects[slug] || { humanRole: "", plain: "", tech: "" };
   return `<article class="index-feature" data-project="${e(slug)}">
           <div class="directory-thumbnail">${renderExhibitArt(slug, copy)}</div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="${url}">${e(name)}</a></h3><span class="index-status">${e(status)}</span></div>
+            <div class="index-name"><h3><a href="${url}">${e(name)}</a></h3>${pDual.humanRole ? `<span class="index-human-role">${e(pDual.humanRole)}</span>` : ""}<span class="index-status">${e(status)}</span></div>
             <p>${e(text.summaries[slug])}</p>
+            ${pDual.tech ? `<p class="index-tech-spec" data-register="technical"><strong>${e(dCopy.underTheHood)}:</strong> ${e(pDual.tech)}</p>` : ""}
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="${e(action)}">${e(example)}</a>
@@ -48,6 +52,9 @@ function illustratedCard(project, lang, config) {
   const url = (note ? config.research : config.projects) + slug + "/";
   const text = illustratedCopy[lang];
   const homeText = homeCopy(lang);
+  const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
+  const pDual = dCopy.projects[slug] || { humanRole: "", plain: "", tech: "" };
+  const needsPlainBridge = ["mycasapro", "chattypatty", "home"].includes(slug);
   const status = note ? homeText.galidimaLabel : (homeText.statuses[project.status] || project.status);
   const summary = text.summaries[slug] ?? project.summary[lang];
   const site = note ? null : publicProjectSite(project);
@@ -69,11 +76,16 @@ function illustratedCard(project, lang, config) {
     ? `\n            <a class="card-link" href="${e(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
     : "";
 
+  const summaryHtml = needsPlainBridge && pDual.plain
+    ? `<p class="index-plain-lead" data-register="plain-only">${e(pDual.plain)}</p>\n            <div class="index-summary-tech" data-register="technical"><p>${e(summary)}</p></div>`
+    : `<p>${e(summary)}</p>`;
+
   return `<article class="index-feature"${note ? "" : ` data-project="${e(slug)}"`}>
           <div class="directory-thumbnail">${art}</div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="${url}">${e(name)}</a></h3><span class="index-status">${e(status)}</span></div>
-            <p>${e(summary)}</p>
+            <div class="index-name"><h3><a href="${url}">${e(name)}</a></h3>${pDual.humanRole ? `<span class="index-human-role">${e(pDual.humanRole)}</span>` : ""}<span class="index-status">${e(status)}</span></div>
+            ${summaryHtml}
+            ${pDual.tech ? `<p class="index-tech-spec" data-register="technical"><strong>${e(dCopy.underTheHood)}:</strong> ${e(pDual.tech)}</p>` : ""}
           </div>
           <div class="index-actions">
             ${primaryLink}${secondaryLink}${repoLink}
@@ -100,19 +112,25 @@ export function directoryGroups(projectData) {
 
 export function renderIllustratedIndex(html, { lang, config, projectData }) {
   const text = illustratedCopy[lang];
+  const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
   const flagshipSet = new Set(editorial.selectedProjects);
   const sections = directoryGroups(projectData).map(projects =>
     projects.map(project => (flagshipSet.has(project.slug) ? featured : illustratedCard)(project, lang, config)));
-  const links = groups.map((id, i) => `<a href="#${id}" id="show-${id}">${e(text.groups[i])}</a>`);
+  const links = groups.map((id, i) => `<a class="index-jump-tab" data-plain-label="${e(dCopy.disciplinesPlain[id])}" data-tech-label="${e(text.groups[i])}" href="#${id}" id="show-${id}">${e(text.groups[i])}</a>`);
   const panels = groups.map((id, i) => `<section class="index-group" id="${id}" aria-labelledby="title-${id}">
         <h2 id="title-${id}">${e(text.groups[i])}</h2>
+        <p class="index-group-plain" data-register="plain-only"><strong>${e(dCopy.inPlainTerms)}:</strong> ${e(dCopy.disciplinesPlain[id])}</p>
         ${sections[i].join("\n        ")}
       </section>`);
   // Keep the localized breadcrumb and title from the static page template.
   const region = /<h1>([^<]+)<\/h1>[\s\S]*?<\/main>/;
   if (!region.test(html)) throw new Error(`Missing project index title in ${config.projects}`);
   return html.replace(region, (_, title) => `<h1>${title}</h1>
-      <div class="index-jumps" role="group" aria-label="${title}">${links.join("")}</div>
+      ${renderReadingLensBar(lang, e)}
+      <div class="index-toolbar">
+        <div class="index-jumps" role="group" aria-label="${title}">${links.join("")}</div>
+        <a class="index-atlas-link" href="${config.research}#atlas-matrix">${e(text.research)} <span aria-hidden="true">→</span></a>
+      </div>
       ${panels.join("\n      ")}
     </main>`);
 }

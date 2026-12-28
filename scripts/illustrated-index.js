@@ -1,5 +1,66 @@
 // With scripting off the same three links jump to fully expanded sections.
 (() => {
+  const lensBars = [...document.querySelectorAll("[data-reading-lens-bar]")];
+  if (lensBars.length) {
+    const valid = new Set(["both", "plain", "technical"]);
+    const readSaved = () => {
+      try {
+        const v = localStorage.getItem("armel-reading-lens");
+        return valid.has(v) ? v : "both";
+      } catch {
+        return "both";
+      }
+    };
+    const syncJumpLabels = (clean) => {
+      for (const tab of document.querySelectorAll(".index-jump-tab[data-plain-label][data-tech-label]")) {
+        const plain = tab.dataset.plainLabel || "";
+        const tech = tab.dataset.techLabel || "";
+        tab.textContent = "";
+        if (clean === "plain") {
+          tab.textContent = plain;
+        } else if (clean === "technical") {
+          tab.textContent = tech;
+        } else {
+          const strong = document.createElement("strong");
+          strong.className = "jump-tab-plain";
+          strong.textContent = plain;
+          const em = document.createElement("em");
+          em.className = "jump-tab-tech";
+          em.textContent = tech;
+          tab.append(strong, em);
+        }
+      }
+    };
+    const applyLens = (mode, persist = false) => {
+      const clean = valid.has(mode) ? mode : "both";
+      document.documentElement.dataset.readingLens = clean;
+      syncJumpLabels(clean);
+      for (const bar of lensBars) {
+        for (const btn of bar.querySelectorAll("[data-set-lens]")) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.setLens === clean));
+        }
+        const status = bar.querySelector("[data-lens-status]");
+        if (status) {
+          const key = clean === "plain" ? "notePlain" : clean === "technical" ? "noteTechnical" : "noteBoth";
+          status.textContent = status.dataset[key] || status.textContent;
+        }
+      }
+      if (persist) {
+        try {
+          localStorage.setItem("armel-reading-lens", clean);
+        } catch {
+          // Ignore blocked storage
+        }
+      }
+    };
+    for (const bar of lensBars) {
+      for (const btn of bar.querySelectorAll("[data-set-lens]")) {
+        btn.addEventListener("click", () => applyLens(btn.dataset.setLens || "both", true));
+      }
+    }
+    applyLens(readSaved(), false);
+  }
+
   const list = document.querySelector(".index-jumps");
   if (!list) return;
   const tabs = [...list.querySelectorAll('a[href^="#"]')];

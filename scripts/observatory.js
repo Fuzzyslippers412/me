@@ -2,6 +2,47 @@
 // 1) One-topic-at-a-time tablist with deep-linkable #topic-slug URLs and language-switcher sync
 // 2) Per-topic multi-series SVG chart switcher
 (() => {
+  // 0. Persistent Reader's Lens (Both eyes / Plain language / Technical depth)
+  const lensBars = [...document.querySelectorAll("[data-reading-lens-bar]")];
+  if (lensBars.length) {
+    const valid = new Set(["both", "plain", "technical"]);
+    const readSaved = () => {
+      try {
+        const v = localStorage.getItem("armel-reading-lens");
+        return valid.has(v) ? v : "both";
+      } catch {
+        return "both";
+      }
+    };
+    const applyLens = (mode, persist = false) => {
+      const clean = valid.has(mode) ? mode : "both";
+      document.documentElement.dataset.readingLens = clean;
+      for (const bar of lensBars) {
+        for (const btn of bar.querySelectorAll("[data-set-lens]")) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.setLens === clean));
+        }
+        const status = bar.querySelector("[data-lens-status]");
+        if (status) {
+          const key = clean === "plain" ? "notePlain" : clean === "technical" ? "noteTechnical" : "noteBoth";
+          status.textContent = status.dataset[key] || status.textContent;
+        }
+      }
+      if (persist) {
+        try {
+          localStorage.setItem("armel-reading-lens", clean);
+        } catch {
+          // Ignore blocked storage
+        }
+      }
+    };
+    for (const bar of lensBars) {
+      for (const btn of bar.querySelectorAll("[data-set-lens]")) {
+        btn.addEventListener("click", () => applyLens(btn.dataset.setLens || "both", true));
+      }
+    }
+    applyLens(readSaved(), false);
+  }
+
   const tablist = document.querySelector(".obs-tabs");
   if (tablist) {
     const tabs = [...tablist.querySelectorAll('a[href^="#"]')];

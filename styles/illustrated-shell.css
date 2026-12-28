@@ -1,55 +1,27 @@
-/* Warm archival paper for directory and articles, paired with the shared Field Atlas header and footer. */
+/* Directory and case-study pages share the exact cotton-rag broadsheet tokens
+   from editorial-shell.css — zero cross-route palette shift. */
 :is(.projects-index, .project-page, .research-note-view) {
-  --paper: #f7f4eb;
-  --ink: #222c25;
-  --muted: #495b50;
-  --green: #2b5549;
-  --rust: #98412a;
-  --line: #c6c9bc;
-  --gutter: clamp(16px, 4.4vw, 72px);
-  --width: 1160px;
-  --mono: "Fragment Mono", monospace;
-  font: 400 1rem/1.4 var(--sans);
   background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--sans);
 }
+
 :is(.projects-index, .project-page, .research-note-view) .page {
-  width: min(var(--width), 100% - 2 * var(--gutter));
+  width: min(var(--width), calc(100% - 2 * var(--gutter)));
   max-width: none;
-  padding: 0 0 clamp(32px, 4vw, 56px);
+  padding: 0 0 clamp(36px, 4.5vw, 64px);
   color: var(--ink);
   background: var(--paper);
 }
-:is(.projects-index, .project-page, .research-note-view) main :is(a, summary):focus-visible { outline-color: var(--green); }
-:is(.projects-index, .project-page, .research-note-view) .site-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 24px;
-  flex-wrap: wrap;
-  padding-block: 24px;
-  font-size: .92rem;
-  color: #f4f8f6;
-}
-:is(.projects-index, .project-page, .research-note-view) .site-footer a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  gap: .35em;
-  color: #f4f8f6;
-  text-decoration: none;
-}
-:is(.projects-index, .project-page, .research-note-view) .site-footer a:first-child {
-  font: 400 22px/1.15 var(--serif);
-  letter-spacing: -.04em;
-}
-:is(.projects-index, .project-page, .research-note-view) .site-footer a:last-child {
-  font-weight: 500;
-  color: var(--lime);
-}
-:is(.projects-index, .project-page, .research-note-view) .site-footer a:hover { text-decoration: underline; }
 
-@media (max-width: 620px) {
-  :is(.projects-index, .project-page, .research-note-view) .site-footer { font-size: .88rem; gap: 4px 16px; }
+:is(.projects-index, .project-page, .research-note-view) main :is(a, summary):focus-visible {
+  outline-color: var(--rust);
 }
-.four-art-serif { font-family: var(--serif); }
-.four-art-mono { font-family: var(--mono); }
+
+.four-art-serif {
+  font-family: var(--serif);
+}
+
+.four-art-mono {
+  font-family: var(--mono);
+}

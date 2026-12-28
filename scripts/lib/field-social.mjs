@@ -1,53 +1,107 @@
-// Optional. Run node scripts/lib/field-social.mjs [path-to-playwright-package] [browser-channel].
-// Without arguments this uses Playwright installed locally or on NODE_PATH and bundled Chromium.
+// Run: node scripts/lib/field-social.mjs [path-to-playwright-package] [browser-channel]
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { editorial, escapeHtml, languages, origin, readData } from "./editorial-content.mjs";
+import { editorial, escapeHtml, languages, origin } from "./editorial-content.mjs";
 import { editionSocialCovers } from "./edition-assets.mjs";
 import { writeFileAtomically } from "./write-atomically.mjs";
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] ? resolve(process.argv[2]) : "playwright");
-const file = name => fileURLToPath(new URL(`../../${name}`, import.meta.url));
-const font = name => readFile(file(`fonts/${name}-latin.woff2`), "base64");
+const file = (name) => fileURLToPath(new URL(`../../${name}`, import.meta.url));
+const font = (name) => readFile(file(`fonts/${name}-latin.woff2`), "base64");
 const serif = await font("newsreader");
 const sans = await font("hanken-grotesk");
-const landscape = await readFile(file("media/atlas/landscape.svg"), "utf8");
-const { projects } = await readData("projects");
-const label = slug => escapeHtml(slug === "mudeca" ? "MUDECA" : projects.find(p => p.slug === slug).name);
+const mono = await font("fragment-mono");
 
-// Place the labels in the illustration's own coordinate system to match its leader lines.
+const folioLabels = {
+  it: { folio: "FOGLIO I · INFORMATICA E PROVE VERIFICABILI", sheet: "14 SISTEMI · 5 DOSSIER SHA-256 · 4 EDIZIONI" },
+  en: { folio: "FOLIO I · COMPUTING & VERIFIABLE EVIDENCE", sheet: "14 SYSTEMS · 5 SHA-256 DOSSIERS · 4 EDITIONS" },
+  fr: { folio: "FOLIO I · INFORMATIQUE ET PREUVES VÉRIFIABLES", sheet: "14 SYSTÈMES · 5 DOSSIERS SHA-256 · 4 ÉDITIONS" },
+  pt: { folio: "FÓLIO I · COMPUTAÇÃO E EVIDÊNCIA VERIFICÁVEL", sheet: "14 SISTEMAS · 5 DOSSIÊS SHA-256 · 4 EDIÇÕES" }
+};
+
 function cover(lang) {
   const role = escapeHtml(editorial.locales[lang].role);
-  const [profession, research] = role.split(/ (?=(?:and|et|e) )/);
-  if (!research) throw new Error(`Review the social cover line break for ${lang}`);
+  const f = folioLabels[lang] || folioLabels.en;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" xml:lang="${lang}" role="img" aria-labelledby="title desc">
   <title id="title">Armel Tenkiang</title>
   <desc id="desc">${role} · ${new URL(origin).hostname}</desc>
   <style>
     @font-face{font-family:Newsreader;src:url(data:font/woff2;base64,${serif});font-weight:200 800}
     @font-face{font-family:Hanken;src:url(data:font/woff2;base64,${sans});font-weight:400 600}
-    text{text-rendering:geometricPrecision;font-family:Newsreader,Georgia,serif;letter-spacing:-.04em}
-    .role{font-family:Hanken,sans-serif;font-weight:450;letter-spacing:-.025em}
+    @font-face{font-family:FragMono;src:url(data:font/woff2;base64,${mono});font-weight:400}
+    .serif{font-family:Newsreader,Georgia,serif;letter-spacing:-.048em}
+    .sans{font-family:Hanken,sans-serif;letter-spacing:-.018em}
+    .mono{font-family:FragMono,monospace;letter-spacing:.05em}
   </style>
-  <rect width="1200" height="630" fill="#113e35"/>
-  <g fill="#f4f8f6">
-    <g font-size="116">
-      <text x="58" y="241" style="letter-spacing:-.055em">Armel</text>
-      <text transform="translate(61 353) skewX(-13)" style="letter-spacing:-.055em" fill="#d8efac" font-weight="375">Tenkiang</text>
+  <rect width="1200" height="630" fill="#f2ede2"/>
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#171917" stroke-width="3"/>
+  <rect x="35" y="35" width="1130" height="560" fill="none" stroke="#bfb6a2" stroke-width="1"/>
+  <line x1="68" y1="104" x2="1132" y2="104" stroke="#171917" stroke-width="1.5"/>
+
+  <!-- Engraved Printer's Seal & Folio Header -->
+  <g transform="translate(68 54)">
+    <rect width="34" height="34" fill="#171917"/>
+    <path fill="#f2ede2" d="M8.5 26.5 16 7h2.5l7.5 19.5h-3L17.1 10.6 11.4 26.5Z"/>
+    <path d="M10.5 20c4-1.8 8 1.8 13.5-.2" fill="none" stroke="#c85a3b" stroke-width="1.8"/>
+    <text class="mono" x="50" y="22" font-size="14.5" fill="#8e2b1b">${escapeHtml(f.folio)}</text>
+    <text class="mono" x="1064" y="22" font-size="14" text-anchor="end" fill="#464a43">armeltenkiang.com</text>
+  </g>
+
+  <!-- Left Monograph Masthead -->
+  <g transform="translate(68 232)">
+    <text class="serif" x="0" y="0" font-size="112" fill="#171917">Armel</text>
+    <text class="serif" x="0" y="106" font-size="112" fill="#243845">Tenkiang</text>
+    <line x1="0" y1="142" x2="490" y2="142" stroke="#bfb6a2" stroke-width="1.2"/>
+    <text class="sans" x="0" y="182" font-size="27" font-weight="500" fill="#171917">${role}</text>
+    <text class="mono" x="0" y="228" font-size="13.5" fill="#464a43">${escapeHtml(f.sheet)}</text>
+    <!-- Bamileke ndop & Fulani khasa press signature -->
+    <g transform="translate(0 256)" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#243845" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/>
+      <path stroke="#bfb6a2" d="M70 12H80"/>
+      <path stroke="#8e2b1b" d="M88 5H104L110 9L116 5H154M88 12H124L130 16L136 12H154M88 19H100L106 15L112 19H154"/>
     </g>
-    <g font-size="34">
-      <text class="role" x="60" y="449">${profession}</text>
-      <text class="role" x="60" y="490">${research}</text>
-    </g>
-    <g transform="translate(502 110.2) scale(.8)">
-      ${landscape.replace("<svg ", '<svg width="860" height="512" ')}
-      <g font-size="39" text-anchor="middle">
-        <text x="190" y="54">${label("kinfolio")}</text>
-        <text x="635" y="54">${label("door-notes")}</text>
-        <text x="190" y="491">${label("theo-farm")}</text>
-        <text x="635" y="491">${label("mudeca")}</text>
+  </g>
+
+  <!-- Right Proof Press Specimen & Contact Plate -->
+  <g transform="translate(628 138)">
+    <rect width="504" height="392" fill="#eae3d4" stroke="#171917" stroke-width="2"/>
+    <rect x="7" y="7" width="490" height="378" fill="none" stroke="#bfb6a2" stroke-width="1"/>
+    <text class="mono" x="26" y="38" font-size="12.5" fill="#8e2b1b">PROOF PRESS · PRIMARY EVIDENCE</text>
+    <line x1="26" y1="50" x2="478" y2="50" stroke="#171917" stroke-width="1"/>
+
+    <!-- 2x2 Engraved Specimen Contact Grid -->
+    <g transform="translate(26 68)">
+      <rect width="218" height="136" fill="#f2ede2" stroke="#171917" stroke-width="1.2"/>
+      <text class="mono" x="14" y="25" font-size="11" fill="#8e2b1b">FIG. 01 · ARCHIVE</text>
+      <text class="serif" x="14" y="64" font-size="31" fill="#171917">Kinfolio</text>
+      <text class="mono" x="14" y="96" font-size="11.5" fill="#464a43">“M. Vale” ⇄ 1910 Census</text>
+      <path d="M14 114C62 104 140 105 196 113" fill="none" stroke="#8e2b1b" stroke-width="2" stroke-linecap="round"/>
+
+      <g transform="translate(234 0)">
+        <rect width="218" height="136" fill="#f2ede2" stroke="#171917" stroke-width="1.2"/>
+        <text class="mono" x="14" y="25" font-size="11" fill="#8e2b1b">FIG. 02 · PROVENANCE</text>
+        <text class="serif" x="14" y="64" font-size="31" fill="#171917">Door Notes</text>
+        <text class="mono" x="14" y="96" font-size="11.5" fill="#464a43">Verified vs. Open Gaps</text>
+        <line x1="14" y1="114" x2="122" y2="114" stroke="#171917" stroke-width="2"/>
+        <line x1="128" y1="114" x2="198" y2="114" stroke="#8e2b1b" stroke-width="2" stroke-dasharray="5 4"/>
+      </g>
+
+      <g transform="translate(0 152)">
+        <rect width="218" height="136" fill="#1a2126" stroke="#171917" stroke-width="1.2"/>
+        <text class="mono" x="14" y="25" font-size="11" fill="#e3b165">FIG. 03 · 120 HZ TICK</text>
+        <text class="serif" x="14" y="64" font-size="28" fill="#f2ede2">ARADU ZERO</text>
+        <text class="mono" x="14" y="96" font-size="11.5" fill="#bfb6a2">1.37 ms vs 14.31 ms</text>
+        <path d="M14 114h84v-10h24v10h74" fill="none" stroke="#e3b165" stroke-width="2"/>
+      </g>
+
+      <g transform="translate(234 152)">
+        <rect width="218" height="136" fill="#f2ede2" stroke="#171917" stroke-width="1.2"/>
+        <text class="mono" x="14" y="25" font-size="11" fill="#822516">FIG. 04 · OBSERVATORY</text>
+        <text class="serif" x="14" y="62" font-size="30" fill="#171917">SHA-256 Lab</text>
+        <text class="mono" x="14" y="89" font-size="11.5" fill="#464a43">2022 → 2026 Series</text>
+        <path d="M14 122c44-2 86-8 126-13s38-6 58-10" fill="none" stroke="#243845" stroke-width="2.4" stroke-linecap="round"/>
       </g>
     </g>
   </g>
@@ -62,10 +116,7 @@ try {
     await page.setContent(`<style>body{margin:0}</style>${svg}`);
     await page.evaluate(async () => {
       await document.fonts.ready;
-      if ([...document.fonts].some(f => f.status !== "loaded")) throw new Error("Cover fonts did not load");
-      for (const text of document.querySelectorAll(".role")) {
-        if (text.getBoundingClientRect().right > 500) throw new Error(`Role too wide: ${text.textContent}`);
-      }
+      if ([...document.fonts].some((f) => f.status !== "loaded")) throw new Error("Cover fonts did not load");
     });
     const png = await page.screenshot();
     await writeFileAtomically(file(editionSocialCovers[lang]), png);

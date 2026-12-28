@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
   <title id="title">Armel Tenkiang monogram</title>
-  <rect width="512" height="512" rx="56" fill="#365a53" />
-  <path fill="#f7f7f2" d="M121 388 239 112h36l119 276h-43L254 155 155 388Z" />
-  <path d="M162 294c55-29 113 28 178-2" fill="none" stroke="#f7f7f2" stroke-width="18" />
+  <rect width="512" height="512" fill="#171917" />
+  <rect x="22" y="22" width="468" height="468" fill="none" stroke="#bfb6a2" stroke-width="8" />
+  <path fill="#f2ede2" d="M126 392 238 108h38l114 284h-46L255 156 162 392Z" />
+  <path d="M158 298c58-26 116 26 196-2" fill="none" stroke="#c85a3b" stroke-width="22" />
 </svg>

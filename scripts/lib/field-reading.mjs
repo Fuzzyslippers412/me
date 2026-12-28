@@ -40,34 +40,34 @@ function renderObservatoryArt(lang) {
   return `<svg class="study-print" viewBox="0 0 480 300" role="img" aria-label="${label}">
     <defs>
       <pattern id="obs-grid" width="16" height="16" patternUnits="userSpaceOnUse">
-        <path d="M16 0H0v16" fill="none" stroke="#2f5249" stroke-width=".75"/>
+        <path d="M16 0H0v16" fill="none" stroke="#313d46" stroke-width=".75"/>
       </pattern>
     </defs>
-    <rect width="480" height="300" rx="4" fill="#17332d"/>
-    <rect width="480" height="300" rx="4" fill="url(#obs-grid)"/>
-    <circle cx="298" cy="146" r="108" fill="none" stroke="#4c7a6c" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle cx="298" cy="146" r="82" fill="#122924" stroke="#d8efac" stroke-width="1.6"/>
-    <path d="M190 146h216M298 38v216" stroke="#3c665a" stroke-width="1"/>
-    <path d="M226 192c34-12 58-42 86-56s46-28 72-48" fill="none" stroke="#edce84" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M226 206c38-4 68-18 98-22s44 6 62 14" fill="none" stroke="#e08b67" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
-    <g fill="#122924" stroke="#edce84" stroke-width="2.2">
-      <circle cx="226" cy="192" r="5"/><circle cx="272" cy="164" r="5"/><circle cx="312" cy="136" r="5"/><circle cx="350" cy="112" r="5"/><circle cx="384" cy="88" r="5.5" fill="#d8efac"/>
+    <rect width="480" height="300" fill="#1a2126"/>
+    <rect width="480" height="300" fill="url(#obs-grid)"/>
+    <circle cx="298" cy="146" r="108" fill="none" stroke="#5d6f7a" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="298" cy="146" r="82" fill="#141a1e" stroke="#f2ede2" stroke-width="1.5"/>
+    <path d="M190 146h216M298 38v216" stroke="#42515a" stroke-width="1"/>
+    <path d="M226 192c34-12 58-42 86-56s46-28 72-48" fill="none" stroke="#e3b165" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M226 206c38-4 68-18 98-22s44 6 62 14" fill="none" stroke="#c85a3b" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round"/>
+    <g fill="#141a1e" stroke="#e3b165" stroke-width="2.2">
+      <circle cx="226" cy="192" r="5"/><circle cx="272" cy="164" r="5"/><circle cx="312" cy="136" r="5"/><circle cx="350" cy="112" r="5"/><circle cx="384" cy="88" r="5.5" fill="#f2ede2"/>
     </g>
     <g transform="translate(30 40) rotate(-3 95 95)">
-      <rect width="188" height="198" rx="3" fill="#f5efe0" stroke="#22362f" stroke-width="2"/>
-      <rect x="10" y="10" width="168" height="178" fill="none" stroke="#b9b09a" stroke-width=".9"/>
-      <text x="20" y="31" font-size="9.5" class="four-art-mono" letter-spacing="1.6" fill="#7c351e">SHA-256 VAULT</text>
-      <path d="M20 40h148" stroke="#c8bfa9"/>
-      <text x="20" y="66" font-size="22" class="four-art-serif" fill="#16241f">2022 → 2026</text>
-      <g fill="#113e35">
-        <rect x="22" y="124" width="22" height="36" rx="2" fill="#4f786b"/>
-        <rect x="52" y="112" width="22" height="48" rx="2" fill="#376255"/>
-        <rect x="82" y="96" width="22" height="64" rx="2" fill="#1f4d41"/>
-        <rect x="112" y="78" width="22" height="82" rx="2" fill="#113e35"/>
-        <rect x="142" y="92" width="22" height="68" rx="2" fill="#b95131"/>
+      <rect width="188" height="198" fill="#f2ede2" stroke="#171917" stroke-width="2"/>
+      <rect x="10" y="10" width="168" height="178" fill="none" stroke="#bfb6a2" stroke-width=".9"/>
+      <text x="20" y="31" font-size="9.5" class="four-art-mono" letter-spacing="1.6" fill="#8e2b1b">SHA-256 VAULT</text>
+      <path d="M20 40h148" stroke="#bfb6a2"/>
+      <text x="20" y="66" font-size="22" class="four-art-serif" fill="#171917">2022 → 2026</text>
+      <g>
+        <rect x="22" y="124" width="22" height="36" fill="#5e717c"/>
+        <rect x="52" y="112" width="22" height="48" fill="#3e535f"/>
+        <rect x="82" y="96" width="22" height="64" fill="#243845"/>
+        <rect x="112" y="78" width="22" height="82" fill="#171917"/>
+        <rect x="142" y="92" width="22" height="68" fill="#8e2b1b"/>
       </g>
       <path d="M20 162h148" stroke="#8a8270" stroke-width="1.2"/>
-      <text x="20" y="179" font-size="8.5" class="four-art-mono" letter-spacing="1.1" fill="#4d5d56">100/100 PROVENANCE</text>
+      <text x="20" y="179" font-size="8.5" class="four-art-mono" letter-spacing="1.1" fill="#464a43">100/100 PROVENANCE</text>
     </g>
   </svg>`;
 }

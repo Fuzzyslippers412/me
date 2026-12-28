@@ -13,6 +13,7 @@ for (const step of steps) {
   execFileSync(process.execPath, [`scripts/${step}.mjs`], { cwd: root, stdio: "inherit" });
 }
 execFileSync(process.execPath, ["scripts/validate-site.mjs"], { cwd: root, stdio: "inherit" });
+execFileSync(process.execPath, ["scripts/audit-unvibe.mjs"], { cwd: root, stdio: "inherit" });
 execFileSync(process.execPath, ["scripts/audit-search-surface.mjs", "--strict"], { cwd: root, stdio: "inherit" });
 execFileSync(process.execPath, [
   "--test", "tests/site.test.mjs", "tests/editorial-rollout.test.mjs", "tests/research-edition.test.mjs"

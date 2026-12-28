@@ -1,29 +1,178 @@
-.project-kinfolio .kf-study {display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:start;gap:clamp(32px,6vw,92px);margin-block:0 clamp(40px,5vw,72px)}
-.kf-intro h2,.kf-plan-heading {font:400 clamp(2.3rem,4.1vw,4rem)/1.03 var(--serif);letter-spacing:-.047em}
-.kf-intro p {margin-block:18px;font-size:1.13rem;line-height:1.55}
-.kf-intro strong {font:550 15px/1.4 var(--sans);color:var(--muted)}
-.kf-compare {display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.kf-compare > div {padding:20px;background:#e0eeea;display:flex;flex-direction:column}
-.kf-compare > div+div {background:#e3ebf2}
-.kf-compare span {font-size:15px;color:var(--muted);margin-bottom:14px}
-.kf-compare strong {margin-top:auto;font:400 clamp(2rem,3vw,3.1rem)/1.04 var(--serif);letter-spacing:-.05em}
-.kf-compare p {font-size:16px;margin-top:5px}
-.kf-fallback {border-block:1px solid var(--rule);margin-top:22px;padding-block:6px}
-.kf-fallback summary {display:flex;justify-content:space-between;align-items:center;list-style:none;min-height:48px;font-weight:550}
-.kf-fallback summary::-webkit-details-marker {display:none}
-.kf-fallback summary::after {content:"+";font-size:22px;font-weight:400}
-.kf-fallback[open] summary::after {content:"−"}
-.kf-fallback dl div {padding:8px 0 10px}
-.kf-fallback dt {font-size:15px;font-weight:600}
-.kf-fallback dd {margin:4px 0 0;color:var(--muted);line-height:1.5}
-.kf-translation {display:block;margin-top:6px;font-size:15px}
-.kf-review {display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:16px}
-.kf-review button {border:0;font-size:16px;padding:10px 6px;min-height:46px;color:var(--pine);background:transparent;text-decoration:underline;text-underline-offset:4px}
-.kf-review [data-kf-choice="lead"] {background:var(--pine);color:white;padding-inline:20px;text-decoration:none}
-.kf-review button:hover {background:var(--stone);color:var(--pine)}
-.kf-review p {flex-basis:100%;font-size:15px}
-.kf-review .kf-status {margin-top:10px;color:var(--ink);font-weight:600}
-.kf-plan-heading {font-size:clamp(2rem,3vw,2.8rem);margin-block:32px 20px}
-@media(max-width:900px) {.project-kinfolio .kf-study{grid-template-columns:1fr;gap:24px}.kf-intro p{max-width:58ch}}
-@media(max-width:540px) {.kf-compare{grid-template-columns:1fr;gap:12px}.kf-compare>div{padding:16px}.kf-compare span{margin-bottom:8px}}
-@media print {.kf-review{display:none}}
+/* Kinfolio Archival Record Decision Sheet — Cotton-Rag Slips & Vermilion Proof Controls. */
+.project-kinfolio .kf-study {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: clamp(28px, 5.5vw, 84px);
+  margin-block: 0 clamp(36px, 4.5vw, 64px);
+}
+
+.kf-intro h2,
+.kf-plan-heading {
+  font: 400 clamp(2.1rem, 3.8vw, 3.4rem)/1.04 var(--serif);
+  letter-spacing: -0.044em;
+}
+
+.kf-intro p {
+  margin-block: 16px;
+  font-size: 1.08rem;
+  line-height: 1.58;
+}
+
+.kf-intro strong {
+  font: 400 0.76rem/1.4 var(--mono);
+  color: var(--rust);
+}
+
+.kf-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.kf-compare > div {
+  padding: 18px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+.kf-compare > div + div {
+  background: var(--stone);
+  border-color: var(--ink);
+}
+
+.kf-compare span {
+  font: 400 0.74rem/1.4 var(--mono);
+  color: var(--rust);
+  margin-bottom: 12px;
+}
+
+.kf-compare strong {
+  margin-top: auto;
+  font: 400 clamp(1.85rem, 2.8vw, 2.75rem)/1.06 var(--serif);
+  letter-spacing: -0.042em;
+  color: var(--ink);
+}
+
+.kf-compare p {
+  font-size: 0.96rem;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.kf-fallback {
+  border-block: 1px solid var(--rule);
+  margin-top: 20px;
+  padding-block: 6px;
+}
+
+.kf-fallback summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  min-height: 46px;
+  font: 400 0.8rem/1.3 var(--mono);
+  color: var(--ink);
+}
+
+.kf-fallback summary::-webkit-details-marker {
+  display: none;
+}
+
+.kf-fallback summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  color: var(--rust);
+}
+
+.kf-fallback[open] summary::after {
+  content: "−";
+}
+
+.kf-fallback dl div {
+  padding: 8px 0 10px;
+}
+
+.kf-fallback dt {
+  font: 600 0.9rem/1.35 var(--sans);
+}
+
+.kf-fallback dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.52;
+}
+
+.kf-translation {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.kf-review {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 16px;
+}
+
+.kf-review button {
+  border: 1px solid var(--ink);
+  font: 400 0.8rem/1.2 var(--mono);
+  padding: 10px 14px;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.kf-review [data-kf-choice="lead"] {
+  background: var(--ink);
+  color: var(--paper);
+  padding-inline: 18px;
+}
+
+.kf-review button:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: var(--paper);
+}
+
+.kf-review p {
+  flex-basis: 100%;
+  font-size: 0.92rem;
+}
+
+.kf-review .kf-status {
+  margin-top: 8px;
+  color: var(--rust);
+  font: 400 0.8rem/1.5 var(--mono);
+}
+
+.kf-plan-heading {
+  font-size: clamp(1.85rem, 2.8vw, 2.6rem);
+  margin-block: 30px 18px;
+}
+
+@media (max-width: 900px) {
+  .project-kinfolio .kf-study {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 540px) {
+  .kf-compare {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media print {
+  .kf-review {
+    display: none;
+  }
+}

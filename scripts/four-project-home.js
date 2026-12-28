@@ -1,150 +1,133 @@
 (() => {
-  const gallery = document.querySelector('.four-gallery');
-  if (!gallery) return;
-  const track = gallery.querySelector('.four-track');
-  const slides = [...gallery.querySelectorAll('.four-slide')];
-  const dots = [...gallery.querySelectorAll('.four-dot')];
-  const counter = gallery.querySelector('.four-counter');
-  const tabs = [...gallery.querySelectorAll('[data-panel]')];
-  const panels = tabs.map(tab => document.getElementById(tab.dataset.panel));
-  const introSection = document.getElementById('intro');
-  const natureChips = [...document.querySelectorAll('.nature-chip[data-select-project]')];
-  if (!tabs.length || panels.some(panel => !panel)) return;
-
-  gallery.setAttribute('role', 'tablist');
-  tabs.forEach((tab, index) => {
-    tab.setAttribute('role', 'tab');
-    tab.setAttribute('aria-controls', panels[index].id);
-    panels[index].setAttribute('role', 'tabpanel');
-    panels[index].setAttribute('aria-labelledby', tab.id);
-    panels[index].tabIndex = 0;
-  });
-
-  let activeSlide = 0;
-
-  function syncPager(slideIndex) {
-    activeSlide = Math.max(0, Math.min(slides.length - 1, slideIndex));
-    dots.forEach((dot, i) => {
-      if (i === activeSlide) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
-    });
-    if (counter) counter.textContent = `${activeSlide + 1} / ${slides.length}`;
-  }
-
-  function goToSlide(slideIndex, smooth = true) {
-    if (!track || !slides.length) return;
-    const target = ((slideIndex % slides.length) + slides.length) % slides.length;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollTo({
-      left: slides[target].offsetLeft,
-      behavior: smooth && !reduced ? 'smooth' : 'instant'
-    });
-    syncPager(target);
-  }
-
-  function slideForTab(tab) {
-    const slide = tab.closest('.four-slide');
-    return slide ? slides.indexOf(slide) : 0;
-  }
-
-  function choose(index, syncSlide = false) {
-    const activeSlug = panels[index]?.id || '';
-    const activeNature = panels[index]?.dataset?.nature || tabs[index]?.dataset?.nature || 'archive';
-    if (introSection) introSection.dataset.activeNature = activeNature;
-    tabs.forEach((tab, position) => {
-      const selected = position === index;
-      tab.tabIndex = selected ? 0 : -1;
-      tab.setAttribute('aria-selected', String(selected));
-      panels[position].hidden = !selected;
-    });
-    natureChips.forEach(chip => {
-      chip.setAttribute('aria-pressed', String(chip.dataset.selectProject === activeSlug));
-    });
-    if (syncSlide) goToSlide(slideForTab(tabs[index]), true);
-  }
-
-  function selectFromUrl() {
-    const index = panels.findIndex(panel => location.hash === '#' + panel.id);
-    if (index >= 0) choose(index, true);
-    return index >= 0;
-  }
-
-  function activate(index, syncSlide = false) {
-    choose(index, syncSlide);
-    try {
-      history.replaceState(history.state, '', '#' + panels[index].id);
-    } catch {
-      // Local file previews may not allow changing the history entry.
+  // 0. Persistent Reader's Lens (Both eyes / Plain language / Technical depth)
+  const lensBars = [...document.querySelectorAll("[data-reading-lens-bar]")];
+  if (lensBars.length) {
+    const valid = new Set(["both", "plain", "technical"]);
+    const readSaved = () => {
+      try {
+        const v = localStorage.getItem("armel-reading-lens");
+        return valid.has(v) ? v : "both";
+      } catch {
+        return "both";
+      }
+    };
+    const applyLens = (mode, persist = false) => {
+      const clean = valid.has(mode) ? mode : "both";
+      document.documentElement.dataset.readingLens = clean;
+      for (const bar of lensBars) {
+        for (const btn of bar.querySelectorAll("[data-set-lens]")) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.setLens === clean));
+        }
+        const status = bar.querySelector("[data-lens-status]");
+        if (status) {
+          const key = clean === "plain" ? "notePlain" : clean === "technical" ? "noteTechnical" : "noteBoth";
+          status.textContent = status.dataset[key] || status.textContent;
+        }
+      }
+      if (persist) {
+        try {
+          localStorage.setItem("armel-reading-lens", clean);
+        } catch {
+          // Ignore blocked storage
+        }
+      }
+    };
+    for (const bar of lensBars) {
+      for (const btn of bar.querySelectorAll("[data-set-lens]")) {
+        btn.addEventListener("click", () => applyLens(btn.dataset.setLens || "both", true));
+      }
     }
+    applyLens(readSaved(), false);
   }
 
-  if (!selectFromUrl()) choose(0, false);
+  // 1. Interactive Proof Press Specimen Bench (Lead vs. Primary Proof redline overlay)
+  const bench = document.querySelector("[data-proof-bench]");
+  if (bench) {
+    const tabs = [...bench.querySelectorAll(".proof-tab[data-proof-target]")];
+    const panels = tabs.map((tab) => document.getElementById(`proof-panel-${tab.dataset.proofTarget}`));
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      activate(index, false);
-      const actions = panels[index].querySelector('.four-links');
-      if (!actions) return;
-      const bottom = actions.getBoundingClientRect().bottom;
-      const top = panels[index].getBoundingClientRect().top;
-      if (bottom > innerHeight - 16 || top < 0) {
-        scrollBy({
-          top: top < 0 ? top - 20 : Math.min(top - 20, bottom - innerHeight + 40),
-          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-        });
-      }
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      if (!panel) return;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      tab.tabIndex = index === 0 ? 0 : -1;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
     });
-    tab.addEventListener('keydown', event => {
-      let next;
-      switch (event.key) {
-        case 'ArrowRight': next = (index + 1) % tabs.length; break;
-        case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
-        case 'ArrowDown': next = (index + 2) % tabs.length; break;
-        case 'ArrowUp': next = (index + tabs.length - 2) % tabs.length; break;
-        case 'Home': next = 0; break;
-        case 'End': next = tabs.length - 1; break;
-        case ' ': event.preventDefault(); tab.click(); return;
-        default: return;
-      }
-      event.preventDefault();
-      activate(next, true);
-      tabs[next].focus();
-    });
-  });
 
-  gallery.querySelectorAll('.four-arrow').forEach(btn => {
-    btn.addEventListener('click', () => {
-      goToSlide(activeSlide + Number(btn.dataset.dir || 1), true);
-    });
-  });
-
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      goToSlide(Number(dot.dataset.go || 0), true);
-    });
-  });
-
-  natureChips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      const idx = panels.findIndex(panel => panel.id === chip.dataset.selectProject);
-      if (idx < 0) return;
-      activate(idx, true);
-    });
-  });
-
-  if (track && slides.length > 1) {
-    let raf = 0;
-    track.addEventListener('scroll', () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const w = track.clientWidth || 1;
-        syncPager(Math.round(track.scrollLeft / w));
+    const selectSpecimen = (activeIndex) => {
+      tabs.forEach((tab, idx) => {
+        const active = idx === activeIndex;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        if (panels[idx]) panels[idx].hidden = !active;
       });
-    }, { passive: true });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectSpecimen(index));
+      tab.addEventListener("keydown", (event) => {
+        let next = -1;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        if (next < 0) return;
+        event.preventDefault();
+        selectSpecimen(next);
+        tabs[next].focus();
+      });
+    });
+
+    const levers = [...bench.querySelectorAll("[data-proof-toggle]")];
+    const syncLevers = (verified) => {
+      bench.dataset.proofMode = verified ? "verified" : "lead";
+      levers.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(verified));
+        btn.textContent = verified ? (btn.dataset.labelOn || "") : (btn.dataset.labelOff || "");
+      });
+    };
+
+    levers.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = bench.dataset.proofMode !== "verified";
+        syncLevers(next);
+      });
+    });
   }
 
-  window.addEventListener('hashchange', selectFromUrl);
+  // 2. Unified 4-Discipline Contact Sheet Filter
+  const filterBtns = [...document.querySelectorAll(".discipline-btn[data-filter-discipline]")];
+  const plates = [...document.querySelectorAll("[data-discipline]")];
+  const cabinetHead = document.querySelector("[data-cabinet-head]");
+
+  if (filterBtns.length && plates.length) {
+    const applyFilter = (discipline) => {
+      filterBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.filterDiscipline === discipline));
+      });
+      let visibleCabinet = 0;
+      plates.forEach((plate) => {
+        const match = discipline === "all" || plate.dataset.discipline === discipline;
+        plate.hidden = !match;
+        if (match && plate.classList.contains("cabinet-plate")) visibleCabinet += 1;
+      });
+      if (cabinetHead) cabinetHead.hidden = visibleCabinet === 0;
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset.filterDiscipline || "all");
+      });
+    });
+
+    const revealHashTarget = () => {
+      if (!location.hash || location.hash.length < 2) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && target.hidden) applyFilter("all");
+    };
+    revealHashTarget();
+    window.addEventListener("hashchange", revealHashTarget);
+  }
 })();

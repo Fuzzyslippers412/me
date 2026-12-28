@@ -1,8 +1,11 @@
 import fs from "node:fs/promises";
 import { editorial, publicProjectSite, readData } from "./editorial-content.mjs";
-import { renderResearchNotes } from "./research-notes.mjs";
 import { atlasEditions } from "./field-research.mjs";
+import { illustratedCopy } from "./illustrated-copy.mjs";
 import { studyArt } from "./study-art.mjs";
+import { aboutOpening } from "./field-writing.mjs";
+import { dualRegisterCopy, renderReadingLensBar } from "./dual-register-copy.mjs";
+
 export const selectedProjects = editorial.selectedProjects;
 const exhibitEditions = await readData("home-exhibits");
 
@@ -20,105 +23,24 @@ try {
   // Optional observatory dispatches
 }
 
-const projectNature = {
-  kinfolio: "archive",
-  "door-notes": "archive",
-  "theo-farm": "archive",
-  respometer: "archive",
-  "soundcheck-ai": "archive",
-  "aradu-zero": "storm",
-  mudeca: "hearth",
-  "liga-do-povo": "hearth",
-  home: "pine",
-  galidima: "pine",
-  "au-jour-le-jour": "pine",
-  chattypatty: "pine",
-  ghostprotocol: "pine",
-  mycasapro: "pine"
+const projectDiscipline = {
+  kinfolio: { id: "ir-knowledge", index: 0 },
+  "door-notes": { id: "ir-knowledge", index: 0 },
+  "theo-farm": { id: "ir-knowledge", index: 0 },
+  respometer: { id: "ir-knowledge", index: 0 },
+  "soundcheck-ai": { id: "ir-knowledge", index: 0 },
+  chattypatty: { id: "distributed-ml", index: 1 },
+  galidima: { id: "distributed-ml", index: 1 },
+  home: { id: "distributed-ml", index: 1 },
+  "au-jour-le-jour": { id: "distributed-ml", index: 1 },
+  ghostprotocol: { id: "security-crypto", index: 2 },
+  mycasapro: { id: "security-crypto", index: 2 },
+  "aradu-zero": { id: "graphics-hci", index: 3 },
+  mudeca: { id: "graphics-hci", index: 3 },
+  "liga-do-povo": { id: "graphics-hci", index: 3 }
 };
 
-const natureCopy = {
-  en: {
-    navLabel: "Jump to any system by computing domain",
-    groups: {
-      archive: "Provenance & Retrieval",
-      storm: "Real-Time & Game AI",
-      hearth: "Community & Language",
-      pine: "Local-First, ML & Crypto"
-    },
-    labKicker: "The Research Observatory · Live Lab",
-    labFeedHeading: "Latest dispatches & commentary from the lab",
-    labStats: ["Dossiers", "Primary observations", "Forecasts", "SHA-256 score"],
-    labPulse: "Research Observatory",
-    openDispatch: "Read commentary",
-    kinds: {
-      commentary: "Commentary",
-      research_update: "Lab update",
-      finding_note: "Finding note",
-      forecast_note: "Forecast"
-    }
-  },
-  it: {
-    navLabel: "Vai a un sistema per area informatica",
-    groups: {
-      archive: "Provenienza e retrieval",
-      storm: "Tempo reale e Game AI",
-      hearth: "Comunità e lingua",
-      pine: "Local-first, ML e crittografia"
-    },
-    labKicker: "The Research Observatory · Laboratorio",
-    labFeedHeading: "Ultimi aggiornamenti e commenti dal laboratorio",
-    labStats: ["Dossiers", "Osservazioni primarie", "Previsioni", "Integrità SHA-256"],
-    labPulse: "Research Observatory",
-    openDispatch: "Leggi il commento",
-    kinds: {
-      commentary: "Commento",
-      research_update: "Aggiornamento",
-      finding_note: "Nota dati",
-      forecast_note: "Previsione"
-    }
-  },
-  fr: {
-    navLabel: "Accéder à un système par domaine informatique",
-    groups: {
-      archive: "Provenance et recherche",
-      storm: "Temps réel et IA de jeu",
-      hearth: "Communauté et langue",
-      pine: "Local-first, ML et crypto"
-    },
-    labKicker: "The Research Observatory · Laboratoire",
-    labFeedHeading: "Dernières notes et commentaires du laboratoire",
-    labStats: ["Dossiers", "Observations primaires", "Prédictions", "Intégrité SHA-256"],
-    labPulse: "Research Observatory",
-    openDispatch: "Lire le commentaire",
-    kinds: {
-      commentary: "Commentaire",
-      research_update: "Recherche",
-      finding_note: "Observation",
-      forecast_note: "Prédiction"
-    }
-  },
-  pt: {
-    navLabel: "Ir para qualquer sistema por domínio",
-    groups: {
-      archive: "Proveniência e recuperação",
-      storm: "Tempo real e IA de jogos",
-      hearth: "Comunidade e língua",
-      pine: "Local-first, ML e cripto"
-    },
-    labKicker: "The Research Observatory · Laboratório",
-    labFeedHeading: "Últimas notas e comentários do laboratório",
-    labStats: ["Dossiês", "Observações primárias", "Previsões", "Integridade SHA-256"],
-    labPulse: "Research Observatory",
-    openDispatch: "Ler comentário",
-    kinds: {
-      commentary: "Comentário",
-      research_update: "Investigação",
-      finding_note: "Resultado",
-      forecast_note: "Previsão"
-    }
-  }
-};
+const disciplineIds = ["ir-knowledge", "distributed-ml", "security-crypto", "graphics-hci"];
 
 const projectResearchTopic = {
   kinfolio: "changing-evidence",
@@ -212,18 +134,282 @@ const computingCategories = {
   }
 };
 
+const broadsheetCopy = {
+  en: {
+    folioI: "FOLIO I · COMPUTING & VERIFIABLE EVIDENCE",
+    jumpSystems: "I. Printmaker’s contact sheet",
+    jumpSystemsCount: "14 systems ↓",
+    jumpObs: "II. The Research Observatory",
+    jumpObsMeta: (topics, obs) => `${topics} dossiers · ${obs} SHA-256 records →`,
+    jumpAtlas: "III. Cross-project research matrix",
+    jumpAtlasMeta: "5 questions →",
+    benchKicker: "PROOF PRESS · LEAD VS. PRIMARY RECORD",
+    benchCaption: "3 interactive proofs",
+    leadTag: "01 · UNVERIFIED LEAD",
+    proofTag: "02 · PRIMARY PROOF & BOUNDARY",
+    leverOn: "Redline proof: Active",
+    leverOff: "Redline proof: Isolation view",
+    leverAria: "Toggle primary-source redline verification",
+    sheetMeta: "14 plates · 4 computing disciplines",
+    filterLabel: "Filter contact sheet by computing discipline",
+    allSystems: "All plates",
+    cabinetHeading: "Engraved Systems & Research Cabinet",
+    cabinetMeta: "FIG. 06 – FIG. 14 · Linocut & screenprint studies",
+    folioIII: "FOLIO III · THE RESEARCH OBSERVATORY (SINCE 2022)",
+    labFeedHeading: "DATED LAB DISPATCHES & COMMENTARY",
+    labLangNote: "",
+    labStats: ["Investigations", "Verified sources", "Forecasts", "Source check"],
+    kinds: {
+      commentary: "COMMENTARY",
+      research_update: "LAB UPDATE",
+      finding_note: "FINDING NOTE",
+      forecast_note: "FORECAST"
+    },
+    listeningFolio: "FOLIO IV · STUDIO PRESSINGS",
+    specimens: [
+      {
+        id: "kinfolio",
+        num: "SPECIMEN 01",
+        title: "Kinfolio",
+        leadClaim: "“M. Vale, 14 Mill Lane” (1912 Directory) → Assumed match for Mara Vale.",
+        leadDetail: "An automated archive search proposes adding the directory line straight into Mara Vale’s family tree.",
+        proofClaim: "Held for family review — 1910 Bellwick Census lists Martin Vale and Mara Vale as two different people.",
+        proofDetail: "Every AI suggestion stays pinned to the original page scan until a family member reviews and confirms it.",
+        linkLabel: "Inspect the Bellwick register",
+        href: (config) => `${config.projects}kinfolio/#source`
+      },
+      {
+        id: "aradu-zero",
+        num: "SPECIMEN 02",
+        title: "ARADU ZERO",
+        leadClaim: "Holding a button for a fifth of a second → Assumed to trigger the same quick jab every time.",
+        leadDetail: "Looking only at the stopwatch makes two identical button presses seem like they should always do the same move.",
+        proofClaim: "Frame-by-frame receipt — Whether a press lands just before or after a frame check flips jab into aim.",
+        proofDetail: "Our game engines record the exact frame a button was read so fights stay fair and consistent across PC and Roblox.",
+        linkLabel: "Inspect the paired frame study",
+        href: (config) => `${config.projects}aradu-zero/`
+      },
+      {
+        id: "galidima",
+        num: "SPECIMEN 03",
+        title: "Galidima",
+        leadClaim: "A typical AI chatbot summarizes household bills and local rules in one confident paragraph.",
+        leadDetail: "Chatbots blend your notes and rough mental math together, sounding sure of themselves even when the total is wrong.",
+        proofClaim: "Exact calculator boundary — Real databases and calculators run the numbers outside the AI.",
+        proofDetail: "The AI is never allowed to guess arithmetic or overwrite your records; it only explains verified figures and cites the rule.",
+        linkLabel: "Inspect the Galidima boundary",
+        href: (config) => `${config.research}galidima/`
+      }
+    ]
+  },
+  it: {
+    folioI: "FOGLIO I · INFORMATICA E PROVE VERIFICABILI",
+    jumpSystems: "I. Tavola completa dei sistemi",
+    jumpSystemsCount: "14 opere ↓",
+    jumpObs: "II. Osservatorio di Ricerca",
+    jumpObsMeta: (topics, obs) => `${topics} dossier · ${obs} fonti SHA-256 →`,
+    jumpAtlas: "III. Matrice della ricerca",
+    jumpAtlasMeta: "5 questioni →",
+    benchKicker: "TORCHIO DI PROVA · PISTA CONTRO FONTE PRIMARIA",
+    benchCaption: "3 prove interattive",
+    leadTag: "01 · PISTA NON VERIFICATA",
+    proofTag: "02 · PROVA PRIMARIA E VINCOLO",
+    leverOn: "Verifica a matita rossa: Attiva",
+    leverOff: "Verifica a matita rossa: Solo pista",
+    leverAria: "Attiva o isola la verifica sulla fonte primaria",
+    sheetMeta: "14 tavole · 4 aree dell’informatica",
+    filterLabel: "Filtra la tavola per area informatica",
+    allSystems: "Tutte le tavole",
+    cabinetHeading: "Gabinetto delle incisioni e dei sistemi",
+    cabinetMeta: "FIG. 06 – FIG. 14 · Studi xilografici e architetture",
+    folioIII: "FOGLIO III · OSSERVATORIO DI RICERCA (DAL 2022)",
+    labFeedHeading: "NOTE DATATE E COMMENTI DAL LABORATORIO",
+    labLangNote: "Dispacci originali in inglese (EN)",
+    labStats: ["Indagini", "Fonti verificate", "Previsioni", "Controllo fonti"],
+    kinds: {
+      commentary: "COMMENTO",
+      research_update: "AGGIORNAMENTO",
+      finding_note: "NOTA DATI",
+      forecast_note: "PREVISIONE"
+    },
+    listeningFolio: "FOGLIO IV · INCISIONI D’ASCOLTO",
+    specimens: [
+      {
+        id: "kinfolio",
+        num: "PROVA 01",
+        title: "Kinfolio",
+        leadClaim: "«M. Vale, 14 Mill Lane» (Annuario 1912) → Corrispondenza presunta con Mara Vale.",
+        leadDetail: "Una ricerca automatica propone di unire subito la riga dell’annuario all’albero genealogico di Mara Vale.",
+        proofClaim: "In attesa della famiglia — Il censimento di Bellwick del 1910 distingue Martin Vale e Mara Vale.",
+        proofDetail: "Ogni pista resta legata alla pagina originale scansionata; solo la conferma di un familiare la trasforma in storia.",
+        linkLabel: "Esamina il registro di Bellwick",
+        href: (config) => `${config.projects}kinfolio/#source`
+      },
+      {
+        id: "aradu-zero",
+        num: "PROVA 02",
+        title: "ARADU ZERO",
+        leadClaim: "Premere un tasto per un quinto di secondo → Si pensa produca sempre lo stesso colpo rapido.",
+        leadDetail: "Guardando solo il cronometro sembra che due pressioni identiche debbano dare sempre la stessa mossa.",
+        proofClaim: "Ricevuta fotogramma per fotogramma — L’istante in cui il gioco legge il controller distingue colpo e mira.",
+        proofDetail: "Il motore registra il fotogramma esatto in cui il comando viene letto, mantenendo i duelli equi su PC e Roblox.",
+        linkLabel: "Leggi lo studio sui frame",
+        href: (config) => `${config.projects}aradu-zero/`
+      },
+      {
+        id: "galidima",
+        num: "PROVA 03",
+        title: "Galidima",
+        leadClaim: "Un comune chatbot riassume bollette di casa e regole locali in un’unica risposta sicura di sé.",
+        leadDetail: "I chatbot mescolano appunti e calcoli a mente, sembrando convincenti anche quando il totale è sbagliato.",
+        proofClaim: "Calcolatrice separata dall’IA — Database e strumenti esatti eseguono i conti fuori dal modello.",
+        proofDetail: "L’IA non può inventare cifre né riscrivere i tuoi dati: spiega solo risultati verificati citando la regola.",
+        linkLabel: "Esamina il confine di Galidima",
+        href: (config) => `${config.research}galidima/`
+      }
+    ]
+  },
+  fr: {
+    folioI: "FOLIO I · INFORMATIQUE ET PREUVES VÉRIFIABLES",
+    jumpSystems: "I. Planche-contact des systèmes",
+    jumpSystemsCount: "14 systèmes ↓",
+    jumpObs: "II. Observatoire de Recherche",
+    jumpObsMeta: (topics, obs) => `${topics} dossiers · ${obs} sources SHA-256 →`,
+    jumpAtlas: "III. Matrice de recherche",
+    jumpAtlasMeta: "5 axes →",
+    benchKicker: "PRESSE D’ÉPREUVE · PISTE CONTRE SOURCE PRIMAIRE",
+    benchCaption: "3 épreuves interactives",
+    leadTag: "01 · PISTE NON VÉRIFIÉE",
+    proofTag: "02 · PREUVE PRIMAIRE ET FRONTIÈRE",
+    leverOn: "Annotation au crayon rouge : Active",
+    leverOff: "Annotation au crayon rouge : Piste isolée",
+    leverAria: "Afficher ou isoler la vérification sur source primaire",
+    sheetMeta: "14 planches · 4 domaines informatiques",
+    filterLabel: "Filtrer la planche-contact par domaine informatique",
+    allSystems: "Toutes les planches",
+    cabinetHeading: "Cabinet des gravures et systèmes",
+    cabinetMeta: "FIG. 06 – FIG. 14 · Gravures sur bois et architectures",
+    folioIII: "FOLIO III · OBSERVATOIRE DE RECHERCHE (DEPUIS 2022)",
+    labFeedHeading: "NOTES DATÉES ET COMMENTAIRES DU LABORATOIRE",
+    labLangNote: "Dépêches primaires en anglais (EN)",
+    labStats: ["Enquêtes", "Sources vérifiées", "Prédictions", "Intégrité"],
+    kinds: {
+      commentary: "COMMENTAIRE",
+      research_update: "RECHERCHE",
+      finding_note: "OBSERVATION",
+      forecast_note: "PRÉDICTION"
+    },
+    listeningFolio: "FOLIO IV · PRESSAGES D’ATELIER",
+    specimens: [
+      {
+        id: "kinfolio",
+        num: "ÉPREUVE 01",
+        title: "Kinfolio",
+        leadClaim: "« M. Vale, 14 Mill Lane » (Annuaire 1912) → Correspondance supposée avec Mara Vale.",
+        leadDetail: "Une recherche automatique propose d’ajouter directement cette ligne à l’arbre familial de Mara Vale.",
+        proofClaim: "Gardé pour examen familial — Le recensement de Bellwick (1910) distingue Martin Vale et Mara Vale.",
+        proofDetail: "Chaque piste reste attachée à la page d’archive numérisée ; seule la famille valide un lien généalogique.",
+        linkLabel: "Examiner le registre de Bellwick",
+        href: (config) => `${config.projects}kinfolio/#source`
+      },
+      {
+        id: "aradu-zero",
+        num: "ÉPREUVE 02",
+        title: "ARADU ZERO",
+        leadClaim: "Tenir un bouton un cinquième de seconde → Supposé donner toujours le même coup rapide.",
+        leadDetail: "Vu au seul chronomètre, deux pressions de même durée semblent devoir déclencher le même geste.",
+        proofClaim: "Reçu image par image — L’instant exact où le jeu lit la manette fait basculer du coup rapide à la visée.",
+        proofDetail: "Nos moteurs notent l’image précise où le bouton est lu afin que les combats restent équitables sur PC et Roblox.",
+        linkLabel: "Lire l’étude sur les trames",
+        href: (config) => `${config.projects}aradu-zero/`
+      },
+      {
+        id: "galidima",
+        num: "ÉPREUVE 03",
+        title: "Galidima",
+        leadClaim: "Un chatbot classique résume factures du foyer et règles locales d’un ton très assuré.",
+        leadDetail: "Les chatbots mélangent vos notes et du calcul approximatif, paraissant sûrs d’eux même quand le total est faux.",
+        proofClaim: "Calculatrice hors de l’IA — La base de données et un outil exact font les comptes séparément.",
+        proofDetail: "L’IA n’a jamais le droit d’improviser un calcul ni de modifier vos dossiers ; elle explique des chiffres vérifiés.",
+        linkLabel: "Examiner la frontière Galidima",
+        href: (config) => `${config.research}galidima/`
+      }
+    ]
+  },
+  pt: {
+    folioI: "FÓLIO I · COMPUTAÇÃO E EVIDÊNCIA VERIFICÁVEL",
+    jumpSystems: "I. Folha de contacto dos sistemas",
+    jumpSystemsCount: "14 sistemas ↓",
+    jumpObs: "II. Observatório de Investigação",
+    jumpObsMeta: (topics, obs) => `${topics} dossiês · ${obs} fontes SHA-256 →`,
+    jumpAtlas: "III. Matriz de investigação",
+    jumpAtlasMeta: "5 questões →",
+    benchKicker: "PRENSA DE PROVA · PISTA CONTRA REGISTO PRIMÁRIO",
+    benchCaption: "3 provas interativas",
+    leadTag: "01 · PISTA NÃO VERIFICADA",
+    proofTag: "02 · PROVA PRIMÁRIA E FRONTEIRA",
+    leverOn: "Prova a lápis vermelho: Ativa",
+    leverOff: "Prova a lápis vermelho: Pista isolada",
+    leverAria: "Alternar verificação de fonte primária a lápis vermelho",
+    sheetMeta: "14 gravuras · 4 domínios da computação",
+    filterLabel: "Filtrar folha de contacto por domínio da computação",
+    allSystems: "Todas as gravuras",
+    cabinetHeading: "Gabinete de xilogravuras e sistemas",
+    cabinetMeta: "FIG. 06 – FIG. 14 · Estudos gravados e arquiteturas",
+    folioIII: "FÓLIO III · OBSERVATÓRIO DE INVESTIGAÇÃO (DESDE 2022)",
+    labFeedHeading: "NOTAS DATADAS E COMENTÁRIOS DO LABORATÓRIO",
+    labLangNote: "Despachos originais em inglês (EN)",
+    labStats: ["Investigações", "Fontes verificadas", "Previsões", "Verificação"],
+    kinds: {
+      commentary: "COMENTÁRIO",
+      research_update: "INVESTIGAÇÃO",
+      finding_note: "RESULTADO",
+      forecast_note: "PREVISÃO"
+    },
+    listeningFolio: "FÓLIO IV · PRENSAGENS DE ESTÚDIO",
+    specimens: [
+      {
+        id: "kinfolio",
+        num: "PROVA 01",
+        title: "Kinfolio",
+        leadClaim: "«M. Vale, 14 Mill Lane» (Anuário 1912) → Correspondência presumida para Mara Vale.",
+        leadDetail: "Uma pesquisa automática propõe juntar logo a linha do anuário à árvore genealógica de Mara Vale.",
+        proofClaim: "Guardado para revisão — O censo de Bellwick (1910) lista Martin Vale e Mara Vale como duas pessoas distintas.",
+        proofDetail: "Cada sugestão permanece ligada à página original digitalizada até que um familiar a confirme.",
+        linkLabel: "Inspecionar o registo de Bellwick",
+        href: (config) => `${config.projects}kinfolio/#source`
+      },
+      {
+        id: "aradu-zero",
+        num: "PROVA 02",
+        title: "ARADU ZERO",
+        leadClaim: "Premir um botão por um quinto de segundo → Assumido como o mesmo golpe rápido sempre.",
+        leadDetail: "Olhando apenas para o cronómetro parece que dois toques iguais deviam fazer sempre o mesmo movimento.",
+        proofClaim: "Recibo fotograma a fotograma — O instante em que o jogo lê o comando separa o golpe rápido da pontaria.",
+        proofDetail: "Os nossos motores registam o fotograma exato em que o botão foi lido para manter os combates justos no PC e Roblox.",
+        linkLabel: "Ler o estudo de fotogramas",
+        href: (config) => `${config.projects}aradu-zero/`
+      },
+      {
+        id: "galidima",
+        num: "PROVA 03",
+        title: "Galidima",
+        leadClaim: "Um chatbot comum resume contas da casa e regras locais num parágrafo cheio de certezas.",
+        leadDetail: "Os chatbots misturam notas e contas aproximadas, parecendo confiantes mesmo quando o total está errado.",
+        proofClaim: "Calculadora fora da IA — A base de dados e uma ferramenta exata fazem as contas em separado.",
+        proofDetail: "A IA nunca pode adivinhar números nem alterar os seus registos; apenas explica valores verificados e cita a regra.",
+        linkLabel: "Inspecionar a fronteira Galidima",
+        href: (config) => `${config.research}galidima/`
+      }
+    ]
+  }
+};
+
 const updatesLabels = {
   it: "Aggiornamenti di programmazione",
   en: "Programming updates",
   fr: "Notes de programmation",
   pt: "Atualizações de programação"
-};
-
-const pagerCopy = {
-  it: { nav: "Scorri i progetti", prev: "Progetti precedenti", next: "Progetti successivi", page: "Pagina" },
-  en: { nav: "Browse projects", prev: "Previous projects", next: "Next projects", page: "Page" },
-  fr: { nav: "Parcourir les projets", prev: "Projets précédents", next: "Projets suivants", page: "Page" },
-  pt: { nav: "Explorar projetos", prev: "Projetos anteriores", next: "Projetos seguintes", page: "Página" }
 };
 
 const researchAreaLabels = {
@@ -263,10 +449,10 @@ const listeningNotes = {
 };
 
 const observatoryLabels = {
-  it: "Entra nel Research Observatory",
+  it: "Entra nell’Osservatorio di Ricerca",
   en: "Enter The Research Observatory",
-  fr: "Entrer dans The Research Observatory",
-  pt: "Entrar no Research Observatory"
+  fr: "Entrer dans l’Observatoire de Recherche",
+  pt: "Entrar no Observatório de Investigação"
 };
 
 const editionCopy = {
@@ -368,17 +554,6 @@ export function renderProjectCard(project, lang, route, feature = false, landing
       </article>`;
 }
 
-function renderHomeTab(item, lang) {
-  const { slug, name } = item;
-  const displayName = slug === "mudeca" ? "MUDECA" : name;
-  const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
-  const nature = projectNature[slug] || "pine";
-  return `<a class="four-tab" id="tab-${slug}" href="#${slug}" data-panel="${slug}" data-nature="${nature}">
-        <span class="four-tab-label">${escape(displayName)} <span class="four-choice" aria-hidden="true">↓</span></span>
-        <span class="four-topic">${escape(category)}</span>
-      </a>`;
-}
-
 export function exhibitInfo(project, lang, config) {
   const edition = exhibitEditions[lang];
   const { slug } = project;
@@ -392,41 +567,113 @@ export function exhibitInfo(project, lang, config) {
   return { copy, status, url, media, action };
 }
 
-function renderUnifiedPanel(item, lang, config) {
-  const text = homeCopy(lang);
+function renderRedlineSvg() {
+  return `<svg class="proof-redline-mark" viewBox="0 0 68 18" fill="none" aria-hidden="true" focusable="false"><path d="M2 14C16 4 46 3 65 9M10 16C28 11 49 11 62 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M56 4l7 5-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function renderProofBench(lang, config) {
+  const bCopy = broadsheetCopy[lang] || broadsheetCopy.en;
+  const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
+  const tabsHtml = bCopy.specimens.map((sp, index) => {
+    const pRole = dCopy.projects[sp.id]?.humanRole || "";
+    return `
+                <button type="button" class="proof-tab" id="proof-tab-${sp.id}" data-proof-target="${sp.id}" aria-selected="${index === 0 ? "true" : "false"}">
+                  <small>${escape(sp.num)}</small>
+                  <strong>${escape(sp.title)}</strong>
+                  ${pRole ? `<span class="proof-tab-role">${escape(pRole)}</span>` : ""}
+                </button>`;
+  }).join("");
+
+  const panelsHtml = bCopy.specimens.map((sp, index) => {
+    const humanQ = dCopy.proofQuestions[sp.id] || "";
+    const techSpec = dCopy.proofSpecs[sp.id] || "";
+    return `
+                <div class="proof-specimen" id="proof-panel-${sp.id}" data-proof-panel="${sp.id}"${index === 0 ? "" : " hidden"}>
+                  ${humanQ ? `<p class="proof-human-question" data-register="plain-only">${escape(humanQ)}</p>` : ""}
+                  <div class="proof-stage-grid">
+                    <div class="proof-slip proof-slip--lead">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">${escape(bCopy.leadTag)}</span></div>
+                      <p class="proof-slip-claim">${escape(sp.leadClaim)}</p>
+                      <p class="proof-slip-detail">${escape(sp.leadDetail)}</p>
+                    </div>
+                    <div class="proof-slip proof-slip--verified">
+                      <div class="proof-slip-head"><span class="proof-slip-tag">${escape(bCopy.proofTag)}</span>${renderRedlineSvg()}</div>
+                      <p class="proof-slip-claim">${escape(sp.proofClaim)}</p>
+                      <p class="proof-slip-detail">${escape(sp.proofDetail)}</p>
+                    </div>
+                  </div>
+                  ${techSpec ? `<p class="proof-tech-spec" data-register="technical"><strong>${escape(dCopy.underTheHood)}:</strong> ${escape(techSpec)}</p>` : ""}
+                  <div class="proof-controls">
+                    <button type="button" class="proof-lever" data-proof-toggle aria-pressed="true" aria-label="${escape(bCopy.leverAria)}" data-label-on="${escape(bCopy.leverOn)}" data-label-off="${escape(bCopy.leverOff)}">${escape(bCopy.leverOn)}</button>
+                    <a class="proof-open-link" href="${escape(sp.href(config))}">${escape(sp.linkLabel)} <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>`;
+  }).join("");
+
+  return `<div class="proof-bench" data-proof-bench data-proof-mode="verified" role="region" aria-label="${escape(bCopy.benchKicker)}">
+              <div class="proof-bench-head">
+                <span class="proof-bench-kicker">${escape(bCopy.benchKicker)}</span>
+                <span class="proof-bench-caption">${escape(bCopy.benchCaption)}</span>
+              </div>
+              <p class="proof-bench-intro" data-register="plain-only">${escape(dCopy.proofBenchIntro)}</p>
+              <div class="proof-tabs" role="tablist" aria-label="${escape(bCopy.benchCaption)}">${tabsHtml}
+              </div>
+              <div class="proof-specimens">${panelsHtml}
+              </div>
+            </div>`;
+}
+
+function renderFeaturedExhibit(item, index, lang, config) {
   const { slug, name } = item;
-  const nature = projectNature[slug] || "pine";
-  const natureLabel = (natureCopy[lang] || natureCopy.en).groups[nature];
+  const figNum = `FIG. 0${index + 1}`;
+  const disc = projectDiscipline[slug] || { id: "ir-knowledge", index: 0 };
   const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
+  const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
+  const pDual = dCopy.projects[slug] || { humanRole: "", plain: "", tech: "" };
   const topicId = projectResearchTopic[slug] || "changing-evidence";
   const topicName = atlasEditions[lang].topics[topicId][0];
   const researchHref = `${config.research}#${topicId}`;
-  const isSelected = selectedProjects.includes(slug);
+  const { copy, status, url, media, action } = exhibitInfo(item, lang, config);
+  const resources = renderProjectLinks(item, lang, { className: "four-resource" });
+  const aside = item.feature ? renderFeatureAside(item, lang) : "";
+  const leadClass = index === 0 ? " exhibit-plate--lead" : "";
+
+  return `<article id="${slug}" class="exhibit-plate${leadClass}" data-project="${slug}" data-discipline="${disc.id}" data-state="${escape(item.status.toLowerCase())}" aria-labelledby="story-${slug}">
+          <div class="exhibit-plate-copy">
+            <div class="plate-folio-line"><a class="plate-folio-num" href="#${slug}">${figNum}</a><span class="plate-human-badge">${escape(copy.topic)}</span><span class="plate-status">${escape(status)}</span></div>
+            <h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3>
+            <p class="plate-human-title">${escape(copy.title)}</p>
+            <p class="plate-example">${escape(copy.detail)}</p>
+            <div class="plate-tech-box" data-register="technical">
+              <p class="plate-discipline"><strong>${escape(dCopy.underTheHood)}:</strong> ${escape(category)} · ${escape(pDual.tech)}</p>
+              <p class="plate-research-line"><span>${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="four-links"><a class="four-action" href="${escape(action)}">${escape(copy.action)}</a><a class="four-study" href="${url}">${editionCopy[lang].study} <span aria-hidden="true">→</span></a></div>
+            <details class="four-resources"><summary>${editionCopy[lang].links}</summary>
+              <p>${escape(item.summary[lang])}</p>
+              <div class="four-links">${resources}</div>${aside}
+            </details>
+          </div>
+          ${renderProjectMedia(item, lang, "exhibit", media)}
+        </article>`;
+}
+
+function renderCabinetPlate(item, figNumber, lang, config) {
+  const text = homeCopy(lang);
+  const { slug, name } = item;
   const isGalidima = slug === "galidima";
-
-  if (isSelected) {
-    const { copy, status, url, media, action } = exhibitInfo(item, lang, config);
-    const resources = renderProjectLinks(item, lang, { className: "four-resource" });
-    const aside = item.feature ? renderFeatureAside(item, lang) : "";
-    return `<article id="${slug}" class="four-panel" data-project="${slug}" data-nature="${nature}" data-state="${escape(item.status.toLowerCase())}" aria-labelledby="story-${slug}">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>${escape(natureLabel)} · ${escape(category)}</p>
-          <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3><span>${escape(status)}</span></div>
-          <p class="four-area"><span class="four-area-label">${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">${escape(copy.detail)}</p>
-          <div class="four-links"><a class="four-action" href="${escape(action)}">${escape(copy.action)}</a><a class="four-study" href="${url}">${editionCopy[lang].study} <span aria-hidden="true">→</span></a></div>
-          <details class="four-resources"><summary>${editionCopy[lang].links}</summary>
-            <p>${escape(item.summary[lang])}</p>
-            <div class="four-links">${resources}</div>${aside}
-          </details>
-        </div>
-        ${renderProjectMedia(item, lang, "exhibit", media)}
-      </article>`;
-  }
-
+  const figLabel = `FIG. ${String(figNumber).padStart(2, "0")}`;
+  const disc = projectDiscipline[slug] || { id: "distributed-ml", index: 1 };
+  const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
+  const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
+  const pDual = dCopy.projects[slug] || { humanRole: "", plain: "", tech: "" };
+  const topicId = projectResearchTopic[slug] || "changing-evidence";
+  const topicName = atlasEditions[lang].topics[topicId][0];
+  const researchHref = `${config.research}#${topicId}`;
   const url = isGalidima ? `${config.research}galidima/` : `${config.projects}${slug}/`;
   const status = isGalidima ? text.galidimaLabel : (text.statuses[item.status] || item.status);
-  const summary = isGalidima ? (text.engineeringDetails?.galidima || text.galidimaDescription) : item.summary[lang];
+  const fallbackSummary = isGalidima ? (text.engineeringDetails?.galidima || text.galidimaDescription) : item.summary[lang];
+  const plainSummary = isGalidima ? `${fallbackSummary} ${pDual.plain || ""}`.trim() : (pDual.plain || fallbackSummary);
   const site = isGalidima ? null : publicProjectSite(item);
   const repo = publicRepos[slug];
   const primaryAction = site
@@ -439,146 +686,169 @@ function renderUnifiedPanel(item, lang, config) {
     ? `<a class="four-study" href="${escape(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`
     : "";
 
-  return `<article id="${slug}" class="four-panel"${isGalidima ? ' data-note="galidima"' : ` data-project="${slug}"`} data-nature="${nature}" aria-labelledby="story-${slug}">
-        <div class="four-panel-copy">
-          <p class="four-nature-kicker"><span class="nature-dot" aria-hidden="true"></span>${escape(natureLabel)} · ${escape(category)}</p>
-          <div class="four-rubric"><h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3><span>${escape(status)}</span></div>
-          <p class="four-area"><span class="four-area-label">${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
-          <p class="four-example">${escape(summary)}</p>
+  return `<article id="${slug}" class="cabinet-plate"${isGalidima ? ' data-note="galidima"' : ` data-project="${slug}"`} data-discipline="${disc.id}" aria-labelledby="story-${slug}">
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#${slug}">${figLabel}</a><span class="plate-status">${escape(status)}</span></div>
+          <figure class="project-media project-media--print"><a href="${url}" aria-label="${escape(name)}">${studyArt(slug, lang)}</a></figure>
+          <h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3>
+          ${pDual.humanRole ? `<p class="plate-human-role">${escape(pDual.humanRole)}</p>` : ""}
+          <p class="cabinet-summary">${escape(plainSummary)}</p>
+          <div class="plate-tech-box" data-register="technical">
+            <p class="plate-discipline"><strong>${escape(dCopy.underTheHood)}:</strong> ${escape(category)}${pDual.tech ? ` · ${escape(pDual.tech)}` : ""}</p>
+            <p class="plate-research-line"><span>${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
+          </div>
           <div class="four-links">${primaryAction}${secondaryAction}${repoAction}</div>
-        </div>
-        <figure class="project-media project-media--print"><a href="${url}" aria-label="${escape(name)}">${studyArt(slug, lang)}</a></figure>
-      </article>`;
+        </article>`;
 }
 
 export function renderPersonalHome(html, { lang, config, projectData }) {
   const text = homeCopy(lang);
   const edition = exhibitEditions[lang];
-  const pager = pagerCopy[lang];
+  const bCopy = broadsheetCopy[lang] || broadsheetCopy.en;
+  const iCopy = illustratedCopy[lang] || illustratedCopy.en;
   const bySlug = new Map(projectData.projects.map((p) => [p.slug, p]));
-  // Slide 1 highlights Kinfolio, Door Notes, ARADU ZERO, MUDECA; subsequent slides hold all remaining work.
-  const orderedSlugs = [
-    "kinfolio", "door-notes", "aradu-zero", "mudeca",
-    "theo-farm", "home", "galidima", "au-jour-le-jour",
-    "respometer", "soundcheck-ai", "chattypatty", "ghostprotocol",
-    "mycasapro", "liga-do-povo",
-    ...editorial.projectOrder.filter((s) => ![
-      "kinfolio", "door-notes", "aradu-zero", "mudeca",
-      "theo-farm", "home", "galidima", "au-jour-le-jour",
-      "respometer", "soundcheck-ai", "chattypatty", "ghostprotocol",
-      "mycasapro", "liga-do-povo"
+
+  if (selectedProjects.some((s) => !bySlug.get(s)?.summary?.[lang])) {
+    throw new Error(`Missing selected-project content for ${lang}`);
+  }
+
+  const featuredOrder = ["kinfolio", "door-notes", "aradu-zero", "mudeca", "theo-farm"];
+  const cabinetOrder = [
+    "home", "galidima", "au-jour-le-jour",
+    "respometer", "soundcheck-ai", "chattypatty",
+    "ghostprotocol", "mycasapro", "liga-do-povo",
+    ...editorial.projectOrder.filter((s) => !featuredOrder.includes(s) && ![
+      "home", "galidima", "au-jour-le-jour",
+      "respometer", "soundcheck-ai", "chattypatty",
+      "ghostprotocol", "mycasapro", "liga-do-povo"
     ].includes(s))
   ];
-  const items = orderedSlugs
-    .map((slug) => slug === "galidima" ? { slug: "galidima", name: "Galidima" } : bySlug.get(slug))
+
+  const featuredItems = featuredOrder.map((slug) => bySlug.get(slug)).filter(Boolean);
+  const cabinetItems = cabinetOrder
+    .map((slug) => (slug === "galidima" ? { slug: "galidima", name: "Galidima" } : bySlug.get(slug)))
     .filter(Boolean);
-  if (selectedProjects.some((s) => !bySlug.get(s)?.summary?.[lang])) throw new Error(`Missing selected-project content for ${lang}`);
+  const allItems = [...featuredItems, ...cabinetItems];
 
-  const slides = [];
-  for (let i = 0; i < items.length; i += 4) slides.push(items.slice(i, i + 4));
+  const disciplineCounts = Object.fromEntries(
+    disciplineIds.map((id) => [id, allItems.filter((it) => projectDiscipline[it.slug]?.id === id).length])
+  );
 
-  const slidesHtml = slides.map((group, idx) => `
-              <div class="four-slide" data-slide="${idx}">
-                ${group.map((item, pos) => renderHomeTab(item, lang).replace('class="four-tab"', `class="four-tab four-slot-${pos}"`)).join("\n                ")}
-              </div>`).join("");
+  const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
 
-  const dotsHtml = slides.map((_, idx) =>
-    `<button type="button" class="four-dot" data-go="${idx}" aria-label="${escape(pager.page)} ${idx + 1}"${idx === 0 ? ' aria-current="true"' : ""}></button>`
-  ).join("");
+  const filterButtonsHtml = [
+    `<button type="button" class="discipline-btn" data-filter-discipline="all" aria-pressed="true"><span class="disc-btn-copy"><strong>${escape(bCopy.allSystems)}</strong></span><small>${allItems.length}</small></button>`,
+    ...disciplineIds.map((id, idx) =>
+      `<button type="button" class="discipline-btn" data-filter-discipline="${id}" aria-pressed="false"><span class="disc-btn-copy"><strong>${escape(dCopy.disciplinesPlain[id])}</strong><em data-register="technical">${escape(iCopy.groups[idx])}</em></span><small>${disciplineCounts[id]}</small></button>`
+    )
+  ].join("\n          ");
 
-  const nCopy = natureCopy[lang] || natureCopy.en;
   const activeTopics = (observatoryManifest.topics || []).filter((t) => (t.observationCount || 0) > 0);
   const totalObsCount = activeTopics.reduce((sum, t) => sum + (t.observationCount || 0), 0);
   const totalPredCount = activeTopics.reduce((sum, t) => sum + (t.predictionCount || 0), 0);
   const janitorScore = observatoryManifest.janitorScore ?? 100;
   const enAttr = lang === "en" ? "" : ' lang="en"';
 
-  const natureGroupsHtml = ["archive", "storm", "hearth", "pine"].map((natureKey) => {
-    const groupItems = items.filter((it) => (projectNature[it.slug] || "pine") === natureKey);
-    const chips = groupItems.map((it) => {
-      const displayName = it.slug === "mudeca" ? "MUDECA" : it.name;
-      const isFirst = it.slug === items[0]?.slug;
-      return `<button type="button" class="nature-chip" data-nature="${natureKey}" data-select-project="${it.slug}" aria-pressed="${isFirst ? "true" : "false"}">${escape(displayName)}</button>`;
-    }).join("");
-    return `<div class="nature-group" data-nature="${natureKey}">
-              <span class="nature-group-title"><span class="nature-dot" aria-hidden="true"></span>${escape(nCopy.groups[natureKey])}</span>
-              <div class="nature-chips">${chips}</div>
-            </div>`;
-  }).join("\n            ");
-
-  const homeDispatchesHtml = observatoryDispatches.slice(0, 3).map((d) => {
-    const kindLabel = nCopy.kinds[d.kind] || nCopy.kinds.commentary;
+  const homeDispatchesHtml = observatoryDispatches.slice(0, 3).map((d, idx) => {
+    const kindLabel = bCopy.kinds[d.kind] || bCopy.kinds.commentary;
+    const plainTakeaway = dCopy.observatory.dispatchPlain[d.id] || "";
+    const dispTitle = dCopy.observatory.dispatchTitles?.[d.id] || d.title;
+    const titleLangAttr = dCopy.observatory.dispatchTitles?.[d.id] ? "" : enAttr;
     const excerpt = String(d.body || "").length > 185 ? `${String(d.body).slice(0, 182).trimEnd()}…` : String(d.body || "");
-    return `<article class="home-dispatch-card">
+    return `<article class="home-dispatch-entry">
                   <div class="home-dispatch-meta">
+                    <span>0${idx + 1}</span>
                     <time datetime="${escape(d.publishedDate)}">${escape(d.publishedDate)}</time>
                     <span class="home-dispatch-kind">${escape(kindLabel)}</span>
                   </div>
-                  <h3${enAttr}><a href="${config.research}observatory/#dispatch-${escape(d.slug)}">${escape(d.title)}</a></h3>
-                  <p class="home-dispatch-body"${enAttr}>${escape(excerpt)}</p>
+                  <h3${titleLangAttr}><a href="${config.research}observatory/#dispatch-${escape(d.slug)}">${escape(dispTitle)}</a></h3>
+                  ${plainTakeaway ? `<p class="home-dispatch-plain" data-register="plain-only">${escape(plainTakeaway)}</p>` : ""}
+                  <p class="home-dispatch-body" data-register="technical"${enAttr}>${escape(excerpt)}</p>
                 </article>`;
   }).join("\n                ");
 
+  const pillarsHtml = dCopy.whatIDo.pillars.map((pillar) => `<div class="what-i-do-card">
+              <div class="what-i-do-head"><span>${escape(pillar.num)}</span><strong>${escape(pillar.humanTitle)}</strong></div>
+              <p class="what-i-do-plain">${escape(pillar.plain)}</p>
+              <p class="what-i-do-tech" data-register="technical">${escape(pillar.tech)}</p>
+            </div>`).join("\n            ");
+
   const main = `<main id="main-content">
-      <section class="introduction" id="intro" data-active-nature="archive">
-        <div class="field-layout">
-          <div class="four-masthead">
+      <section class="introduction" id="intro">
+        ${renderReadingLensBar(lang, escape)}
+        <div class="broadsheet-front">
+          <div class="broadsheet-masthead">
+            <p class="folio-stamp">${escape(bCopy.folioI)}</p>
             <h1>Armel <em>Tenkiang</em></h1>
-            <p class="four-role">${escape(text.role)}</p>
-            <p class="four-orientation">${escape(text.orientation)}</p>
-            <div class="four-masthead-actions">
-              <a class="four-lab-pill" href="${config.research}observatory/#dispatches"><span class="lab-live-dot" aria-hidden="true"></span><span>${escape(nCopy.labPulse)}</span><small>${activeTopics.length} · ${totalObsCount}</small></a>
-              <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
-            </div>
+            <p class="broadsheet-role">${escape(text.role)}</p>
+            <p class="broadsheet-lede">${escape(text.intro)}</p>
+            <p class="broadsheet-human-deck">${escape(edition.deck)}</p>
+            <p class="broadsheet-sublede" data-register="technical">${escape(text.welcome)}</p>
+            <nav class="broadsheet-index-links" aria-label="${escape(edition.choose)}">
+              <a class="broadsheet-jump" href="#projects"><span>${escape(dCopy.homeJumps.systemsTitle)}</span><small>${escape(dCopy.homeJumps.systemsPlain)}</small></a>
+              <a class="broadsheet-jump" href="${config.research}observatory/#dispatches"><span>${escape(dCopy.homeJumps.obsTitle)}</span><small>${escape(dCopy.homeJumps.obsPlain(activeTopics.length))}</small></a>
+              <a class="broadsheet-jump" href="${config.research}#atlas-matrix"><span>${escape(dCopy.homeJumps.atlasTitle)}</span><small>${escape(dCopy.homeJumps.atlasPlain)}</small></a>
+            </nav>
           </div>
-          <div class="four-gallery" role="group" aria-label="${escape(edition.choose)}">
-            <div class="four-stage">
-              <div class="four-backdrop" aria-hidden="true">
-                <img src="/media/atlas/landscape.svg" width="860" height="512" alt="${escape(edition.landscape)}" fetchpriority="high" />
-              </div>
-              <div class="four-track" tabindex="0" aria-label="${escape(pager.nav)}">${slidesHtml}
-              </div>
-            </div>
-            <div class="four-pager" aria-label="${escape(pager.nav)}">
-              <button type="button" class="four-arrow" data-dir="-1" aria-label="${escape(pager.prev)}">←</button>
-              <div class="four-dots">${dotsHtml}</div>
-              <span class="four-counter" aria-live="polite">1 / ${slides.length}</span>
-              <button type="button" class="four-arrow" data-dir="1" aria-label="${escape(pager.next)}">→</button>
-            </div>
+          ${renderProofBench(lang, config)}
+        </div>
+        <div class="what-i-do-ledger" data-register="plain-only" aria-label="${escape(dCopy.whatIDo.kicker)}">
+          <div class="what-i-do-top">
+            <span class="folio-stamp">${escape(dCopy.whatIDo.kicker)}</span>
+            <p class="what-i-do-headline">${escape(dCopy.whatIDo.headline)}</p>
+          </div>
+          <div class="what-i-do-grid">
+            ${pillarsHtml}
           </div>
         </div>
       </section>
 
       <section class="selected-work" id="projects" aria-labelledby="selected-work-title">
-        <h2 id="selected-work-title">${escape(edition.heading)}</h2>
-        <div class="nature-matrix" role="group" aria-label="${escape(nCopy.navLabel)}">
-          ${natureGroupsHtml}
+        <div class="contact-sheet-head">
+          <h2 id="selected-work-title">${escape(edition.heading)}</h2>
+          <p class="contact-sheet-sub">${escape(bCopy.sheetMeta)}</p>
         </div>
-        <div class="four-details">${items.map((item) => renderUnifiedPanel(item, lang, config)).join("\n")}</div>
-        <a class="four-index" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
+        <div class="discipline-bar" role="group" aria-label="${escape(bCopy.filterLabel)}">
+          ${filterButtonsHtml}
+        </div>
+        <div class="exhibit-ledger">
+          ${featuredItems.map((item, idx) => renderFeaturedExhibit(item, idx, lang, config)).join("\n          ")}
+        </div>
+        <div class="cabinet-head" data-cabinet-head>
+          <h3>${escape(bCopy.cabinetHeading)}</h3>
+          <p>${escape(bCopy.cabinetMeta)}</p>
+        </div>
+        <div class="woodcut-cabinet">
+          ${cabinetItems.map((item, idx) => renderCabinetPlate(item, featuredItems.length + idx + 1, lang, config)).join("\n          ")}
+        </div>
+        <div class="contact-sheet-foot">
+          <a class="broadsheet-all-link" href="${config.projects}">${escape(text.index)} <span aria-hidden="true">→</span></a>
+        </div>
       </section>
 
       <section class="research-interlude" id="research" aria-labelledby="reflection-title">
         <div class="research-copy">
-          <div class="four-research">
-            <div class="four-research-lead">
-              <p class="four-lab-kicker"><span class="lab-live-dot" aria-hidden="true"></span>${escape(nCopy.labKicker)}</p>
+          <div class="observatory-broadsheet">
+            <div class="obs-folio-lead">
+              <p class="folio-stamp">${escape(bCopy.folioIII)}</p>
               <h2 id="reflection-title">${escape(edition.question)}</h2>
               <p>${escape(edition.prompt)}</p>
-              <dl class="four-lab-stats">
-                <div><dt>${escape(nCopy.labStats[0])}</dt><dd>${activeTopics.length}</dd></div>
-                <div><dt>${escape(nCopy.labStats[1])}</dt><dd>${totalObsCount}</dd></div>
-                <div><dt>${escape(nCopy.labStats[2])}</dt><dd>${totalPredCount}</dd></div>
-                <div><dt>${escape(nCopy.labStats[3])}</dt><dd>${janitorScore}/100</dd></div>
+              <dl class="obs-colophon-line">
+                <div><dt>${escape(bCopy.labStats[0])}</dt><dd>${activeTopics.length}</dd></div>
+                <div><dt>${escape(bCopy.labStats[1])}</dt><dd>${totalObsCount}</dd></div>
+                <div><dt>${escape(bCopy.labStats[2])}</dt><dd>${totalPredCount}</dd></div>
+                <div><dt>${escape(bCopy.labStats[3])}</dt><dd>${janitorScore}/100</dd></div>
               </dl>
-              <div class="four-research-links">
-                <a class="four-index four-index--primary" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
-                <a class="four-index" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
-                <a class="four-index" href="${config.updates}">${escape(updatesLabels[lang])} <span aria-hidden="true">→</span></a>
+              <div class="obs-folio-actions">
+                <a class="obs-enter-btn" href="${config.research}observatory/">${escape(observatoryLabels[lang])} <span aria-hidden="true">→</span></a>
+                <a class="obs-secondary-link" href="${config.research}">${escape(edition.atlas)} <span aria-hidden="true">→</span></a>
+                <a class="obs-secondary-link" href="${config.updates}">${escape(updatesLabels[lang])} <span aria-hidden="true">→</span></a>
               </div>
             </div>
-            ${homeDispatchesHtml ? `<div class="four-lab-stream" aria-label="${escape(nCopy.labFeedHeading)}">
-              <p class="four-stream-heading">${escape(nCopy.labFeedHeading)}</p>
+            ${homeDispatchesHtml ? `<div class="obs-dispatch-ledger" aria-label="${escape(bCopy.labFeedHeading)}">
+              <div class="obs-ledger-head">
+                <span>${escape(bCopy.labFeedHeading)}</span>
+                ${bCopy.labLangNote ? `<span class="obs-ledger-lang-note">${escape(bCopy.labLangNote)}</span>` : ""}
+              </div>
               <div class="home-dispatch-list">
                 ${homeDispatchesHtml}
               </div>
@@ -588,11 +858,14 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
       </section>
 
       <section class="listening" id="listening" aria-labelledby="listening-title">
-        <div class="listening-intro"><h2 id="listening-title">${text.listening}</h2></div>
+        <div class="listening-intro">
+          <h2 id="listening-title">${text.listening}</h2>
+          <span class="listening-folio-tag">${escape(bCopy.listeningFolio)}</span>
+        </div>
         <nav class="listening-shelf" aria-label="${text.playlists}">
-          <a class="listening-midi" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">${escape(listeningNotes[lang].midi)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-day" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">${escape(listeningNotes[lang].day)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-night" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-note">${escape(listeningNotes[lang].night)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-midi" data-side="SIDE A · 01" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">${escape(listeningNotes[lang].midi)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-day" data-side="SIDE B · 02" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">${escape(listeningNotes[lang].day)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-night" data-side="SIDE C · 03" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-note">${escape(listeningNotes[lang].night)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
         </nav>
       </section>
 
@@ -609,8 +882,6 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
     </main>`;
   return html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/, main);
 }
-
-import { aboutOpening } from "./field-writing.mjs";
 
 export function refineAbout(html, lang) {
   const text = homeCopy(lang);

@@ -7,7 +7,7 @@
     <meta name="description" content="Systèmes sélectionnés d’Armel Tenkiang : MyCasaPro, Liga do Povo, Au Jour Le Jour, Respometer, Theo.farm, GhostProtocol, ChattyPatty et Soundcheck.AI." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Armel Tenkiang" />
-    <meta name="theme-color" content="#113E35" />
+    <meta name="theme-color" content="#F2EDE2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
@@ -49,9 +49,9 @@
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=44" />
-    <link rel="stylesheet" href="/styles/editorial-shell.css?v=14" />
-    <link rel="stylesheet" href="/styles/illustrated-shell.css?v=14" />
-    <link rel="stylesheet" href="/styles/illustrated-index.css?v=14" />
+    <link rel="stylesheet" href="/styles/editorial-shell.css?v=15" />
+    <link rel="stylesheet" href="/styles/illustrated-shell.css?v=15" />
+    <link rel="stylesheet" href="/styles/illustrated-index.css?v=15" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -387,7 +387,7 @@
   ]
 }
     </script>
-    <script src="/scripts/illustrated-index.js?v=5" defer></script>
+    <script src="/scripts/illustrated-index.js?v=6" defer></script>
   </head>
   <body class="projects-index">
     <a class="skip-link" href="#main-content">Aller au contenu</a>
@@ -426,9 +426,24 @@
     <main id="main-content" class="page">
       <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="/fr/">Armel Tenkiang</a><span aria-hidden="true">/</span><span aria-current="page">Projets</span></nav>
       <h1>Projets</h1>
-      <div class="index-jumps" role="group" aria-label="Projets"><a href="#ir-knowledge" id="show-ir-knowledge">Recherche d’information et connaissances</a><a href="#distributed-ml" id="show-distributed-ml">Systèmes distribués et ML</a><a href="#security-crypto" id="show-security-crypto">Sécurité et cryptographie appliquée</a><a href="#graphics-hci" id="show-graphics-hci">Graphisme, IA de jeu et IHM</a></div>
+      <div class="reading-lens-bar" data-reading-lens-bar role="region" aria-label="Choisir le registre de lecture : langage clair, détail technique ou les deux">
+        <div class="reading-lens-meta">
+          <span class="reading-lens-kicker">MODE DE LECTURE</span>
+          <span class="reading-lens-status" data-lens-status data-note-both="Utilité concrète + preuve d’ingénierie" data-note-plain="Sans jargon · À quoi ça sert dans la vraie vie" data-note-technical="Architecture système, invariants et preuves primaires">Utilité concrète + preuve d’ingénierie</span>
+        </div>
+        <div class="reading-lens-group" role="group" aria-label="MODE DE LECTURE">
+          <button type="button" class="reading-lens-btn" data-set-lens="both" aria-pressed="true">Double lecture</button>
+          <button type="button" class="reading-lens-btn" data-set-lens="plain" aria-pressed="false">En clair</button>
+          <button type="button" class="reading-lens-btn" data-set-lens="technical" aria-pressed="false">Sous le capot</button>
+        </div>
+      </div>
+      <div class="index-toolbar">
+        <div class="index-jumps" role="group" aria-label="Projets"><a class="index-jump-tab" data-plain-label="Archives, fermes et documents publics" data-tech-label="Recherche d’information et connaissances" href="#ir-knowledge" id="show-ir-knowledge">Recherche d’information et connaissances</a><a class="index-jump-tab" data-plain-label="Logiciels de la maison et IA privée" data-tech-label="Systèmes distribués et ML" href="#distributed-ml" id="show-distributed-ml">Systèmes distribués et ML</a><a class="index-jump-tab" data-plain-label="Vie privée et travaux domestiques" data-tech-label="Sécurité et cryptographie appliquée" href="#security-crypto" id="show-security-crypto">Sécurité et cryptographie appliquée</a><a class="index-jump-tab" data-plain-label="Animation, jeux et communauté" data-tech-label="Graphisme, IA de jeu et IHM" href="#graphics-hci" id="show-graphics-hci">Graphisme, IA de jeu et IHM</a></div>
+        <a class="index-atlas-link" href="/fr/research/#atlas-matrix">Recherches communes aux projets <span aria-hidden="true">→</span></a>
+      </div>
       <section class="index-group" id="ir-knowledge" aria-labelledby="title-ir-knowledge">
         <h2 id="title-ir-knowledge">Recherche d’information et connaissances</h2>
+        <p class="index-group-plain" data-register="plain-only"><strong>EN CLAIR:</strong> Archives, fermes et documents publics</p>
         <article class="index-feature" data-project="kinfolio">
           <div class="directory-thumbnail"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Fiche illustrée citant une source d’archives en cours d’examen." preserveAspectRatio="xMidYMid slice"><defs><pattern id="kin-ruled" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#f9d59e" opacity=".44"/></pattern></defs>
             <rect width="320" height="206" fill="#b95131"/><rect width="320" height="206" fill="url(#kin-ruled)"/>
@@ -449,8 +464,9 @@
             <g transform="translate(217 91) rotate(13)"><path d="M9 4v39a8 8 0 0 1-16 0V5A11 11 0 0 1 15 5v35" fill="none" stroke="#532e20" stroke-width="3"/><path d="M9 4v39a8 8 0 0 1-16 0V5A11 11 0 0 1 15 5v35" fill="none" stroke="#e0c498" stroke-width="1.2"/></g>
             <g transform="translate(139 146) rotate(-8)"><path fill="#f6d8ad" stroke="#893b2b" stroke-width="2.5" d="M0 0h119v27H0z"/><path fill="none" stroke="#a34c35" d="M4 4h111v19H4z"/><text x="60" y="18" text-anchor="middle" font-size="11" letter-spacing="1.7" class="four-art-mono" fill="#873823">À EXAMINER</text></g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/kinfolio/">Kinfolio</a></h3><span class="index-status">Pilote public</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/kinfolio/">Kinfolio</a></h3><span class="index-human-role">Généalogie et archives familiales</span><span class="index-status">Pilote public</span></div>
             <p>L’IA a-t-elle trouvé la bonne personne ? Comparez Mara Vale et « M. Vale » dans un registre fictif.</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Résolution d’entités · verrou de citation primaire · révision mobile</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="/fr/projects/kinfolio/#source">Comparer les noms</a>
@@ -472,8 +488,9 @@
             <circle cx="84" cy="170" r="6" fill="#e9ab64" stroke="#344b58" stroke-width="2"/><circle cx="181" cy="157" r="6" fill="#e9ab64" stroke="#344b58" stroke-width="2"/><circle cx="275" cy="124" r="6" fill="#344b58" stroke="#e9ab64" stroke-width="2"/>
             <g fill="#f2deb1" class="four-art-mono" letter-spacing="1"><text x="226" y="76" font-size="10">ATLANTA</text><text x="226" y="91" font-size="10">ENSEIGNANT</text></g><path d="M226 98h48" stroke="#91a3a5"/></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/door-notes/">Door Notes</a></h3><span class="index-status">En ligne</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/door-notes/">Door Notes</a></h3><span class="index-human-role">Histoire des enseignants noirs</span><span class="index-status">En ligne</span></div>
             <p>Retracez l’histoire des enseignants noirs d’Atlanta. Quels liens avec ce lycée restent à documenter ?</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Graphe de connaissances typé par source · distinction faits prouvés / pistes</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://doornotes.org/p/k12-teacher/?example=1#path-preview">Suivre le parcours d’un enseignant</a>
@@ -491,8 +508,9 @@
             <g transform="translate(247 21)" fill="#354d36"><path d="M11 30V8m0-5-5 12 5-4 5 4z" stroke="#354d36" fill="none" stroke-width="1.4"/><text x="21" y="13" font-size="10" class="four-art-mono">N</text></g>
             <g transform="translate(35 162)"><rect width="122" height="21" fill="#ede7c5" stroke="#526247"/><text x="61" y="14" text-anchor="middle" fill="#374a34" font-size="10" letter-spacing="1.3" class="four-art-mono">ÉBAUCHE DU PLAN</text></g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/theo-farm/">THEO</a></h3><span class="index-status">En ligne</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/theo-farm/">THEO</a></h3><span class="index-human-role">Planification agricole</span><span class="index-status">En ligne</span></div>
             <p>Dans une ferme laitière de l’État de Washington, les analyses de sol servent à préparer un plan de fertilisation à faire valider.</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> RAG ancré sur les textes officiels · détection des données manquantes</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://www.theo.farm/about">Voir l’exemple de la ferme laitière</a>
@@ -560,8 +578,9 @@
       <path d="M192-11v22m3-22v22m7-22v22m3-22v22" stroke-width="1"/>
     </g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/respometer/">Respometer</a></h3><span class="index-status">En ligne</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/respometer/">Respometer</a></h3><span class="index-human-role">Suivre comment un fait s’établit</span><span class="index-status">En ligne</span></div>
             <p>Suivez l’évolution de l’analyse d’un événement à mesure que de nouvelles sources apparaissent.</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Registre temporel de preuves · traçabilité des révisions</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://www.respometer.com/" target="_blank" rel="noopener">Site du projet <span aria-hidden="true">↗</span></a>
@@ -636,8 +655,9 @@
       <path d="M-50-32q15-24 43-27" stroke="#ffefae" stroke-width="2.4" stroke-linecap="round" fill="none"/>
     </g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/soundcheck-ai/">Soundcheck.AI</a></h3><span class="index-status">Actif</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/soundcheck-ai/">Soundcheck.AI</a></h3><span class="index-human-role">Transparence des associations et écoles</span><span class="index-status">Actif</span></div>
             <p>Comparez les déclarations publiques des associations et des écoles à leurs comptes.</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Extraction documentaire · audit croisé des déclarations financières</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://sound-check.ai/" target="_blank" rel="noopener">Site du projet <span aria-hidden="true">↗</span></a>
@@ -647,6 +667,7 @@
       </section>
       <section class="index-group" id="distributed-ml" aria-labelledby="title-distributed-ml">
         <h2 id="title-distributed-ml">Systèmes distribués et ML</h2>
+        <p class="index-group-plain" data-register="plain-only"><strong>EN CLAIR:</strong> Logiciels de la maison et IA privée</p>
         <article class="index-feature" data-project="chattypatty">
           <div class="directory-thumbnail"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
       <pattern id="chattypatty-peg" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#759ba7"/></pattern>
@@ -713,8 +734,10 @@
     <use href="#chattypatty-port" x="26" y="86"/><use href="#chattypatty-port" x="270" y="54"/><use href="#chattypatty-port" x="415" y="54"/>
     <use href="#chattypatty-port" x="32" y="216"/><use href="#chattypatty-port" x="448" y="236"/></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/chattypatty/">ChattyPatty</a></h3><span class="index-status">Au laboratoire</span></div>
-            <p>Marché d’inférence distribuée en Go avec plan de confiance Sonic, reçus déterministes et baux exclusifs.</p>
+            <div class="index-name"><h3><a href="/fr/projects/chattypatty/">ChattyPatty</a></h3><span class="index-human-role">Calcul IA partagé avec reçu</span><span class="index-status">Au laboratoire</span></div>
+            <p class="index-plain-lead" data-register="plain-only">Permet de louer de la puissance de calcul IA entre machines indépendantes avec un reçu vérifiable prouvant que la tâche a bien été exécutée.</p>
+            <div class="index-summary-tech" data-register="technical"><p>Marché d’inférence distribuée en Go avec plan de confiance Sonic, reçus déterministes et baux exclusifs.</p></div>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Marché d’inférence distribuée en Go · plan Sonic · reçus déterministes</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="/fr/projects/chattypatty/">Étude de cas <span aria-hidden="true">↗</span></a>
@@ -769,8 +792,9 @@
   </g>
 </g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/research/galidima/">Galidima</a></h3><span class="index-status">Inférence locale</span></div>
+            <div class="index-name"><h3><a href="/fr/research/galidima/">Galidima</a></h3><span class="index-human-role">Assistant IA privé à domicile</span><span class="index-status">Inférence locale</span></div>
             <p>Que doit retenir une IA privée ? Quels calculs faut-il confier à un outil externe ?</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Contexte borné · base SQLite de référence · calcul déterministe hors modèle</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="/fr/research/galidima/">Lire la note sur Galidima <span aria-hidden="true">↗</span></a>
@@ -845,8 +869,10 @@
   <path d="M-15 68h8m7 0h8m-23 12h8m7 0h8m-23 12h8m7 0h8" stroke="#e6dcb7" stroke-width="5" stroke-linecap="round"/>
 </g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/home/">Home</a></h3><span class="index-status">Développement privé</span></div>
-            <p>Que peut faire l’application Android TV quand le serveur de la maison est hors ligne ?</p>
+            <div class="index-name"><h3><a href="/fr/projects/home/">Home</a></h3><span class="index-human-role">Télé du salon même sans réseau</span><span class="index-status">Développement privé</span></div>
+            <p class="index-plain-lead" data-register="plain-only">Garde l’application Android TV de la maison utilisable quand le serveur domestique ou Internet coupe, puis synchronise sans doublon au retour.</p>
+            <div class="index-summary-tech" data-register="technical"><p>Que peut faire l’application Android TV quand le serveur de la maison est hors ligne ?</p></div>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Frontière d’état local-first Android TV · file de reprise idempotente</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="/fr/projects/home/">Étude de cas <span aria-hidden="true">↗</span></a>
@@ -921,8 +947,9 @@
 <use href="#au-jour-le-jour-coin" x="65" y="228"/>
 <use href="#au-jour-le-jour-coin" x="116" y="259"/></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/au-jour-le-jour/">Au Jour Le Jour</a></h3><span class="index-status">En ligne</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/au-jour-le-jour/">Au Jour Le Jour</a></h3><span class="index-human-role">Suivi des factures sans banque liée</span><span class="index-status">En ligne</span></div>
             <p>Comment suivre ses factures et restaurer ses données sans connecter son compte bancaire ?</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Stockage local-first · sauvegardes lisibles · vérification déterministe</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://aujourlejour.xyz/" target="_blank" rel="noopener">Site du projet <span aria-hidden="true">↗</span></a>
@@ -933,6 +960,7 @@
       </section>
       <section class="index-group" id="security-crypto" aria-labelledby="title-security-crypto">
         <h2 id="title-security-crypto">Sécurité et cryptographie appliquée</h2>
+        <p class="index-group-plain" data-register="plain-only"><strong>EN CLAIR:</strong> Vie privée et travaux domestiques</p>
         <article class="index-feature" data-project="ghostprotocol">
           <div class="directory-thumbnail"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
   <pattern id="gp-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0v5" stroke="#784629" stroke-width="1" opacity=".5"/></pattern>
@@ -967,8 +995,9 @@
   <path d="M39 149h32M31 155h56M204 149h32M188 155h56" opacity=".55"/>
 </g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/ghostprotocol/">GhostProtocol</a></h3><span class="index-status">Recherche</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/ghostprotocol/">GhostProtocol</a></h3><span class="index-human-role">Transferts privés et preuve sélective</span><span class="index-status">Recherche</span></div>
             <p>Explorez les transferts privés et le choix des informations à divulguer sur une transaction.</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Cryptographie appliquée · preuves à divulgation sélective</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="/fr/projects/ghostprotocol/">Étude de cas <span aria-hidden="true">↗</span></a>
@@ -1026,8 +1055,10 @@
 <use href="#mycasapro-rule" transform="translate(333 236) rotate(-67)"/>
 <use href="#mycasapro-rule" transform="translate(333 236) rotate(171)"/></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/mycasapro/">MyCasaPro</a></h3><span class="index-status">Au laboratoire</span></div>
-            <p>Système en Go pour gérer demandes de réparation, devis, visites, factures et accès temporaires des artisans.</p>
+            <div class="index-name"><h3><a href="/fr/projects/mycasapro/">MyCasaPro</a></h3><span class="index-human-role">Travaux à la maison sans tout exposer</span><span class="index-status">Au laboratoire</span></div>
+            <p class="index-plain-lead" data-register="plain-only">Permet d’inviter un plombier ou artisan sur une seule réparation via un lien temporaire pour déposer un devis, sans ouvrir le reste des dossiers du foyer.</p>
+            <div class="index-summary-tech" data-register="technical"><p>Système en Go pour gérer demandes de réparation, devis, visites, factures et accès temporaires des artisans.</p></div>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Service Go · jetons temporaires hachés en SHA-256 · accès cloisonné</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://mycasapro.com/" target="_blank" rel="noopener">Site du projet <span aria-hidden="true">↗</span></a>
@@ -1038,6 +1069,7 @@
       </section>
       <section class="index-group" id="graphics-hci" aria-labelledby="title-graphics-hci">
         <h2 id="title-graphics-hci">Graphisme, IA de jeu et IHM</h2>
+        <p class="index-group-plain" data-register="plain-only"><strong>EN CLAIR:</strong> Animation, jeux et communauté</p>
         <article class="index-feature" data-project="aradu-zero">
           <div class="directory-thumbnail"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Une arène portuaire éclairée par un arc électrique et des repères temporels." preserveAspectRatio="xMidYMid slice"><defs><pattern id="az-grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12h12M12 0v12" stroke="#2d4456" stroke-width=".6" fill="none"/></pattern></defs>
             <rect width="320" height="206" fill="#182734"/><rect width="320" height="206" fill="url(#az-grid)"/>
@@ -1048,8 +1080,9 @@
             <g fill="#f6d8ad" class="four-art-mono" letter-spacing="1.4"><text x="24" y="34" font-size="10">201 MS · FRAME CHECK</text></g>
             <g stroke="#e9ab64" stroke-width="1.5"><path d="M24 182h272"/><path d="M72 176v12m72-12v12m72-12v12m64-12v12"/></g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/aradu-zero/">ARADU ZERO</a></h3><span class="index-status">Actif</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/aradu-zero/">ARADU ZERO</a></h3><span class="index-human-role">Série animée et jeu de combat</span><span class="index-status">Actif</span></div>
             <p>Suivez Aradu de la série animée au jeu de combat sous Unreal Engine. Comment son adversaire apprend-il à lire ses gestes ?</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Unreal Engine C++ et Roblox Luau · télémétrie 120 Hz et suite d’invariants</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://araduzero.com/">Explorer ARADU ZERO</a>
@@ -1087,8 +1120,9 @@
               </g>
             </g></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/mudeca/">MUDECA Tri-State</a></h3><span class="index-status">En ligne</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/mudeca/">MUDECA Tri-State</a></h3><span class="index-human-role">Communauté et langue M’muock</span><span class="index-status">En ligne</span></div>
             <p>Les familles M’muock peuvent préparer l’inscription scolaire, chercher un emploi, joindre un bénévole et écouter les voix du village.</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Services communautaires · lexique audio natif pour langue peu dotée</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://mudecatristate.org/learn?lang=fr&amp;lesson=market-day">Écouter le mot « Faah »</a>
@@ -1146,8 +1180,9 @@
     <path d="M223 300l78-20-10-10 21 6 3-17 8 15 25-6-9 13 25-1 16 8 35-7 9-16 4 13 25-14-7 14 34-6v28z" fill="#1a4338"/>
     <path d="M17 245l13 3m44-29-4-9m4 9 10-5m49-5 17-1m-10 52 8 1m79 16 17-1m182-34 12-3m-170 9-7-9m7 9 10-5" stroke="#cbce79" stroke-width="2"/></svg></div>
           <div class="index-copy">
-            <div class="index-name"><h3><a href="/fr/projects/liga-do-povo/">Liga do Povo</a></h3><span class="index-status">En ligne</span></div>
+            <div class="index-name"><h3><a href="/fr/projects/liga-do-povo/">Liga do Povo</a></h3><span class="index-human-role">Football de quartier</span><span class="index-status">En ligne</span></div>
             <p>Trouvez un terrain près de chez vous et rejoignez une partie de foot.</p>
+            <p class="index-tech-spec" data-register="technical"><strong>SOUS LE CAPOT:</strong> Web mobile résilient hors ligne · découverte de matchs et index spatial</p>
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="https://ligadopovo.com/" target="_blank" rel="noopener">Site du projet <span aria-hidden="true">↗</span></a>
@@ -1158,11 +1193,19 @@
     </main>
 
     <footer class="site-footer">
-      <a href="/fr/">Armel Tenkiang</a>
-      <div class="footer-links">
-        <a href="/fr/research/observatory/">Observatoire IA <span aria-hidden="true">↗</span></a>
-        <a href="/fr/research/#atlas-matrix">Recherches communes aux projets <span aria-hidden="true">↗</span></a>
+      <div class="footer-signature">
+        <a href="/fr/">Armel Tenkiang</a>
+        <span>Systèmes, recherche et notes de projet.</span>
       </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="/fr/projects/">Projets</a>
+        <a href="/fr/research/">Recherche</a>
+        <a href="/fr/research/observatory/">Observatoire</a>
+        <a href="/fr/updates/">Notes</a>
+        <a href="/fr/about/">Profil</a>
+        <a href="https://github.com/Fuzzyslippers412" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-meta">© 2026 Armel Tenkiang</p>
     </footer>
 <!-- river:script:start -->
     <script src="/scripts/river.js?v=6" defer></script>
