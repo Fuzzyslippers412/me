@@ -12,7 +12,7 @@
     {
       "id": "thesis-inference-commoditization",
       "title": "Commodity Intelligence Shifts Value to Verification & Routing",
-      "statement": "A 280x collapse in baseline LLM token cost ($20.00 to $0.07/1M) commoditizes raw text generation, shifting differentiation toward verifiable receipts, local privacy, and latency-aware routing—though frontier test-time reasoning still commands premium pricing.",
+      "statement": "A 280x collapse in baseline LLM token cost ($20.00 to $0.07/1M) commoditizes raw text generation, shifting differentiation toward verifiable receipts, local privacy, and latency-aware routing, though frontier test-time reasoning still commands premium pricing.",
       "supportingIds": [
         "obs-inf-cost-2024"
       ],
@@ -41,7 +41,7 @@
       "transformation": "",
       "limitations_coi": "List API price excludes enterprise volume discounts, latency SLAs, and multimodal token multipliers.",
       "revision_no": 1,
-      "source_title": "The 2025 AI Index Report — Inference Cost Benchmarks",
+      "source_title": "The 2025 AI Index Report: Inference Cost Benchmarks",
       "publisher": "Stanford Institute for Human-Centered AI (HAI)",
       "author": "Stanford AI Index Steering Committee",
       "source_type": "academic_paper",
@@ -70,7 +70,7 @@
       "transformation": "",
       "limitations_coi": "Measures fixed 2022 capability floor (64.8% MMLU); frontier reasoning models with long test-time compute remain far more expensive per task.",
       "revision_no": 1,
-      "source_title": "The 2025 AI Index Report — Inference Cost Benchmarks",
+      "source_title": "The 2025 AI Index Report: Inference Cost Benchmarks",
       "publisher": "Stanford Institute for Human-Centered AI (HAI)",
       "author": "Stanford AI Index Steering Committee",
       "source_type": "academic_paper",
@@ -186,7 +186,7 @@
       "transformation": "",
       "limitations_coi": "First-party self-reported studio case study (N=1 Roblox Luau codebase); automated unit/invariant suites catch API/state/race bugs reliably but still require live Roblox Studio playtesting for visual rendering and network latency.",
       "revision_no": 1,
-      "source_title": "ARADU ZERO First-Party Roblox Invariant Test Log — Slice 2 (9 VFX/Audio/UI Failures -> 31/31 Combined Pass)",
+      "source_title": "ARADU ZERO First-Party Roblox Invariant Test Log: Slice 2 (9 VFX/Audio/UI Failures -> 31/31 Combined Pass)",
       "publisher": "ARADU ZERO Studio (First-Party Engineering Log)",
       "author": "Armel Tenkiang / AI Transformation Observatory",
       "source_type": "primary_dataset",

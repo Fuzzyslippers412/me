@@ -71,7 +71,7 @@
           ]
         }
       ],
-      "source_sha256": "e891e6cd72aa8df7e5716f333043a07626711a8443cc9ef11655f1cf23c89a90"
+      "source_sha256": "3a6945e1d5d3736841c1f1a86f987966505cf2065a9c7c35f64f2a49154cc484"
     },
     "2026-07-au-jour-runtime-trust": {
       "title": "Armazenamento explícito nas edições de navegador e local",
@@ -146,7 +146,7 @@
         "A alteração apoia um objetivo mais amplo: a pesquisa deve degradar-se sem quebrar o endereço de um jogo comunitário existente."
       ],
       "engineering_note": "Os identificadores estáveis delimitam a recuperação. Um jogo recorrente deve manter o mesmo endereço, quer o seu registo venha do armazenamento partilhado, quer de uma alternativa local de recurso.",
-      "source_sha256": "387392e22203182c2f4eaeb197828e0a66f638dc1eecfc0b099ebbfb57cf23c2"
+      "source_sha256": "880208e1100819484fd87e0ee0aba3d8274e611a5c162e79c08f863b1bd14ced"
     },
     "2026-06-au-jour-runtime-checks": {
       "title": "Verificações que distinguem defeitos de serviços indisponíveis",

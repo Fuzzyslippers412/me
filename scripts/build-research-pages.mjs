@@ -63,7 +63,7 @@ const locales = {
       }
     ],
     nav: ["Home", "Progetti", "Ricerca", "Aggiornamenti", "Profilo"],
-    footer: "Armel Tenkiang — sistemi, ricerca e note di progetto."
+    footer: "Armel Tenkiang: sistemi, ricerca e note di progetto."
   },
   en: {
     route: "/en/research/",
@@ -113,7 +113,7 @@ const locales = {
       }
     ],
     nav: ["Home", "Projects", "Research", "Updates", "About"],
-    footer: "Armel Tenkiang — systems, research, and project notes."
+    footer: "Armel Tenkiang: systems, research, and project notes."
   },
   fr: {
     route: "/fr/research/",
@@ -163,7 +163,7 @@ const locales = {
       }
     ],
     nav: ["Accueil", "Projets", "Recherche", "Notes", "Profil"],
-    footer: "Armel Tenkiang — systèmes, recherche et notes de projet."
+    footer: "Armel Tenkiang: systèmes, recherche et notes de projet."
   },
   pt: {
     route: "/pt/research/",
@@ -213,7 +213,7 @@ const locales = {
       }
     ],
     nav: ["Início", "Projetos", "Investigação", "Atualizações", "Perfil"],
-    footer: "Armel Tenkiang — sistemas, investigação e notas de projeto."
+    footer: "Armel Tenkiang: sistemas, investigação e notas de projeto."
   }
 };
 
@@ -341,7 +341,7 @@ ${languageLinks}
     <meta name="twitter:image" content="${siteUrl}/og-image.png" />
     <meta name="twitter:image:alt" content="Armel Tenkiang — systems, research, and software" />
 
-    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=30" />
   </head>
   <body>

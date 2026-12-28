@@ -78,7 +78,7 @@ const illustrations = {
             <path d="M24 162 92 78l44 34 62-64 54 46 44 68z" fill="#233748" stroke="#47667d" stroke-width="1.2"/>
             <path d="M58 144c44-58 118-92 204-76" fill="none" stroke="#e9ab64" stroke-width="3" stroke-linecap="round"/>
             <path d="M92 152c38-42 96-66 164-56" fill="none" stroke="#f6d8ad" stroke-width="1.3" stroke-dasharray="6 5"/>
-            <g fill="#f6d8ad" class="four-art-mono" letter-spacing="1.4"><text x="24" y="34" font-size="10">201 MS · FRAME CHECK</text></g>
+            <g fill="#f6d8ad" class="four-art-mono" letter-spacing="0.6"><text x="24" y="34" font-size="11">201 ms frame check</text></g>
             <g stroke="#e9ab64" stroke-width="1.5"><path d="M24 182h272"/><path d="M72 176v12m72-12v12m72-12v12m64-12v12"/></g>`
 };
 

@@ -40,7 +40,7 @@ function featured(project, lang, config) {
           </div>
           <div class="index-actions">
             <a class="card-link try-source" href="${e(action)}">${e(example)}</a>
-            <a class="card-link card-note" href="${url}" aria-label="${e(text.study)} · ${e(name)}">${e(text.study)} <span aria-hidden="true">↗</span></a>${repoLink}
+            <a class="card-link card-note" href="${url}" aria-label="${e(text.study)}: ${e(name)}">${e(text.study)} <span aria-hidden="true">↗</span></a>${repoLink}
           </div>
         </article>`;
 }
@@ -70,7 +70,7 @@ function illustratedCard(project, lang, config) {
     ? `<a class="card-link try-source" href="${e(site)}" target="_blank" rel="noopener">${e(homeText.site)} <span aria-hidden="true">↗</span></a>`
     : `<a class="card-link try-source" href="${url}">${e(note ? homeText.reading : text.study)} <span aria-hidden="true">↗</span></a>`;
   const secondaryLink = site
-    ? `\n            <a class="card-link card-note" href="${url}" aria-label="${e(text.study)} · ${e(name)}">${e(text.study)} <span aria-hidden="true">↗</span></a>`
+    ? `\n            <a class="card-link card-note" href="${url}" aria-label="${e(text.study)}: ${e(name)}">${e(text.study)} <span aria-hidden="true">↗</span></a>`
     : "";
   const repoLink = repo
     ? `\n            <a class="card-link" href="${e(repo)}" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>`

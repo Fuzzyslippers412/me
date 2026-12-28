@@ -56,7 +56,7 @@ function renderObservatoryArt(lang) {
     <g transform="translate(30 40) rotate(-3 95 95)">
       <rect width="188" height="198" fill="#f2ede2" stroke="#171917" stroke-width="2"/>
       <rect x="10" y="10" width="168" height="178" fill="none" stroke="#bfb6a2" stroke-width=".9"/>
-      <text x="20" y="31" font-size="9.5" class="four-art-mono" letter-spacing="1.6" fill="#8e2b1b">SHA-256 VAULT</text>
+      <text x="20" y="31" font-size="9.5" class="four-art-mono" letter-spacing="1.6" fill="#822516">SHA-256 RECORD</text>
       <path d="M20 40h148" stroke="#bfb6a2"/>
       <text x="20" y="66" font-size="22" class="four-art-serif" fill="#171917">2022 → 2026</text>
       <g>

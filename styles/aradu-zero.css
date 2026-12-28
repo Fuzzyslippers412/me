@@ -2,9 +2,9 @@
    Site header and paper remain 100% continuous with the rest of armeltenkiang.com;
    storm-lit artwork, gameplay video, episode stills, and cast portraits sit inside framed plates. */
 .project-aradu-zero {
-  --night: #0d131a;
-  --gold: #e8b85c;
-  --ivory: #f6f1e5;
+  --night: var(--plate-night);
+  --gold: var(--plate-gold);
+  --ivory: var(--plate-ivory);
 }
 
 .project-aradu-zero .atlas-visual {
@@ -41,7 +41,7 @@
   color: var(--paper) !important;
   border: 1px solid var(--ink) !important;
   text-decoration: none !important;
-  font: 400 0.82rem/1.2 var(--mono) !important;
+  font: 500 0.875rem/1.2 var(--sans) !important;
 }
 
 .project-aradu-zero .atlas-actions .az-watch:hover {
@@ -93,7 +93,7 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   color: var(--muted);
-  font: 400 0.78rem/1.45 var(--mono);
+  font: 400 0.8125rem/1.45 var(--mono);
   padding-top: 8px;
 }
 
@@ -120,7 +120,7 @@
   justify-content: space-between;
   gap: 12px;
   list-style: none;
-  font: 400 0.78rem/1.3 var(--mono);
+  font: 500 0.875rem/1.3 var(--sans);
   color: var(--ink);
 }
 
@@ -177,8 +177,7 @@
   margin: 0;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--ink);
-  font: 400 0.76rem/1.4 var(--mono);
-  letter-spacing: 0.05em;
+  font: 600 0.875rem/1.4 var(--sans);
   color: var(--rust);
 }
 
@@ -214,7 +213,7 @@
   height: 44px;
   padding: 12px 11px 12px 13px;
   border: 1px solid var(--ivory);
-  background: rgba(13, 19, 26, 0.76);
+  background: var(--plate-night-veil);
   color: var(--ivory);
 }
 
@@ -229,16 +228,16 @@
   bottom: 8px;
   right: 8px;
   background: var(--night);
-  border: 1px solid rgba(246, 241, 229, 0.35);
+  border: 1px solid var(--plate-ivory-border);
   color: var(--ivory);
   padding: 3px 7px;
-  font: 400 0.74rem/1.2 var(--mono);
+  font: 400 0.8125rem/1.2 var(--mono);
 }
 
 .az-films .az-part {
   display: block;
   margin: 12px 0 4px;
-  font: 400 0.72rem/1.4 var(--mono);
+  font: 500 0.8125rem/1.4 var(--sans);
   color: var(--rust);
 }
 
@@ -294,7 +293,7 @@
 .az-cast div a {
   text-decoration: none;
   color: var(--ink);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--control-border);
   background: var(--ground);
   padding: 8px;
 }
@@ -362,7 +361,7 @@
 .az-clips small {
   margin-left: auto;
   color: var(--rust);
-  font: 400 0.78rem var(--mono);
+  font: 400 0.8125rem var(--mono);
 }
 
 .az-clips summary::after {

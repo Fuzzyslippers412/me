@@ -22,7 +22,7 @@ for (const note of researchNotes) {
       <p class="page-byline">${ui.author} <a href="${localizedPath(lang, "/about/")}" rel="author">Armel Tenkiang</a>.</p>
       <section class="page-section"><p>${e(copy.summary)}</p></section>
       ${copy.sections.map((section) => `<section class="page-section"><h2>${e(section.heading)}</h2>${section.paragraphs.map((p) => `<p>${e(p)}</p>`).join("\n")}${note.slug === "aradu-zero-harbor" && section.caption ? harborFigure(lang, section.caption) : ""}</section>`).join("\n")}
-      <section class="page-section evidence-scope"><h2>${editorial.locales[lang].reviewLabel}</h2><p>${e(scope)}</p><p><a href="${projectRoute}">${ui.project}: ${e(researchProjectName(note))}</a>${note.project === "door-notes" ? ` · <a href="https://doornotes.org/method/">${ui.sourceLink}</a>` : ""}</p></section>`;
+      <section class="page-section evidence-scope"><h2>${editorial.locales[lang].reviewLabel}</h2><p>${e(scope)}</p><p><a href="${projectRoute}">${ui.project}: ${e(researchProjectName(note))}</a>${note.project === "door-notes" ? `, <a href="https://doornotes.org/method/">${ui.sourceLink}</a>` : ""}</p></section>`;
     const schema = { "@context": "https://schema.org", "@graph": [
       { "@type": "TechArticle", "@id": `${canonical}#article`, url: canonical, headline: copy.title, description: copy.summary, inLanguage: lang,
         datePublished: note.published, dateModified: note.modified, author: { "@id": `${origin}/#person` }, about: { "@id": `${origin}/#project-${note.project}` },

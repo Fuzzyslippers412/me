@@ -55,7 +55,7 @@ const clips = {
 
 const editions = {
   en: {
-    label: "Root Research Group · Creative computing", study: "Read the case study", watch: "Start Part 5",
+    label: "Root Research Group, Creative computing", study: "Read the case study", watch: "Start Part 5",
     pitch: "At City Hall, a clerk is listed as present. Outside, her daughter is putting up missing-person posters.",
     shorts: "Short films", pc: "PC gameplay", roblox: "Roblox character guides",
     collection: "Explore the collection", compare: "Compare the designs",
@@ -67,7 +67,7 @@ const editions = {
     poster: "You Picked Up, the third episode of ARADU ZERO."
   },
   fr: {
-    label: "Root Research Group · Informatique créative", study: "Lire l’étude de cas", watch: "Voir la partie 5",
+    label: "Root Research Group, Informatique créative", study: "Lire l’étude de cas", watch: "Voir la partie 5",
     pitch: "À la mairie, une employée est inscrite comme présente. Dehors, sa fille placarde des avis de disparition.",
     shorts: "Courts métrages", pc: "Séquences de jeu sur PC", roblox: "Guides des personnages sur Roblox",
     collection: "Découvrir la collection", compare: "Comparer les créations",
@@ -79,7 +79,7 @@ const editions = {
     poster: "You Picked Up, troisième épisode d’ARADU ZERO."
   },
   it: {
-    label: "Root Research Group · Informatica creativa", study: "Caso di studio", watch: "Guarda la parte 5",
+    label: "Root Research Group, Informatica creativa", study: "Caso di studio", watch: "Guarda la parte 5",
     pitch: "In municipio un’impiegata risulta presente. Fuori, sua figlia affigge volantini per ritrovarla.",
     shorts: "Cortometraggi", pc: "Sequenze di gioco su PC", roblox: "Guide ai personaggi di Roblox",
     collection: "Esplora la collezione", compare: "Confronta i modelli",
@@ -91,7 +91,7 @@ const editions = {
     poster: "You Picked Up, il terzo episodio di ARADU ZERO."
   },
   pt: {
-    label: "Root Research Group · Computação criativa", study: "Ler o estudo de caso", watch: "Ver a parte 5",
+    label: "Root Research Group, Computação criativa", study: "Ler o estudo de caso", watch: "Ver a parte 5",
     pitch: "Na câmara municipal, uma funcionária consta do registo de presenças. Lá fora, a filha afixa cartazes à sua procura.",
     shorts: "Curtas-metragens", pc: "Jogabilidade no PC", roblox: "Guias das personagens no Roblox",
     collection: "Explorar a coleção", compare: "Comparar as peças",
@@ -114,7 +114,7 @@ export function araduCover(lang) {
 }
 
 function player(lang) {
-  return `<video controls playsinline preload="none" width="1280" height="720" poster="${base}gameplay-teaser.webp" aria-label="ARADU ZERO · ${editions[lang].trailer}" src="${base}gameplay-teaser-720.mp4">
+  return `<video controls playsinline preload="none" width="1280" height="720" poster="${base}gameplay-teaser.webp" aria-label="ARADU ZERO: ${editions[lang].trailer}" src="${base}gameplay-teaser-720.mp4">
       ${Object.entries(tracks).map(([code, language]) => `<track kind="captions" srclang="${code}" label="${language}" src="${base}gameplay-teaser.${code}.vtt"${lang === code ? " default" : ""} />`).join("\n      ")}
       <a href="${hub}game/#game-trailer">${editions[lang].trailer}</a>
     </video>`;
@@ -142,7 +142,7 @@ export function araduFeature(lang, projects) {
         </div>
         <template id="az-player">
           <dialog aria-labelledby="az-dialog-title">
-            <form method="dialog"><strong id="az-dialog-title">ARADU ZERO · ${copy.trailer}</strong><button autofocus aria-label="${copy.close}">×</button></form>
+            <form method="dialog"><strong id="az-dialog-title">ARADU ZERO: ${copy.trailer}</strong><button autofocus aria-label="${copy.close}">×</button></form>
             ${player(lang)}
             <a class="az-read" href="${route}#gameplay">${copy.study} <span aria-hidden="true">→</span></a>
           </dialog>
@@ -164,7 +164,7 @@ export function araduGame(lang) {
   const t = editions[lang];
   return `<div id="gameplay" class="az-player">
       ${player(lang)}
-      <div class="az-caption"><span>${t.trailer} · 00:24</span><a href="${hub}game/#aradu-vs-colossus">${t.match} ${out}</a></div>
+      <div class="az-caption"><span>${t.trailer} (00:24)</span><a href="${hub}game/#aradu-vs-colossus">${t.match} ${out}</a></div>
       <details><summary>${t.transcript}</summary><p>${t.action}</p></details>
     </div>`;
 }
@@ -177,17 +177,17 @@ export function araduFilms(lang) {
       <strong lang="en">${title}</strong> ${out}
     </a>`;
   return `<div class="az-films" id="episodes">
-      <p>${t.series} · ${t.audio}</p>
+      <p>${t.series}, ${t.audio}</p>
       ${episode(1,"The Last Human Things","the-last-human-things.jpg",1440,810,"03:00")}
       ${episode(2,"Two Taps","two-taps.jpg",1920,1080,"05:07")}
       ${episode(3,"You Picked Up","you-picked-up.jpg",1920,1080,"04:33")}
       ${episode(4,"Put Me Through","put-me-through.jpg",1920,1080,"02:30")}
     </div>
     <div class="az-films az-chapters">
-      <p>${t.part} 5 · New York</p>
-      ${episode(`5 · ${t.chapter} 1`,"Accounted For","accounted-for.jpg",1920,1080,"02:30")}
-      ${episode(`5 · ${t.chapter} 2`,"Already Checked In","already-checked-in.jpg",1920,1080,"03:12")}
-      ${episode(`5 · ${t.chapter} 3`,"Shutdown","shutdown.jpg",1920,1080,"05:00")}
+      <p>${t.part} 5, New York</p>
+      ${episode(`5, ${t.chapter} 1`,"Accounted For","accounted-for.jpg",1920,1080,"02:30")}
+      ${episode(`5, ${t.chapter} 2`,"Already Checked In","already-checked-in.jpg",1920,1080,"03:12")}
+      ${episode(`5, ${t.chapter} 3`,"Shutdown","shutdown.jpg",1920,1080,"05:00")}
     </div>
     <div class="az-clips">
       ${Object.entries(clips).map(([key, entries]) => `<details>

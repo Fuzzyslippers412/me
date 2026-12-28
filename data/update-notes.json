@@ -54,7 +54,7 @@
       "source_label": "Inspect the published commit",
       "summary": "MyCasaPro now creates narrowly scoped contractor invitations and commits their email delivery to a durable outbox before an SMTP provider is contacted.",
       "details": [
-        "Contractors can review a shared repair, inspect permitted attachments, and submit an estimate without creating an account.",
+        "Contractors can review a shared repair, inspect permitted attachments, and send an estimate without creating an account.",
         "Invitation tokens contain 256 bits of randomness; only SHA-256 hashes are retained, links expire after seven days, and homeowners can revoke them earlier.",
         "The invitation and email outbox record are committed together, then a worker handles delivery, bounded retries, locking, and final status."
       ],
@@ -175,7 +175,7 @@
       "summary": "Recurring game identifiers were made deterministic so a known game keeps the same link when the shared backend is unavailable.",
       "details": [
         "Offline materialisation now derives the same occurrence identifier as the seeded and shared-data paths.",
-        "That small invariant prevents bookmarked or shared game routes from changing simply because the application has fallen back to local data.",
+        "That small invariant prevents bookmarked or shared game routes from changing merely because the application has fallen back to local data.",
         "The change supports a broader design goal: discovery should degrade gracefully without breaking the address of an existing community game."
       ],
       "engineering_note": "Stable identifiers are a recovery boundary. A recurring game should retain the same address whether its record came from shared storage or a local fallback."

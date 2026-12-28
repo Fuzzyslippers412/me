@@ -887,7 +887,7 @@ const enhance = async (file) => {
   html = html.replace(/(<meta\s+name="twitter:description"[^>]*>)/i, `$1\n    <meta name="twitter:image" content="${escapeHtml(socialImage)}" />\n    <meta name="twitter:image:alt" content="${escapeHtml(socialImageAlt)}" />`);
 
   const fontPreloads = [
-    '    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />',
+    '    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />',
     '    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />',
     '    <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />',
   ].join("\n");
@@ -909,11 +909,11 @@ const enhance = async (file) => {
   html = html.replace(/\s*<script src="\/scripts\/(?:four-project-home|kinfolio-source|field-research|field-writing|field-recovery|aradu-zero|illustrated-index|observatory)\.js\?v=\d+" defer><\/script>/g, "");
   if (!isRedirect) {
     const editionLinks = stylesForRoute(route, config).map(file =>
-      `    <link rel="stylesheet" href="/${file}?v=15" />`
+      `    <link rel="stylesheet" href="/${file}?v=18" />`
     ).join("\n");
     html = html.replace(/(<link rel="stylesheet" href="\/style\.css[^>]*>)/, `$1\n${editionLinks}`);
     for (const file of scriptsForRoute(route, config)) {
-      html = html.replace("</head>", `  <script src="/${file}?v=6" defer></script>\n  </head>`);
+      html = html.replace("</head>", `  <script src="/${file}?v=7" defer></script>\n  </head>`);
     }
   }
   // Normalize hreflang="x-default" on static landing pages to match hreflang="en"

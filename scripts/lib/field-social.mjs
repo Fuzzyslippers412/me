@@ -9,16 +9,48 @@ import { writeFileAtomically } from "./write-atomically.mjs";
 
 const { chromium } = createRequire(import.meta.url)(process.argv[2] ? resolve(process.argv[2]) : "playwright");
 const file = (name) => fileURLToPath(new URL(`../../${name}`, import.meta.url));
-const font = (name) => readFile(file(`fonts/${name}-latin.woff2`), "base64");
-const serif = await font("newsreader");
-const sans = await font("hanken-grotesk");
-const mono = await font("fragment-mono");
+const font = (name) => readFile(file(`fonts/${name}.woff2`), "base64");
+const serif = await font("newsreader-latin");
+const sans = await font("satoshi-variable");
+const mono = await font("fragment-mono-latin");
 
 const folioLabels = {
-  it: { folio: "FOGLIO I · INFORMATICA E PROVE VERIFICABILI", sheet: "14 SISTEMI · 5 DOSSIER SHA-256 · 4 EDIZIONI" },
-  en: { folio: "FOLIO I · COMPUTING & VERIFIABLE EVIDENCE", sheet: "14 SYSTEMS · 5 SHA-256 DOSSIERS · 4 EDITIONS" },
-  fr: { folio: "FOLIO I · INFORMATIQUE ET PREUVES VÉRIFIABLES", sheet: "14 SYSTÈMES · 5 DOSSIERS SHA-256 · 4 ÉDITIONS" },
-  pt: { folio: "FÓLIO I · COMPUTAÇÃO E EVIDÊNCIA VERIFICÁVEL", sheet: "14 SISTEMAS · 5 DOSSIÊS SHA-256 · 4 EDIÇÕES" }
+  it: {
+    folio: "Informatica e prove verificabili",
+    sheet: "14 sistemi, 5 indagini dal 2022, 4 edizioni",
+    press: "Banco di prova: fonti primarie",
+    p1: ["Tavola 1: Archivio", "“M. Vale” vs Cens. 1910"],
+    p2: ["Tavola 2: Fonti", "Fonti certe vs aperte"],
+    p3: ["Tavola 3: 120 Hz", "1,37 ms vs 14,31 ms"],
+    p4: ["Tavola 4: Osservatorio", "Lab Ricerca", "Serie 2022–2026"]
+  },
+  en: {
+    folio: "Computing and verifiable evidence",
+    sheet: "14 systems, 5 investigations since 2022, 4 editions",
+    press: "Proof press: primary evidence",
+    p1: ["Plate 1: Archive", "“M. Vale” vs 1910 Roll"],
+    p2: ["Plate 2: Provenance", "Verified vs open leads"],
+    p3: ["Plate 3: 120 Hz tick", "1.37 ms vs 14.31 ms"],
+    p4: ["Plate 4: Observatory", "Research Lab", "2022 to 2026 series"]
+  },
+  fr: {
+    folio: "Informatique et preuves vérifiables",
+    sheet: "14 systèmes, 5 enquêtes depuis 2022, 4 éditions",
+    press: "Banc d’épreuve : preuves primaires",
+    p1: ["Planche 1 : Archives", "« M. Vale » vs 1910"],
+    p2: ["Planche 2 : Sources", "Pistes sûres vs ouvertes"],
+    p3: ["Planche 3 : 120 Hz", "1,37 ms vs 14,31 ms"],
+    p4: ["Planche 4 : Observatoire", "Labo Recherche", "Séries 2022 à 2026"]
+  },
+  pt: {
+    folio: "Computação e evidência verificável",
+    sheet: "14 sistemas, 5 investigações desde 2022, 4 edições",
+    press: "Prensa de prova: fontes primárias",
+    p1: ["Prancha 1: Arquivo", "«M. Vale» vs Censo 1910"],
+    p2: ["Prancha 2: Fontes", "Fontes certas vs abertas"],
+    p3: ["Prancha 3: 120 Hz", "1,37 ms vs 14,31 ms"],
+    p4: ["Prancha 4: Observatório", "Lab Investigação", "Séries 2022 a 2026"]
+  }
 };
 
 function cover(lang) {
@@ -26,14 +58,14 @@ function cover(lang) {
   const f = folioLabels[lang] || folioLabels.en;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" xml:lang="${lang}" role="img" aria-labelledby="title desc">
   <title id="title">Armel Tenkiang</title>
-  <desc id="desc">${role} · ${new URL(origin).hostname}</desc>
+  <desc id="desc">${role}, ${new URL(origin).hostname}</desc>
   <style>
     @font-face{font-family:Newsreader;src:url(data:font/woff2;base64,${serif});font-weight:200 800}
-    @font-face{font-family:Hanken;src:url(data:font/woff2;base64,${sans});font-weight:400 600}
+    @font-face{font-family:Satoshi;src:url(data:font/woff2;base64,${sans});font-weight:300 900}
     @font-face{font-family:FragMono;src:url(data:font/woff2;base64,${mono});font-weight:400}
     .serif{font-family:Newsreader,Georgia,serif;letter-spacing:-.048em}
-    .sans{font-family:Hanken,sans-serif;letter-spacing:-.018em}
-    .mono{font-family:FragMono,monospace;letter-spacing:.05em}
+    .sans{font-family:Satoshi,sans-serif;letter-spacing:-.018em}
+    .mono{font-family:FragMono,monospace;letter-spacing:.01em}
   </style>
   <rect width="1200" height="630" fill="#f2ede2"/>
   <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#171917" stroke-width="3"/>
@@ -67,40 +99,39 @@ function cover(lang) {
   <!-- Right Proof Press Specimen & Contact Plate -->
   <g transform="translate(628 138)">
     <rect width="504" height="392" fill="#eae3d4" stroke="#171917" stroke-width="2"/>
-    <rect x="7" y="7" width="490" height="378" fill="none" stroke="#bfb6a2" stroke-width="1"/>
-    <text class="mono" x="26" y="38" font-size="12.5" fill="#8e2b1b">PROOF PRESS · PRIMARY EVIDENCE</text>
+    <text class="sans" x="26" y="38" font-size="15" font-weight="600" fill="#822516">${escapeHtml(f.press)}</text>
     <line x1="26" y1="50" x2="478" y2="50" stroke="#171917" stroke-width="1"/>
 
     <!-- 2x2 Engraved Specimen Contact Grid -->
     <g transform="translate(26 68)">
       <rect width="218" height="136" fill="#f2ede2" stroke="#171917" stroke-width="1.2"/>
-      <text class="mono" x="14" y="25" font-size="11" fill="#8e2b1b">FIG. 01 · ARCHIVE</text>
+      <text class="mono" x="14" y="25" font-size="13" fill="#822516">${escapeHtml(f.p1[0])}</text>
       <text class="serif" x="14" y="64" font-size="31" fill="#171917">Kinfolio</text>
-      <text class="mono" x="14" y="96" font-size="11.5" fill="#464a43">“M. Vale” ⇄ 1910 Census</text>
-      <path d="M14 114C62 104 140 105 196 113" fill="none" stroke="#8e2b1b" stroke-width="2" stroke-linecap="round"/>
+      <text class="mono" x="14" y="96" font-size="13" fill="#464a43">${escapeHtml(f.p1[1])}</text>
+      <path d="M14 114C62 104 140 105 196 113" fill="none" stroke="#822516" stroke-width="2" stroke-linecap="round"/>
 
       <g transform="translate(234 0)">
         <rect width="218" height="136" fill="#f2ede2" stroke="#171917" stroke-width="1.2"/>
-        <text class="mono" x="14" y="25" font-size="11" fill="#8e2b1b">FIG. 02 · PROVENANCE</text>
+        <text class="mono" x="14" y="25" font-size="13" fill="#822516">${escapeHtml(f.p2[0])}</text>
         <text class="serif" x="14" y="64" font-size="31" fill="#171917">Door Notes</text>
-        <text class="mono" x="14" y="96" font-size="11.5" fill="#464a43">Verified vs. Open Gaps</text>
+        <text class="mono" x="14" y="96" font-size="13" fill="#464a43">${escapeHtml(f.p2[1])}</text>
         <line x1="14" y1="114" x2="122" y2="114" stroke="#171917" stroke-width="2"/>
-        <line x1="128" y1="114" x2="198" y2="114" stroke="#8e2b1b" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="128" y1="114" x2="198" y2="114" stroke="#822516" stroke-width="2" stroke-dasharray="5 4"/>
       </g>
 
       <g transform="translate(0 152)">
         <rect width="218" height="136" fill="#1a2126" stroke="#171917" stroke-width="1.2"/>
-        <text class="mono" x="14" y="25" font-size="11" fill="#e3b165">FIG. 03 · 120 HZ TICK</text>
+        <text class="mono" x="14" y="25" font-size="13" fill="#e3b165">${escapeHtml(f.p3[0])}</text>
         <text class="serif" x="14" y="64" font-size="28" fill="#f2ede2">ARADU ZERO</text>
-        <text class="mono" x="14" y="96" font-size="11.5" fill="#bfb6a2">1.37 ms vs 14.31 ms</text>
+        <text class="mono" x="14" y="96" font-size="13" fill="#bfb6a2">${escapeHtml(f.p3[1])}</text>
         <path d="M14 114h84v-10h24v10h74" fill="none" stroke="#e3b165" stroke-width="2"/>
       </g>
 
       <g transform="translate(234 152)">
         <rect width="218" height="136" fill="#f2ede2" stroke="#171917" stroke-width="1.2"/>
-        <text class="mono" x="14" y="25" font-size="11" fill="#822516">FIG. 04 · OBSERVATORY</text>
-        <text class="serif" x="14" y="62" font-size="30" fill="#171917">SHA-256 Lab</text>
-        <text class="mono" x="14" y="89" font-size="11.5" fill="#464a43">2022 → 2026 Series</text>
+        <text class="mono" x="14" y="25" font-size="13" fill="#822516">${escapeHtml(f.p4[0])}</text>
+        <text class="serif" x="14" y="62" font-size="28" fill="#171917">${escapeHtml(f.p4[1])}</text>
+        <text class="mono" x="14" y="94" font-size="13" fill="#464a43">${escapeHtml(f.p4[2])}</text>
         <path d="M14 122c44-2 86-8 126-13s38-6 58-10" fill="none" stroke="#243845" stroke-width="2.4" stroke-linecap="round"/>
       </g>
     </g>

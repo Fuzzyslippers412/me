@@ -8,13 +8,13 @@ const editions = {
     email: "Email me", journey: "My path into software", research: "Explore the research atlas", projects: "See the projects",
     philosophyHeading: "On technology and craft",
     philosophy: [
-      "I view technology as an extension of human ingenuity. The computer has always been an extraordinarily powerful instrument, yet much of its potential has remained inaccessible without specialized technical knowledge.",
+      "I view technology as an extension of human ingenuity. The computer has always been an extraordinarily capable instrument, yet much of its potential has remained inaccessible without specialized technical knowledge.",
       "Artificial intelligence represents decades of human thought, research, experimentation and innovation across disciplines. Its ability to process information at remarkable speed does not diminish the importance of human understanding, judgment or creativity. Rather, it creates new possibilities for their application.",
-      "To describe something simply as “built with AI” overlooks the thought, intention and decisions behind its creation.",
+      "To describe a piece of work merely as “built with AI” overlooks the thought, intention and decisions behind its creation.",
       "A sharper sword does not make someone a swordsman; it extends the capabilities of those who learn to wield it. I approach technology with that same philosophy: as a means of turning ideas into reality."
     ],
     feature: ["Technical notes", "& ", "updates."],
-    question: "Permanent engineering notes from verified commits and release evidence, paired with a rolling project activity feed — led by Au Jour Le Jour’s single-language ledger state.",
+    question: "Permanent engineering notes from verified commits and release evidence, paired with a rolling project activity feed led by Au Jour Le Jour’s single-language ledger state.",
     read: "Read the field note", all: "All notes", notes: "Technical notes", activity: "Project activity",
     filter: "Filter technical notes by project", any: "All projects"
   },
@@ -30,7 +30,7 @@ const editions = {
       "Una spada più affilata non fa di nessuno uno spadaccino; estende le capacità di chi impara a impugnarla. Mi avvicino alla tecnologia con la stessa filosofia: come un mezzo per trasformare le idee in realtà."
     ],
     feature: ["Note tecniche", "e ", "aggiornamenti."],
-    question: "Note ingegneristiche permanenti ricavate da commit verificati e prove di rilascio, affiancate dal flusso dei progetti — a partire dallo stato linguistico unico in Au Jour Le Jour.",
+    question: "Note ingegneristiche permanenti ricavate da commit verificati e prove di rilascio, affiancate dal flusso dei progetti a partire dallo stato linguistico unico in Au Jour Le Jour.",
     read: "Leggi la nota", all: "Tutte le note", notes: "Note tecniche", activity: "Attività dei progetti",
     filter: "Filtra le note tecniche per progetto", any: "Tutti i progetti"
   },
@@ -46,7 +46,7 @@ const editions = {
       "Une lame plus affûtée ne fait pas de quelqu’un un escrimeur ; elle prolonge les capacités de celui qui apprend à la manier. J’aborde la technologie avec cette même philosophie : comme un moyen de transformer des idées en réalité."
     ],
     feature: ["Notes techniques", "et ", "mises à jour."],
-    question: "Notes d’ingénierie permanentes tirées de commits vérifiés et de preuves de publication, accompagnées du flux d’activité des projets — à commencer par l’état linguistique unifié d’Au Jour Le Jour.",
+    question: "Notes d’ingénierie permanentes tirées de commits vérifiés et de preuves de publication, accompagnées du flux d’activité des projets à commencer par l’état linguistique unifié d’Au Jour Le Jour.",
     read: "Lire la note", all: "Toutes les notes", notes: "Notes techniques", activity: "Activité des projets",
     filter: "Filtrer les notes techniques par projet", any: "Tous les projets"
   },
@@ -62,7 +62,7 @@ const editions = {
       "Uma espada mais afiada não faz de ninguém um espadachim; amplia as capacidades de quem aprende a manejá-la. Encaro a tecnologia com essa mesma filosofia: como um meio de transformar ideias em realidade."
     ],
     feature: ["Notas técnicas", "e ", "atualizações."],
-    question: "Notas de engenharia permanentes baseadas em commits verificados e provas de publicação, acompanhadas pelo fluxo dos projetos — lideradas pelo estado linguístico único do Au Jour Le Jour.",
+    question: "Notas de engenharia permanentes baseadas em commits verificados e provas de publicação, acompanhadas pelo fluxo dos projetos a começar pelo estado linguístico único do Au Jour Le Jour.",
     read: "Ler a nota", all: "Todas as notas", notes: "Notas técnicas", activity: "Atividade dos projetos",
     filter: "Filtrar as notas técnicas por projeto", any: "Todos os projetos"
   }

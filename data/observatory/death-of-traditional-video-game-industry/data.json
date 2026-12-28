@@ -12,7 +12,7 @@
     {
       "id": "thesis-aaa-unbundling",
       "title": "The Unbundling of the $200M+ AAA Studio Model",
-      "statement": "Traditional $200M+ AAA production is fracturing under runaway budgets and multi-year layoff waves while AI tooling spreads across studios—yet surging storefront supply (12,220 to 21,138 Steam releases) and rising developer backlash (30% negative sentiment) show that distribution moats and creative trust are becoming harder to replace.",
+      "statement": "Traditional $200M+ AAA production is fracturing under runaway budgets and multi-year layoff waves while AI tooling spreads across studios; yet surging storefront supply (12,220 to 21,138 Steam releases) and rising developer backlash (30% negative sentiment) show that distribution moats and creative trust are becoming harder to replace.",
       "supportingIds": [
         "obs-cma-aaa-baseline-2023",
         "obs-gamalytic-aaa-cohort-2026",
@@ -104,7 +104,7 @@
       "transformation": "",
       "limitations_coi": "Represents base development floor excluding marketing; individual publishers vary widely by genre and live-service scope.",
       "revision_no": 1,
-      "source_title": "Anticipated acquisition by Microsoft of Activision Blizzard, Inc. — Final Report",
+      "source_title": "Anticipated acquisition by Microsoft of Activision Blizzard, Inc.: Final Report",
       "publisher": "UK Competition and Markets Authority (CMA)",
       "author": "CMA Inquiry Group",
       "source_type": "government_data",
@@ -133,7 +133,7 @@
       "transformation": "",
       "limitations_coi": "Outlier mega-franchise (excludes ~$550M additional marketing); not representative of median studio budgets.",
       "revision_no": 1,
-      "source_title": "Anticipated acquisition by Microsoft of Activision Blizzard, Inc. — Final Report",
+      "source_title": "Anticipated acquisition by Microsoft of Activision Blizzard, Inc.: Final Report",
       "publisher": "UK Competition and Markets Authority (CMA)",
       "author": "CMA Inquiry Group",
       "source_type": "government_data",
@@ -372,7 +372,7 @@
       "source_url": "https://gamalytic.com/steam-analytics?releasedAfter=2026-01-01",
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
-      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
+      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only; do not redistribute raw CSVs publicly.",
       "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916",
       "source_byte_size": 3607,
       "source_capture_kind": "full_document"
@@ -401,7 +401,7 @@
       "source_url": "https://gamalytic.com/years",
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
-      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
+      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only; do not redistribute raw CSVs publicly.",
       "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c",
       "source_byte_size": 4152,
       "source_capture_kind": "full_document"
@@ -481,7 +481,7 @@
       "transformation": "",
       "limitations_coi": "Voluntary self-selected industry survey; unfavorable views were highest in visual/technical art (64%), game design/narrative (63%), and game programming (59%), while active workplace gen-AI usage remained 36% overall (30% inside game studios vs. 58% in publishing/marketing/business).",
       "revision_no": 1,
-      "source_title": "GDC 2026 State of the Game Industry — Official Release Summary",
+      "source_title": "GDC 2026 State of the Game Industry: Official Release Summary",
       "publisher": "Game Developers Conference (GDC Festival of Gaming / Informa Tech)",
       "author": "Beth Elderkin / GDC Research Team",
       "source_type": "industry_report",
@@ -517,7 +517,7 @@
       "source_url": "https://gamalytic.com/steam-analytics?releasedAfter=2026-01-01",
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
-      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
+      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only; do not redistribute raw CSVs publicly.",
       "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916",
       "source_byte_size": 3607,
       "source_capture_kind": "full_document"
@@ -546,7 +546,7 @@
       "source_url": "https://gamalytic.com/years",
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
-      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
+      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only; do not redistribute raw CSVs publicly.",
       "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c",
       "source_byte_size": 4152,
       "source_capture_kind": "full_document"
@@ -575,7 +575,7 @@
       "source_url": "https://gamalytic.com/steam-analytics?releasedAfter=2026-01-01",
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
-      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
+      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only; do not redistribute raw CSVs publicly.",
       "source_sha256": "098bdc0cc2c49ee59e4da21d3e069422103a50b0ccf6ee591d1f46e1654d0916",
       "source_byte_size": 3607,
       "source_capture_kind": "full_document"
@@ -604,7 +604,7 @@
       "source_url": "https://gamalytic.com/years",
       "published_at": "2026-12-19",
       "retrieved_at": "2026-12-19",
-      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only — do not redistribute raw CSVs publicly.",
+      "usage_rights": "Private Gamalytic Starter subscription export; internal research and fair-use statistical citation only; do not redistribute raw CSVs publicly.",
       "source_sha256": "2bf114a2f63f6ea5525c415d4efe6819fb1892ebf7d7378e705af15473cccc5c",
       "source_byte_size": 4152,
       "source_capture_kind": "full_document"

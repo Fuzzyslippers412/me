@@ -208,14 +208,14 @@
               "heading": "Il combattente da 1,9 centimetri",
               "paragraphs": [
                 "Nei giochi 3D in tempo reale, i test unitari e i controlli sul caricamento degli asset possono passare tutti mentre il fotogramma sullo schermo è rotto. Per avere build affidabili devo verificare invarianti fisici e percettivi all’importazione, prima del packaging e nel binario impacchettato.",
-                "Quando ho ricostruito Mawj come personaggio giocabile — 70.898 triangoli, 25 ossa allineate entro 0,000001 m in Blender e altezza di 191,8 centimetri — ogni controllo automatico di caricamento in Unreal Engine 5.9 è passato. Eppure il primo fotogramma 1080p prima del cook mostrava un cortile vuoto, senza neppure un’ombra.",
+                "Quando ho ricostruito Mawj come personaggio giocabile (70.898 triangoli, 25 ossa allineate entro 0,000001 m in Blender e altezza di 191,8 centimetri) ogni controllo automatico di caricamento in Unreal Engine 5.9 è passato. Eppure il primo fotogramma 1080p prima del cook mostrava un cortile vuoto, senza neppure un’ombra.",
                 "Confrontando i bounding box con il resto del cast è emerso il guasto: Mawj era alto circa 1,9 centimetri invece di 191,8. Due percorsi FBX nello stesso motore interpretavano in modo diverso la stessa intestazione UnitScaleFactor = 100.0 quando esistevano asset obsoleti o lo stato della pipeline cambiava. Ora l’importatore elimina gli asset superati, impone Interchange FBX con conversione delle unità di scena, verifica un’altezza fisica compresa tra 170 e 220 centimetri e blocca il packaging senza un’ispezione visiva headless a 1080p."
               ]
             },
             {
               "heading": "Memoria liberata nel mezzo dello scontro",
               "paragraphs": [
-                "Durante una prova reale contro un boss, l’evocazione di rinforzi — da SummonFrom a SetupModel fino a SetMaterial — ha dereferenziato un puntatore a un materiale già liberato dal garbage collector di Unreal. Il puntatore era salvato in una cache statica grezza dentro la funzione di setup, invisibile al tracciamento delle radici GC.",
+                "Durante una prova reale contro un boss, l’evocazione di rinforzi (da SummonFrom a SetupModel fino a SetMaterial) ha dereferenziato un puntatore a un materiale già liberato dal garbage collector di Unreal. Il puntatore era salvato in una cache statica grezza dentro la funzione di setup, invisibile al tracciamento delle radici GC.",
                 "Finché la raccolta della memoria non interveniva tra un’ondata e l’altra, il percorso sembrava sano. Ho spostato le cache dei materiali su TStrongObjectPtr per mantenerle radicate al ciclo GC e ho aggiunto un controllo di regressione permanente nella suite QA impacchettata: forza una raccolta completa con CollectGarbage subito prima di SummonFrom e verifica che i nemici evocati sopravvivano senza errori."
               ]
             },
@@ -223,7 +223,7 @@
               "heading": "Ginocchia anatomiche e separazione tra gli stili",
               "paragraphs": [
                 "Un’animazione retargeted o procedurale può superare il controllo dello scheletro mentre piega un ginocchio all’indietro (prodotto scalare negativo) o appiattisce due combattenti diversi sulla stessa silhouette.",
-                "Ho inserito un validatore anatomico fotogramma per fotogramma nei test impacchettati: nell’audit delle gambe su 466 fotogrammi campionati il conteggio di ginocchia invertite è 0 con minKneeDot = 0,942, e nella suite con mocap ottico su 308 fotogrammi resta 0 con minKneeDot = 0,640. In parallelo, su 29 clip di combattimento a 60 fps misuro la distanza angolare RMS delle pose tra combattenti — compresa tra 39,5° e 98,2° — così la separazione visiva degli stili è verificabile prima ancora del playtest."
+                "Ho inserito un validatore anatomico fotogramma per fotogramma nei test impacchettati: nell’audit delle gambe su 466 fotogrammi campionati il conteggio di ginocchia invertite è 0 con minKneeDot = 0,942, e nella suite con mocap ottico su 308 fotogrammi resta 0 con minKneeDot = 0,640. In parallelo, su 29 clip di combattimento a 60 fps misuro la distanza angolare RMS delle pose tra combattenti (compresa tra 39,5° e 98,2°) così la separazione visiva degli stili è verificabile prima ancora del playtest."
               ]
             },
             {
@@ -257,14 +257,14 @@
               "heading": "The 1.9-centimetre fighter",
               "paragraphs": [
                 "In real-time 3D games, unit tests and asset-load checks routinely pass while the physical or visual output on screen is broken. Reliable builds depend on perceptual and physical invariants enforced automatically at import time, before packaging, and inside the packaged binary.",
-                "When I rebuilt Mawj as a playable fighter — 70,898 triangles, 25 bones verified within 0.000001 m in Blender, standing 191.8 centimetres tall — every automated mesh-load check in Unreal Engine 5.9 passed. Yet the first 1080p pre-cook frame showed an empty courtyard without even a shadow.",
+                "When I rebuilt Mawj as a playable fighter (70,898 triangles, 25 bones verified within 0.000001 m in Blender, standing 191.8 centimetres tall) every automated mesh-load check in Unreal Engine 5.9 passed. Yet the first 1080p pre-cook frame showed an empty courtyard without even a shadow.",
                 "Auditing imported bounds against the rest of the roster revealed the cause: Mawj stood roughly 1.9 centimetres tall instead of 191.8. Two FBX import paths inside the same engine interpreted the exact same UnitScaleFactor = 100.0 header differently depending on pipeline state and stale assets. The importer now deletes stale assets before re-import, forces Interchange FBX with scene-unit conversion, asserts physical height between 170 and 220 centimetres, and gates packaging on mandatory 1080p headless visual inspection."
               ]
             },
             {
               "heading": "Memory reclaimed mid-fight",
               "paragraphs": [
-                "During a live boss encounter, a summon path — SummonFrom into SetupModel and SetMaterial — dereferenced a cached material pointer that Unreal’s garbage collector had already freed. Raw static material caches inside model setup sat outside GC root tracking, so the build ran cleanly until collection fired mid-wave.",
+                "During a live boss encounter, a summon path (SummonFrom into SetupModel and SetMaterial) dereferenced a cached material pointer that Unreal’s garbage collector had already freed. Raw static material caches inside model setup sat outside GC root tracking, so the build ran cleanly until collection fired mid-wave.",
                 "I moved the cached materials onto TStrongObjectPtr so Unreal tracks them as GC roots, then added a permanent regression check to the packaged QA suite: it forces a full CollectGarbage pass immediately before SummonFrom and asserts that the spawned units survive with zero crashes."
               ]
             },
@@ -272,7 +272,7 @@
               "heading": "Anatomical hinges and measurable style separation",
               "paragraphs": [
                 "Retargeted and procedural animations can pass skeleton-import validation while hyperextending a knee backward (negative dot product) or collapsing distinct fighters into shared silhouettes.",
-                "I added a per-frame anatomical validator to packaged QA. Across 466 sampled frames in the leg audit, backward knees stayed at 0 with a minimum knee hinge dot product of 0.942; across 308 optical-mocap frames, backward knees stayed at 0 with a minimum dot product of 0.640. Alongside that check, I measure cross-fighter pose RMS separation across 29 combat clips at 60 fps — ranging from 39.5° to 98.2° — so distinct martial styles are verified numerically before human playtesting."
+                "I added a per-frame anatomical validator to packaged QA. Across 466 sampled frames in the leg audit, backward knees stayed at 0 with a minimum knee hinge dot product of 0.942; across 308 optical-mocap frames, backward knees stayed at 0 with a minimum dot product of 0.640. Alongside that check, I measure cross-fighter pose RMS separation across 29 combat clips at 60 fps (ranging from 39.5° to 98.2°) so distinct martial styles are verified numerically before human playtesting."
               ]
             },
             {
@@ -306,14 +306,14 @@
               "heading": "Le combattant de 1,9 centimètre",
               "paragraphs": [
                 "Dans un jeu 3D en temps réel, les tests unitaires et le chargement des ressources peuvent tous réussir alors que l’image affichée est cassée. Des builds fiables exigent des invariants physiques et perceptifs vérifiés automatiquement à l’import, avant l’empaquetage et dans le binaire final.",
-                "Lorsque j’ai reconstruit Mawj en combattant jouable — 70 898 triangles, 25 os vérifiés à 0,000001 m près dans Blender pour une taille de 191,8 centimètres — tous les contrôles automatiques de chargement sous Unreal Engine 5.9 ont réussi. Pourtant, la première image 1080p avant cuisson montrait une cour vide, sans même une ombre.",
+                "Lorsque j’ai reconstruit Mawj en combattant jouable (70 898 triangles, 25 os vérifiés à 0,000001 m près dans Blender pour une taille de 191,8 centimètres) tous les contrôles automatiques de chargement sous Unreal Engine 5.9 ont réussi. Pourtant, la première image 1080p avant cuisson montrait une cour vide, sans même une ombre.",
                 "La comparaison des boîtes englobantes avec le reste du groupe a livré la cause : Mawj mesurait environ 1,9 centimètre au lieu de 191,8. Deux chemins d’import FBX dans le même moteur interprétaient différemment le même en-tête UnitScaleFactor = 100.0 selon l’état du pipeline et la présence d’anciens fichiers. L’importateur supprime désormais les anciens assets, impose Interchange FBX avec conversion d’unités de scène, vérifie une hauteur physique entre 170 et 220 centimètres et bloque l’empaquetage sans contrôle visuel headless en 1080p."
               ]
             },
             {
               "heading": "Mémoire libérée en plein combat",
               "paragraphs": [
-                "Lors d’un affrontement contre un boss, un appel d’invocation — de SummonFrom vers SetupModel puis SetMaterial — a déréférencé un pointeur de matériau déjà libéré par le ramasse-miettes d’Unreal. Un cache statique brut à l’intérieur du setup échappait au suivi des racines GC, si bien que le jeu tournait sans erreur jusqu’au déclenchement d’une collecte en pleine vague.",
+                "Lors d’un affrontement contre un boss, un appel d’invocation (de SummonFrom vers SetupModel puis SetMaterial) a déréférencé un pointeur de matériau déjà libéré par le ramasse-miettes d’Unreal. Un cache statique brut à l’intérieur du setup échappait au suivi des racines GC, si bien que le jeu tournait sans erreur jusqu’au déclenchement d’une collecte en pleine vague.",
                 "J’ai déplacé ces caches sur TStrongObjectPtr afin qu’Unreal les conserve comme racines GC, puis ajouté un test de non-régression permanent dans la suite QA empaquetée : il force un passage complet de CollectGarbage juste avant SummonFrom et vérifie que les unités invoquées survivent sans plantage."
               ]
             },
@@ -321,7 +321,7 @@
               "heading": "Genoux anatomiques et séparation mesurable des styles",
               "paragraphs": [
                 "Une animation reciblée ou procédurale peut passer la validation du squelette tout en pliant un genou à l’envers (produit scalaire négatif) ou en ramenant deux combattants distincts à la même silhouette.",
-                "J’ai ajouté un validateur anatomique image par image aux tests empaquetés : sur 466 images échantillonnées dans l’audit des jambes, le nombre de genoux inversés reste à 0 avec un minimum de 0,942 ; sur 308 images issues de capture optique, il reste à 0 avec un minimum de 0,640. En parallèle, je mesure l’écart angulaire RMS entre combattants sur 29 séquences de combat à 60 images par seconde — de 39,5° à 98,2° — pour confirmer la distinction des styles avant les essais manette en main."
+                "J’ai ajouté un validateur anatomique image par image aux tests empaquetés : sur 466 images échantillonnées dans l’audit des jambes, le nombre de genoux inversés reste à 0 avec un minimum de 0,942 ; sur 308 images issues de capture optique, il reste à 0 avec un minimum de 0,640. En parallèle, je mesure l’écart angulaire RMS entre combattants sur 29 séquences de combat à 60 images par seconde (de 39,5° à 98,2°) pour confirmer la distinction des styles avant les essais manette en main."
               ]
             },
             {
@@ -355,14 +355,14 @@
               "heading": "O lutador de 1,9 centímetros",
               "paragraphs": [
                 "Nos jogos 3D em tempo real, os testes unitários e a verificação de carregamento de ficheiros passam muitas vezes enquanto a imagem no ecrã está avariada. Versões fiáveis exigem invariantes físicos e percetivos verificados automaticamente na importação, antes do empacotamento e no binário final.",
-                "Quando reconstruí Mawj como lutador jogável — 70 898 triângulos, 25 ossos validados com erro até 0,000001 m no Blender e 191,8 centímetros de altura — todos os testes automáticos de carregamento em Unreal Engine 5.9 passaram. No entanto, o primeiro fotograma 1080p antes do cook mostrava um pátio vazio, sem sequer uma sombra.",
+                "Quando reconstruí Mawj como lutador jogável (70 898 triângulos, 25 ossos validados com erro até 0,000001 m no Blender e 191,8 centímetros de altura) todos os testes automáticos de carregamento em Unreal Engine 5.9 passaram. No entanto, o primeiro fotograma 1080p antes do cook mostrava um pátio vazio, sem sequer uma sombra.",
                 "Ao comparar as caixas envolventes com o resto do elenco surgiu a causa: Mawj media cerca de 1,9 centímetros em vez de 191,8. Dois caminhos de importação FBX no mesmo motor interpretavam de forma diferente o mesmo cabeçalho UnitScaleFactor = 100.0 consoante o estado do pipeline e ativos antigos. Agora o importador apaga ativos antigos antes de reimportar, impõe Interchange FBX com conversão de unidades de cena, exige uma altura física entre 170 e 220 centímetros e bloqueia o empacotamento sem inspeção visual headless em 1080p."
               ]
             },
             {
               "heading": "Memória libertada a meio do combate",
               "paragraphs": [
-                "Num confronto real contra um chefe, uma chamada de invocação — de SummonFrom para SetupModel e SetMaterial — acedeu a um ponteiro de material que o coletor de lixo do Unreal já tinha libertado. Uma cache estática simples dentro do setup ficava fora do rastreio de raízes GC, pelo que o jogo corria sem erros até a recolha disparar a meio de uma vaga.",
+                "Num confronto real contra um chefe, uma chamada de invocação (de SummonFrom para SetupModel e SetMaterial) acedeu a um ponteiro de material que o coletor de lixo do Unreal já tinha libertado. Uma cache estática simples dentro do setup ficava fora do rastreio de raízes GC, pelo que o jogo corria sem erros até a recolha disparar a meio de uma vaga.",
                 "Passei essas caches para TStrongObjectPtr para que o Unreal as mantenha enraizadas no GC e acrescentei um teste permanente na suite QA empacotada: força uma passagem completa de CollectGarbage imediatamente antes de SummonFrom e confirma que as unidades invocadas sobrevivem sem falhas."
               ]
             },
@@ -370,7 +370,7 @@
               "heading": "Joelhos anatómicos e separação mensurável de estilos",
               "paragraphs": [
                 "Animações retargeted ou procedurais podem passar a validação de esqueleto enquanto dobram um joelho para trás (produto interno negativo) ou reduzem lutadores distintos à mesma silhueta.",
-                "Incluí um validador anatómico fotograma a fotograma no QA empacotado: em 466 fotogramas amostrados na auditoria das pernas, os joelhos invertidos mantiveram-se em 0 com mínimo de 0,942; em 308 fotogramas de captura ótica, mantiveram-se em 0 com mínimo de 0,640. Em paralelo, meço a distância angular RMS de poses entre lutadores em 29 clipes de combate a 60 fps — entre 39,5° e 98,2° — para confirmar a distinção de estilos antes dos testes com comando."
+                "Incluí um validador anatómico fotograma a fotograma no QA empacotado: em 466 fotogramas amostrados na auditoria das pernas, os joelhos invertidos mantiveram-se em 0 com mínimo de 0,942; em 308 fotogramas de captura ótica, mantiveram-se em 0 com mínimo de 0,640. Em paralelo, meço a distância angular RMS de poses entre lutadores em 29 clipes de combate a 60 fps (entre 39,5° e 98,2°) para confirmar a distinção de estilos antes dos testes com comando."
               ]
             },
             {

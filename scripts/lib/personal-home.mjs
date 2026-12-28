@@ -136,66 +136,59 @@ const computingCategories = {
 
 const broadsheetCopy = {
   en: {
-    folioI: "FOLIO I · COMPUTING & VERIFIABLE EVIDENCE",
-    jumpSystems: "I. Printmaker’s contact sheet",
-    jumpSystemsCount: "14 systems ↓",
-    jumpObs: "II. The Research Observatory",
-    jumpObsMeta: (topics, obs) => `${topics} dossiers · ${obs} SHA-256 records →`,
-    jumpAtlas: "III. Cross-project research matrix",
-    jumpAtlasMeta: "5 questions →",
-    benchKicker: "PROOF PRESS · LEAD VS. PRIMARY RECORD",
+    folioI: "Computing and verifiable evidence",
+    benchKicker: "Interactive proof check: lead vs. primary record",
     benchCaption: "3 interactive proofs",
-    leadTag: "01 · UNVERIFIED LEAD",
-    proofTag: "02 · PRIMARY PROOF & BOUNDARY",
-    leverOn: "Redline proof: Active",
-    leverOff: "Redline proof: Isolation view",
+    leadTag: "Unverified lead",
+    proofTag: "Primary proof and boundary",
+    leverOn: "Show redline verification",
+    leverOff: "Isolate unverified lead",
     leverAria: "Toggle primary-source redline verification",
-    sheetMeta: "14 plates · 4 computing disciplines",
-    filterLabel: "Filter contact sheet by computing discipline",
-    allSystems: "All plates",
-    cabinetHeading: "Engraved Systems & Research Cabinet",
-    cabinetMeta: "FIG. 06 – FIG. 14 · Linocut & screenprint studies",
-    folioIII: "FOLIO III · THE RESEARCH OBSERVATORY (SINCE 2022)",
-    labFeedHeading: "DATED LAB DISPATCHES & COMMENTARY",
+    sheetMeta: "14 systems across 4 computing disciplines",
+    filterLabel: "Filter systems by computing discipline",
+    allSystems: "All systems",
+    cabinetHeading: "Additional systems and architecture studies",
+    cabinetMeta: "Plates 6 to 14, architecture and local-first studies",
+    folioIII: "Research lab since 2022",
+    labFeedHeading: "Recent lab notes and commentary",
     labLangNote: "",
     labStats: ["Investigations", "Verified sources", "Forecasts", "Source check"],
     kinds: {
-      commentary: "COMMENTARY",
-      research_update: "LAB UPDATE",
-      finding_note: "FINDING NOTE",
-      forecast_note: "FORECAST"
+      commentary: "Commentary",
+      research_update: "Lab update",
+      finding_note: "Finding note",
+      forecast_note: "Forecast"
     },
-    listeningFolio: "FOLIO IV · STUDIO PRESSINGS",
+    listeningFolio: "SoundCloud mixes",
+    plateWord: "Plate",
+    sides: ["Morning and sketch session", "Daytime session", "Late-night session"],
     specimens: [
       {
         id: "kinfolio",
-        num: "SPECIMEN 01",
         title: "Kinfolio",
         leadClaim: "“M. Vale, 14 Mill Lane” (1912 Directory) → Assumed match for Mara Vale.",
         leadDetail: "An automated archive search proposes adding the directory line straight into Mara Vale’s family tree.",
-        proofClaim: "Held for family review — 1910 Bellwick Census lists Martin Vale and Mara Vale as two different people.",
+        proofClaim: "Held for family review: the 1910 Bellwick Census lists Martin Vale and Mara Vale as two different people.",
         proofDetail: "Every AI suggestion stays pinned to the original page scan until a family member reviews and confirms it.",
         linkLabel: "Inspect the Bellwick register",
         href: (config) => `${config.projects}kinfolio/#source`
       },
       {
         id: "aradu-zero",
-        num: "SPECIMEN 02",
         title: "ARADU ZERO",
         leadClaim: "Holding a button for a fifth of a second → Assumed to trigger the same quick jab every time.",
         leadDetail: "Looking only at the stopwatch makes two identical button presses seem like they should always do the same move.",
-        proofClaim: "Frame-by-frame receipt — Whether a press lands just before or after a frame check flips jab into aim.",
+        proofClaim: "Frame-by-frame receipt: whether a press lands just before or after a frame check flips jab into aim.",
         proofDetail: "Our game engines record the exact frame a button was read so fights stay fair and consistent across PC and Roblox.",
         linkLabel: "Inspect the paired frame study",
         href: (config) => `${config.projects}aradu-zero/`
       },
       {
         id: "galidima",
-        num: "SPECIMEN 03",
         title: "Galidima",
         leadClaim: "A typical AI chatbot summarizes household bills and local rules in one confident paragraph.",
         leadDetail: "Chatbots blend your notes and rough mental math together, sounding sure of themselves even when the total is wrong.",
-        proofClaim: "Exact calculator boundary — Real databases and calculators run the numbers outside the AI.",
+        proofClaim: "Exact calculator boundary: real databases and calculators run the numbers outside the AI.",
         proofDetail: "The AI is never allowed to guess arithmetic or overwrite your records; it only explains verified figures and cites the rule.",
         linkLabel: "Inspect the Galidima boundary",
         href: (config) => `${config.research}galidima/`
@@ -203,66 +196,59 @@ const broadsheetCopy = {
     ]
   },
   it: {
-    folioI: "FOGLIO I · INFORMATICA E PROVE VERIFICABILI",
-    jumpSystems: "I. Tavola completa dei sistemi",
-    jumpSystemsCount: "14 opere ↓",
-    jumpObs: "II. Osservatorio di Ricerca",
-    jumpObsMeta: (topics, obs) => `${topics} dossier · ${obs} fonti SHA-256 →`,
-    jumpAtlas: "III. Matrice della ricerca",
-    jumpAtlasMeta: "5 questioni →",
-    benchKicker: "TORCHIO DI PROVA · PISTA CONTRO FONTE PRIMARIA",
+    folioI: "Informatica e prove verificabili",
+    benchKicker: "Verifica interattiva: pista contro fonte primaria",
     benchCaption: "3 prove interattive",
-    leadTag: "01 · PISTA NON VERIFICATA",
-    proofTag: "02 · PROVA PRIMARIA E VINCOLO",
-    leverOn: "Verifica a matita rossa: Attiva",
-    leverOff: "Verifica a matita rossa: Solo pista",
+    leadTag: "Pista non verificata",
+    proofTag: "Prova primaria e vincolo",
+    leverOn: "Mostra verifica primaria",
+    leverOff: "Isola la pista",
     leverAria: "Attiva o isola la verifica sulla fonte primaria",
-    sheetMeta: "14 tavole · 4 aree dell’informatica",
-    filterLabel: "Filtra la tavola per area informatica",
-    allSystems: "Tutte le tavole",
-    cabinetHeading: "Gabinetto delle incisioni e dei sistemi",
-    cabinetMeta: "FIG. 06 – FIG. 14 · Studi xilografici e architetture",
-    folioIII: "FOGLIO III · OSSERVATORIO DI RICERCA (DAL 2022)",
-    labFeedHeading: "NOTE DATATE E COMMENTI DAL LABORATORIO",
-    labLangNote: "Dispacci originali in inglese (EN)",
+    sheetMeta: "14 sistemi in 4 aree dell’informatica",
+    filterLabel: "Filtra i sistemi per area informatica",
+    allSystems: "Tutti i sistemi",
+    cabinetHeading: "Altri sistemi e studi di architettura",
+    cabinetMeta: "Tavole da 6 a 14, architetture e software locale",
+    folioIII: "Laboratorio di ricerca dal 2022",
+    labFeedHeading: "Note recenti e commenti dal laboratorio",
+    labLangNote: "Testo integrale in inglese",
     labStats: ["Indagini", "Fonti verificate", "Previsioni", "Controllo fonti"],
     kinds: {
-      commentary: "COMMENTO",
-      research_update: "AGGIORNAMENTO",
-      finding_note: "NOTA DATI",
-      forecast_note: "PREVISIONE"
+      commentary: "Commento",
+      research_update: "Aggiornamento",
+      finding_note: "Nota dati",
+      forecast_note: "Previsione"
     },
-    listeningFolio: "FOGLIO IV · INCISIONI D’ASCOLTO",
+    listeningFolio: "Mix su SoundCloud",
+    plateWord: "Tavola",
+    sides: ["Sessione mattutina e bozze", "Sessione diurna", "Sessione notturna"],
     specimens: [
       {
         id: "kinfolio",
-        num: "PROVA 01",
         title: "Kinfolio",
         leadClaim: "«M. Vale, 14 Mill Lane» (Annuario 1912) → Corrispondenza presunta con Mara Vale.",
         leadDetail: "Una ricerca automatica propone di unire subito la riga dell’annuario all’albero genealogico di Mara Vale.",
-        proofClaim: "In attesa della famiglia — Il censimento di Bellwick del 1910 distingue Martin Vale e Mara Vale.",
+        proofClaim: "In attesa della famiglia: il censimento di Bellwick del 1910 distingue Martin Vale e Mara Vale.",
         proofDetail: "Ogni pista resta legata alla pagina originale scansionata; solo la conferma di un familiare la trasforma in storia.",
         linkLabel: "Esamina il registro di Bellwick",
         href: (config) => `${config.projects}kinfolio/#source`
       },
       {
         id: "aradu-zero",
-        num: "PROVA 02",
         title: "ARADU ZERO",
         leadClaim: "Premere un tasto per un quinto di secondo → Si pensa produca sempre lo stesso colpo rapido.",
         leadDetail: "Guardando solo il cronometro sembra che due pressioni identiche debbano dare sempre la stessa mossa.",
-        proofClaim: "Ricevuta fotogramma per fotogramma — L’istante in cui il gioco legge il controller distingue colpo e mira.",
+        proofClaim: "Ricevuta per fotogramma: l’istante in cui il gioco legge il controller distingue colpo e mira.",
         proofDetail: "Il motore registra il fotogramma esatto in cui il comando viene letto, mantenendo i duelli equi su PC e Roblox.",
         linkLabel: "Leggi lo studio sui frame",
         href: (config) => `${config.projects}aradu-zero/`
       },
       {
         id: "galidima",
-        num: "PROVA 03",
         title: "Galidima",
         leadClaim: "Un comune chatbot riassume bollette di casa e regole locali in un’unica risposta sicura di sé.",
         leadDetail: "I chatbot mescolano appunti e calcoli a mente, sembrando convincenti anche quando il totale è sbagliato.",
-        proofClaim: "Calcolatrice separata dall’IA — Database e strumenti esatti eseguono i conti fuori dal modello.",
+        proofClaim: "Calcolatrice separata dall’IA: database e strumenti esatti eseguono i conti fuori dal modello.",
         proofDetail: "L’IA non può inventare cifre né riscrivere i tuoi dati: spiega solo risultati verificati citando la regola.",
         linkLabel: "Esamina il confine di Galidima",
         href: (config) => `${config.research}galidima/`
@@ -270,66 +256,59 @@ const broadsheetCopy = {
     ]
   },
   fr: {
-    folioI: "FOLIO I · INFORMATIQUE ET PREUVES VÉRIFIABLES",
-    jumpSystems: "I. Planche-contact des systèmes",
-    jumpSystemsCount: "14 systèmes ↓",
-    jumpObs: "II. Observatoire de Recherche",
-    jumpObsMeta: (topics, obs) => `${topics} dossiers · ${obs} sources SHA-256 →`,
-    jumpAtlas: "III. Matrice de recherche",
-    jumpAtlasMeta: "5 axes →",
-    benchKicker: "PRESSE D’ÉPREUVE · PISTE CONTRE SOURCE PRIMAIRE",
-    benchCaption: "3 épreuves interactives",
-    leadTag: "01 · PISTE NON VÉRIFIÉE",
-    proofTag: "02 · PREUVE PRIMAIRE ET FRONTIÈRE",
-    leverOn: "Annotation au crayon rouge : Active",
-    leverOff: "Annotation au crayon rouge : Piste isolée",
+    folioI: "Informatique et preuves vérifiables",
+    benchKicker: "Vérification interactive : piste contre source primaire",
+    benchCaption: "3 preuves interactives",
+    leadTag: "Piste non vérifiée",
+    proofTag: "Preuve primaire et frontière",
+    leverOn: "Afficher la vérification",
+    leverOff: "Isoler la piste seule",
     leverAria: "Afficher ou isoler la vérification sur source primaire",
-    sheetMeta: "14 planches · 4 domaines informatiques",
-    filterLabel: "Filtrer la planche-contact par domaine informatique",
-    allSystems: "Toutes les planches",
-    cabinetHeading: "Cabinet des gravures et systèmes",
-    cabinetMeta: "FIG. 06 – FIG. 14 · Gravures sur bois et architectures",
-    folioIII: "FOLIO III · OBSERVATOIRE DE RECHERCHE (DEPUIS 2022)",
-    labFeedHeading: "NOTES DATÉES ET COMMENTAIRES DU LABORATOIRE",
-    labLangNote: "Dépêches primaires en anglais (EN)",
+    sheetMeta: "14 systèmes dans 4 domaines informatiques",
+    filterLabel: "Filtrer les systèmes par domaine informatique",
+    allSystems: "Tous les systèmes",
+    cabinetHeading: "Autres systèmes et études d’architecture",
+    cabinetMeta: "Planches 6 à 14, études d’architecture et systèmes locaux",
+    folioIII: "Laboratoire de recherche depuis 2022",
+    labFeedHeading: "Notes récentes et commentaires du laboratoire",
+    labLangNote: "Texte intégral en anglais",
     labStats: ["Enquêtes", "Sources vérifiées", "Prédictions", "Intégrité"],
     kinds: {
-      commentary: "COMMENTAIRE",
-      research_update: "RECHERCHE",
-      finding_note: "OBSERVATION",
-      forecast_note: "PRÉDICTION"
+      commentary: "Commentaire",
+      research_update: "Recherche",
+      finding_note: "Observation",
+      forecast_note: "Prédiction"
     },
-    listeningFolio: "FOLIO IV · PRESSAGES D’ATELIER",
+    listeningFolio: "Mix SoundCloud",
+    plateWord: "Planche",
+    sides: ["Session du matin et esquisses", "Session de journée", "Session nocturne"],
     specimens: [
       {
         id: "kinfolio",
-        num: "ÉPREUVE 01",
         title: "Kinfolio",
         leadClaim: "« M. Vale, 14 Mill Lane » (Annuaire 1912) → Correspondance supposée avec Mara Vale.",
         leadDetail: "Une recherche automatique propose d’ajouter directement cette ligne à l’arbre familial de Mara Vale.",
-        proofClaim: "Gardé pour examen familial — Le recensement de Bellwick (1910) distingue Martin Vale et Mara Vale.",
+        proofClaim: "Gardé pour examen familial : le recensement de Bellwick (1910) distingue Martin Vale et Mara Vale.",
         proofDetail: "Chaque piste reste attachée à la page d’archive numérisée ; seule la famille valide un lien généalogique.",
         linkLabel: "Examiner le registre de Bellwick",
         href: (config) => `${config.projects}kinfolio/#source`
       },
       {
         id: "aradu-zero",
-        num: "ÉPREUVE 02",
         title: "ARADU ZERO",
         leadClaim: "Tenir un bouton un cinquième de seconde → Supposé donner toujours le même coup rapide.",
         leadDetail: "Vu au seul chronomètre, deux pressions de même durée semblent devoir déclencher le même geste.",
-        proofClaim: "Reçu image par image — L’instant exact où le jeu lit la manette fait basculer du coup rapide à la visée.",
+        proofClaim: "Reçu image par image : l’instant exact où le jeu lit la manette fait basculer du coup rapide à la visée.",
         proofDetail: "Nos moteurs notent l’image précise où le bouton est lu afin que les combats restent équitables sur PC et Roblox.",
         linkLabel: "Lire l’étude sur les trames",
         href: (config) => `${config.projects}aradu-zero/`
       },
       {
         id: "galidima",
-        num: "ÉPREUVE 03",
         title: "Galidima",
         leadClaim: "Un chatbot classique résume factures du foyer et règles locales d’un ton très assuré.",
         leadDetail: "Les chatbots mélangent vos notes et du calcul approximatif, paraissant sûrs d’eux même quand le total est faux.",
-        proofClaim: "Calculatrice hors de l’IA — La base de données et un outil exact font les comptes séparément.",
+        proofClaim: "Calculatrice hors de l’IA : la base de données et un outil exact font les comptes séparément.",
         proofDetail: "L’IA n’a jamais le droit d’improviser un calcul ni de modifier vos dossiers ; elle explique des chiffres vérifiés.",
         linkLabel: "Examiner la frontière Galidima",
         href: (config) => `${config.research}galidima/`
@@ -337,66 +316,59 @@ const broadsheetCopy = {
     ]
   },
   pt: {
-    folioI: "FÓLIO I · COMPUTAÇÃO E EVIDÊNCIA VERIFICÁVEL",
-    jumpSystems: "I. Folha de contacto dos sistemas",
-    jumpSystemsCount: "14 sistemas ↓",
-    jumpObs: "II. Observatório de Investigação",
-    jumpObsMeta: (topics, obs) => `${topics} dossiês · ${obs} fontes SHA-256 →`,
-    jumpAtlas: "III. Matriz de investigação",
-    jumpAtlasMeta: "5 questões →",
-    benchKicker: "PRENSA DE PROVA · PISTA CONTRA REGISTO PRIMÁRIO",
+    folioI: "Computação e evidência verificável",
+    benchKicker: "Verificação interativa: pista contra registo primário",
     benchCaption: "3 provas interativas",
-    leadTag: "01 · PISTA NÃO VERIFICADA",
-    proofTag: "02 · PROVA PRIMÁRIA E FRONTEIRA",
-    leverOn: "Prova a lápis vermelho: Ativa",
-    leverOff: "Prova a lápis vermelho: Pista isolada",
-    leverAria: "Alternar verificação de fonte primária a lápis vermelho",
-    sheetMeta: "14 gravuras · 4 domínios da computação",
-    filterLabel: "Filtrar folha de contacto por domínio da computação",
-    allSystems: "Todas as gravuras",
-    cabinetHeading: "Gabinete de xilogravuras e sistemas",
-    cabinetMeta: "FIG. 06 – FIG. 14 · Estudos gravados e arquiteturas",
-    folioIII: "FÓLIO III · OBSERVATÓRIO DE INVESTIGAÇÃO (DESDE 2022)",
-    labFeedHeading: "NOTAS DATADAS E COMENTÁRIOS DO LABORATÓRIO",
-    labLangNote: "Despachos originais em inglês (EN)",
+    leadTag: "Pista não verificada",
+    proofTag: "Prova primária e fronteira",
+    leverOn: "Mostrar verificação primária",
+    leverOff: "Isolar pista não verificada",
+    leverAria: "Alternar verificação de fonte primária",
+    sheetMeta: "14 sistemas em 4 domínios da computação",
+    filterLabel: "Filtrar sistemas por domínio da computação",
+    allSystems: "Todos os sistemas",
+    cabinetHeading: "Outros sistemas e estudos de arquitetura",
+    cabinetMeta: "Gravuras 6 a 14, arquiteturas e sistemas locais",
+    folioIII: "Laboratório de investigação desde 2022",
+    labFeedHeading: "Notas recentes e comentários do laboratório",
+    labLangNote: "Texto integral em inglês",
     labStats: ["Investigações", "Fontes verificadas", "Previsões", "Verificação"],
     kinds: {
-      commentary: "COMENTÁRIO",
-      research_update: "INVESTIGAÇÃO",
-      finding_note: "RESULTADO",
-      forecast_note: "PREVISÃO"
+      commentary: "Comentário",
+      research_update: "Investigação",
+      finding_note: "Resultado",
+      forecast_note: "Previsão"
     },
-    listeningFolio: "FÓLIO IV · PRENSAGENS DE ESTÚDIO",
+    listeningFolio: "Mixes no SoundCloud",
+    plateWord: "Gravura",
+    sides: ["Sessão da manhã e esboços", "Sessão diurna", "Sessão noturna"],
     specimens: [
       {
         id: "kinfolio",
-        num: "PROVA 01",
         title: "Kinfolio",
         leadClaim: "«M. Vale, 14 Mill Lane» (Anuário 1912) → Correspondência presumida para Mara Vale.",
         leadDetail: "Uma pesquisa automática propõe juntar logo a linha do anuário à árvore genealógica de Mara Vale.",
-        proofClaim: "Guardado para revisão — O censo de Bellwick (1910) lista Martin Vale e Mara Vale como duas pessoas distintas.",
+        proofClaim: "Guardado para revisão: o censo de Bellwick (1910) lista Martin Vale e Mara Vale como duas pessoas distintas.",
         proofDetail: "Cada sugestão permanece ligada à página original digitalizada até que um familiar a confirme.",
         linkLabel: "Inspecionar o registo de Bellwick",
         href: (config) => `${config.projects}kinfolio/#source`
       },
       {
         id: "aradu-zero",
-        num: "PROVA 02",
         title: "ARADU ZERO",
         leadClaim: "Premir um botão por um quinto de segundo → Assumido como o mesmo golpe rápido sempre.",
         leadDetail: "Olhando apenas para o cronómetro parece que dois toques iguais deviam fazer sempre o mesmo movimento.",
-        proofClaim: "Recibo fotograma a fotograma — O instante em que o jogo lê o comando separa o golpe rápido da pontaria.",
+        proofClaim: "Recibo por fotograma: o instante em que o jogo lê o comando separa o golpe rápido da pontaria.",
         proofDetail: "Os nossos motores registam o fotograma exato em que o botão foi lido para manter os combates justos no PC e Roblox.",
         linkLabel: "Ler o estudo de fotogramas",
         href: (config) => `${config.projects}aradu-zero/`
       },
       {
         id: "galidima",
-        num: "PROVA 03",
         title: "Galidima",
         leadClaim: "Um chatbot comum resume contas da casa e regras locais num parágrafo cheio de certezas.",
         leadDetail: "Os chatbots misturam notas e contas aproximadas, parecendo confiantes mesmo quando o total está errado.",
-        proofClaim: "Calculadora fora da IA — A base de dados e uma ferramenta exata fazem as contas em separado.",
+        proofClaim: "Calculadora fora da IA: a base de dados e uma ferramenta exata fazem as contas em separado.",
         proofDetail: "A IA nunca pode adivinhar números nem alterar os seus registos; apenas explica valores verificados e cita a regra.",
         linkLabel: "Inspecionar a fronteira Galidima",
         href: (config) => `${config.research}galidima/`
@@ -578,7 +550,6 @@ function renderProofBench(lang, config) {
     const pRole = dCopy.projects[sp.id]?.humanRole || "";
     return `
                 <button type="button" class="proof-tab" id="proof-tab-${sp.id}" data-proof-target="${sp.id}" aria-selected="${index === 0 ? "true" : "false"}">
-                  <small>${escape(sp.num)}</small>
                   <strong>${escape(sp.title)}</strong>
                   ${pRole ? `<span class="proof-tab-role">${escape(pRole)}</span>` : ""}
                 </button>`;
@@ -625,7 +596,8 @@ function renderProofBench(lang, config) {
 
 function renderFeaturedExhibit(item, index, lang, config) {
   const { slug, name } = item;
-  const figNum = `FIG. 0${index + 1}`;
+  const bCopy = broadsheetCopy[lang] || broadsheetCopy.en;
+  const figNum = `${bCopy.plateWord} ${index + 1}`;
   const disc = projectDiscipline[slug] || { id: "ir-knowledge", index: 0 };
   const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
   const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
@@ -640,12 +612,12 @@ function renderFeaturedExhibit(item, index, lang, config) {
 
   return `<article id="${slug}" class="exhibit-plate${leadClass}" data-project="${slug}" data-discipline="${disc.id}" data-state="${escape(item.status.toLowerCase())}" aria-labelledby="story-${slug}">
           <div class="exhibit-plate-copy">
-            <div class="plate-folio-line"><a class="plate-folio-num" href="#${slug}">${figNum}</a><span class="plate-human-badge">${escape(copy.topic)}</span><span class="plate-status">${escape(status)}</span></div>
+            <div class="plate-folio-line"><a class="plate-folio-num" href="#${slug}">${escape(figNum)}</a><span class="plate-human-badge">${escape(copy.topic)}</span><span class="plate-status">${escape(status)}</span></div>
             <h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3>
             <p class="plate-human-title">${escape(copy.title)}</p>
             <p class="plate-example">${escape(copy.detail)}</p>
             <div class="plate-tech-box" data-register="technical">
-              <p class="plate-discipline"><strong>${escape(dCopy.underTheHood)}:</strong> ${escape(category)} · ${escape(pDual.tech)}</p>
+              <p class="plate-discipline"><strong>${escape(dCopy.underTheHood)}:</strong> ${escape(category)}, ${escape(pDual.tech)}</p>
               <p class="plate-research-line"><span>${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
             </div>
             <div class="four-links"><a class="four-action" href="${escape(action)}">${escape(copy.action)}</a><a class="four-study" href="${url}">${editionCopy[lang].study} <span aria-hidden="true">→</span></a></div>
@@ -660,9 +632,10 @@ function renderFeaturedExhibit(item, index, lang, config) {
 
 function renderCabinetPlate(item, figNumber, lang, config) {
   const text = homeCopy(lang);
+  const bCopy = broadsheetCopy[lang] || broadsheetCopy.en;
   const { slug, name } = item;
   const isGalidima = slug === "galidima";
-  const figLabel = `FIG. ${String(figNumber).padStart(2, "0")}`;
+  const figLabel = `${bCopy.plateWord} ${figNumber}`;
   const disc = projectDiscipline[slug] || { id: "distributed-ml", index: 1 };
   const category = computingCategories[lang]?.[slug] || computingCategories.en[slug] || "";
   const dCopy = dualRegisterCopy[lang] || dualRegisterCopy.en;
@@ -687,13 +660,13 @@ function renderCabinetPlate(item, figNumber, lang, config) {
     : "";
 
   return `<article id="${slug}" class="cabinet-plate"${isGalidima ? ' data-note="galidima"' : ` data-project="${slug}"`} data-discipline="${disc.id}" aria-labelledby="story-${slug}">
-          <div class="plate-folio-line"><a class="plate-folio-num" href="#${slug}">${figLabel}</a><span class="plate-status">${escape(status)}</span></div>
+          <div class="plate-folio-line"><a class="plate-folio-num" href="#${slug}">${escape(figLabel)}</a><span class="plate-status">${escape(status)}</span></div>
           <figure class="project-media project-media--print"><a href="${url}" aria-label="${escape(name)}">${studyArt(slug, lang)}</a></figure>
           <h3 id="story-${slug}"><a href="${url}">${escape(name)}</a></h3>
           ${pDual.humanRole ? `<p class="plate-human-role">${escape(pDual.humanRole)}</p>` : ""}
           <p class="cabinet-summary">${escape(plainSummary)}</p>
           <div class="plate-tech-box" data-register="technical">
-            <p class="plate-discipline"><strong>${escape(dCopy.underTheHood)}:</strong> ${escape(category)}${pDual.tech ? ` · ${escape(pDual.tech)}` : ""}</p>
+            <p class="plate-discipline"><strong>${escape(dCopy.underTheHood)}:</strong> ${escape(category)}${pDual.tech ? `, ${escape(pDual.tech)}` : ""}</p>
             <p class="plate-research-line"><span>${escape(researchAreaLabels[lang])}:</span> <a href="${researchHref}">${escape(topicName)} <span aria-hidden="true">→</span></a></p>
           </div>
           <div class="four-links">${primaryAction}${secondaryAction}${repoAction}</div>
@@ -748,7 +721,7 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
   const janitorScore = observatoryManifest.janitorScore ?? 100;
   const enAttr = lang === "en" ? "" : ' lang="en"';
 
-  const homeDispatchesHtml = observatoryDispatches.slice(0, 3).map((d, idx) => {
+  const homeDispatchesHtml = observatoryDispatches.slice(0, 3).map((d) => {
     const kindLabel = bCopy.kinds[d.kind] || bCopy.kinds.commentary;
     const plainTakeaway = dCopy.observatory.dispatchPlain[d.id] || "";
     const dispTitle = dCopy.observatory.dispatchTitles?.[d.id] || d.title;
@@ -756,7 +729,6 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
     const excerpt = String(d.body || "").length > 185 ? `${String(d.body).slice(0, 182).trimEnd()}…` : String(d.body || "");
     return `<article class="home-dispatch-entry">
                   <div class="home-dispatch-meta">
-                    <span>0${idx + 1}</span>
                     <time datetime="${escape(d.publishedDate)}">${escape(d.publishedDate)}</time>
                     <span class="home-dispatch-kind">${escape(kindLabel)}</span>
                   </div>
@@ -767,7 +739,7 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
   }).join("\n                ");
 
   const pillarsHtml = dCopy.whatIDo.pillars.map((pillar) => `<div class="what-i-do-card">
-              <div class="what-i-do-head"><span>${escape(pillar.num)}</span><strong>${escape(pillar.humanTitle)}</strong></div>
+              <div class="what-i-do-head"><strong>${escape(pillar.humanTitle)}</strong></div>
               <p class="what-i-do-plain">${escape(pillar.plain)}</p>
               <p class="what-i-do-tech" data-register="technical">${escape(pillar.tech)}</p>
             </div>`).join("\n            ");
@@ -863,9 +835,9 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
           <span class="listening-folio-tag">${escape(bCopy.listeningFolio)}</span>
         </div>
         <nav class="listening-shelf" aria-label="${text.playlists}">
-          <a class="listening-midi" data-side="SIDE A · 01" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">${escape(listeningNotes[lang].midi)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-day" data-side="SIDE B · 02" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">${escape(listeningNotes[lang].day)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
-          <a class="listening-night" data-side="SIDE C · 03" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-note">${escape(listeningNotes[lang].night)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-midi" data-side="${escape(bCopy.sides[0])}" href="https://soundcloud.com/armel-tenkiang/sets/midi" target="_blank" rel="noopener"><span>MIDI</span><span class="playlist-note">${escape(listeningNotes[lang].midi)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-day" data-side="${escape(bCopy.sides[1])}" href="https://soundcloud.com/armel-tenkiang/sets/daytime" target="_blank" rel="noopener"><span>Daytime</span><span class="playlist-note">${escape(listeningNotes[lang].day)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
+          <a class="listening-night" data-side="${escape(bCopy.sides[2])}" href="https://soundcloud.com/armel-tenkiang/sets/nightime" target="_blank" rel="noopener"><span>Nighttime</span><span class="playlist-note">${escape(listeningNotes[lang].night)}</span><span class="playlist-platform">SoundCloud <span aria-hidden="true">↗</span></span></a>
         </nav>
       </section>
 

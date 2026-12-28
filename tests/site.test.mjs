@@ -1101,7 +1101,7 @@ test("The Research Observatory is in primary nav and renders dispatches across H
     assert.ok(obs.includes(`id="dispatch-${firstDispatch.slug}"`), `${lang}: Observatory page missing dispatch card`);
     assert.ok(obs.includes('class="obs-commentary-box"'), `${lang}: Observatory dossier missing inline researcher commentary`);
     assert.ok(updatesPage.includes(`#dispatch-${firstDispatch.slug}`), `${lang}: Updates page missing Observatory dispatch`);
-    assert.equal((home.match(/rel="preload" href="\/fonts\/hanken-grotesk-latin\.woff2"/g) || []).length, 1);
-    assert.equal((home.match(/rel="preload" href="\/fonts\/satoshi-variable\.woff2"/g) || []).length, 0);
+    assert.equal((home.match(/rel="preload" href="\/fonts\/satoshi-variable\.woff2"/g) || []).length, 1);
+    assert.equal((home.match(/rel="preload" href="\/fonts\/hanken-grotesk-latin\.woff2"/g) || []).length, 0);
   }
 });

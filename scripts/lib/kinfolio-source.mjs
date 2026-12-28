@@ -9,9 +9,9 @@ const copy = {
     fiction: "Fictional source",
     record: "Bellwick register, 1912",
     inspect: "Inspect source",
-    pending: "Possible match · Awaiting review",
-    lead: "Kept as a lead · Identity remains unresolved",
-    rejected: "Match rejected · Source remains available",
+    pending: "Possible match, awaiting review",
+    lead: "Kept as a lead, identity remains unresolved",
+    rejected: "Match rejected, source remains available",
 
     memoryQuote: "Mara Vale boarded on Mill Lane.",
     transcript: "Transcript",
@@ -36,13 +36,13 @@ const copy = {
     fiction: "Source fictive",
     record: "Registre de Bellwick, 1912",
     inspect: "Examiner la source",
-    pending: "Rapprochement possible · À examiner",
-    lead: "Piste conservée · Identité encore incertaine",
-    rejected: "Rapprochement écarté · Source toujours disponible",
+    pending: "Rapprochement possible, à examiner",
+    lead: "Piste conservée, identité encore incertaine",
+    rejected: "Rapprochement écarté, source toujours disponible",
 
     memoryQuote: "Mara Vale vivait en pension dans Mill Lane.",
     transcript: "Transcription",
-    translation: "Vale, M. — en pension, 4 Mill Lane.",
+    translation: "Vale, M., en pension, 4 Mill Lane.",
     translationLabel: "Traduction",
     locator: "Référence précise",
     citation: "Registre des ménages de Bellwick, 1912, folio 18, ligne 7. Collection fictive créée pour cet exemple.",
@@ -63,13 +63,13 @@ const copy = {
     fiction: "Fonte fittizia",
     record: "Registro di Bellwick, 1912",
     inspect: "Esamina la fonte",
-    pending: "Possibile corrispondenza · Da esaminare",
-    lead: "Pista conservata · Identità ancora incerta",
-    rejected: "Corrispondenza scartata · Fonte ancora disponibile",
+    pending: "Possibile corrispondenza, da esaminare",
+    lead: "Pista conservata, identità ancora incerta",
+    rejected: "Corrispondenza scartata, fonte ancora disponibile",
 
     memoryQuote: "Mara Vale viveva a pensione in Mill Lane.",
     transcript: "Trascrizione",
-    translation: "Vale, M. — a pensione, 4 Mill Lane.",
+    translation: "Vale, M., a pensione, 4 Mill Lane.",
     translationLabel: "Traduzione",
     locator: "Riferimento preciso",
     citation: "Registro delle famiglie di Bellwick, 1912, foglio 18, riga 7. Raccolta fittizia creata per questo esempio.",
@@ -90,13 +90,13 @@ const copy = {
     fiction: "Fonte fictícia",
     record: "Registo de Bellwick, 1912",
     inspect: "Examinar a fonte",
-    pending: "Possível correspondência · Por analisar",
-    lead: "Pista guardada · A identidade continua por confirmar",
-    rejected: "Correspondência rejeitada · Fonte ainda disponível",
+    pending: "Possível correspondência, por analisar",
+    lead: "Pista guardada, a identidade continua por confirmar",
+    rejected: "Correspondência rejeitada, fonte ainda disponível",
 
     memoryQuote: "Mara Vale vivia numa pensão em Mill Lane.",
     transcript: "Transcrição",
-    translation: "Vale, M. — em regime de pensão, 4 Mill Lane.",
+    translation: "Vale, M., em regime de pensão, 4 Mill Lane.",
     translationLabel: "Tradução",
     locator: "Referência exata",
     citation: "Registo dos agregados familiares de Bellwick, 1912, fólio 18, linha 7. Coleção fictícia criada para este exemplo.",
@@ -124,7 +124,7 @@ export function renderKinfolioSource(lang) {
   const [question, memory, record] = names[lang];
   const e = escapeHtml;
   const translation = t.translation
-    ? `<small class="kf-translation">${e(t.translationLabel)} · <q>${e(t.translation)}</q></small>` : "";
+    ? `<small class="kf-translation">${e(t.translationLabel)}: <q>${e(t.translation)}</q></small>` : "";
   return `<section class="kf-study" id="source" aria-labelledby="kf-title">
     <div class="kf-intro"><h2 id="kf-title">${e(question)}</h2><p>${e(t.intro)}</p><strong>${e(t.fiction)}</strong></div>
     <div class="kf-exhibit" data-kf-source>
@@ -136,7 +136,7 @@ export function renderKinfolioSource(lang) {
         <summary>${e(t.inspect)}</summary>
         <dl>
           <div><dt>${e(t.memory)}</dt><dd>${e(t.memoryQuote)}</dd></div>
-          <div><dt>${e(t.transcript)}</dt><dd><q lang="en">Vale, M. — boarder, 4 Mill Lane.</q>${translation}</dd></div>
+          <div><dt>${e(t.transcript)}</dt><dd><q lang="en">Vale, M., boarder, 4 Mill Lane.</q>${translation}</dd></div>
           <div><dt>${e(t.locator)}</dt><dd>${e(t.citation)}</dd></div>
           <div><dt>${e(t.openQuestion)}</dt><dd>${e(t.uncertainty)}</dd></div>
         </dl>

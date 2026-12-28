@@ -153,7 +153,7 @@ const locales = {
     description: "Laboratorio di ricerca dal 2022 con aggiornamenti, commenti del ricercatore, dataset scaricabili, previsioni verificabili e fonti primarie SHA-256.",
     eyebrow: "Laboratorio personale di ricerca (dal 2022)",
     heading: "Osservatorio di Ricerca",
-    intro: "Indagini sul mondo reale dal 2022 su come l’IA sta davvero cambiando videogiochi, costi di calcolo, investimenti dei giganti tecnologici, lavoro nel cinema e nell’animazione e truffe alle famiglie — basate su documenti pubblici originali e collegate direttamente al software e alle storie che costruisco.",
+    intro: "Indagini dal 2022 su come l’IA cambia videogiochi, costi di calcolo, investimenti tech, animazione e truffe domestiche. Ogni dossier parte da documenti pubblici originali e guida il software e le storie che costruisco.",
     labels: {
       statTopics: "Indagini attive",
       statTopicsSub: "Seguite dal 2022",
@@ -185,7 +185,7 @@ const locales = {
       predictions: "Previsioni pubbliche tracciate",
       methodology: "Come verifico i dati e come guidano i miei progetti",
       methodologyCopy: "Ogni dato conserva editore, autore, link originale, data di pubblicazione e raccolta, pagina o tabella esatta, metodo di misura, campione, area geografica e possibili conflitti di interesse. I taccuini privati restano offline.",
-      engineCopy: "Queste indagini guidano direttamente il software che sviluppo — dai sistemi IA privati e distribuiti (ChattyPatty, Galidima) agli strumenti per la privacy domestica (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), agli archivi verificabili (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) fino ad ARADU ZERO.",
+      engineCopy: "Queste indagini guidano direttamente il software che sviluppo. Alimentano sistemi IA privati e distribuiti (ChattyPatty, Galidima), strumenti per la privacy domestica (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), archivi verificabili (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) e ARADU ZERO.",
       date: "Data",
       metric: "Cosa misura",
       value: "Valore",
@@ -203,7 +203,7 @@ const locales = {
       upcomingHeading: "Nuove piste di ricerca aperte (raccolta fonti primarie in corso)"
     },
     nav: ["Home", "Progetti", "Ricerca", "Aggiornamenti", "Profilo"],
-    footer: "Armel Tenkiang — sistemi, ricerca e note di progetto."
+    footer: "Armel Tenkiang: sistemi, ricerca e note di progetto."
   },
   en: {
     route: "/en/research/observatory/",
@@ -217,7 +217,7 @@ const locales = {
     description: "Personal research lab (2022+) with researcher commentary, lab dispatches, SHA-256 primary sources, charts, and tracked predictions by Armel Tenkiang.",
     eyebrow: "Personal research lab (since 2022)",
     heading: "The Research Observatory",
-    intro: "Real-world investigations since 2022 into how AI is actually changing video games, computing costs, Big Tech infrastructure spending, film and animation jobs, and household fraud — grounded in original public records and connected directly to the software and stories I build.",
+    intro: "Investigations since 2022 into how AI changes video games, computing costs, infrastructure spending, animation jobs, and household fraud. Every dossier draws on original public records and informs the software and stories I build.",
     labels: {
       statTopics: "Active investigations",
       statTopicsSub: "Tracked from 2022 onward",
@@ -249,7 +249,7 @@ const locales = {
       predictions: "Publicly scored forecasts",
       methodology: "How sources are checked & how this lab informs my work",
       methodologyCopy: "Every figure records the original publisher, author, link, publication and check dates, exact page or table, measurement method, sample size, geography, and known limitations or conflicts of interest. Private working notebooks stay offline.",
-      engineCopy: "Rather than sitting in a silo, these investigations directly shape my software and creative work — informing shared and private AI tools (ChattyPatty, Galidima), household privacy apps (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), source-checked archive tools (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer), and ARADU ZERO.",
+      engineCopy: "These investigations directly shape my software and creative work. They inform shared and private AI tools (ChattyPatty, Galidima), household privacy apps (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), source-checked archive tools (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer), and ARADU ZERO.",
       date: "Date",
       metric: "What is measured",
       value: "Figure",
@@ -259,7 +259,7 @@ const locales = {
       methodLabel: "Methodology",
       sampleLabel: "Sample & coverage",
       limitsLabel: "Limitations & conflicts of interest",
-      rightsLabel: "Usage rights & Vault SHA-256",
+      rightsLabel: "Usage rights & source SHA-256",
       target: "Target",
       confidence: "Confidence",
       criteria: "Resolution criteria",
@@ -267,7 +267,7 @@ const locales = {
       upcomingHeading: "Newly opened research tracks (initial primary-source verification in progress)"
     },
     nav: ["Home", "Projects", "Research", "Updates", "About"],
-    footer: "Armel Tenkiang — systems, research, and project notes."
+    footer: "Armel Tenkiang: systems, research, and project notes."
   },
   fr: {
     route: "/fr/research/observatory/",
@@ -281,7 +281,7 @@ const locales = {
     description: "Laboratoire personnel de recherche depuis 2022 : notes du laboratoire, commentaires, données longitudinales SHA-256 et prédictions réfutables suivies.",
     eyebrow: "Laboratoire personnel de recherche (depuis 2022)",
     heading: "Observatoire de Recherche",
-    intro: "Enquêtes concrètes depuis 2022 sur la façon dont l’IA transforme réellement le jeu vidéo, les coûts de calcul, les dépenses des géants technologiques, les métiers du cinéma et de l’animation et les arnaques visant les foyers — fondées sur des documents publics originaux et reliées aux logiciels et récits que je construis.",
+    intro: "Enquêtes depuis 2022 sur l’impact réel de l’IA dans le jeu vidéo, le calcul, l’animation et la fraude domestique. Chaque dossier s’appuie sur des documents publics originaux et nourrit les logiciels que je construis.",
     labels: {
       statTopics: "Enquêtes actives",
       statTopicsSub: "Suivies depuis 2022",
@@ -313,7 +313,7 @@ const locales = {
       predictions: "Prédictions publiques suivies",
       methodology: "Comment les sources sont vérifiées et éclairent mes projets",
       methodologyCopy: "Chaque chiffre conserve l’éditeur, l’auteur, le lien d’origine, les dates de publication et de consultation, la page ou le tableau exact, la méthode, l’échantillon, la zone géographique et les limites connues.",
-      engineCopy: "Ces enquêtes nourrissent directement mes logiciels et créations — de l’IA privée ou partagée (ChattyPatty, Galidima) aux outils domestiques respectueux de la vie privée (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), aux outils d’archives vérifiables (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) et à ARADU ZERO.",
+      engineCopy: "Ces enquêtes nourrissent directement mes logiciels et créations. Elles éclairent l’IA privée ou partagée (ChattyPatty, Galidima), les outils domestiques privés (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), les outils d’archives vérifiables (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) et ARADU ZERO.",
       date: "Date",
       metric: "Ce qui est mesuré",
       value: "Mesure",
@@ -331,7 +331,7 @@ const locales = {
       upcomingHeading: "Nouveaux axes ouverts (collecte et vérification primaire en cours)"
     },
     nav: ["Accueil", "Projets", "Recherche", "Notes", "Profil"],
-    footer: "Armel Tenkiang — systèmes, recherche et notes de projet."
+    footer: "Armel Tenkiang: systèmes, recherche et notes de projet."
   },
   pt: {
     route: "/pt/research/observatory/",
@@ -345,7 +345,7 @@ const locales = {
     description: "Laboratório pessoal de investigação desde 2022: atualizações, comentários do investigador, dados longitudinais SHA-256 e previsões falsificáveis.",
     eyebrow: "Laboratório pessoal de investigação (desde 2022)",
     heading: "Observatório de Investigação",
-    intro: "Investigações concretas desde 2022 sobre como a IA está realmente a mudar os videojogos, os custos de computação, os gastos das gigantes tecnológicas, o trabalho no cinema e na animação e as burlas às famílias — baseadas em documentos públicos originais e ligadas ao software e às histórias que construo.",
+    intro: "Investigações desde 2022 sobre como a IA muda videojogos, custos de computação, animação e burlas às famílias. Cada dossiê parte de documentos públicos originais e orienta o software e as histórias que construo.",
     labels: {
       statTopics: "Investigações ativas",
       statTopicsSub: "Acompanhadas desde 2022",
@@ -377,7 +377,7 @@ const locales = {
       predictions: "Previsões públicas acompanhadas",
       methodology: "Como verifico as fontes e como orientam os meus projetos",
       methodologyCopy: "Cada número preserva a entidade publicadora, autor, link original, datas de publicação e consulta, página ou tabela exata, método, amostra, cobertura geográfica e limitações conhecidas.",
-      engineCopy: "Estas investigações fundamentam diretamente os meus sistemas e criações — da IA privada ou partilhada (ChattyPatty, Galidima) às aplicações domésticas privadas (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), às ferramentas de arquivo verificável (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) e ao ARADU ZERO.",
+      engineCopy: "Estas investigações fundamentam diretamente os meus sistemas e criações. Orientam a IA privada ou partilhada (ChattyPatty, Galidima), as aplicações domésticas privadas (GhostProtocol, Home, Au Jour Le Jour, MyCasaPro), as ferramentas de arquivo verificável (Kinfolio, Door Notes, THEO, Soundcheck.AI, Respometer) e o ARADU ZERO.",
       date: "Data",
       metric: "O que é medido",
       value: "Valor",
@@ -395,7 +395,7 @@ const locales = {
       upcomingHeading: "Novas frentes abertas (recolha e verificação primária em curso)"
     },
     nav: ["Início", "Projetos", "Investigação", "Atualizações", "Perfil"],
-    footer: "Armel Tenkiang — sistemas, investigação e notas de projeto."
+    footer: "Armel Tenkiang: sistemas, investigação e notas de projeto."
   }
 };
 
@@ -469,7 +469,7 @@ function renderEditorialSvg(series, topicTitle) {
       const y = yOf(val);
       grid.push(
         `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#bfb6a2" stroke-width="1" />` +
-        `<text class="obs-svg-axis" x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="13.5" fill="#464a43" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(formatNum(val))}</text>`
+        `<text class="obs-svg-axis" x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="13.5" fill="#464a43" font-family="Satoshi,Avenir Next,sans-serif">${escapeHtml(formatNum(val))}</text>`
       );
     }
   } else {
@@ -486,7 +486,7 @@ function renderEditorialSvg(series, topicTitle) {
       const y = yOf(val);
       grid.push(
         `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${width - padR}" y2="${y.toFixed(1)}" stroke="#bfb6a2" stroke-width="${Math.abs(val) < 1e-6 ? 1.4 : 1}" />` +
-        `<text class="obs-svg-axis" x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="13.5" fill="#464a43" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(formatNum(Math.round(val * 100) / 100))}</text>`
+        `<text class="obs-svg-axis" x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="13.5" fill="#464a43" font-family="Satoshi,Avenir Next,sans-serif">${escapeHtml(formatNum(Math.round(val * 100) / 100))}</text>`
       );
     }
   }
@@ -512,8 +512,8 @@ function renderEditorialSvg(series, topicTitle) {
     centers.push({ cx, cy: valY });
     return [
       `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" fill-opacity="${useLogScale ? "0.88" : "1"}"><title>${escapeHtml(`${o.metric_name}: ${formatNum(v)} ${o.unit} (${o.observed_date}, ${o.publisher})`)}</title></rect>`,
-      `<text class="obs-svg-val" x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="14.5" font-weight="600" fill="#171917" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(formatNum(v))}</text>`,
-      `<text class="obs-svg-year" x="${cx.toFixed(1)}" y="${(padT + plotH + 24).toFixed(1)}" text-anchor="middle" font-size="13.5" fill="#464a43" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(xLabel)}</text>`
+      `<text class="obs-svg-val" x="${cx.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="14.5" font-weight="600" fill="#171917" font-family="Satoshi,Avenir Next,sans-serif">${escapeHtml(formatNum(v))}</text>`,
+      `<text class="obs-svg-year" x="${cx.toFixed(1)}" y="${(padT + plotH + 24).toFixed(1)}" text-anchor="middle" font-size="13.5" fill="#464a43" font-family="Satoshi,Avenir Next,sans-serif">${escapeHtml(xLabel)}</text>`
     ].join("");
   }).join("");
 
@@ -523,19 +523,19 @@ function renderEditorialSvg(series, topicTitle) {
 
   const rawTitle = String(series.label || "");
   const cleanTitle = rawTitle.length > 48 ? `${rawTitle.slice(0, 46).trimEnd()}…` : rawTitle;
-  const subUnit = useLogScale ? `${series.unit} · Log10 scale` : series.unit;
+  const subUnit = useLogScale ? `${series.unit} (Log10 scale)` : series.unit;
   const publishers = [...new Set(pts.map((o) => o.publisher).filter(Boolean))].join(", ");
-  const rawFooter = `${publishers} — armeltenkiang.com`;
+  const rawFooter = `${publishers}, armeltenkiang.com`;
   const footer = rawFooter.length > 66 ? `${rawFooter.slice(0, 64).trimEnd()}…` : rawFooter;
 
-  return `<svg class="obs-svg"${denseAttr} viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(`${series.label} (${subUnit}) — ${topicTitle}`)}">
+  return `<svg class="obs-svg"${denseAttr} viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escapeHtml(`${series.label} (${subUnit}), ${topicTitle}`)}">
     <rect width="${width}" height="${height}" fill="#f2ede2" />
     <text class="obs-svg-title" x="${padL}" y="30" font-size="18.5" font-weight="500" fill="#171917" font-family="Newsreader,Georgia,serif">${escapeHtml(cleanTitle)}</text>
-    <text class="obs-svg-sub" x="${padL}" y="52" font-size="13.5" fill="#464a43" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(subUnit)}</text>
+    <text class="obs-svg-sub" x="${padL}" y="52" font-size="13.5" fill="#464a43" font-family="Satoshi,Avenir Next,sans-serif">${escapeHtml(subUnit)}</text>
     ${grid.join("")}
     ${bars}
     ${connector}
-    <text class="obs-svg-foot" x="${padL}" y="${height - 14}" font-size="12" fill="#464a43" font-family="Hanken Grotesk,system-ui,sans-serif">${escapeHtml(footer)}</text>
+    <text class="obs-svg-foot" x="${padL}" y="${height - 14}" font-size="13" fill="#464a43" font-family="Satoshi,Avenir Next,sans-serif">${escapeHtml(footer)}</text>
   </svg>`;
 }
 
@@ -776,14 +776,14 @@ const renderPage = (lang, page) => {
     const signalsHtml = seriesList.slice(0, 3).map((s) => {
       const first = s.items[0];
       const latest = s.items[s.items.length - 1];
-      let deltaCopy = `${latest.observed_date.slice(0, 4)} · ${latest.publisher}`;
+      let deltaCopy = `${latest.observed_date.slice(0, 4)}, ${latest.publisher}`;
       if (s.items.length >= 2 && first.raw_value !== 0) {
         const pct = ((latest.raw_value - first.raw_value) / Math.abs(first.raw_value)) * 100;
         const sign = pct >= 0 ? "+" : "";
-        deltaCopy = `${sign}${pct.toFixed(0)}% vs ${first.observed_date.slice(0, 4)} (${formatNum(first.raw_value)}) · ${latest.publisher}`;
+        deltaCopy = `${sign}${pct.toFixed(0)}% vs ${first.observed_date.slice(0, 4)} (${formatNum(first.raw_value)}), ${latest.publisher}`;
       }
       return `          <div class="obs-signal-card">
-            <span class="obs-signal-kicker">${escapeHtml(page.labels.latestSignal)} · ${escapeHtml(latest.observed_date.slice(0, 4))}</span>
+            <span class="obs-signal-kicker">${escapeHtml(page.labels.latestSignal)} (${escapeHtml(latest.observed_date.slice(0, 4))})</span>
             <div class="obs-signal-val">${escapeHtml(formatNum(latest.raw_value))}</div>
             <div class="obs-signal-unit">${escapeHtml(s.label)} (${escapeHtml(s.unit)})</div>
             <div class="obs-signal-delta">${escapeHtml(deltaCopy)}</div>
@@ -807,13 +807,13 @@ const renderPage = (lang, page) => {
             <div class="obs-stance obs-stance--support">
               <h4>${escapeHtml(page.labels.supporting)} (${supObs.length})</h4>
               <ul${enAttr}>
-                ${supObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong> — ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
+                ${supObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong>: ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
               </ul>
             </div>
             <div class="obs-stance obs-stance--challenge">
               <h4>${escapeHtml(page.labels.challenging)} (${conObs.length})</h4>
               <ul${enAttr}>
-                ${conObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong> — ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
+                ${conObs.map((o) => `<li><strong>${escapeHtml(formatNum(o.raw_value ?? o.raw_value_text))} ${escapeHtml(o.unit)}</strong>: ${escapeHtml(o.metric_name)} (${escapeHtml(o.publisher)})</li>`).join("")}
               </ul>
             </div>
           </div>` : ""}
@@ -843,9 +843,9 @@ const renderPage = (lang, page) => {
                     <summary>${escapeHtml(page.labels.inspectMethod)}</summary>
                     <div class="obs-method-grid">
                       <div><strong>${escapeHtml(page.labels.methodLabel)}:</strong> ${escapeHtml(o.methodology)}</div>
-                      ${(o.sample_size || o.geo_coverage) ? `<div><strong>${escapeHtml(page.labels.sampleLabel)}:</strong> ${escapeHtml([o.sample_size, o.geo_coverage].filter(Boolean).join(" · "))}</div>` : ""}
+                      ${(o.sample_size || o.geo_coverage) ? `<div><strong>${escapeHtml(page.labels.sampleLabel)}:</strong> ${escapeHtml([o.sample_size, o.geo_coverage].filter(Boolean).join(", "))}</div>` : ""}
                       <div><strong>${escapeHtml(page.labels.limitsLabel)}:</strong> ${escapeHtml(o.limitations_coi)}</div>
-                      <div class="obs-hash"><strong>${escapeHtml(page.labels.rightsLabel)}:</strong> ${escapeHtml(o.usage_rights)} · <a class="obs-source-link" href="/data/observatory/sources-manifest.json" title="Full 64-char SHA-256: ${escapeHtml(o.source_sha256 || "")}">SHA-256 ${escapeHtml(String(o.source_sha256 || "").slice(0, 12))}</a> (${escapeHtml(o.source_capture_kind || "full_document")}) · v${escapeHtml(o.revision_no || 1)}</div>
+                      <div class="obs-hash"><strong>${escapeHtml(page.labels.rightsLabel)}:</strong> ${escapeHtml(o.usage_rights)}, <a class="obs-source-link" href="/data/observatory/sources-manifest.json" title="Full 64-char SHA-256: ${escapeHtml(o.source_sha256 || "")}">SHA-256 ${escapeHtml(String(o.source_sha256 || "").slice(0, 12))}</a> (${escapeHtml(o.source_capture_kind || "full_document")}), v${escapeHtml(o.revision_no || 1)}</div>
                     </div>
                   </details>
                 </td>
@@ -960,7 +960,7 @@ ${archivedObs.map(renderRow).join("\n")}
     const dossierTitleAttr = obsDual.dossierTitles?.[topic.slug] ? "" : enAttr;
     const dossierPlainHtml = dossierPlain
       ? `            <div class="obs-dossier-plain" data-register="plain-only">
-              <span class="obs-dossier-plain-kicker">${escapeHtml(dualCopy.inPlainTerms)} · ${escapeHtml(dualCopy.whyItMatters)}</span>
+              <span class="obs-dossier-plain-kicker">${escapeHtml(dualCopy.inPlainTerms)}: ${escapeHtml(dualCopy.whyItMatters)}</span>
               <p class="obs-dossier-plain-head">${escapeHtml(dossierPlain.headline)}</p>
               <p class="obs-dossier-plain-body">${escapeHtml(dossierPlain.plain)}</p>
             </div>`
@@ -969,7 +969,7 @@ ${archivedObs.map(renderRow).join("\n")}
     return `        <section class="obs-dossier" id="${escapeHtml(topic.slug)}">
           <div class="obs-dossier-head">
             <div class="obs-meta-bar">
-              <span class="obs-domain">${escapeHtml(topic.domain)} · ${escapeHtml(page.labels.since)} ${escapeHtml(topic.start_year || 2022)}</span>
+              <span class="obs-domain">${escapeHtml(topic.domain)}, ${escapeHtml(page.labels.since)} ${escapeHtml(topic.start_year || 2022)}</span>
               <div class="obs-downloads" data-register="technical">
                 <span>${escapeHtml(page.labels.datasets)}</span>
                 <a class="obs-dl-pill" href="/data/observatory/${escapeHtml(topic.slug)}/dataset.csv">CSV ↓</a>
@@ -1062,7 +1062,7 @@ ${languageLinks}
     <meta name="twitter:image" content="${siteUrl}/og-image.png" />
     <meta name="twitter:image:alt" content="Armel Tenkiang — The Research Observatory" />
 
-    <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/style.css?v=44" />
     <script type="application/ld+json">${structuredData}</script>
   </head>
@@ -1087,18 +1087,15 @@ ${switchLinks}
         <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
         <h1>${escapeHtml(page.heading)}</h1>
         <p class="lead">${escapeHtml(page.intro)}</p>
-        <p class="page-byline">Armel Tenkiang · <time datetime="${escapeHtml((manifest.exportedAt || "2026-12-18").slice(0, 10))}">${escapeHtml((manifest.exportedAt || "2026-12-18").slice(0, 10))}</time></p>
+        <p class="page-byline">Armel Tenkiang, <time datetime="${escapeHtml((manifest.exportedAt || "2026-12-18").slice(0, 10))}">${escapeHtml((manifest.exportedAt || "2026-12-18").slice(0, 10))}</time></p>
       </header>
 
       <div class="obs-shell">
         ${renderReadingLensBar(lang, escapeHtml)}
 
-        <div class="obs-welcome-box">
-          <span class="obs-thesis-kicker">${escapeHtml(obsDual.welcomeKicker)}</span>
-          <p class="obs-welcome-headline">${escapeHtml(obsDual.welcomeHeadline)}</p>
-          <p class="obs-welcome-plain" data-register="plain-only">${escapeHtml(obsDual.welcomePlain)}</p>
-          <p class="obs-welcome-tech" data-register="technical">${escapeHtml(obsDual.welcomeTech)}</p>
-        </div>
+        <nav class="obs-tabs" aria-label="${escapeHtml(page.labels.tabsNav)}">
+${tabsHtml}
+        </nav>
 
         <dl class="obs-scorecard">
           <div class="obs-stat">
@@ -1123,7 +1120,16 @@ ${switchLinks}
           </div>
         </dl>
 
+${dossiersHtml}
+
 ${dispatchesHtml}
+
+        <div class="obs-welcome-box">
+          <span class="obs-thesis-kicker">${escapeHtml(obsDual.welcomeKicker)}</span>
+          <p class="obs-welcome-headline">${escapeHtml(obsDual.welcomeHeadline)}</p>
+          <p class="obs-welcome-plain" data-register="plain-only">${escapeHtml(obsDual.welcomePlain)}</p>
+          <p class="obs-welcome-tech" data-register="technical">${escapeHtml(obsDual.welcomeTech)}</p>
+        </div>
 
         <div class="obs-legend" aria-label="${escapeHtml(page.labels.legendTitle)}">
           <span class="obs-legend-label">${escapeHtml(page.labels.legendTitle)}</span>
@@ -1134,12 +1140,6 @@ ${dispatchesHtml}
             <div class="obs-legend-item"><span class="obs-badge obs-badge--analysis">${escapeHtml(page.labels.claims.analysis)}</span><small>${escapeHtml(obsDual.tierExplain.analysis)}</small></div>
           </div>
         </div>
-
-        <nav class="obs-tabs" aria-label="${escapeHtml(page.labels.tabsNav)}">
-${tabsHtml}
-        </nav>
-
-${dossiersHtml}
 
 ${upcomingHtml}
 

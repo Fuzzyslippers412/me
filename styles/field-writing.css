@@ -61,7 +61,7 @@
 }
 
 #main-content .writing-cover .field-byline {
-  font: 400 0.8rem/1.4 var(--mono);
+  font: 400 0.8125rem/1.4 var(--mono);
   margin-top: 16px;
   color: var(--rust);
 }
@@ -236,7 +236,7 @@
   color: var(--ink);
   background: var(--ground);
   padding: 8px 14px;
-  font: 400 0.82rem/1.3 var(--mono);
+  font: 500 0.875rem/1.3 var(--sans);
   cursor: pointer;
 }
 
@@ -263,7 +263,7 @@
 }
 
 #main-content .writing-archive .updates-list :is(.update-project, .update-date) {
-  font: 400 0.76rem/1.45 var(--mono);
+  font: 400 0.8125rem/1.45 var(--mono);
   color: var(--muted);
   white-space: normal;
   font-variant-numeric: tabular-nums;
@@ -290,7 +290,7 @@
 #main-content .writing-archive .update-status {
   display: inline-block;
   margin-inline-start: 10px;
-  font: 400 0.75rem/1.4 var(--mono);
+  font: 400 0.8125rem/1.4 var(--mono);
   color: var(--slate);
 }
 

@@ -127,7 +127,7 @@
       "transformation": "",
       "limitations_coi": "November and October 2026 values (331.7k and 330.0k) are BLS preliminary estimates subject to two-month and annual QCEW benchmark revisions (September 2026 final = 326.0k). CES measures domestic W-2 payroll jobs across NAICS 512 (motion picture, video, and sound recording) and excludes pure 1099 independent contractors unless paid via loan-out payrolls; headcount contraction reflects combined effects of post-strike greenlight austerity, international tax-incentive offshoring, streaming consolidation, and AI/virtual-production pipeline shifts rather than generative AI displacement alone.",
       "revision_no": 1,
-      "source_title": "U.S. Bureau of Labor Statistics Current Employment Statistics — Motion Picture and Sound Recording Industries (NAICS 512, Series CES5051200001)",
+      "source_title": "U.S. Bureau of Labor Statistics Current Employment Statistics: Motion Picture and Sound Recording Industries (NAICS 512, Series CES5051200001)",
       "publisher": "U.S. Bureau of Labor Statistics (BLS)",
       "author": "BLS Division of Current Employment Statistics",
       "source_type": "government_data",

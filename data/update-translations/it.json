@@ -71,7 +71,7 @@
           ]
         }
       ],
-      "source_sha256": "e891e6cd72aa8df7e5716f333043a07626711a8443cc9ef11655f1cf23c89a90"
+      "source_sha256": "3a6945e1d5d3736841c1f1a86f987966505cf2065a9c7c35f64f2a49154cc484"
     },
     "2026-07-au-jour-runtime-trust": {
       "title": "Archiviazione esplicita nelle edizioni browser e locale",
@@ -147,7 +147,7 @@
         "La modifica sostiene un obiettivo più ampio: la ricerca deve degradare senza interrompere l’accesso all’indirizzo di una partita già esistente nella comunità."
       ],
       "engineering_note": "Gli identificatori stabili delimitano il recupero. Una partita ricorrente deve conservare lo stesso indirizzo, sia che il suo record provenga dall’archiviazione condivisa sia da una soluzione locale di ripiego.",
-      "source_sha256": "387392e22203182c2f4eaeb197828e0a66f638dc1eecfc0b099ebbfb57cf23c2"
+      "source_sha256": "880208e1100819484fd87e0ee0aba3d8274e611a5c162e79c08f863b1bd14ced"
     },
     "2026-06-au-jour-runtime-checks": {
       "title": "Controlli di esecuzione: guasti distinti dai servizi non disponibili",
