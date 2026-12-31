@@ -1,52 +1,42 @@
 {
-  "generated_at": "2026-12-31T02:36:36.562Z",
-  "checked_at": "2026-12-31T02:36:36.561Z",
-  "latest_item_at": "2026-12-10T02:35:51Z",
+  "generated_at": "2026-12-31T10:44:48.868Z",
+  "checked_at": "2026-12-31T10:44:48.868Z",
+  "latest_item_at": "2026-12-31T08:04:19Z",
   "items": [
     {
-      "source": "Kinfolio",
-      "title": "Update README.md",
-      "date": "2026-12-10T02:35:51Z",
-      "url": "https://github.com/Fuzzyslippers412/kinfolio-skill/commit/e13040c12e1cb5712b49f20edee96f9523f4818c",
-      "verified_commit": "e13040c"
-    },
-    {
-      "source": "Kinfolio",
-      "title": "Update README.md",
-      "date": "2026-12-10T01:57:44Z",
-      "url": "https://github.com/Fuzzyslippers412/kinfolio-skill/commit/3142245dcf0a24fb0c25a32dcbd212256cff72f6",
-      "verified_commit": "3142245"
-    },
-    {
-      "source": "Kinfolio",
-      "title": "Update plugin.json",
-      "date": "2026-12-10T01:57:18Z",
-      "url": "https://github.com/Fuzzyslippers412/kinfolio-skill/commit/3322df21c0014fc1d29cf8a9a91287fa34b7d4ea",
-      "verified_commit": "3322df2"
+      "source": "Door Notes",
+      "title": "Fix review blockers: feedback truncation, career-map claim links, mobile focus, touch targets & search",
+      "date": "2026-12-31T08:04:19Z",
+      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/b9be46f587d242438e92eaacf3755163b2010233",
+      "verified_commit": "b9be46f"
     },
     {
       "source": "Door Notes",
-      "title": "Add the DC patient care technician training guide",
-      "date": "2026-12-08T05:00:18Z",
-      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/842152281acdb937154e46341ad59b79a7ae2bdc",
-      "verified_commit": "8421522",
-      "display_titles": {
-        "it": "Guida alla formazione per tecnici di assistenza ai pazienti a Washington, DC",
-        "fr": "Guide de formation d’aide-soignant technique à Washington, DC",
-        "pt": "Guia de formação para técnicos de apoio ao paciente em Washington, DC"
-      }
+      "title": "Verify pipeline.sqlite by SQL dump in CI across macOS/Linux SQLite versions",
+      "date": "2026-12-31T07:53:09Z",
+      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/012be72727107b6b842bf36de4e9579be7a71996",
+      "verified_commit": "012be72"
     },
     {
       "source": "Door Notes",
-      "title": "Add sourced US-Cameroon medicine study and career discovery",
-      "date": "2026-11-04T21:32:09Z",
-      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/dd264fd6153248c981f88c2dd6fc2b75e478486b",
-      "verified_commit": "dd264fd",
-      "display_titles": {
-        "it": "Studio documentato sulla medicina negli Stati Uniti e in Camerun e percorsi professionali",
-        "fr": "Étude documentée de la médecine aux États-Unis et au Cameroun et découverte des métiers",
-        "pt": "Estudo documentado da medicina nos EUA e nos Camarões e exploração de profissões"
-      }
+      "title": "Gwintara TLC release: title accuracy (42/42 unfamiliar), unified citations, Worker rate limits, paper tokens & craft gates",
+      "date": "2026-12-31T07:48:31Z",
+      "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/81b0aedf1a77fd95a1c9beb1c3c7ab61458574da",
+      "verified_commit": "81b0aed"
+    },
+    {
+      "source": "MyCasaPro",
+      "title": "Complete Gwintara TLC and Home Passport (Waves 1-2)",
+      "date": "2026-12-31T07:47:20Z",
+      "url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/1e46dee2f8232cccdaf47a365101b21cf146e2dc",
+      "verified_commit": "1e46dee"
+    },
+    {
+      "source": "MyCasaPro",
+      "title": "Stop Next.js from writing agent instructions into the repo",
+      "date": "2026-12-28T08:12:40Z",
+      "url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/bc1c80c0dfef741115ecb9bde8c192d9a9e14b64",
+      "verified_commit": "bc1c80c"
     }
   ]
 }
