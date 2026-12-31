@@ -42,9 +42,17 @@
     "aradu-zero": {
       "topic": "Animated series & games",
       "title": "From animated thriller to playable combat.",
-      "detail": "ARADU ZERO spans an original animated series, a live Roblox fighting experience across eight character guides and an Unreal Engine prototype where a 201-millisecond button release depends on when the frame checked input.",
+      "detail": "Created by Gwintara Studios, ARADU ZERO spans a 10-hero animated sci-fi thriller series, 11-station ARADU Radio and Origins 101 podcast, a live Roblox fighting game, and an Unreal Engine PC fighter in development where a 201-millisecond button release depends on when the frame checked input.",
       "art": "An illustrated storm-lit harbor arena with a lightning arc and timing ticks.",
       "action": "Explore ARADU ZERO"
+    },
+    "mycasapro": {
+      "topic": "Private home register",
+      "title": "Care for the place that is yours.",
+      "detail": "Keep repairs, rooms, systems, manuals, estimates, and your Home Team in one private local workspace. Street addresses stay hidden before award, uploaded photos drop GPS metadata, and guest contractors send estimates for $0 through an expiring link.",
+      "art": "An illustrated home blueprint with rooms, a ledger sheet, and an expiring contractor pass.",
+      "register": "HOME REGISTER",
+      "action": "Open MyCasaPro"
     },
     "landscape": "An orchard tree, a school arch, cultivated fields and village rooftops.",
     "question": "When does a lead become evidence?",
@@ -94,9 +102,17 @@
     "aradu-zero": {
       "topic": "Serie animata e giochi",
       "title": "Dalla serie animata al picchiaduro.",
-      "detail": "ARADU ZERO unisce una serie animata originale, un’esperienza giocabile su Roblox con otto guide ai personaggi e un picchiaduro in Unreal Engine in cui un rilascio di 201 millisecondi dipende dal fotogramma di lettura.",
+      "detail": "Creato da Gwintara Studios, ARADU ZERO unisce una serie thriller animata con dieci eroi, undici stazioni di ARADU Radio e il podcast Origins 101, un picchiaduro live su Roblox e un gioco PC in Unreal Engine in sviluppo in cui un rilascio a 201 millisecondi dipende dal fotogramma di lettura.",
       "art": "Un’arena portuale illuminata da un arco elettrico con tacche di temporizzazione.",
       "action": "Esplora ARADU ZERO"
+    },
+    "mycasapro": {
+      "topic": "Registro privato di casa",
+      "title": "Prenditi cura del luogo che è tuo.",
+      "detail": "Raccogli riparazioni, stanze, impianti, manuali, preventivi e la tua squadra di casa in uno spazio locale privato. L’indirizzo resta nascosto prima dell’affidamento, le foto perdono i metadati GPS e gli artigiani ospiti inviano preventivi a 0 $ tramite un link a scadenza.",
+      "art": "Disegno illustrato di una casa con stanze, scheda registro e pass a scadenza per l’artigiano.",
+      "register": "REGISTRO CASA",
+      "action": "Apri MyCasaPro"
     },
     "landscape": "Un albero da frutto, l’arco di una scuola, campi coltivati e i tetti di un villaggio.",
     "question": "Quando una pista diventa una prova?",
@@ -146,9 +162,17 @@
     "aradu-zero": {
       "topic": "Série animée et jeux",
       "title": "De la série animée au jeu de combat.",
-      "detail": "ARADU ZERO réunit une série animée originale, une expérience jouable sur Roblox avec huit guides de personnages et un jeu de combat sous Unreal Engine où un relâchement à 201 millisecondes dépend du moment de lecture.",
+      "detail": "Créé par Gwintara Studios, ARADU ZERO réunit une série thriller animée à dix héros, les onze stations d’ARADU Radio et le podcast Origins 101, un jeu de combat en ligne sur Roblox et un prototype PC sous Unreal Engine où un relâchement à 201 millisecondes dépend du moment de lecture.",
       "art": "Une arène portuaire éclairée par un arc électrique et des repères temporels.",
       "action": "Explorer ARADU ZERO"
+    },
+    "mycasapro": {
+      "topic": "Registre privé de la maison",
+      "title": "Prenez soin du lieu qui est le vôtre.",
+      "detail": "Rassemblez réparations, pièces, équipements, manuels, devis et votre Home Team dans un espace local privé. L’adresse reste masquée avant l’attribution, les photos perdent leurs données GPS et les artisans invités déposent un devis à 0 $ via un lien temporaire.",
+      "art": "Plan illustré d’une maison avec pièces, fiche de registre et laissez-passer temporaire d’artisan.",
+      "register": "REGISTRE MAISON",
+      "action": "Ouvrir MyCasaPro"
     },
     "landscape": "Un arbre fruitier, le porche d’une école, des champs cultivés et les toits d’un village.",
     "question": "Quand une piste devient-elle une preuve ?",
@@ -198,9 +222,17 @@
     "aradu-zero": {
       "topic": "Série de animação e jogos",
       "title": "Da série animada ao jogo de luta.",
-      "detail": "ARADU ZERO junta uma série de animação original, uma experiência jogável no Roblox com oito guias de personagens e um jogo de luta em Unreal Engine onde um toque de 201 milissegundos depende da leitura do fotograma.",
+      "detail": "Criado pela Gwintara Studios, ARADU ZERO junta uma série thriller animada de dez heróis, onze estações da ARADU Radio e o podcast Origins 101, um jogo de luta live no Roblox e um protótipo de PC em Unreal Engine onde um toque de 201 milissegundos depende da leitura do fotograma.",
       "art": "Uma arena portuária iluminada por um arco elétrico com marcas de temporização.",
       "action": "Explorar ARADU ZERO"
+    },
+    "mycasapro": {
+      "topic": "Registo privado da casa",
+      "title": "Cuide do lugar que é seu.",
+      "detail": "Reúna reparações, divisões, sistemas, manuais, orçamentos e a sua Home Team num espaço local privado. A morada fica oculta antes da adjudicação, as fotos perdem os dados GPS e os prestadores convidados enviam orçamentos por 0 $ através de um link temporário.",
+      "art": "Planta ilustrada de uma casa com divisões, ficha de registo e passe temporário para prestador.",
+      "register": "REGISTO DA CASA",
+      "action": "Abrir MyCasaPro"
     },
     "landscape": "Uma árvore de fruto, o arco de uma escola, campos cultivados e os telhados de uma aldeia.",
     "question": "Quando é que uma pista se torna uma prova?",

@@ -627,7 +627,7 @@ html[data-reading-lens="technical"] [data-register="plain-only"] {
 
 @media (max-width: 620px) {
   .reading-lens-bar {
-    gap: 4px 12px;
+    gap: 6px 12px;
     padding: 4px 0 8px;
     margin-bottom: 12px;
   }
@@ -635,9 +635,20 @@ html[data-reading-lens="technical"] [data-register="plain-only"] {
     display: none;
   }
   .reading-lens-group {
-    width: calc(100% + 16px);
-    max-width: calc(100% + 16px);
-    margin-inline: -8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    padding: 6px 0;
+    overflow-x: visible;
+  }
+  .reading-lens-btn {
+    flex: 1 1 auto;
+    padding: 8px 10px;
+    white-space: normal;
+    text-align: center;
   }
 }
 

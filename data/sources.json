@@ -2,7 +2,7 @@
   "sources": [
     {
       "name": "MyCasaPro",
-      "site": "https://mycasapro.com",
+      "site": "https://www.mycasapro.com/",
       "repo": "Fuzzyslippers412/Mycasapro"
     },
     {
@@ -39,6 +39,15 @@
       "site": "https://kinfolio.xyz/",
       "repo": "Fuzzyslippers412/kinfolio-skill",
       "visibility": "public"
+    },
+    {
+      "name": "ARADU ZERO",
+      "site": "https://araduzero.com/",
+      "repo": "Fuzzyslippers412/aradu-zero-site",
+      "branch": "live",
+      "visibility": "private",
+      "publish_mode": "marked",
+      "public_commit_prefix": "PUBLIC_UPDATE:"
     }
   ],
   "profile": {

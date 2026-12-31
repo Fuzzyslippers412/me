@@ -60,7 +60,7 @@ test("featured Kinfolio rendering uses a selected evidence key", () => {
 });
 
 test("flagship media and links fail closed and retain localized public copy", () => {
-  for (const slug of ["kinfolio", "door-notes", "theo-farm", "mudeca"]) {
+  for (const slug of ["kinfolio", "door-notes", "theo-farm", "mudeca", "mycasapro"]) {
     const project = projects.find((item) => item.slug === slug);
     for (const lang of languages) {
       const media = renderProjectMedia(project, lang, slug === "kinfolio" ? "featured" : "card");

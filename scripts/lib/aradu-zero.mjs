@@ -6,7 +6,7 @@ const cast = [
   ["ona", "tony", "Ona"],
   ["harlem", "harlem", "Harlem"],
   ["jauro", "noor", "Jauro"],
-  ["fadi", "fadi", "Fadi"],
+  ["ndongo", "fadi", "Ndongo"],
   ["nformi", "loic", "Nformi"]
 ];
 const tracks = { en: "English", fr: "Français", it: "Italiano", pt: "Português" };
@@ -55,49 +55,49 @@ const clips = {
 
 const editions = {
   en: {
-    label: "Root Research Group, Creative computing", study: "Read the case study", watch: "Start Part 5",
+    label: "Gwintara Studios, Creative computing", study: "Read the case study", watch: "Start Part 5",
     pitch: "At City Hall, a clerk is listed as present. Outside, her daughter is putting up missing-person posters.",
-    shorts: "Short films", pc: "PC gameplay", roblox: "Roblox character guides",
-    collection: "Explore the collection", compare: "Compare the designs",
+    shorts: "Short films", pc: "Development PC gameplay", roblox: "Roblox character guides",
+    collection: "Explore the collection", compare: "Compare the designs", radio: "Listen to ARADU Radio",
     trailer: "Gameplay trailer", play: "Watch gameplay", close: "Close video",
-    status: "Game in development", title: "Input timing and replay in Unreal Engine", hub: "Animated series", chapter: "Chapter",
-    series: "Animated series", part: "Part", audio: "In English", cast: "Meet the cast", profiles: "Character profiles",
+    status: "Live on Roblox, PC in development", title: "Input timing and replay in Unreal Engine", hub: "Animated series", chapter: "Chapter",
+    series: "Animated series", part: "Part", audio: "in English", cast: "Meet the cast", profiles: "Character profiles",
     match: "Watch Aradu vs. Colossus", transcript: "Video description",
     action: "Thunder rolls as Aradu transforms. Drums build as Harmattan sends three rivals spinning into a tornado. Aradu reaches the Colossus and vanishes in a flash. The arena goes dark under an eclipse. Harmattan takes the last rival into the air as the music fades.",
     poster: "You Picked Up, the third episode of ARADU ZERO."
   },
   fr: {
-    label: "Root Research Group, Informatique créative", study: "Lire l’étude de cas", watch: "Voir la partie 5",
+    label: "Gwintara Studios, Informatique créative", study: "Lire l’étude de cas", watch: "Voir la partie 5",
     pitch: "À la mairie, une employée est inscrite comme présente. Dehors, sa fille placarde des avis de disparition.",
-    shorts: "Courts métrages", pc: "Séquences de jeu sur PC", roblox: "Guides des personnages sur Roblox",
-    collection: "Découvrir la collection", compare: "Comparer les créations",
-    trailer: "Bande-annonce du jeu", play: "Voir la bande-annonce", close: "Fermer la vidéo",
-    status: "Jeu en développement", title: "Chronométrer les commandes et rejouer un combat sous Unreal Engine", hub: "Série animée", chapter: "Chapitre",
-    series: "Série animée", part: "Partie", audio: "En anglais", cast: "Les personnages", profiles: "Fiches des personnages",
+    shorts: "Courts métrages", pc: "Séquences PC en développement", roblox: "Guides des personnages sur Roblox",
+    collection: "Découvrir la collection", compare: "Comparer les créations", radio: "Écouter ARADU Radio",
+    trailer: "Bande-annonce du jeu", play: "Voir le jeu en action", close: "Fermer la vidéo",
+    status: "En ligne sur Roblox, PC en développement", title: "Chronométrer les commandes et rejouer un combat sous Unreal Engine", hub: "Série animée", chapter: "Chapitre",
+    series: "Série animée", part: "Partie", audio: "en anglais", cast: "Les personnages", profiles: "Fiches des personnages",
     match: "Voir Aradu face au Colosse", transcript: "Description de la vidéo",
     action: "Le tonnerre gronde et Aradu se transforme. Au rythme des tambours, Harmattan emporte trois adversaires dans une tornade. Aradu rejoint le Colosse et disparaît dans un éclair. Une éclipse plonge l’arène dans le noir. Harmattan projette son dernier adversaire en l’air tandis que la musique s’éteint.",
     poster: "You Picked Up, troisième épisode d’ARADU ZERO."
   },
   it: {
-    label: "Root Research Group, Informatica creativa", study: "Caso di studio", watch: "Guarda la parte 5",
+    label: "Gwintara Studios, Informatica creativa", study: "Caso di studio", watch: "Guarda la parte 5",
     pitch: "In municipio un’impiegata risulta presente. Fuori, sua figlia affigge volantini per ritrovarla.",
-    shorts: "Cortometraggi", pc: "Sequenze di gioco su PC", roblox: "Guide ai personaggi di Roblox",
-    collection: "Esplora la collezione", compare: "Confronta i modelli",
+    shorts: "Cortometraggi", pc: "Sequenze PC in sviluppo", roblox: "Guide ai personaggi di Roblox",
+    collection: "Esplora la collezione", compare: "Confronta i modelli", radio: "Ascolta ARADU Radio",
     trailer: "Trailer di gioco", play: "Guarda il trailer", close: "Chiudi il video",
-    status: "Gioco in sviluppo", title: "Tempi dei comandi e ripetibilità in Unreal Engine", hub: "Serie animata", chapter: "Capitolo",
-    series: "Serie animata", part: "Parte", audio: "In inglese", cast: "I personaggi", profiles: "Schede dei personaggi",
+    status: "Online su Roblox, PC in sviluppo", title: "Tempi dei comandi e ripetibilità in Unreal Engine", hub: "Serie animata", chapter: "Capitolo",
+    series: "Serie animata", part: "Parte", audio: "in inglese", cast: "I personaggi", profiles: "Schede dei personaggi",
     match: "Guarda Aradu contro il Colosso", transcript: "Descrizione del video",
     action: "Risuona un tuono e Aradu si trasforma. Al ritmo dei tamburi, Harmattan trascina tre avversari in un tornado. Aradu raggiunge il Colosso e svanisce in un lampo. Un’eclissi oscura l’arena. Harmattan scaglia in aria l’ultimo avversario mentre la musica sfuma.",
     poster: "You Picked Up, il terzo episodio di ARADU ZERO."
   },
   pt: {
-    label: "Root Research Group, Computação criativa", study: "Ler o estudo de caso", watch: "Ver a parte 5",
+    label: "Gwintara Studios, Computação criativa", study: "Ler o estudo de caso", watch: "Ver a parte 5",
     pitch: "Na câmara municipal, uma funcionária consta do registo de presenças. Lá fora, a filha afixa cartazes à sua procura.",
-    shorts: "Curtas-metragens", pc: "Jogabilidade no PC", roblox: "Guias das personagens no Roblox",
-    collection: "Explorar a coleção", compare: "Comparar as peças",
+    shorts: "Curtas-metragens", pc: "Jogabilidade PC em desenvolvimento", roblox: "Guias das personagens no Roblox",
+    collection: "Explorar a coleção", compare: "Comparar as peças", radio: "Ouvir ARADU Radio",
     trailer: "Trailer do jogo", play: "Ver o jogo em ação", close: "Fechar o vídeo",
-    status: "Jogo em desenvolvimento", title: "Tempo dos comandos e repetição de combates em Unreal Engine", hub: "Série de animação", chapter: "Capítulo",
-    series: "Série de animação", part: "Parte", audio: "Em inglês", cast: "As personagens", profiles: "Perfis das personagens",
+    status: "Online no Roblox, PC em desenvolvimento", title: "Tempo dos comandos e repetição de combates em Unreal Engine", hub: "Série de animação", chapter: "Capítulo",
+    series: "Série de animação", part: "Parte", audio: "em inglês", cast: "As personagens", profiles: "Perfis das personagens",
     match: "Ver Aradu contra o Colosso", transcript: "Descrição do vídeo",
     action: "Ouve-se um trovão e Aradu transforma-se. Ao ritmo dos tambores, Harmattan envolve três adversários num tornado. Aradu chega ao Colosso e desaparece num clarão. Um eclipse escurece a arena. Harmattan lança o último adversário ao ar enquanto a música se desvanece.",
     poster: "You Picked Up, o terceiro episódio de ARADU ZERO."
@@ -196,6 +196,7 @@ export function araduFilms(lang) {
       </details>`).join("\n      ")}
     </div>
     <div class="az-collection">
+      <a href="${hub}radio/">${t.radio} ${out}</a>
       <a href="${hub}merch/">${t.collection} ${out}</a>
       <a href="https://merch.araduzero.com/#compare">${t.compare} ${out}</a>
     </div>`;

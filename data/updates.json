@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T10:44:48.868Z",
-  "checked_at": "2026-12-31T10:44:48.868Z",
+  "generated_at": "2026-12-31T11:23:25.876Z",
+  "checked_at": "2026-12-31T11:23:25.875Z",
   "latest_item_at": "2026-12-31T08:04:19Z",
   "items": [
     {
@@ -8,35 +8,65 @@
       "title": "Fix review blockers: feedback truncation, career-map claim links, mobile focus, touch targets & search",
       "date": "2026-12-31T08:04:19Z",
       "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/b9be46f587d242438e92eaacf3755163b2010233",
-      "verified_commit": "b9be46f"
+      "verified_commit": "b9be46f",
+      "display_titles": {
+        "en": "Refine career-map claim links, feedback length, search, and mobile touch targets",
+        "it": "Collegamenti alle affermazioni della mappa carriere, ricerca e bersagli tattili su mobile",
+        "fr": "Liens de preuves sur la carte des carrières, recherche et zones tactiles mobiles",
+        "pt": "Ligações às afirmações no mapa de carreiras, pesquisa e alvos táteis móveis"
+      }
     },
     {
       "source": "Door Notes",
       "title": "Verify pipeline.sqlite by SQL dump in CI across macOS/Linux SQLite versions",
       "date": "2026-12-31T07:53:09Z",
       "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/012be72727107b6b842bf36de4e9579be7a71996",
-      "verified_commit": "012be72"
+      "verified_commit": "012be72",
+      "display_titles": {
+        "en": "Verify the SQLite database export across macOS and Linux builds",
+        "it": "Verifica dell’esportazione SQLite nelle build CI su macOS e Linux",
+        "fr": "Vérification de l’export SQLite dans les compilations CI sur macOS et Linux",
+        "pt": "Verificação da exportação SQLite nas compilações CI em macOS e Linux"
+      }
     },
     {
       "source": "Door Notes",
       "title": "Gwintara TLC release: title accuracy (42/42 unfamiliar), unified citations, Worker rate limits, paper tokens & craft gates",
       "date": "2026-12-31T07:48:31Z",
       "url": "https://github.com/Fuzzyslippers412/pipeline-map-open/commit/81b0aedf1a77fd95a1c9beb1c3c7ab61458574da",
-      "verified_commit": "81b0aed"
+      "verified_commit": "81b0aed",
+      "display_titles": {
+        "en": "Expand job-title accuracy, unified source citations, and Worker rate limits",
+        "it": "Precisione sui titoli di lavoro, citazioni unificate e limiti di richiesta del Worker",
+        "fr": "Précision des intitulés de poste, citations unifiées et limites de requêtes du Worker",
+        "pt": "Precisão nos títulos profissionais, citações unificadas e limites de pedidos no Worker"
+      }
     },
     {
       "source": "MyCasaPro",
       "title": "Complete Gwintara TLC and Home Passport (Waves 1-2)",
       "date": "2026-12-31T07:47:20Z",
       "url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/1e46dee2f8232cccdaf47a365101b21cf146e2dc",
-      "verified_commit": "1e46dee"
+      "verified_commit": "1e46dee",
+      "display_titles": {
+        "en": "Add Home Passport records for rooms, systems, manuals, and Home Team",
+        "it": "Aggiunta di Home Passport per stanze, impianti, manuali e squadra di casa",
+        "fr": "Ajout de Home Passport pour pièces, équipements, manuels et artisans habituels",
+        "pt": "Adição do Home Passport para divisões, sistemas, manuais e equipa da casa"
+      }
     },
     {
       "source": "MyCasaPro",
-      "title": "Stop Next.js from writing agent instructions into the repo",
-      "date": "2026-12-28T08:12:40Z",
-      "url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/bc1c80c0dfef741115ecb9bde8c192d9a9e14b64",
-      "verified_commit": "bc1c80c"
+      "title": "Run the main journeys in a real browser",
+      "date": "2026-12-28T08:11:18Z",
+      "url": "https://github.com/Fuzzyslippers412/Mycasapro/commit/04601e80c218f51e9886ffe2df29c85b6f3d587f",
+      "verified_commit": "04601e8",
+      "display_titles": {
+        "en": "Test homeowner and contractor workflows end to end in a real browser",
+        "it": "Verifica completa dei flussi proprietario e artigiano in un browser reale",
+        "fr": "Vérification complète des parcours propriétaire et artisan dans un vrai navigateur",
+        "pt": "Verificação completa dos fluxos de proprietário e prestador num navegador real"
+      }
     }
   ]
 }

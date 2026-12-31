@@ -1,5 +1,6 @@
 import { updatesIntro } from "./lib/field-writing.mjs";
 import { notePath, getLocalizedNote } from "./lib/update-locales.mjs";
+import { dualRegisterCopy } from "./lib/dual-register-copy.mjs";
 import fs from "fs/promises";
 import { withActivityTitles } from "./lib/activity-copy.mjs";
 import path from "path";
@@ -22,10 +23,10 @@ try {
 
 const obsDispatchesCopy = {
   it: {
-    heading: "Dal Research Observatory",
+    heading: "Dall’Osservatorio di Ricerca",
     openLab: "Apri l’Osservatorio",
-    note: "Aggiornamenti di ricerca e commenti in prima persona pubblicati dal Research Observatory.",
-    sourceLabel: "Research Observatory"
+    note: "Aggiornamenti di ricerca e commenti in prima persona pubblicati dall’Osservatorio di Ricerca.",
+    sourceLabel: "Osservatorio di Ricerca"
   },
   en: {
     heading: "From The Research Observatory",
@@ -34,16 +35,16 @@ const obsDispatchesCopy = {
     sourceLabel: "Research Observatory"
   },
   fr: {
-    heading: "Depuis The Research Observatory",
+    heading: "Depuis l’Observatoire de Recherche",
     openLab: "Ouvrir l’Observatoire",
-    note: "Mises à jour de recherche et commentaires à la première personne publiés depuis The Research Observatory.",
-    sourceLabel: "Research Observatory"
+    note: "Mises à jour de recherche et commentaires à la première personne publiés depuis l’Observatoire de Recherche.",
+    sourceLabel: "Observatoire de Recherche"
   },
   pt: {
-    heading: "Do Research Observatory",
+    heading: "Do Observatório de Investigação",
     openLab: "Abrir o Observatório",
-    note: "Atualizações de investigação e comentários na primeira pessoa publicados a partir do Research Observatory.",
-    sourceLabel: "Research Observatory"
+    note: "Atualizações de investigação e comentários na primeira pessoa publicados a partir do Observatório de Investigação.",
+    sourceLabel: "Observatório de Investigação"
   }
 };
 
@@ -120,11 +121,14 @@ const formatDate = (value, locale, options) => new Intl.DateTimeFormat(locale, {
 const renderObservatoryItems = (lang, config) => {
   if (!dispatches.length) return "";
   const copy = obsDispatchesCopy[lang] || obsDispatchesCopy.en;
+  const localizedTitles = dualRegisterCopy[lang]?.observatory?.dispatchTitles || {};
   const obsRoute = `${config.research}observatory/`;
-  const enAttr = lang === "en" ? "" : ' lang="en"';
-  const rows = dispatches.slice(0, 5).map((d) =>
-    `          <li><a href="${obsRoute}#dispatch-${escapeHtml(d.slug)}"><time class="update-date" datetime="${escapeHtml(d.publishedDate)}">${escapeHtml(formatDate(`${d.publishedDate}T00:00:00Z`, config.locale, { day: "numeric", month: "short", year: "numeric" }))}</time><span class="update-project">${escapeHtml(copy.sourceLabel)}</span><span class="update-title"${enAttr}>${escapeHtml(d.title)}</span></a></li>`
-  ).join("\n");
+  const rows = dispatches.slice(0, 5).map((d) => {
+    const translated = localizedTitles[d.id];
+    const titleText = translated || d.title;
+    const langAttr = translated || lang === "en" ? "" : ' lang="en"';
+    return `          <li><a href="${obsRoute}#dispatch-${escapeHtml(d.slug)}"><time class="update-date" datetime="${escapeHtml(d.publishedDate)}">${escapeHtml(formatDate(`${d.publishedDate}T00:00:00Z`, config.locale, { day: "numeric", month: "short", year: "numeric" }))}</time><span class="update-project">${escapeHtml(copy.sourceLabel)}</span><span class="update-title"${langAttr}>${escapeHtml(titleText)}</span></a></li>`;
+  }).join("\n");
   return `      <section class="page-section writing-archive" id="observatory-dispatches">
         <div class="writing-archive-head">
           <h2>${escapeHtml(copy.heading)}</h2>

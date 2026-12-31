@@ -148,7 +148,7 @@ const broadsheetCopy = {
     filterLabel: "Filter systems by computing discipline",
     allSystems: "All systems",
     cabinetHeading: "Additional systems and architecture studies",
-    cabinetMeta: "Plates 6 to 14, architecture and local-first studies",
+    cabinetMeta: "Plates 7 to 14, architecture and local-first studies",
     folioIII: "Research lab since 2022",
     labFeedHeading: "Recent lab notes and commentary",
     labLangNote: "",
@@ -208,7 +208,7 @@ const broadsheetCopy = {
     filterLabel: "Filtra i sistemi per area informatica",
     allSystems: "Tutti i sistemi",
     cabinetHeading: "Altri sistemi e studi di architettura",
-    cabinetMeta: "Tavole da 6 a 14, architetture e software locale",
+    cabinetMeta: "Tavole da 7 a 14, architetture e software locale",
     folioIII: "Laboratorio di ricerca dal 2022",
     labFeedHeading: "Note recenti e commenti dal laboratorio",
     labLangNote: "Testo integrale in inglese",
@@ -268,7 +268,7 @@ const broadsheetCopy = {
     filterLabel: "Filtrer les systèmes par domaine informatique",
     allSystems: "Tous les systèmes",
     cabinetHeading: "Autres systèmes et études d’architecture",
-    cabinetMeta: "Planches 6 à 14, études d’architecture et systèmes locaux",
+    cabinetMeta: "Planches 7 à 14, études d’architecture et systèmes locaux",
     folioIII: "Laboratoire de recherche depuis 2022",
     labFeedHeading: "Notes récentes et commentaires du laboratoire",
     labLangNote: "Texte intégral en anglais",
@@ -328,7 +328,7 @@ const broadsheetCopy = {
     filterLabel: "Filtrar sistemas por domínio da computação",
     allSystems: "Todos os sistemas",
     cabinetHeading: "Outros sistemas e estudos de arquitetura",
-    cabinetMeta: "Gravuras 6 a 14, arquiteturas e sistemas locais",
+    cabinetMeta: "Gravuras 7 a 14, arquiteturas e sistemas locais",
     folioIII: "Laboratório de investigação desde 2022",
     labFeedHeading: "Notas recentes e comentários do laboratório",
     labLangNote: "Texto integral em inglês",
@@ -594,7 +594,7 @@ function renderProofBench(lang, config) {
             </div>`;
 }
 
-function renderFeaturedExhibit(item, index, lang, config) {
+function renderFeaturedExhibit(item, index, lang, config, totalFeatured = 6) {
   const { slug, name } = item;
   const bCopy = broadsheetCopy[lang] || broadsheetCopy.en;
   const figNum = `${bCopy.plateWord} ${index + 1}`;
@@ -608,7 +608,9 @@ function renderFeaturedExhibit(item, index, lang, config) {
   const { copy, status, url, media, action } = exhibitInfo(item, lang, config);
   const resources = renderProjectLinks(item, lang, { className: "four-resource" });
   const aside = item.feature ? renderFeatureAside(item, lang) : "";
-  const leadClass = index === 0 ? " exhibit-plate--lead" : "";
+  const leadClass = index === 0
+    ? " exhibit-plate--lead"
+    : (index === totalFeatured - 1 && totalFeatured % 2 === 0 ? " exhibit-plate--closing" : "");
 
   return `<article id="${slug}" class="exhibit-plate${leadClass}" data-project="${slug}" data-discipline="${disc.id}" data-state="${escape(item.status.toLowerCase())}" aria-labelledby="story-${slug}">
           <div class="exhibit-plate-copy">
@@ -684,15 +686,15 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
     throw new Error(`Missing selected-project content for ${lang}`);
   }
 
-  const featuredOrder = ["kinfolio", "door-notes", "aradu-zero", "mudeca", "theo-farm"];
+  const featuredOrder = ["kinfolio", "door-notes", "aradu-zero", "mudeca", "theo-farm", "mycasapro"];
   const cabinetOrder = [
     "home", "galidima", "au-jour-le-jour",
     "respometer", "soundcheck-ai", "chattypatty",
-    "ghostprotocol", "mycasapro", "liga-do-povo",
+    "ghostprotocol", "liga-do-povo",
     ...editorial.projectOrder.filter((s) => !featuredOrder.includes(s) && ![
       "home", "galidima", "au-jour-le-jour",
       "respometer", "soundcheck-ai", "chattypatty",
-      "ghostprotocol", "mycasapro", "liga-do-povo"
+      "ghostprotocol", "liga-do-povo"
     ].includes(s))
   ];
 
@@ -783,7 +785,7 @@ export function renderPersonalHome(html, { lang, config, projectData }) {
           ${filterButtonsHtml}
         </div>
         <div class="exhibit-ledger">
-          ${featuredItems.map((item, idx) => renderFeaturedExhibit(item, idx, lang, config)).join("\n          ")}
+          ${featuredItems.map((item, idx) => renderFeaturedExhibit(item, idx, lang, config, featuredItems.length)).join("\n          ")}
         </div>
         <div class="cabinet-head" data-cabinet-head>
           <h3>${escape(bCopy.cabinetHeading)}</h3>

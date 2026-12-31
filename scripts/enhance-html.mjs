@@ -76,7 +76,7 @@ const localeConfig = {
     projectByLabel: "Project by",
     updatedLabel: "Updated",
     noteByLabel: "Programming note by",
-    programmingNotesLabel: "Programming Notes",
+    programmingNotesLabel: "Programming notes",
     selectedNotesLabel: "Selected Technical Notes",
     currentStateLabel: "Current State",
     systemPathLabel: "System path",
@@ -483,7 +483,7 @@ const projectSchema = (lang, canonical, title, description, project) => {
         disambiguatingDescription: project.identity?.descriptor,
         url: !publicProjectSite(project) ? canonical : project.site,
         ...applicationDetails(project),
-        ...(project.slug === "aradu-zero" ? { image: siteUrl + araduCover(lang).src, producer: { "@type": "Organization", name: "Root Research Group" }, publisher: { "@type": "Organization", name: "Root Research Group" } } : {}),
+        ...(project.slug === "aradu-zero" ? { image: siteUrl + araduCover(lang).src, producer: { "@type": "Organization", name: "Gwintara Studios" }, publisher: { "@type": "Organization", name: "Gwintara Studios" } } : {}),
         description,
         dateModified: project.modified,
         author: { "@id": `${siteUrl}/#person` },
@@ -963,10 +963,10 @@ const enhance = async (file) => {
     const label = project ? config.projectByLabel : config.noteByLabel;
     const profileRoute = config.about;
     const araduBylines = {
-      it: `Una creazione di Root Research Group, dove <a href="${profileRoute}" rel="author">Armel Tenkiang</a> lavora come ricercatore.`,
-      en: `Created by Root Research Group, where <a href="${profileRoute}" rel="author">Armel Tenkiang</a> works as a researcher.`,
-      fr: `Une création de Root Research Group, où <a href="${profileRoute}" rel="author">Armel Tenkiang</a> travaille comme chercheur.`,
-      pt: `Uma criação da Root Research Group, onde <a href="${profileRoute}" rel="author">Armel Tenkiang</a> trabalha como investigador.`
+      it: `Una creazione di Gwintara Studios, dove <a href="${profileRoute}" rel="author">Armel Tenkiang</a> lavora come ricercatore.`,
+      en: `Created by Gwintara Studios, where <a href="${profileRoute}" rel="author">Armel Tenkiang</a> works as a researcher.`,
+      fr: `Une création de Gwintara Studios, où <a href="${profileRoute}" rel="author">Armel Tenkiang</a> travaille comme chercheur.`,
+      pt: `Uma criação da Gwintara Studios, onde <a href="${profileRoute}" rel="author">Armel Tenkiang</a> trabalha como investigador.`
     };
     const byline = project?.slug === "aradu-zero"
       ? `      <p class="page-byline">${araduBylines[lang] || araduBylines.en}</p>`

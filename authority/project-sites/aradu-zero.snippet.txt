@@ -1,15 +1,23 @@
 <!-- Reciprocal project identity for ARADU ZERO. Keep the visible creator line. -->
-<p class="project-creator">Created by <a href="https://armeltenkiang.com/en/projects/aradu-zero/" rel="author">Armel Tenkiang</a>.</p>
+<p class="project-creator">Created by Gwintara Studios, where <a href="https://armeltenkiang.com/en/projects/aradu-zero/" rel="author">Armel Tenkiang</a> works as a researcher.</p>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "ARADU ZERO",
   "url": "https://araduzero.com/",
-  "description": "ARADU ZERO is a creation of Gwintara Studios, where Armel Tenkiang works as a researcher. Animated series and Unreal Engine fighting game notes.",
-  "dateModified": "2026-12-18",
+  "description": "ARADU ZERO is created by Gwintara Studios, where Armel Tenkiang works as a researcher: 10-hero series, live Roblox game, 11-station radio, and PC fighter.",
+  "dateModified": "2026-12-31",
   "disambiguatingDescription": "Animated Series and Fighting Game",
   "applicationCategory": "GameApplication",
+  "producer": {
+    "@type": "Organization",
+    "name": "Gwintara Studios"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Gwintara Studios"
+  },
   "creator": {
     "@type": "Person",
     "@id": "https://armeltenkiang.com/#person",

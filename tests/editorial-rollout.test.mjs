@@ -101,7 +101,7 @@ for (const lang of ["it", "en", "fr", "pt"]) {
     const home = await read(prefix + "index.html", "utf8");
     const plates = [...home.matchAll(/<article id="([^"]+)" class="(?:exhibit-plate|cabinet-plate)[^"]*"/g)].map(m => m[1]);
     assert.equal(plates.length, projects.length + 1);
-    assert.deepEqual(plates.slice(0, 5), ["kinfolio", "door-notes", "aradu-zero", "mudeca", "theo-farm"]);
+    assert.deepEqual(plates.slice(0, 6), ["kinfolio", "door-notes", "aradu-zero", "mudeca", "theo-farm", "mycasapro"]);
     assert.ok(!home.includes("data-kf-source"));
     assert.ok(home.includes("data-proof-bench"));
     assert.equal((home.match(/class="proof-specimen"/g) || []).length, 3);
@@ -112,7 +112,7 @@ for (const lang of ["it", "en", "fr", "pt"]) {
     assert.equal(examples.length, plates.length);
     assert.ok(examples.some(url => /learn\?.*lesson=market-day/.test(url)));
     const directoryActions = new Set(actions(directory, "card-link try-source"));
-    for (const url of examples.slice(0, 5)) {
+    for (const url of examples.slice(0, 6)) {
       assert.ok(directoryActions.has(url), `Missing flagship action in directory: ${url}`);
     }
     assert.equal(directory.split('class="directory-thumbnail"').length - 1, projects.length + 1);
@@ -201,7 +201,7 @@ test("ARADU ZERO adds one feature outside the map and a localized, playable case
     assert.ok(article.includes('05:00') && article.includes('03:12'));
     assert.ok(article.includes(lang === "en" ? "1.37 ms" : "1,37 ms"));
     assert.ok(article.includes('120 Hz'));
-    for (const path of ["watch/put-me-through/", "watch/accounted-for/", "watch/already-checked-in/", "watch/shutdown/", "cast/jauro/", "cast/fadi/", "cast/nformi/"]) {
+    for (const path of ["watch/put-me-through/", "watch/accounted-for/", "watch/already-checked-in/", "watch/shutdown/", "cast/jauro/", "cast/ndongo/", "cast/nformi/"]) {
       assert.ok(article.includes(`href="${project.site}${path}"`), path);
     }
     assert.equal(project.site, "https://araduzero.com/");

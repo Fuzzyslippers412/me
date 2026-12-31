@@ -30,7 +30,7 @@ export const dualRegisterCopy = {
         },
         {
           humanTitle: "Animated series and fighting games",
-          plain: "Creating ARADU ZERO: an original animated thriller series, radio world, live Roblox fighting game, and Unreal Engine fighter.",
+          plain: "Researching at Gwintara Studios on ARADU ZERO: a 10-hero animated sci-fi thriller series, 11-station ARADU Radio and Origins 101 podcast, live Roblox fighting game, Unreal Engine PC fighter, and lookbook.",
           tech: "120 Hz cross-engine combat simulation in Unreal C++ and Roblox Luau"
         },
         {
@@ -75,9 +75,9 @@ export const dualRegisterCopy = {
         tech: "Entity resolution, primary-source citation lock, and mobile review workflow"
       },
       "door-notes": {
-        humanRole: "Black educators’ history",
-        plain: "Maps the people and schools that opened teaching careers to Black educators, separating proven history from leads that still need a source.",
-        tech: "Provenance-typed knowledge graph separating verified edges from open leads"
+        humanRole: "Black professional history",
+        plain: "Maps 22 field histories, 166 episodes, 797 sources, and 343 claims alongside Medicine and Nursing studies and D.C. training guides, keeping every trace local to your browser tab.",
+        tech: "Provenance-typed knowledge graph separating verified edges from open leads (CC BY 4.0 / MIT)"
       },
       "theo-farm": {
         humanRole: "Dairy farm planning",
@@ -91,7 +91,7 @@ export const dualRegisterCopy = {
       },
       "aradu-zero": {
         humanRole: "Animated thriller and fighting game",
-        plain: "An original animated series, radio soundtrack, live Roblox fighting experience, and PC fighter built around responsive, frame-accurate combat.",
+        plain: "Created by Gwintara Studios: a 10-hero animated series, 11-station ARADU Radio and Origins 101 podcast, live Roblox fighting game, lookbook, and Unreal Engine PC fighter in development.",
         tech: "Unreal Engine C++ and Roblox Luau with 120 Hz input-boundary telemetry and invariant suite"
       },
       home: {
@@ -130,9 +130,9 @@ export const dualRegisterCopy = {
         tech: "Applied cryptography, selective-disclosure proofs, and private transfer state"
       },
       mycasapro: {
-        humanRole: "Home repairs without oversharing",
-        plain: "Lets a homeowner invite a plumber or contractor to view one repair request and send an estimate through an expiring link, keeping other home files private.",
-        tech: "Go service, SHA-256 hashed expiring capability tokens, and scoped contractor access"
+        humanRole: "Private home register and contractor desk",
+        plain: "Keeps Home Passport rooms, systems, manuals, Home Team contacts, and repairs in local Docker storage, hiding street addresses pre-award, stripping photo EXIF, and sharing $0 expiring contractor links.",
+        tech: "Go API, PostgreSQL, Home Passport records, EXIF scrubbing, and SHA-256 expiring links"
       },
       "liga-do-povo": {
         humanRole: "Neighborhood pickup football",
@@ -213,7 +213,7 @@ export const dualRegisterCopy = {
         },
         {
           humanTitle: "Serie animata e videogiochi",
-          plain: "Creazione di ARADU ZERO: una serie thriller d’animazione originale, una radio, un gioco di combattimento su Roblox e un picchiaduro in Unreal Engine.",
+          plain: "Ricerca in Gwintara Studios su ARADU ZERO: serie thriller animata con dieci eroi, undici stazioni di ARADU Radio e il podcast Origins 101, picchiaduro live su Roblox, lookbook e gioco PC in Unreal Engine.",
           tech: "Simulazione a 120 Hz tra Unreal Engine C++ e Roblox Luau"
         },
         {
@@ -258,9 +258,9 @@ export const dualRegisterCopy = {
         tech: "Risoluzione entità, vincolo alle fonti primarie e revisione da telefono"
       },
       "door-notes": {
-        humanRole: "Storia degli insegnanti neri",
-        plain: "Ricostruisce le persone e le scuole che hanno aperto l’insegnamento ai docenti neri, separando i fatti provati dalle piste ancora da documentare.",
-        tech: "Grafo di conoscenza con provenienza che separa archi verificati e piste aperte"
+        humanRole: "Storia professionale delle persone nere",
+        plain: "Raccoglie 22 storie professionali, 166 episodi, 797 fonti e 343 affermazioni con studi su Medicina e Infermieristica e guide formative di Washington, DC, restando nella scheda del browser.",
+        tech: "Grafo di conoscenza con provenienza tra fatti provati e piste aperte (CC BY 4.0 / MIT)"
       },
       "theo-farm": {
         humanRole: "Pianificazione agricola",
@@ -274,7 +274,7 @@ export const dualRegisterCopy = {
       },
       "aradu-zero": {
         humanRole: "Serie animata e picchiaduro",
-        plain: "Una serie animata thriller originale, una radio, un gioco su Roblox e un picchiaduro per PC costruiti attorno a combattimenti precisi al fotogramma.",
+        plain: "Creato da Gwintara Studios: serie animata con dieci eroi, undici stazioni di ARADU Radio e Origins 101, gioco live su Roblox, lookbook e picchiaduro PC in Unreal Engine in sviluppo.",
         tech: "Unreal Engine C++ e Roblox Luau con telemetria input a 120 Hz e suite di invarianti"
       },
       home: {
@@ -313,9 +313,9 @@ export const dualRegisterCopy = {
         tech: "Crittografia applicata, divulgazione selettiva e stato privato"
       },
       mycasapro: {
-        humanRole: "Riparazioni di casa in sicurezza",
-        plain: "Permette di invitare un idraulico o artigiano a vedere un singolo lavoro e inviare un preventivo con un link a scadenza, tenendo privati gli altri documenti di casa.",
-        tech: "Servizio in Go, token a scadenza con hash SHA-256 e accesso circoscritto"
+        humanRole: "Registro privato di casa e banco artigiani",
+        plain: "Organizza in Docker locale stanze, impianti, manuali e squadra di casa di Home Passport, nascondendo l’indirizzo prima dell’affidamento, rimuovendo i dati EXIF e condividendo link a scadenza a 0 $.",
+        tech: "API Go, PostgreSQL, registri Home Passport, pulizia EXIF e link a scadenza SHA-256"
       },
       "liga-do-povo": {
         humanRole: "Calcio di quartiere",
@@ -403,7 +403,7 @@ export const dualRegisterCopy = {
         },
         {
           humanTitle: "Série d’animation et jeux de combat",
-          plain: "Création d’ARADU ZERO : une série thriller animée originale, une radio, un jeu de combat sur Roblox et un jeu sous Unreal Engine.",
+          plain: "Recherche chez Gwintara Studios sur ARADU ZERO : série thriller animée à dix héros, onze stations d’ARADU Radio et podcast Origins 101, jeu de combat en ligne sur Roblox, lookbook et jeu PC sous Unreal Engine.",
           tech: "Simulation de combat à 120 Hz entre Unreal Engine C++ et Roblox Luau"
         },
         {
@@ -448,9 +448,9 @@ export const dualRegisterCopy = {
         tech: "Résolution d’entités, verrou de citation primaire et révision mobile"
       },
       "door-notes": {
-        humanRole: "Histoire des enseignants noirs",
-        plain: "Retrace les personnes et les écoles qui ont ouvert l’enseignement aux professeurs noirs, en séparant clairement faits prouvés et pistes à vérifier.",
-        tech: "Graphe de connaissances typé par source distinguant faits prouvés et pistes"
+        humanRole: "Histoire professionnelle des personnes noires",
+        plain: "Rassemble 22 histoires de métiers, 166 épisodes, 797 sources et 343 affirmations avec les études Médecine et Soins infirmiers et les guides de Washington, DC, dans un onglet sans compte ni suivi.",
+        tech: "Graphe de connaissances typé par source entre faits prouvés et pistes (CC BY 4.0 / MIT)"
       },
       "theo-farm": {
         humanRole: "Planification agricole",
@@ -464,7 +464,7 @@ export const dualRegisterCopy = {
       },
       "aradu-zero": {
         humanRole: "Série animée et jeu de combat",
-        plain: "Une série thriller animée originale, une radio, un jeu Roblox en ligne et un jeu de combat PC conçus pour une précision à l’image près.",
+        plain: "Créé par Gwintara Studios : série animée à dix héros, onze stations d’ARADU Radio et Origins 101, jeu de combat en ligne sur Roblox, lookbook et jeu PC sous Unreal Engine en développement.",
         tech: "Unreal Engine C++ et Roblox Luau avec télémétrie 120 Hz et suite d’invariants"
       },
       home: {
@@ -503,9 +503,9 @@ export const dualRegisterCopy = {
         tech: "Cryptographie appliquée et preuves à divulgation sélective"
       },
       mycasapro: {
-        humanRole: "Travaux à la maison sans tout exposer",
-        plain: "Permet d’inviter un plombier ou artisan sur une seule réparation via un lien temporaire pour envoyer un devis, sans ouvrir le reste des dossiers du foyer.",
-        tech: "Service Go, jetons temporaires hachés en SHA-256 et accès cloisonné"
+        humanRole: "Registre privé de la maison et suivi artisans",
+        plain: "Conserve en Docker local pièces, équipements, manuels, Home Team et travaux via Home Passport, masque l’adresse avant attribution, efface les métadonnées EXIF et offre des liens artisans à 0 $.",
+        tech: "API Go, PostgreSQL, dossiers Home Passport, nettoyage EXIF et liens SHA-256"
       },
       "liga-do-povo": {
         humanRole: "Football de quartier",
@@ -593,7 +593,7 @@ export const dualRegisterCopy = {
         },
         {
           humanTitle: "Série de animação e jogos de luta",
-          plain: "Criação de ARADU ZERO: uma série thriller de animação original, mundo de rádio, jogo de luta no Roblox e jogo em Unreal Engine.",
+          plain: "Investigação na Gwintara Studios em ARADU ZERO: série thriller animada de dez heróis, onze estações da ARADU Radio e podcast Origins 101, jogo de luta live no Roblox, lookbook e jogo de PC em Unreal Engine.",
           tech: "Simulação de combate a 120 Hz entre Unreal Engine C++ e Roblox Luau"
         },
         {
@@ -638,9 +638,9 @@ export const dualRegisterCopy = {
         tech: "Resolução de entidades, citação primária obrigatória e revisão no telemóvel"
       },
       "door-notes": {
-        humanRole: "História dos professores negros",
-        plain: "Mapeia as pessoas e escolas que abriram o ensino a docentes negros, separando factos documentados de ligações que ainda precisam de fonte.",
-        tech: "Grafo de conhecimento com proveniência distinguindo factos e pistas"
+        humanRole: "História profissional das pessoas negras",
+        plain: "Reúne 22 histórias profissionais, 166 episódios, 797 fontes e 343 afirmações, estudos de Medicina e Enfermagem e guias de formação de Washington, DC, tudo no separador local sem conta nem rastreio.",
+        tech: "Grafo de conhecimento com proveniência entre factos e pistas (CC BY 4.0 / MIT)"
       },
       "theo-farm": {
         humanRole: "Planeamento agrícola",
@@ -654,7 +654,7 @@ export const dualRegisterCopy = {
       },
       "aradu-zero": {
         humanRole: "Série animada e jogo de luta",
-        plain: "Uma série thriller de animação original, rádio, jogo no Roblox e jogo de luta para PC criados para combates precisos ao fotograma.",
+        plain: "Criado pela Gwintara Studios: série animada de dez heróis, onze estações da ARADU Radio e Origins 101, jogo de luta live no Roblox, lookbook e jogo de PC em Unreal Engine em desenvolvimento.",
         tech: "Unreal Engine C++ e Roblox Luau com telemetria a 120 Hz e suite de invariantes"
       },
       home: {
@@ -693,9 +693,9 @@ export const dualRegisterCopy = {
         tech: "Criptografia aplicada e provas de divulgação seletiva"
       },
       mycasapro: {
-        humanRole: "Reparações em casa sem expor tudo",
-        plain: "Permite convidar um canalizador ou empreiteiro para ver um único pedido de reparação e enviar orçamento por link temporário, protegendo o resto da casa.",
-        tech: "Serviço em Go, tokens temporários com hash SHA-256 e acesso delimitado"
+        humanRole: "Registo privado da casa e balcão de obra",
+        plain: "Guarda em Docker local divisões, sistemas, manuais, Home Team e reparações com o Home Passport, oculta a morada antes da adjudicação, remove EXIF das fotos e partilha links de orçamento por 0 $.",
+        tech: "API Go, PostgreSQL, registos Home Passport, limpeza EXIF e links SHA-256"
       },
       "liga-do-povo": {
         humanRole: "Futebol de bairro",

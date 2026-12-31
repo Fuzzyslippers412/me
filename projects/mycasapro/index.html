@@ -1,54 +1,35 @@
 <!doctype html>
 <html lang="it">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MyCasaPro — Operazioni per riparazioni domestiche | Armel Tenkiang</title>
-    <meta name="description" content="MyCasaPro è il sistema di Armel Tenkiang per coordinare riparazioni domestiche, richieste private, preventivi, appuntamenti, fatture e inviti sicuri ai fornitori." />
-    <meta name="robots" content="index, follow" />
+    <title>MyCasaPro — Registro privato di casa | Armel Tenkiang</title>
+    <meta name="description" content="MyCasaPro di Armel Tenkiang è un registro domestico privato in Docker locale con Home Passport, privacy EXIF e link a scadenza a 0 $ per artigiani." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Armel Tenkiang" />
     <meta name="theme-color" content="#F2EDE2" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
     <link rel="canonical" href="https://armeltenkiang.com/projects/mycasapro/" />
     <link rel="author" href="/about/" />
+    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/projects/mycasapro/" />
     <link rel="alternate" hreflang="en" href="https://armeltenkiang.com/en/projects/mycasapro/" />
     <link rel="alternate" hreflang="fr" href="https://armeltenkiang.com/fr/projects/mycasapro/" />
     <link rel="alternate" hreflang="pt" href="https://armeltenkiang.com/pt/projects/mycasapro/" />
-    <link rel="alternate" hreflang="it" href="https://armeltenkiang.com/projects/mycasapro/" />
     <link rel="alternate" hreflang="x-default" href="https://armeltenkiang.com/en/projects/mycasapro/" />
-    <link rel="me" href="https://github.com/Fuzzyslippers412" />
-    <link rel="me" href="https://soundcloud.com/armel-tenkiang" />
-
-    <meta property="og:title" content="MyCasaPro — Operazioni per riparazioni domestiche | Armel Tenkiang" />
-    <meta property="og:description" content="MyCasaPro è il sistema di Armel Tenkiang per coordinare riparazioni domestiche, richieste private, preventivi, appuntamenti, fatture e inviti sicuri ai fornitori." />
-
-    <meta property="og:locale" content="it_IT" />
-
-    <meta property="og:locale:alternate" content="en_US" />
-
-    <meta property="og:locale:alternate" content="fr_FR" />
-
-    <meta property="og:locale:alternate" content="pt_PT" />
     <meta property="og:site_name" content="Armel Tenkiang" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:url" content="https://armeltenkiang.com/projects/mycasapro/" />
-    <meta property="og:image" content="https://armeltenkiang.com/media/editorial/social-it.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Armel Tenkiang — Informatico e ricercatore" />
-
+    <meta property="og:title" content="MyCasaPro — Registro privato di casa | Armel Tenkiang" />
+    <meta property="og:description" content="MyCasaPro di Armel Tenkiang è un registro domestico privato in Docker locale con Home Passport, privacy EXIF e link a scadenza a 0 $ per artigiani." />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:image" content="https://armeltenkiang.com/media/projects/mycasapro-home.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Sito live di MyCasaPro su www.mycasapro.com con il titolo Care for the place that is yours e i comandi di installazione locale" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MyCasaPro — Operazioni per riparazioni domestiche | Armel Tenkiang" />
-    <meta name="twitter:description" content="MyCasaPro è il sistema di Armel Tenkiang per coordinare riparazioni domestiche, richieste private, preventivi, appuntamenti, fatture e inviti sicuri ai fornitori." />
-    <meta name="twitter:image" content="https://armeltenkiang.com/media/editorial/social-it.png" />
-    <meta name="twitter:image:alt" content="Armel Tenkiang — Informatico e ricercatore" />
-
+    <meta name="twitter:title" content="MyCasaPro — Registro privato di casa | Armel Tenkiang" />
+    <meta name="twitter:description" content="MyCasaPro di Armel Tenkiang è un registro domestico privato in Docker locale con Home Passport, privacy EXIF e link a scadenza a 0 $ per artigiani." />
+    <meta name="twitter:image" content="https://armeltenkiang.com/media/projects/mycasapro-home.png" />
+    <meta name="twitter:image:alt" content="Sito live di MyCasaPro su www.mycasapro.com con il titolo Care for the place that is yours e i comandi di installazione locale" />
     <link rel="preload" href="/fonts/satoshi-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -56,6 +37,14 @@
     <link rel="stylesheet" href="/styles/editorial-shell.css?v=18" />
     <link rel="stylesheet" href="/styles/illustrated-shell.css?v=18" />
     <link rel="stylesheet" href="/styles/illustrated-studies.css?v=18" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/atom+xml" title="Armel Tenkiang — Technical Notes" href="/feed.xml" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,9 +53,9 @@
       "@type": "WebPage",
       "@id": "https://armeltenkiang.com/projects/mycasapro/#webpage",
       "url": "https://armeltenkiang.com/projects/mycasapro/",
-      "name": "MyCasaPro — Operazioni per riparazioni domestiche | Armel Tenkiang",
-      "description": "MyCasaPro è il sistema di Armel Tenkiang per coordinare riparazioni domestiche, richieste private, preventivi, appuntamenti, fatture e inviti sicuri ai fornitori.",
-      "dateModified": "2026-09-06",
+      "name": "MyCasaPro — Registro privato di casa | Armel Tenkiang",
+      "description": "MyCasaPro di Armel Tenkiang è un registro domestico privato in Docker locale con Home Passport, privacy EXIF e link a scadenza a 0 $ per artigiani.",
+      "dateModified": "2026-12-31",
       "inLanguage": "it",
       "isPartOf": {
         "@id": "https://armeltenkiang.com/#website"
@@ -79,18 +68,21 @@
       },
       "breadcrumb": {
         "@id": "https://armeltenkiang.com/projects/mycasapro/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://armeltenkiang.com/projects/mycasapro/#product-image"
       }
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://armeltenkiang.com/#project-mycasapro",
       "name": "MyCasaPro",
-      "disambiguatingDescription": "Private Home-Repair Operations",
-      "url": "https://mycasapro.com",
+      "disambiguatingDescription": "Private Home Register",
+      "url": "https://www.mycasapro.com/",
       "applicationCategory": "SoftwareApplication",
       "operatingSystem": "Web",
-      "description": "MyCasaPro è il sistema di Armel Tenkiang per coordinare riparazioni domestiche, richieste private, preventivi, appuntamenti, fatture e inviti sicuri ai fornitori.",
-      "dateModified": "2026-09-06",
+      "description": "MyCasaPro di Armel Tenkiang è un registro domestico privato in Docker locale con Home Passport, privacy EXIF e link a scadenza a 0 $ per artigiani.",
+      "dateModified": "2026-12-31",
       "author": {
         "@id": "https://armeltenkiang.com/#person"
       },
@@ -99,6 +91,9 @@
       },
       "mainEntityOfPage": {
         "@id": "https://armeltenkiang.com/projects/mycasapro/#webpage"
+      },
+      "screenshot": {
+        "@id": "https://armeltenkiang.com/projects/mycasapro/#product-image"
       },
       "subjectOf": [
         {
@@ -124,7 +119,15 @@
           }
         }
       ],
-      "sameAs": "https://mycasapro.com"
+      "sameAs": "https://www.mycasapro.com/"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://armeltenkiang.com/projects/mycasapro/#product-image",
+      "contentUrl": "https://armeltenkiang.com/media/projects/mycasapro-home.png",
+      "width": 1280,
+      "height": 800,
+      "caption": "Sito live su www.mycasapro.com: registro privato di casa con installazione Docker locale per macOS, Linux e Windows."
     },
     {
       "@type": "Person",
@@ -192,10 +195,9 @@
   ]
 }
     </script>
-</head>
+  </head>
   <body class="project-page project-mycasapro">
     <a class="skip-link" href="#main-content">Vai al contenuto</a>
-
     <header class="site-header">
       <a class="logo" href="/" aria-label="Armel Tenkiang — Home"><img src="/favicon.svg" width="38" height="38" alt="" /><span>Armel Tenkiang</span></a>
       <!-- river:menu:start -->
@@ -217,86 +219,47 @@
         <a href="/about/">Profilo</a>
       </nav>
       <details class="atlas-locales"><summary aria-label="Lingua">IT</summary><div class="lang-switch" aria-label="Lingua">
+        <a class="active" aria-current="page" href="https://armeltenkiang.com/projects/mycasapro/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
         <a href="https://armeltenkiang.com/en/projects/mycasapro/" lang="en" hreflang="en" aria-label="English (EN)" title="English">EN</a>
         <a href="https://armeltenkiang.com/fr/projects/mycasapro/" lang="fr" hreflang="fr" aria-label="Français (FR)" title="Français">FR</a>
         <a href="https://armeltenkiang.com/pt/projects/mycasapro/" lang="pt" hreflang="pt" aria-label="Português (PT)" title="Português">PT</a>
-        <a class="active" aria-current="page" href="https://armeltenkiang.com/projects/mycasapro/" lang="it" hreflang="it" aria-label="Italiano (IT)" title="Italiano">IT</a>
       </div></details>
 <!-- river:control:start -->
 <div class="motion-preferences"><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Flusso: Animazione disattivata" data-motion-label="Flusso" data-motion-on="Animazione attiva" data-motion-off="Animazione disattivata" data-motion-reduced="Movimento ridotto" hidden>Flusso</button></div>
 <!-- river:control:end -->
     </header>
-
     <main id="main-content" class="page"><!-- presentation:cover-open:start --><div class="atlas-cover"><div class="atlas-heading" data-study="mycasapro"><!-- presentation:cover-open:end -->
       <nav class="breadcrumbs" aria-label="Percorso"><a href="/">Armel Tenkiang</a><span aria-hidden="true">/</span><a href="/projects/">Progetti</a><span aria-hidden="true">/</span><span aria-current="page">MyCasaPro</span></nav>
       <span class="eyebrow">Progetto</span>
-      <h1>MyCasaPro</h1><!-- presentation:cover-title:start --><p class="atlas-intro">Una riparazione in casa, dalla prima richiesta alla fattura.</p><!-- presentation:cover-title:end -->
-      <div class="page-meta">
-        <span>Operazioni di riparazione</span>
-        <span>Accesso sicuro ai fornitori</span>
-        <span>In laboratorio</span>
-        <span class="page-updated">Aggiornato <time datetime="2026-09-06">6 set 2026</time></span>
-      </div>
+      <h1>MyCasaPro</h1><!-- presentation:cover-title:start --><p class="atlas-intro">Prenditi cura del luogo che è tuo: un registro domestico privato dalla prima riparazione a Home Passport.</p><!-- presentation:cover-title:end -->
+      <div class="page-meta"><span>Online</span>
+        <span class="page-updated">Aggiornato <time datetime="2026-12-31">31 dic 2026</time></span></div>
       <p class="page-byline">Progetto di <a href="/about/" rel="author">Armel Tenkiang</a>.</p>
-
-      <div class="cta">
-        <a class="button" href="https://mycasapro.com" target="_blank" rel="noopener">Visita MyCasaPro</a>
-        <a class="link" href="/projects/">Progetti</a>
-      </div><!-- presentation:cover-close:start --></div><div class="atlas-visual"><svg class="study-print" viewBox="0 0 480 300" aria-hidden="true" focusable="false"><defs>
-  <pattern id="mycasapro-roof" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0v5" stroke="#7ea3ac"/></pattern>
-  <pattern id="mycasapro-grid" width="21" height="21" patternUnits="userSpaceOnUse">
-    <path d="M0 21V0h21" fill="none" stroke="#a2c2c7" stroke-width=".75"/>
-  </pattern>
-  <pattern id="mycasapro-siding" width="3" height="7" patternUnits="userSpaceOnUse">
-    <path d="M0 1h3" stroke="#acc4b9"/>
-  </pattern>
-  <g id="mycasapro-pane" stroke="#f4e6c6">
-    <path d="M0 0h27v44H0Z" fill="#254961" stroke-width="2"/>
-    <path d="M-4 46h35M-2-3h31M13.5 0v44M0 21h27M0 24h27"/>
-  </g>
-  <g id="mycasapro-rule" stroke="#52391f" stroke-width="2">
-    <rect x="-14" y="-15" width="251" height="30" rx="10" fill="#f4cd77"/>
-    <path d="M-11 9h241" stroke="#d89548" stroke-width="5"/>
-    <path d="M11-14v12M16-14v6M21-14v6M26-14v6M31-14v6M36-14v12M41-14v6M46-14v6M51-14v6M56-14v6M61-14v12M66-14v6M71-14v6M76-14v6M81-14v6M86-14v12M91-14v6M96-14v6M101-14v6M106-14v6M111-14v12M116-14v6M121-14v6M126-14v6M131-14v6M136-14v12M141-14v6M146-14v6M151-14v6M156-14v6M161-14v12M166-14v6M171-14v6M176-14v6M181-14v6M186-14v12M191-14v6M196-14v6M201-14v6M206-14v6M211-14v12" stroke-width="1.5"/>
-    <path d="M20 4h183" stroke="#ab4c26"/>
-    <circle cx="222" r="7" fill="#b2763f"/>
-    <circle r="8" fill="#d7ac62"/>
-    <circle r="3" fill="#513727" stroke="none"/>
-  </g>
-</defs>
-<rect width="480" height="300" fill="#315d79"/>
-<rect width="480" height="300" fill="url(#mycasapro-grid)" opacity=".6"/>
-<g transform="translate(22 18)" stroke="#a9c6c5" stroke-width="1" fill="none">
-  <path d="M-22 204h389M3 209h320M19 0v236M306 0v232M136-18v237M-22 45h363M-22 131h390M161 75h196" stroke-dasharray="8 5"/>
-  <path d="M7 16h307M19 4v22m-5-5 10-10m107 10 10-10m-5-7v22m170-22v22m-5-5 10-10M0 35v181M-5 50l10-10m-10 96 10-10m-10 83 10-10M-14 45h26m-26 86h26m-26 73h26"/>
-  <g stroke="#f5e5bf" stroke-width="2" stroke-linejoin="round">
-    <path d="M248 66V36h18v50m-21-50h24v-4h-24Z" fill="#315d79"/>
-    <path d="M20 130h286v74H20Z" fill="url(#mycasapro-siding)"/>
-    <path d="M20 130 68 75h197l44 55Z" fill="url(#mycasapro-roof)"/>
-    <path d="M15 131h302l-5 5H17Z" fill="#315d79"/>
-    <path d="M72 115 136 54l64 61v89H72Z" fill="#315d79"/>
-    <path d="M72 115 136 54l64 61v89H72Z" fill="url(#mycasapro-siding)"/>
-    <path d="m59 116 77-75 78 75-5 5-73-69-73 69Z" fill="#f5e5bf"/>
-    <circle cx="136" cy="91" r="13" fill="#24485d"/>
-    <path d="M123 91h26m-13-13v26"/>
-    <path d="M84 131v73m108-73v73M114 200v-64h44v64" stroke-width="3"/>
-    <path d="M119 199v-59h34v59M124 145h24v21h-24Zm0 27h24v21h-24Z" fill="#24485d"/>
-    <path d="M126 176h2m-20 29v-5h56v5m-61 5v-5h66v5m-72 5v-5h78v5Z" fill="#315d79"/>
-    <path d="M12 204h93m63 0h152"/>
-  </g>
-  <use href="#mycasapro-pane" x="33" y="147"/>
-  <use href="#mycasapro-pane" x="212" y="147"/>
-  <use href="#mycasapro-pane" x="260" y="147"/>
-  <path d="M20 219v18m52-18v18m128-18v18M306 219v18M11 228h307M14 233l10-10m43 10 10-10m118 10 10-10m96 10 10-10"/>
-</g>
-<path d="m394 45 28 5-80 190-225 49-13-27 205-43Z" fill="#183c53" opacity=".7"/>
-<use href="#mycasapro-rule" transform="translate(333 236) rotate(-67)"/>
-<use href="#mycasapro-rule" transform="translate(333 236) rotate(171)"/></svg></div></div><!-- presentation:cover-close:end -->
+      <div class="cta"><a class="link" href="https://www.mycasapro.com/" target="_blank" rel="noopener">Sito del progetto</a>
+          <a class="link" href="https://github.com/Fuzzyslippers412/Mycasapro" target="_blank" rel="noopener">Repository pubblico</a>
+          <a class="link" href="https://github.com/Fuzzyslippers412/Mycasapro#run-locally" target="_blank" rel="noopener">Installazione Docker locale</a><a class="link" href="/projects/">Tutti i progetti</a></div><!-- presentation:cover-close:start --></div><div class="atlas-visual"><svg class="four-art" viewBox="0 0 320 206" role="img" aria-label="Disegno illustrato di una casa con stanze, scheda registro e pass a scadenza per l’artigiano." preserveAspectRatio="xMidYMid slice"><defs><pattern id="mcp-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0h14" fill="none" stroke="#d5cfc2" stroke-width=".75"/></pattern></defs>
+            <rect width="320" height="206" fill="#f1eee7"/><rect width="320" height="206" fill="url(#mcp-grid)"/>
+            <g transform="translate(24 30)" stroke="#284235" stroke-width="1.8" stroke-linejoin="round" fill="none">
+              <path d="M12 68 78 18l66 50v72H12z" fill="#fbfaf6"/>
+              <path d="M2 71 78 12l76 59" stroke="#365747" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="61" y="96" width="34" height="44" fill="#365747"/>
+              <rect x="28" y="84" width="22" height="22" fill="#e7e2d7"/>
+              <rect x="106" y="84" width="22" height="22" fill="#e7e2d7"/>
+              <path d="M12 140h132"/>
+            </g>
+            <g transform="translate(178 28)">
+              <rect width="120" height="144" fill="#fbfaf6" stroke="#284235" stroke-width="1.5"/>
+              <rect x="8" y="8" width="104" height="128" fill="none" stroke="#ccc6b9" stroke-width=".9"/>
+              <text x="16" y="27" font-size="8.5" letter-spacing="1.2" class="four-art-mono" fill="#365747">REGISTRO CASA</text>
+              <path d="M16 35h88" stroke="#365747" stroke-width="1.2"/>
+              <path d="M16 52h84M16 64h64M16 82h84M16 94h54" stroke="#7a756b" stroke-width="1.2"/>
+              <rect x="16" y="108" width="88" height="20" fill="#365747"/>
+              <text x="60" y="121" text-anchor="middle" font-size="8.5" letter-spacing="1" class="four-art-mono" fill="#f1eee7">127.0.0.1</text>
+            </g></svg></div></div><!-- presentation:cover-close:end -->
 <section class="page-section" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end -->
-        <p>Sistema privato per riparazioni domestiche: richieste, allegati protetti, preventivi, appuntamenti, fatture e inviti a scadenza per i fornitori.</p>
-      </section>
+        <!-- river:heritage:start --><svg class="heritage-mark" data-weave="confluence" viewBox="0 0 146 24" fill="none" aria-hidden="true" focusable="false"><g class="weave-lattice" transform="translate(0 0)"><path d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/><path class="weave-light" pathLength="128" d="M2 12L12 3L22 12L12 21ZM22 12L32 3L42 12L32 21ZM42 12L52 3L62 12L52 21Z"/></g><path class="weave-join" d="M68 12H76"/><g class="weave-bands" transform="translate(82 0)"><path d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/><path class="weave-light" pathLength="128" d="M2 5H16L22 9L28 5H62M2 12H36L42 16L48 12H62M2 19H12L18 15L24 19H62"/></g></svg><!-- river:heritage:end --><p>Un registro domestico privato e un banco operativo utilizzabile con una mano per gli artigiani. Home Passport organizza stanze, impianti, manuali e la squadra di casa in Docker locale, mentre l’indirizzo nascosto prima dell’affidamento, la rimozione EXIF e i link ospiti a scadenza da 0 $ proteggono i dati di casa.</p></section>
+<figure class="project-media project-media--case-study" data-project-media="mycasapro"><a href="https://www.mycasapro.com/" target="_blank" rel="noopener" aria-label="Sito live su www.mycasapro.com: registro privato di casa con installazione Docker locale per macOS, Linux e Windows."><img src="/media/projects/mycasapro-home.png" width="1280" height="800" alt="Sito live di MyCasaPro su www.mycasapro.com con il titolo Care for the place that is yours e i comandi di installazione locale" loading="lazy" decoding="async" /></a><figcaption>Sito live su www.mycasapro.com: registro privato di casa con installazione Docker locale per macOS, Linux e Windows.</figcaption></figure>
 <!-- presentation:diagram:start -->
 <figure class="boundary-figure" aria-labelledby="invitation-boundary">
           <figcaption id="invitation-boundary">Accesso per invito</figcaption>
@@ -310,53 +273,43 @@
 <!-- presentation:diagram:end -->
 <!-- presentation:contents:start -->
       <details class="contents-disclosure"><summary>In questa pagina</summary><nav class="page-contents" aria-label="In questa pagina">
-        <ol><li><a href="#section-1">Uso</a></li><li><a href="#section-2">Sistema</a></li><li><a href="#section-3">Integrazione con Galidima</a></li><li><a href="#section-4">Quadro tecnico</a></li><li><a href="#section-5">Note di programmazione</a></li><li><a href="#section-6">Stato attuale</a></li><li><a href="#section-7">Ricerca collegata</a></li></ol>
+        <ol><li><a href="#section-1">Home Passport e banco artigiani</a></li><li><a href="#section-2">Privacy prima dell’affidamento e link a 0 $</a></li><li><a href="#section-3">Proprietà locale in Docker e confini attuali</a></li><li><a href="#section-4">Integrazione con Galidima</a></li><li><a href="#section-5">Quadro tecnico</a></li><li><a href="#section-6">Note di programmazione</a></li><li><a href="#section-7">Stato attuale</a></li><li><a href="#section-8">Ricerca collegata</a></li></ol>
       </nav></details>
 <!-- presentation:contents:end -->
       <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-1">Uso</h2>
-        <ul>
-          <li>I proprietari creano schede immobiliari private e richieste con foto o PDF.</li>
-          <li>I fornitori ricevono richieste, inviano preventivi dettagliati, pianificano il lavoro, scambiano messaggi ed emettono fatture.</li>
-          <li>Un fornitore senza account può consultare una sola riparazione e inviare un preventivo tramite un invito a scadenza.</li>
-        </ul>
-      </section>
-      <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-2">Sistema</h2>
-        <ul>
-          <li>Sessioni HTTP-only e autorizzazioni per ruolo separano l’accesso di proprietari, fornitori e ospiti.</li>
-          <li>Gli allegati privati passano da route API autorizzate, non da URL pubblici.</li>
-          <li>I link ospite usano token casuali da 256 bit; nel database resta solo l’hash SHA-256 e ogni link scade o può essere revocato.</li>
-          <li>Gli inviti email vengono registrati in un outbox PostgreSQL prima dell’invio SMTP, con lock, tentativi limitati e stato di consegna.</li>
-          <li>Lo stesso codice supporta un appliance privato limitato a localhost e una base documentata per il deploy su un singolo server.</li>
-        </ul>
-      </section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-1">Home Passport e banco artigiani</h2><p>MyCasaPro conserva la storia della casa in un unico registro privato invece di disperderla tra messaggi e cartelle. Con Home Passport ogni immobile tiene insieme stanze, impianti con marca, modello e garanzia, manuali in PDF e la propria squadra di casa di professionisti di fiducia.</p>
+<p>Sul lato operativo, l’interfaccia pensata per l’uso con una mano segue l’intero lavoro: richieste di riparazione, preventivi dettagliati, proposte di visita confermate dal proprietario, avvio lavori, varianti approvate, consegna finale con prove fotografiche, garanzie e fatture.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-2">Privacy prima dell’affidamento e link a 0 $</h2><p>L’indirizzo esatto dell’abitazione e gli allegati privati restano riservati finché il proprietario non assegna il lavoro. Quando vengono caricate fotografie da telefono, il server rimuove i metadati EXIF e GPS prima di archiviare i file dietro rotte API autorizzate.</p>
+<p>Un artigiano senza account può aprire una singola richiesta e inviare un preventivo dettagliato a 0 $ tramite un link casuale a 256 bit, revocabile e a scadenza, salvato nel database solo come hash SHA-256. Gli inviti email passano da una outbox PostgreSQL con tentativi controllati e stato visibile.</p></section>
+<section class="page-section" data-river-section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-3">Proprietà locale in Docker e confini attuali</h2><p>Il sito pubblico www.mycasapro.com distribuisce un’installazione locale con un solo comando per macOS, Linux e Windows. Lo stack gira su 127.0.0.1 con volumi Docker durevoli per PostgreSQL e allegati, un tunnel Cloudflare opzionale per aprire i link dal telefono e una configurazione documentata per server Linux singolo.</p>
+<p>Il codice Stripe Connect e le funzioni di marketplace aperto restano disattivati per impostazione predefinita e non sono attivi in produzione. Anche un servizio cloud ospitato multi-utente non è pubblico.</p></section>
 <!-- expertise:galidima:project-mycasapro:start -->
       <section class="page-section expertise-integration" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-3">Integrazione con Galidima</h2>
+        <h2 id="section-4">Integrazione con Galidima</h2>
         <p>MyCasaPro non ha ancora un connettore attivo con Galidima. Il confine previsto è una proiezione revocabile e in sola lettura di progetti, fornitori e preventivi, così l’applicazione resta l’unica fonte di verità.</p>
         <p class="research-links"><a class="card-link" href="/research/galidima/">Nota tecnica su Galidima</a></p>
       </section>
 <!-- expertise:galidima:project-mycasapro:end -->
-<!-- project-evidence:mycasapro:start -->
+
+      <!-- project-evidence:mycasapro:start -->
       <section class="page-section project-evidence" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-4">Quadro tecnico</h2>
+        <h2 id="section-5">Quadro tecnico</h2>
         <dl class="project-evidence-grid">
           <div>
             <dt>Vincolo</dt>
-            <dd>Un flusso di riparazione unisce dati immobiliari privati, allegati e collaboratori che possono non avere un account. L’accesso deve restringersi senza interrompere stime, appuntamenti e approvazioni.</dd>
+            <dd>La gestione di una casa unisce stanze, impianti, manuali, foto e artigiani che spesso non hanno un account. L’accesso deve restare circoscritto senza interrompere preventivi, visite e approvazioni.</dd>
           </div>
           <div>
             <dt>Confine</dt>
-            <dd>L’API Go gestisce autorizzazione, persistenza PostgreSQL e allegati privati. I link per fornitori sono revocabili, scadono e conservano nel database solo l’hash del token.</dd>
+            <dd>L’API Go controlla sessioni HTTP-only, Home Passport su PostgreSQL, rimozione dei metadati EXIF e allegati privati. Prima dell’affidamento l’indirizzo resta nascosto e i link ospiti da 0 $ salvano solo l’hash SHA-256.</dd>
           </div>
           <div>
             <dt>Verifica</dt>
-            <dd>La creazione dell’invito e la coda email vengono registrate insieme. Un worker con lock, tentativi limitati e stato di consegna evita che un guasto SMTP perda l’accesso del fornitore.</dd>
+            <dd>La creazione dell’invito e la coda email vengono salvate insieme su PostgreSQL. Un worker con lock, tentativi limitati e stato di consegna evita che un guasto SMTP faccia perdere l’accesso all’artigiano.</dd>
           </div>
         </dl>
         <p class="research-links"><a class="card-link" href="/it/updates/2026-07-mycasapro-durable-invitations/">Nota su inviti e consegna</a></p>
@@ -364,21 +317,18 @@
 <!-- project-evidence:mycasapro:end -->
       <section class="page-section project-programming-notes" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-5">Note di programmazione</h2>
+        <h2 id="section-6">Note di programmazione</h2>
         <ul class="project-update-list">
           <li><time datetime="2026-07-29">29 lug 2026</time><a href="/it/updates/2026-07-mycasapro-durable-invitations/" hreflang="it">Link privati per fornitori con consegna email durevole</a></li>
           <li><time datetime="2026-02-23">23 feb 2026</time><a href="/it/updates/2026-02-mycasapro-proof-layer/" hreflang="it">Esperimento Alpha 5 archiviato su prove e regolamento</a></li>
         </ul>
       </section>
 <section class="page-section" data-river-section>
-        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-  <h2 id="section-6">Stato attuale</h2>
-  <p>In laboratorio. Il flusso proprietario-fornitore, gli allegati privati, i preventivi senza account, l’appliance locale e la base di deploy su singolo server sono implementati. Un lancio più ampio richiede ancora monitoraggio esterno, prove di recupero off-server, controlli antiabuso, storage privato scalabile e integrazione con un provider di pagamento reale.</p>
-</section>
+        <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg><h2 id="section-7">Stato attuale</h2><p>Online su www.mycasapro.com come registro domestico privato in Docker locale con Home Passport, pulizia EXIF, privacy dell’indirizzo prima dell’affidamento e link ospiti a 0 $. I pagamenti Stripe Connect, il marketplace aperto e l’hosting cloud multi-utente restano spenti e non sono attivi.</p></section>
 <!-- presentation:related:start -->
       <section class="page-section related-research" data-river-section>
         <svg class="river-thread" data-river-kind="article" viewBox="0 0 100 360" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><g class="river-atmosphere"><path class="river-wash" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/></g><path class="river-bank river-bank-far" d="M43 0C43 60 29 70 29 120S57 190 57 240 43 300 43 360"/><path class="river-bank river-bank-near" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-bank river-bank-fine" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/><path class="river-current river-current-sheen" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-main" d="M50 0C50 60 36 70 36 120S64 190 64 240 50 300 50 360"/><path class="river-current river-current-echo" d="M57 0C57 60 43 70 43 120S71 190 71 240 57 300 57 360"/></svg>
-        <h2 id="section-7">Ricerca collegata</h2>
+        <h2 id="section-8">Ricerca collegata</h2>
         <p><a href="/research/#local-state">Stato local-first e recupero</a></p>
       </section>
 <!-- presentation:related:end --><!-- presentation:study-nav:start --><nav class="study-nav" aria-label="Tutti i progetti">
@@ -424,7 +374,6 @@
         </a>
       </nav><!-- presentation:study-nav:end -->
     </main>
-
     <footer class="site-footer">
       <div class="footer-signature">
         <a href="/">Armel Tenkiang</a>

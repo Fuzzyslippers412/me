@@ -521,7 +521,7 @@
       "site": "https://doornotes.org/",
       "siteVerified": true,
       "status": "Live",
-      "modified": "2026-12-11",
+      "modified": "2026-12-31",
       "identity": {
         "descriptor": "Black Professional History",
         "repositoryDescription": "Sourced Black professional history and career discovery with explicit evidence gaps.",
@@ -529,10 +529,10 @@
         "repository": "Fuzzyslippers412/pipeline-map-open"
       },
       "summary": {
-        "it": "Uno strumento per seguire le persone, le istituzioni e le decisioni che hanno aperto opportunità professionali ai lavoratori neri, distinguendo la storia documentata dai collegamenti ancora irrisolti.",
-        "en": "A research tool for tracing the people, institutions and decisions that opened professional opportunities for Black workers, while separating documented history from unresolved connections.",
-        "fr": "Un outil pour suivre les personnes, institutions et décisions qui ont ouvert des possibilités professionnelles aux travailleurs noirs, en séparant l’histoire documentée des liens non résolus.",
-        "pt": "Uma ferramenta para seguir as pessoas, instituições e decisões que abriram oportunidades profissionais a trabalhadores negros, separando história documentada de ligações por resolver."
+        "it": "Guida sul campo alla storia professionale delle persone nere: 22 storie di mestieri, 166 episodi, 797 fonti unificate e 343 affermazioni con studi su Medicina e Infermieristica, guide formative di Washington, DC e traccia locale nella scheda senza account né tracciamento.",
+        "en": "A public field guide to Black professional history covering 22 field histories, 166 episodes, 797 unified sources, and 343 claims, alongside Medicine and Nursing studies, D.C. Electrician and PCT training guides, and tab-local traces with no accounts or tracking.",
+        "fr": "Guide de terrain sur l’histoire professionnelle des personnes noires : 22 histoires de métiers, 166 épisodes, 797 sources unifiées et 343 affirmations, avec études Médecine et Soins infirmiers, guides de formation de Washington, DC et recherche locale dans l’onglet sans compte ni suivi.",
+        "pt": "Guia de campo sobre a história profissional das pessoas negras com 22 histórias de profissões, 166 episódios, 797 fontes unificadas e 343 afirmações, estudos de Medicina e Enfermagem, guias de formação em Washington, DC e pesquisa local no separador sem conta nem rastreio."
       },
       "media": {
         "src": "/media/projects/door-notes-atlanta-teacher.png",
@@ -563,6 +563,24 @@
           }
         },
         {
+          "url": "https://doornotes.org/sources/",
+          "labels": {
+            "it": "Registro di 797 fonti",
+            "en": "797-source register",
+            "fr": "Registre de 797 sources",
+            "pt": "Registo de 797 fontes"
+          }
+        },
+        {
+          "url": "https://doornotes.org/claims/",
+          "labels": {
+            "it": "Registro di 343 affermazioni",
+            "en": "343-claim register",
+            "fr": "Registre de 343 affirmations",
+            "pt": "Registo de 343 afirmações"
+          }
+        },
+        {
           "url": "https://doornotes.org/p/k12-teacher/?example=1#path-preview",
           "labels": {
             "it": "Esempio: insegnante di Atlanta",
@@ -583,29 +601,29 @@
         {
           "url": "https://github.com/Fuzzyslippers412/pipeline-map-open",
           "labels": {
-            "it": "Repository pubblico",
-            "en": "Public repository",
-            "fr": "Dépôt public",
-            "pt": "Repositório público"
+            "it": "Repository pubblico (MIT / CC BY 4.0)",
+            "en": "Public repository (MIT / CC BY 4.0)",
+            "fr": "Dépôt public (MIT / CC BY 4.0)",
+            "pt": "Repositório público (MIT / CC BY 4.0)"
           }
         }
       ],
       "seo": {
         "it": {
           "title": "Door Notes — Storia professionale nera | Armel Tenkiang",
-          "description": "Door Notes di Armel Tenkiang segue persone e istituzioni che hanno aperto opportunità ai lavoratori neri, con fonti e lacune esplicite."
+          "description": "Door Notes di Armel Tenkiang raccoglie 22 storie professionali, 166 episodi, 797 fonti e 343 affermazioni con studi su Medicina, Infermieristica e guide DC."
         },
         "en": {
           "title": "Door Notes — Black Professional History | Armel Tenkiang",
-          "description": "Door Notes by Armel Tenkiang traces people and institutions that opened opportunities for Black workers, with documented sources and explicit gaps."
+          "description": "Door Notes by Armel Tenkiang maps 22 Black field histories, 166 episodes, 797 sources, and 343 claims with Medicine, Nursing, and D.C. training guides."
         },
         "fr": {
           "title": "Door Notes — Histoire professionnelle noire | Armel Tenkiang",
-          "description": "Door Notes, par Armel Tenkiang, suit les personnes et institutions qui ont ouvert des possibilités aux travailleurs noirs, avec sources et lacunes."
+          "description": "Door Notes par Armel Tenkiang rassemble 22 histoires de métiers, 166 épisodes, 797 sources et 343 affirmations avec études médicales et guides de Washington."
         },
         "pt": {
           "title": "Door Notes — História profissional negra | Armel Tenkiang",
-          "description": "Door Notes, de Armel Tenkiang, segue pessoas e instituições que abriram oportunidades a trabalhadores negros, com fontes e lacunas explícitas."
+          "description": "Door Notes por Armel Tenkiang reúne 22 histórias profissionais, 166 episódios, 797 fontes e 343 afirmações com estudos de Medicina, Enfermagem e guias de DC."
         }
       },
       "caseStudy": {
@@ -686,78 +704,106 @@
         "it": {
           "sections": [
             {
-              "heading": "Un percorso professionale documentato",
+              "heading": "Ventidue storie professionali e prove verificabili",
               "paragraphs": [
-                "Door Notes ricostruisce le persone, le istituzioni e le decisioni che hanno aperto l’accesso a una professione, allegando a ogni passaggio le fonti che lo sostengono.",
-                "Nell’esempio pubblico sugli insegnanti di Atlanta distinguo gli episodi documentati dai collegamenti ancora privi di fonte, lasciando visibile ogni lacuna invece di riempirla per congettura."
+                "Door Notes raccoglie 22 storie professionali, 166 episodi storici, 797 registri di fonti unificati e 343 affermazioni collegabili direttamente. Ogni voce separa le persone, le istituzioni e le decisioni documentate dai legami che restano privi di fonte primaria.",
+                "Nell’esempio pubblico dell’insegnante di Atlanta, i fatti verificati e le lacune ancora aperte appaiono distinti sulla stessa pagina invece di essere collegati per ipotesi."
               ]
             },
             {
-              "heading": "Condivisione senza dati personali",
+              "heading": "Studi istituzionali e guide formative di Washington, DC",
               "paragraphs": [
-                "Gli esempi pubblici e i link condivisibili includono solo input pubblici. Gli appunti e le ricerche personali restano nel browser di chi legge.",
-                "I percorsi storici si leggono direttamente come testo e citazioni; filtri e mappe aiutano a esplorarli senza nascondere le fonti."
+                "Il sito include studi istituzionali dedicati a Medicina e Infermieristica, che mettono in relazione formazione, autorità e accesso professionale, insieme a guide pratiche di Washington, DC per elettricisti e tecnici di assistenza ai pazienti (PCT).",
+                "La mappa delle carriere, i registri delle fonti e delle affermazioni e le schede dei luoghi di lavoro condividono gli stessi identificatori verificati."
+              ]
+            },
+            {
+              "heading": "Traccia locale nella scheda e licenze aperte",
+              "paragraphs": [
+                "Door Notes non richiede account, non imposta cookie propri e non raccoglie analisi sui visitatori. La ricerca del titolo e del luogo di lavoro gira localmente nella scheda del browser e si cancella alla chiusura; solo le ricerche esplicite nei registri pubblici interrogano il servizio esterno.",
+                "Il codice applicativo e i loader sono rilasciati con licenza MIT, mentre la compilazione editoriale originale adotta la licenza CC BY 4.0."
               ]
             }
           ],
-          "status": "Attivo su doornotes.org. Gli esempi pubblici documentano percorsi storici citati e mostrano esplicitamente dove mancano fonti."
+          "status": "Online su doornotes.org con 22 storie professionali, 166 episodi, 797 fonti unificate, 343 affermazioni, studi su Medicina e Infermieristica e guide formative DC per elettricisti e PCT. Codice MIT e contenuti editoriali CC BY 4.0."
         },
         "en": {
           "sections": [
             {
-              "heading": "A documented career path",
+              "heading": "Twenty-two field histories and unified evidence",
               "paragraphs": [
-                "Door Notes traces the people, institutions and decisions that expanded access to a profession, attaching the supporting sources to every step.",
-                "In the public Atlanta teacher example, I separate documented episodes from connections that still lack a primary source, leaving each gap visible rather than bridging it by guesswork."
+                "Door Notes tracks 22 field histories, 166 historical episodes, 797 unified source records, and 343 linkable claims. Every record separates documented people, institutions, and decisions from workplace connections that still lack a primary source.",
+                "In the public Atlanta teacher example, verified episodes and open gaps stay visibly distinct on the page rather than being bridged by guesswork."
               ]
             },
             {
-              "heading": "Sharing without personal inputs",
+              "heading": "Institutional studies and D.C. training guides",
               "paragraphs": [
-                "Public examples and shareable links carry only public inputs. Personal research notes stay local to the reader’s browser tab.",
-                "Documented histories remain readable directly alongside their citations; filters and maps aid exploration without hiding the underlying record."
+                "Alongside the profession index, the live site publishes institutional studies for Medicine and Nursing and practical Washington, D.C. training guides for Electrician and Patient Care Technician (PCT) routes.",
+                "The career map, source register, claims register, and workplace records all draw from the same verified relational export."
+              ]
+            },
+            {
+              "heading": "Tab-local privacy and open licensing",
+              "paragraphs": [
+                "Door Notes has no accounts, sets no cookies of its own, and collects no visitor analytics. Job-title and workplace matching runs locally inside the reader’s browser tab and clears when the tab closes; outside public-record lookups fire only on explicit click.",
+                "Application code and data loaders are released under the MIT license, and the original editorial compilation is published under CC BY 4.0."
               ]
             }
           ],
-          "status": "Live at doornotes.org. Public examples combine cited historical paths with explicit markers where supporting sources are still missing."
+          "status": "Live at doornotes.org with 22 field histories, 166 episodes, 797 unified sources, 343 claims, Medicine and Nursing studies, and D.C. Electrician and PCT training guides. Tab-local trace with no accounts or tracking; MIT code and CC BY 4.0 editorial compilation."
         },
         "fr": {
           "sections": [
             {
-              "heading": "Un parcours professionnel documenté",
+              "heading": "Vingt-deux histoires de métiers et preuves unifiées",
               "paragraphs": [
-                "Door Notes retrace les personnes, les institutions et les décisions qui ont ouvert l’accès à un métier, en joignant les sources à chaque étape.",
-                "Dans l’exemple public sur les enseignants d’Atlanta, je sépare les épisodes documentés des liens encore dépourvus de source primaire, en laissant chaque lacune visible plutôt que de la combler par conjecture."
+                "Door Notes réunit 22 histoires de métiers, 166 épisodes historiques, 797 fiches de sources unifiées et 343 affirmations dotées de liens stables. Chaque fiche distingue les faits documentés des liens vers un employeur qui manquent encore de source primaire.",
+                "Dans l’exemple public du parcours enseignant à Atlanta, les épisodes établis et les zones encore ouvertes restent distincts plutôt que comblés par hypothèse."
               ]
             },
             {
-              "heading": "Partager sans saisie personnelle",
+              "heading": "Études institutionnelles et guides de Washington, DC",
               "paragraphs": [
-                "Les exemples publics et les liens partagés reposent uniquement sur des données publiques. Les notes personnelles restent dans l’onglet du lecteur.",
-                "Les récits documentés restent lisibles avec leurs citations ; filtres et cartes facilitent l’exploration sans masquer les pièces d’origine."
+                "Le site publie des études institutionnelles en Médecine et en Soins infirmiers ainsi que des guides pratiques de formation à Washington, DC pour les parcours d’électricien et d’aide-soignant technique (PCT).",
+                "La carte des carrières, le registre des sources, le registre des affirmations et les fiches d’employeurs s’appuient sur la même base relationnelle vérifiée."
+              ]
+            },
+            {
+              "heading": "Confidentialité locale par onglet et licences ouvertes",
+              "paragraphs": [
+                "Door Notes fonctionne sans compte, sans cookie propre et sans suivi analytique. La recherche de métier et d’employeur s’exécute localement dans l’onglet du navigateur et s’efface à la fermeture ; seules les recherches publiques déclenchées manuellement quittent l’appareil.",
+                "Le code applicatif et les chargeurs utilisent la licence MIT, et la compilation éditoriale originale est diffusée sous licence CC BY 4.0."
               ]
             }
           ],
-          "status": "En ligne sur doornotes.org. Les exemples publics associent parcours historiques cités et repères explicites là où les sources manquent encore."
+          "status": "En ligne sur doornotes.org avec 22 histoires de métiers, 166 épisodes, 797 sources unifiées, 343 affirmations, études Médecine et Soins infirmiers et guides de formation DC électricien et PCT. Sans compte ni suivi ; code MIT et compilation éditoriale CC BY 4.0."
         },
         "pt": {
           "sections": [
             {
-              "heading": "Um percurso profissional documentado",
+              "heading": "Vinte e duas histórias profissionais e fontes unificadas",
               "paragraphs": [
-                "O Door Notes segue as pessoas, instituições e decisões que alargaram o acesso a uma profissão, ligando cada passo às fontes que o sustentam.",
-                "No exemplo público dos professores de Atlanta, separo episódios documentados de ligações que ainda carecem de fonte primária, deixando cada lacuna visível em vez de a preencher por suposição."
+                "O Door Notes reúne 22 histórias profissionais, 166 episódios históricos, 797 registos de fontes unificados e 343 afirmações com ligações estáveis. Cada registo separa pessoas, instituições e decisões documentadas das ligações a locais de trabalho que ainda carecem de fonte primária.",
+                "No exemplo público do docente em Atlanta, factos verificados e lacunas em aberto permanecem visivelmente separados em vez de preenchidos por suposição."
               ]
             },
             {
-              "heading": "Partilha sem dados pessoais",
+              "heading": "Estudos institucionais e guias de formação em Washington, DC",
               "paragraphs": [
-                "Os exemplos públicos e os links partilháveis usam apenas dados públicos. As notas pessoais de pesquisa permanecem no separador do leitor.",
-                "Os percursos documentados mantêm-se legíveis junto às citações; filtros e mapas apoiam a exploração sem esconder os documentos de origem."
+                "O site ativo publica estudos institucionais de Medicina e Enfermagem e guias práticos de formação em Washington, DC para Eletricista e Técnico de Apoio ao Paciente (PCT).",
+                "O mapa de carreiras, o registo de fontes, o registo de afirmações e os registos de locais de trabalho partilham a mesma base relacional verificada."
+              ]
+            },
+            {
+              "heading": "Privacidade local no separador e licenças abertas",
+              "paragraphs": [
+                "O Door Notes funciona sem conta, sem cookies próprios e sem analítica de visitantes. A correspondência de cargo e local de trabalho corre localmente no separador do navegador e apaga-se ao fechar; consultas externas a registos públicos só acontecem quando o leitor carrega no botão.",
+                "O código da aplicação e os carregadores usam a licença MIT, enquanto a compilação editorial original segue a licença CC BY 4.0."
               ]
             }
           ],
-          "status": "Ativo em doornotes.org. Os exemplos públicos combinam percursos históricos citados com marcadores explícitos onde ainda faltam fontes."
+          "status": "Online em doornotes.org com 22 histórias profissionais, 166 episódios, 797 fontes unificadas, 343 afirmações, estudos de Medicina e Enfermagem e guias de formação DC para Eletricista e PCT. Sem conta nem rastreio; código MIT e compilação editorial CC BY 4.0."
         }
       }
     },
@@ -1107,25 +1153,25 @@
     {
       "name": "MyCasaPro",
       "slug": "mycasapro",
-      "site": "https://mycasapro.com",
-      "status": "In the lab",
-      "modified": "2026-09-06",
+      "site": "https://www.mycasapro.com/",
+      "status": "Live",
+      "modified": "2026-12-31",
       "seo": {
         "it": {
-          "title": "MyCasaPro — Operazioni per riparazioni domestiche | Armel Tenkiang",
-          "description": "MyCasaPro è il sistema di Armel Tenkiang per coordinare riparazioni domestiche, richieste private, preventivi, appuntamenti, fatture e inviti sicuri ai fornitori."
+          "title": "MyCasaPro — Registro privato di casa | Armel Tenkiang",
+          "description": "MyCasaPro di Armel Tenkiang è un registro domestico privato in Docker locale con Home Passport, privacy EXIF e link a scadenza a 0 $ per artigiani."
         },
         "en": {
-          "title": "MyCasaPro — Private Home-Repair Operations | Armel Tenkiang",
-          "description": "MyCasaPro is Armel Tenkiang’s system for coordinating home repairs, private requests, estimates, appointments, invoices, and secure contractor invitations."
+          "title": "MyCasaPro — Private Home Register | Armel Tenkiang",
+          "description": "MyCasaPro by Armel Tenkiang is a private home register and contractor desk with Home Passport, EXIF privacy, $0 guest links, and local Docker storage."
         },
         "fr": {
-          "title": "MyCasaPro — Suivi privé des travaux domestiques | Armel Tenkiang",
-          "description": "MyCasaPro est le système d’Armel Tenkiang pour coordonner réparations, demandes privées, devis, rendez-vous, factures et invitations sécurisées aux prestataires."
+          "title": "MyCasaPro — Registre privé de la maison | Armel Tenkiang",
+          "description": "MyCasaPro par Armel Tenkiang est un registre privé de la maison en Docker local avec Home Passport, nettoyage EXIF et liens invités à 0 $."
         },
         "pt": {
-          "title": "MyCasaPro — Operações privadas de reparação doméstica | Armel Tenkiang",
-          "description": "MyCasaPro é o sistema de Armel Tenkiang para coordenar reparações, pedidos privados, orçamentos, marcações, faturas e convites seguros a prestadores."
+          "title": "MyCasaPro — Registo privado da casa | Armel Tenkiang",
+          "description": "MyCasaPro por Armel Tenkiang é um registo privado da casa em Docker local com Home Passport, limpeza EXIF e links temporários a 0 $ para prestadores."
         }
       },
       "caseStudy": {
@@ -1134,15 +1180,15 @@
           "items": [
             {
               "term": "Vincolo",
-              "description": "Un flusso di riparazione unisce dati immobiliari privati, allegati e collaboratori che possono non avere un account. L’accesso deve restringersi senza interrompere stime, appuntamenti e approvazioni."
+              "description": "La gestione di una casa unisce stanze, impianti, manuali, foto e artigiani che spesso non hanno un account. L’accesso deve restare circoscritto senza interrompere preventivi, visite e approvazioni."
             },
             {
               "term": "Confine",
-              "description": "L’API Go gestisce autorizzazione, persistenza PostgreSQL e allegati privati. I link per fornitori sono revocabili, scadono e conservano nel database solo l’hash del token."
+              "description": "L’API Go controlla sessioni HTTP-only, Home Passport su PostgreSQL, rimozione dei metadati EXIF e allegati privati. Prima dell’affidamento l’indirizzo resta nascosto e i link ospiti da 0 $ salvano solo l’hash SHA-256."
             },
             {
               "term": "Verifica",
-              "description": "La creazione dell’invito e la coda email vengono registrate insieme. Un worker con lock, tentativi limitati e stato di consegna evita che un guasto SMTP perda l’accesso del fornitore.",
+              "description": "La creazione dell’invito e la coda email vengono salvate insieme su PostgreSQL. Un worker con lock, tentativi limitati e stato di consegna evita che un guasto SMTP faccia perdere l’accesso all’artigiano.",
               "id": "invitation-delivery"
             }
           ],
@@ -1153,15 +1199,15 @@
           "items": [
             {
               "term": "Constraint",
-              "description": "A repair workflow joins private property records, attachments, and contractors who may not have an account. Access has to narrow without breaking estimates, appointments, and approvals."
+              "description": "Home care joins rooms, systems, manuals, photos, and contractors who rarely want another account. Access has to stay narrow without breaking estimates, visits, or approvals."
             },
             {
               "term": "Boundary",
-              "description": "The Go API owns authorization, PostgreSQL persistence, and private attachments. Contractor links are revocable, expire, and retain only a token hash in the database."
+              "description": "The Go API owns HTTP-only sessions, PostgreSQL Home Passport records, EXIF photo scrubbing, and private files. Street addresses stay hidden before award, and $0 expiring guest links store only a SHA-256 token hash."
             },
             {
               "term": "Verification",
-              "description": "Invitation creation and the email outbox are committed together. A worker with leases, bounded retries, and delivery state prevents an SMTP outage from losing contractor access.",
+              "description": "Invitation creation and the email outbox commit together in PostgreSQL. A worker with leases, bounded retries, and visible delivery state prevents an SMTP outage from dropping contractor access.",
               "id": "invitation-delivery"
             }
           ],
@@ -1172,15 +1218,15 @@
           "items": [
             {
               "term": "Contrainte",
-              "description": "Un chantier relie des données immobilières privées, des pièces jointes et des prestataires qui peuvent ne pas avoir de compte. L’accès doit rester étroit sans bloquer devis, rendez-vous et validations."
+              "description": "L’entretien d’une maison relie pièces, équipements, manuels, photos et artisans qui n’ont pas de compte. L’accès doit rester étroit sans bloquer devis, visites et validations."
             },
             {
               "term": "Frontière",
-              "description": "L’API Go contrôle les autorisations, la persistance PostgreSQL et les fichiers privés. Les liens prestataires sont révocables, expirent et seul le hachage du jeton est conservé."
+              "description": "L’API Go contrôle sessions HTTP-only, dossiers Home Passport sous PostgreSQL, nettoyage EXIF et fichiers privés. L’adresse reste masquée avant attribution et les liens invités à 0 $ ne gardent qu’un hachage SHA-256."
             },
             {
               "term": "Vérification",
-              "description": "La création de l’invitation et la file d’envoi sont enregistrées ensemble. Un worker avec verrou, tentatives limitées et état de livraison évite qu’une panne SMTP fasse perdre l’accès au prestataire.",
+              "description": "La création de l’invitation et la file d’envoi s’enregistrent ensemble dans PostgreSQL. Un worker avec verrou, tentatives limitées et état de livraison évite qu’une panne SMTP fasse perdre l’accès.",
               "id": "invitation-delivery"
             }
           ],
@@ -1191,15 +1237,15 @@
           "items": [
             {
               "term": "Restrição",
-              "description": "Uma reparação reúne registos privados da propriedade, anexos e prestadores que podem não ter conta. O acesso tem de ser limitado sem bloquear orçamentos, marcações e aprovações."
+              "description": "A manutenção da casa junta divisões, sistemas, manuais, fotos e prestadores que raramente têm conta. O acesso tem de ser estreito sem travar orçamentos, visitas nem aprovações."
             },
             {
               "term": "Fronteira",
-              "description": "A API Go controla autorização, persistência PostgreSQL e anexos privados. Os links dos prestadores são revogáveis, expiram e apenas o hash do token é guardado."
+              "description": "A API Go controla sessões HTTP-only, registos Home Passport em PostgreSQL, limpeza EXIF e anexos privados. A morada fica oculta antes da adjudicação e os links de convidado a 0 $ guardam apenas o hash SHA-256."
             },
             {
               "term": "Verificação",
-              "description": "A criação do convite e a fila de email são gravadas em conjunto. Um worker com bloqueio, tentativas limitadas e estado de entrega evita que uma falha SMTP elimine o acesso do prestador.",
+              "description": "A criação do convite e a fila de email ficam gravadas juntas em PostgreSQL. Um worker com bloqueio, tentativas limitadas e estado de entrega impede que uma falha SMTP perca o acesso do prestador.",
               "id": "invitation-delivery"
             }
           ],
@@ -1207,16 +1253,16 @@
         }
       },
       "identity": {
-        "descriptor": "Private Home-Repair Operations",
-        "repositoryDescription": "Private home-repair operations for requests, estimates, appointments, invoices, and durable contractor access.",
-        "repository": "Fuzzyslippers412/Mycasapro",
-        "evidenceStatus": "source_reviewed"
+        "descriptor": "Private Home Register",
+        "repositoryDescription": "Private local-first home register and one-handed contractor desk with Home Passport records, EXIF privacy, and $0 expiring guest contractor links.",
+        "evidenceStatus": "source_reviewed",
+        "repository": "Fuzzyslippers412/Mycasapro"
       },
       "summary": {
-        "it": "Sistema privato per riparazioni domestiche: richieste, allegati protetti, preventivi, appuntamenti, fatture e inviti a scadenza per i fornitori.",
-        "en": "Private home-repair operations: secure requests, protected attachments, contractor estimates, appointments, invoices, and expiring guest invitations.",
-        "fr": "Système privé de suivi des réparations : demandes sécurisées, pièces jointes protégées, devis, rendez-vous, factures et invitations temporaires.",
-        "pt": "Sistema privado para reparações domésticas: pedidos seguros, anexos protegidos, orçamentos, marcações, faturas e convites temporários."
+        "it": "Un registro domestico privato e un banco operativo utilizzabile con una mano per gli artigiani. Home Passport organizza stanze, impianti, manuali e la squadra di casa in Docker locale, mentre l’indirizzo nascosto prima dell’affidamento, la rimozione EXIF e i link ospiti a scadenza da 0 $ proteggono i dati di casa.",
+        "en": "A calm private home register and one-handed contractor desk. Home Passport organizes rooms, systems, manuals, and your Home Team in local Docker storage, while pre-award address hiding, EXIF scrubbing, and $0 expiring guest links keep private home records under your control.",
+        "fr": "Un registre privé de la maison et un bureau utilisable d’une main pour les artisans. Home Passport classe pièces, équipements, manuels et Home Team en Docker local, tandis que le masquage d’adresse avant attribution, le nettoyage EXIF et les liens invités temporaires à 0 $ protègent les dossiers du foyer.",
+        "pt": "Um registo privado da casa e um balcão de obra prático para usar com uma mão. O Home Passport organiza divisões, sistemas, manuais e a Home Team em Docker local, enquanto a morada oculta antes da adjudicação, a limpeza EXIF e os links temporários a 0 $ protegem os dados do lar."
       },
       "feature": {
         "item": "invitation-delivery",
@@ -1225,6 +1271,151 @@
           "en": "What if the email fails?",
           "fr": "Et si l’email échoue ?",
           "pt": "E se o email falhar?"
+        }
+      },
+      "siteVerified": true,
+      "links": [
+        {
+          "url": "https://github.com/Fuzzyslippers412/Mycasapro",
+          "labels": {
+            "it": "Repository pubblico",
+            "en": "Public repository",
+            "fr": "Dépôt public",
+            "pt": "Repositório público"
+          }
+        },
+        {
+          "url": "https://github.com/Fuzzyslippers412/Mycasapro#run-locally",
+          "labels": {
+            "it": "Installazione Docker locale",
+            "en": "Local Docker install",
+            "fr": "Installation Docker locale",
+            "pt": "Instalação Docker local"
+          }
+        }
+      ],
+      "media": {
+        "src": "/media/projects/mycasapro-home.png",
+        "width": 1280,
+        "height": 800,
+        "href": "https://www.mycasapro.com/",
+        "alt": {
+          "it": "Sito live di MyCasaPro su www.mycasapro.com con il titolo Care for the place that is yours e i comandi di installazione locale",
+          "en": "Live MyCasaPro site at www.mycasapro.com showing Care for the place that is yours and local Docker install commands",
+          "fr": "Site public MyCasaPro sur www.mycasapro.com affichant Care for the place that is yours et les commandes d’installation locale",
+          "pt": "Site público MyCasaPro em www.mycasapro.com mostrando Care for the place that is yours e os comandos de instalação local"
+        },
+        "caption": {
+          "it": "Sito live su www.mycasapro.com: registro privato di casa con installazione Docker locale per macOS, Linux e Windows.",
+          "en": "Live site at www.mycasapro.com: private home register with one-command local Docker installation for macOS, Linux, and Windows.",
+          "fr": "Site en ligne sur www.mycasapro.com : registre privé de la maison avec installation Docker locale pour macOS, Linux et Windows.",
+          "pt": "Site ativo em www.mycasapro.com: registo privado da casa com instalação Docker local para macOS, Linux e Windows."
+        }
+      },
+      "pageContent": {
+        "it": {
+          "sections": [
+            {
+              "heading": "Home Passport e banco artigiani",
+              "paragraphs": [
+                "MyCasaPro conserva la storia della casa in un unico registro privato invece di disperderla tra messaggi e cartelle. Con Home Passport ogni immobile tiene insieme stanze, impianti con marca, modello e garanzia, manuali in PDF e la propria squadra di casa di professionisti di fiducia.",
+                "Sul lato operativo, l’interfaccia pensata per l’uso con una mano segue l’intero lavoro: richieste di riparazione, preventivi dettagliati, proposte di visita confermate dal proprietario, avvio lavori, varianti approvate, consegna finale con prove fotografiche, garanzie e fatture."
+              ]
+            },
+            {
+              "heading": "Privacy prima dell’affidamento e link a 0 $",
+              "paragraphs": [
+                "L’indirizzo esatto dell’abitazione e gli allegati privati restano riservati finché il proprietario non assegna il lavoro. Quando vengono caricate fotografie da telefono, il server rimuove i metadati EXIF e GPS prima di archiviare i file dietro rotte API autorizzate.",
+                "Un artigiano senza account può aprire una singola richiesta e inviare un preventivo dettagliato a 0 $ tramite un link casuale a 256 bit, revocabile e a scadenza, salvato nel database solo come hash SHA-256. Gli inviti email passano da una outbox PostgreSQL con tentativi controllati e stato visibile."
+              ]
+            },
+            {
+              "heading": "Proprietà locale in Docker e confini attuali",
+              "paragraphs": [
+                "Il sito pubblico www.mycasapro.com distribuisce un’installazione locale con un solo comando per macOS, Linux e Windows. Lo stack gira su 127.0.0.1 con volumi Docker durevoli per PostgreSQL e allegati, un tunnel Cloudflare opzionale per aprire i link dal telefono e una configurazione documentata per server Linux singolo.",
+                "Il codice Stripe Connect e le funzioni di marketplace aperto restano disattivati per impostazione predefinita e non sono attivi in produzione. Anche un servizio cloud ospitato multi-utente non è pubblico."
+              ]
+            }
+          ],
+          "status": "Online su www.mycasapro.com come registro domestico privato in Docker locale con Home Passport, pulizia EXIF, privacy dell’indirizzo prima dell’affidamento e link ospiti a 0 $. I pagamenti Stripe Connect, il marketplace aperto e l’hosting cloud multi-utente restano spenti e non sono attivi."
+        },
+        "en": {
+          "sections": [
+            {
+              "heading": "Home Passport and one-handed contractor desk",
+              "paragraphs": [
+                "MyCasaPro keeps repairs, rooms, systems, documents, and payment history attached to the home rather than scattered across text messages and folders. Home Passport organizes multi-home rooms and spaces, equipment models and warranties, manuals, and your saved Home Team in one private record.",
+                "On the repair side, the one-handed contractor desk follows the job from first request through line-item estimates, homeowner-confirmed visits, explicit work start, blocker updates, approved change orders, photo-backed completion sign-off, warranties, and invoices."
+              ]
+            },
+            {
+              "heading": "Pre-award privacy and $0 guest contractor links",
+              "paragraphs": [
+                "Exact street addresses and private attachments stay withheld until the homeowner awards the job. Uploaded phone photos strip GPS coordinates and EXIF metadata before storage, and every file is served only through authorized Go API routes.",
+                "An unregistered contractor can inspect one shared repair and send an itemized estimate for $0 through an expiring, revocable 256-bit link stored only as a SHA-256 hash. Email delivery commits into a PostgreSQL outbox with bounded retries and visible delivery status."
+              ]
+            },
+            {
+              "heading": "Local Docker ownership and current boundaries",
+              "paragraphs": [
+                "The live site at www.mycasapro.com provides one-command local installation for macOS, Linux, and Windows. The personal stack binds to 127.0.0.1, keeps PostgreSQL and uploads in durable local Docker volumes, supports an optional Cloudflare tunnel for phone invite links, and includes a documented single-server Linux baseline.",
+                "Stripe Connect settlement code and open marketplace discovery stay turned off by default and are not live. A hosted multi-tenant cloud service is also not live today."
+              ]
+            }
+          ],
+          "status": "Live at www.mycasapro.com as a local Docker private home register with Home Passport, EXIF photo scrubbing, pre-award address privacy, and $0 expiring guest contractor links. Stripe Connect checkout, open marketplace features, and hosted cloud deployment stay off by default and are not live."
+        },
+        "fr": {
+          "sections": [
+            {
+              "heading": "Home Passport et bureau artisan",
+              "paragraphs": [
+                "MyCasaPro garde l’historique du logement dans un registre privé plutôt que dispersé entre messages et dossiers. Home Passport réunit pièces et espaces, équipements avec numéros de série et garanties, manuels en PDF et votre Home Team d’artisans habituels pour chaque bien.",
+                "Côté chantier, le bureau conçu pour un usage à une main suit toute la réparation : demandes avec photos, devis détaillés, propositions de visite confirmées, début des travaux, avenants approuvés, réception documentée, garanties et factures."
+              ]
+            },
+            {
+              "heading": "Confidentialité avant attribution et liens à 0 $",
+              "paragraphs": [
+                "L’adresse exacte et les pièces jointes privées restent masquées tant que le propriétaire n’a pas attribué le travail. Les photos envoyées depuis un téléphone perdent leurs coordonnées GPS et métadonnées EXIF avant stockage, et chaque fichier passe par des routes API Go autorisées.",
+                "Un artisan sans compte consulte une demande précise et dépose un devis détaillé à 0 $ via un lien aléatoire de 256 bits, révocable et temporaire, conservé uniquement sous forme de hachage SHA-256. Les envois d’emails s’inscrivent dans une outbox PostgreSQL avec reprises bornées et statut visible."
+              ]
+            },
+            {
+              "heading": "Propriété locale sous Docker et limites actuelles",
+              "paragraphs": [
+                "Le site public www.mycasapro.com propose une installation locale en une commande pour macOS, Linux et Windows. L’ensemble écoute sur 127.0.0.1, garde PostgreSQL et les fichiers dans des volumes Docker locaux durables, accepte un tunnel Cloudflare optionnel pour mobile et documente un déploiement Linux autonome.",
+                "Le code Stripe Connect et la place de marché ouverte restent désactivés par défaut et ne sont pas ouverts au public. Un hébergement cloud mutualisé n’est pas non plus en ligne."
+              ]
+            }
+          ],
+          "status": "En ligne sur www.mycasapro.com comme registre privé de la maison en Docker local avec Home Passport, nettoyage EXIF, masquage de l’adresse avant attribution et liens invités à 0 $. Stripe Connect, la place de marché ouverte et un service cloud hébergé restent désactivés."
+        },
+        "pt": {
+          "sections": [
+            {
+              "heading": "Home Passport e balcão de obra",
+              "paragraphs": [
+                "O MyCasaPro mantém reparações, divisões, sistemas, documentos e histórico de pagamentos ligados à casa em vez de espalhados por mensagens e pastas. O Home Passport organiza divisões de vários imóveis, equipamentos com modelos e garantias, manuais em PDF e a Home Team de profissionais habituais.",
+                "No acompanhamento da obra, o balcão pensado para uso com uma mão cobre todo o percurso: pedidos de reparação, orçamentos discriminados, visitas confirmadas pelo proprietário, início dos trabalhos, alterações aprovadas, entrega com provas fotográficas, garantias e faturas."
+              ]
+            },
+            {
+              "heading": "Privacidade pré-adjudicação e links a 0 $",
+              "paragraphs": [
+                "A morada exata e os ficheiros privados permanecem ocultos até o proprietário adjudicar o serviço. As fotografias carregadas perdem coordenadas GPS e metadados EXIF antes de serem guardadas e todos os anexos passam por rotas autenticadas da API Go.",
+                "Um prestador sem conta revê um pedido partilhado e envia um orçamento detalhado por 0 $ através de um link aleatório de 256 bits, revogável e com prazo, guardado na base de dados apenas como hash SHA-256. Os convites por email seguem por uma outbox PostgreSQL com novas tentativas limitadas e estado visível."
+              ]
+            },
+            {
+              "heading": "Propriedade local em Docker e limites atuais",
+              "paragraphs": [
+                "O site ativo em www.mycasapro.com oferece instalação local num só comando para macOS, Linux e Windows. A instalação pessoal liga apenas em 127.0.0.1, guarda o PostgreSQL e os anexos em volumes Docker locais, suporta um túnel Cloudflare opcional para telemóvel e inclui uma base documentada para servidor Linux único.",
+                "O código Stripe Connect e as funcionalidades de mercado aberto continuam desligados por defeito e não estão ativos. Também não existe um serviço cloud alojado em funcionamento."
+              ]
+            }
+          ],
+          "status": "Online em www.mycasapro.com como registo privado da casa em Docker local com Home Passport, limpeza EXIF, morada oculta antes da adjudicação e links temporários a 0 $. O checkout Stripe Connect, o mercado aberto e o alojamento cloud continuam desativados."
         }
       }
     },
@@ -2072,7 +2263,7 @@
       "site": "https://araduzero.com/",
       "siteVerified": true,
       "status": "Active",
-      "modified": "2026-12-18",
+      "modified": "2026-12-31",
       "identity": {
         "descriptor": "Animated Series and Fighting Game",
         "repositoryDescription": "An original animated series and an Unreal Engine fighting game prototype with reactive opponents and a camera that adapts to arena geometry.",
@@ -2096,10 +2287,10 @@
           "pt": "Ilustração principal de ARADU ZERO com Aradu diante do arco do porto"
         },
         "caption": {
-          "it": "ARADU ZERO unisce la serie animata originale e il prototipo picchiaduro in Unreal Engine su araduzero.com.",
-          "en": "ARADU ZERO combines the original animated series and Unreal Engine fighting game prototype on araduzero.com.",
-          "fr": "ARADU ZERO réunit la série animée originale et le prototype de jeu de combat sous Unreal Engine sur araduzero.com.",
-          "pt": "ARADU ZERO reúne a série de animação original e o protótipo de jogo de luta em Unreal Engine em araduzero.com."
+          "it": "ARADU ZERO di Gwintara Studios su araduzero.com: serie animata con dieci eroi, gioco Roblox live, ARADU Radio a 11 stazioni e prototipo PC in Unreal Engine.",
+          "en": "ARADU ZERO by Gwintara Studios on araduzero.com: 10-hero animated series, live Roblox game, 11-station ARADU Radio, and Unreal Engine PC prototype.",
+          "fr": "ARADU ZERO par Gwintara Studios sur araduzero.com : série animée à dix héros, jeu Roblox en ligne, ARADU Radio à 11 stations et prototype PC Unreal Engine.",
+          "pt": "ARADU ZERO da Gwintara Studios em araduzero.com: série animada de dez heróis, jogo Roblox live, ARADU Radio com 11 estações e protótipo PC em Unreal Engine."
         }
       },
       "links": [
@@ -2111,24 +2302,51 @@
             "fr": "Jeu et aperçus",
             "pt": "Jogo e antevisões"
           }
+        },
+        {
+          "url": "https://araduzero.com/radio/",
+          "labels": {
+            "it": "ARADU Radio (11 stazioni)",
+            "en": "ARADU Radio (11 stations)",
+            "fr": "ARADU Radio (11 stations)",
+            "pt": "ARADU Radio (11 estações)"
+          }
+        },
+        {
+          "url": "https://araduzero.com/cast/",
+          "labels": {
+            "it": "Roster di 10 eroi",
+            "en": "10-hero roster",
+            "fr": "Les 10 héros",
+            "pt": "Elenco de 10 heróis"
+          }
+        },
+        {
+          "url": "https://araduzero.com/merch/",
+          "labels": {
+            "it": "Lookbook The Wardrobe",
+            "en": "The Wardrobe lookbook",
+            "fr": "Lookbook The Wardrobe",
+            "pt": "Lookbook The Wardrobe"
+          }
         }
       ],
       "seo": {
         "it": {
           "title": "ARADU ZERO — Serie animata e picchiaduro | Armel Tenkiang",
-          "description": "ARADU ZERO è una creazione di Gwintara Studios, dove Armel Tenkiang lavora come ricercatore. Serie animata e note sul prototipo in Unreal Engine."
+          "description": "ARADU ZERO è creato da Gwintara Studios, dove Armel Tenkiang lavora come ricercatore: serie con dieci eroi, gioco Roblox live, radio a 11 stazioni e PC."
         },
         "en": {
           "title": "ARADU ZERO — Animated Series and Fighting Game | Armel Tenkiang",
-          "description": "ARADU ZERO is a creation of Gwintara Studios, where Armel Tenkiang works as a researcher. Animated series and Unreal Engine fighting game notes."
+          "description": "ARADU ZERO is created by Gwintara Studios, where Armel Tenkiang works as a researcher: 10-hero series, live Roblox game, 11-station radio, and PC fighter."
         },
         "fr": {
           "title": "ARADU ZERO — Série animée et jeu de combat | Armel Tenkiang",
-          "description": "ARADU ZERO est une création de Gwintara Studios, où Armel Tenkiang travaille comme chercheur. Série animée et notes techniques sur le jeu."
+          "description": "ARADU ZERO est créé par Gwintara Studios, où Armel Tenkiang travaille comme chercheur : série à dix héros, jeu Roblox en ligne, radio 11 stations et PC."
         },
         "pt": {
           "title": "ARADU ZERO — Série de animação e jogo de luta | Armel Tenkiang",
-          "description": "ARADU ZERO é uma criação da Gwintara Studios, onde Armel Tenkiang trabalha como investigador. Série de animação e notas técnicas sobre o jogo."
+          "description": "ARADU ZERO é criado pela Gwintara Studios, onde Armel Tenkiang trabalha como investigador: série de dez heróis, jogo Roblox live, rádio e protótipo PC."
         }
       },
       "caseStudy": {
@@ -2272,11 +2490,11 @@
               "heading": "Chi ha risposto al telefono?",
               "paragraphs": [
                 "In Put Me Through, Harmattan chiede a una testimone se ha sentito Dre rispondere. Lei ricorda di aver sentito il telefono di Tasha annunciare che la chiamata era stata connessa. La distinzione cambia ciò che Harmattan può dedurre dalla registrazione.",
-                "Ho ripreso quella distinzione nei capitoli di New York. Un’impiegata del Comune risulta presente mentre la figlia affigge volantini per ritrovarla. L’albergo ha già registrato l’arrivo di Aradu prima che si presenti. In Shutdown è in discussione il valore di una firma."
+                "Quella distinzione ritorna nei capitoli di New York. Un’impiegata del Comune risulta presente mentre la figlia affigge volantini per ritrovarla. L’albergo ha già registrato l’arrivo di Aradu prima che si presenti. In Shutdown è in discussione il valore di una firma."
               ]
             }
           ],
-          "status": "ARADU ZERO è una creazione di Gwintara Studios, dove lavoro come ricercatore. Le cinque parti della serie sono disponibili in inglese, con la Parte 5 che prosegue fino a Restored e Private Party. Sia il prototipo PC in Unreal Engine 5.9 (MacDemo41–MacDemo58) sia la versione Roblox sono in sviluppo attivo; le misure provengono dalla build Mac, mentre il feeling con il pad e la rete multigiocatore restano aperti."
+          "status": "ARADU ZERO è una creazione di Gwintara Studios, dove lavoro come ricercatore. L’universo live su araduzero.com comprende la serie thriller animata da dieci eroi (Prologo, Episodio 1 Restored ed Episodio 2 Still Here in inglese), il gioco di combattimento live su Roblox, le undici stazioni di ARADU Radio con il podcast Origins 101 e il lookbook The Wardrobe da dodici capi. Il picchiaduro PC in Unreal Engine 5.9 (da MacDemo41 a MacDemo58) è in sviluppo attivo con filmati PC di sviluppo, non il gioco finale."
         },
         "en": {
           "sections": [
@@ -2344,11 +2562,11 @@
               "heading": "Who answered the phone?",
               "paragraphs": [
                 "In Put Me Through, Harmattan asks a witness whether she heard Dre answer. She remembers hearing Tasha’s phone announce a connection. The distinction changes what Harmattan can infer from the recording.",
-                "I returned to that distinction in the New York chapters. A clerk appears on a city attendance register while her daughter puts up missing-person posters. The hotel has checked Aradu in before he arrives. By Shutdown, the disputed evidence is a signature."
+                "That distinction returns in the New York chapters. A clerk appears on a city attendance register while her daughter puts up missing-person posters. The hotel has checked Aradu in before he arrives. By Shutdown, the disputed evidence is a signature."
               ]
             }
           ],
-          "status": "ARADU ZERO is a creation of Gwintara Studios, where I work as a researcher. The five parts of the series are available in English, with Part 5 continuing through Restored and Private Party. Both the Unreal Engine 5.9 PC prototype (MacDemo41–MacDemo58) and the Roblox build are in active development; measurements here come from the Mac build, while live controller feel and multi-player networking remain open."
+          "status": "ARADU ZERO is a creation of Gwintara Studios, where I work as a researcher. The live universe at araduzero.com spans the 10-hero animated sci-fi thriller series (Prologue, Episode 1 Restored, and Episode 2 Still Here in English), the live 10-hero Roblox fighting game, 11-station ARADU Radio with the Origins 101 podcast, and The Wardrobe 12-piece lookbook. The Unreal Engine 5.9 PC fighter (MacDemo41 to MacDemo58) remains in active development, with PC reels labeled as development PC gameplay rather than the final game."
         },
         "fr": {
           "sections": [
@@ -2416,11 +2634,11 @@
               "heading": "Qui a répondu au téléphone ?",
               "paragraphs": [
                 "Dans Put Me Through, Harmattan demande à une témoin si elle a entendu Dre répondre. Elle se souvient que le téléphone de Tasha a annoncé que la communication était établie. Cette nuance change ce que Harmattan peut déduire de l’enregistrement.",
-                "J’ai repris cette distinction dans les chapitres new-yorkais. Une employée de la ville est inscrite comme présente alors que sa fille placarde des avis de disparition. L’hôtel a déjà enregistré l’arrivée d’Aradu avant qu’il ne se présente. Dans Shutdown, la preuve contestée est une signature."
+                "Cette distinction revient dans les chapitres new-yorkais. Une employée de la ville est inscrite comme présente alors que sa fille placarde des avis de disparition. L’hôtel a déjà enregistré l’arrivée d’Aradu avant qu’il ne se présente. Dans Shutdown, la preuve contestée est une signature."
               ]
             }
           ],
-          "status": "ARADU ZERO est une création de Gwintara Studios, où je travaille comme chercheur. Les cinq parties de la série sont disponibles en anglais, la partie 5 se poursuivant jusqu’à Restored et Private Party. Le prototype PC sous Unreal Engine 5.9 (MacDemo41–MacDemo58) et la version Roblox sont en développement actif ; les mesures proviennent de la version Mac, tandis que le ressenti manette en main et le réseau multijoueur restent ouverts."
+          "status": "ARADU ZERO est une création de Gwintara Studios, où je travaille comme chercheur. L’univers en ligne sur araduzero.com réunit la série thriller animée à dix héros (Prologue, Épisode 1 Restored et Épisode 2 Still Here en anglais), le jeu de combat en ligne sur Roblox, les onze stations d’ARADU Radio avec le podcast Origins 101 et le lookbook The Wardrobe de douze pièces. Le prototype PC sous Unreal Engine 5.9 (MacDemo41 à MacDemo58) reste en développement actif, avec des séquences PC de développement qui ne représentent pas le jeu final."
         },
         "pt": {
           "sections": [
@@ -2488,11 +2706,11 @@
               "heading": "Quem atendeu o telefone?",
               "paragraphs": [
                 "Em Put Me Through, Harmattan pergunta a uma testemunha se ouviu Dre atender. Ela lembra-se de ouvir o telefone de Tasha anunciar que a chamada tinha sido estabelecida. A diferença altera o que Harmattan pode deduzir da gravação.",
-                "Regressei a essa distinção nos capítulos de Nova Iorque. Uma funcionária municipal consta do registo de presenças enquanto a filha afixa cartazes à sua procura. O hotel registou a entrada de Aradu antes da sua chegada. Em Shutdown, a prova em disputa é uma assinatura."
+                "Essa distinção regressa nos capítulos de Nova Iorque. Uma funcionária municipal consta do registo de presenças enquanto a filha afixa cartazes à sua procura. O hotel registou a entrada de Aradu antes da sua chegada. Em Shutdown, a prova em disputa é uma assinatura."
               ]
             }
           ],
-          "status": "ARADU ZERO é uma criação da Gwintara Studios, onde trabalho como investigador. As cinco partes da série estão disponíveis em inglês, com a Parte 5 a avançar até Restored e Private Party. Tanto o protótipo de PC em Unreal Engine 5.9 (MacDemo41–MacDemo58) como a versão Roblox estão em desenvolvimento ativo; as medições vêm da versão Mac, enquanto a sensação no comando e a rede multijogador continuam em aberto."
+          "status": "ARADU ZERO é uma criação da Gwintara Studios, onde trabalho como investigador. O universo ativo em araduzero.com reúne a série thriller animada de dez heróis (Prólogo, Episódio 1 Restored e Episódio 2 Still Here em inglês), o jogo de luta live no Roblox, as onze estações da ARADU Radio com o podcast Origins 101 e o lookbook The Wardrobe de doze peças. O jogo de PC em Unreal Engine 5.9 (MacDemo41 a MacDemo58) continua em desenvolvimento ativo, com capturas identificadas como jogabilidade PC de desenvolvimento e não o jogo final."
         }
       }
     }

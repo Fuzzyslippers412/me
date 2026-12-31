@@ -79,7 +79,27 @@ const illustrations = {
             <path d="M58 144c44-58 118-92 204-76" fill="none" stroke="#e9ab64" stroke-width="3" stroke-linecap="round"/>
             <path d="M92 152c38-42 96-66 164-56" fill="none" stroke="#f6d8ad" stroke-width="1.3" stroke-dasharray="6 5"/>
             <g fill="#f6d8ad" class="four-art-mono" letter-spacing="0.6"><text x="24" y="34" font-size="11">201 ms frame check</text></g>
-            <g stroke="#e9ab64" stroke-width="1.5"><path d="M24 182h272"/><path d="M72 176v12m72-12v12m72-12v12m64-12v12"/></g>`
+            <g stroke="#e9ab64" stroke-width="1.5"><path d="M24 182h272"/><path d="M72 176v12m72-12v12m72-12v12m64-12v12"/></g>`,
+
+  "mycasapro": (copy) => `<defs><pattern id="mcp-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0h14" fill="none" stroke="#d5cfc2" stroke-width=".75"/></pattern></defs>
+            <rect width="320" height="206" fill="#f1eee7"/><rect width="320" height="206" fill="url(#mcp-grid)"/>
+            <g transform="translate(24 30)" stroke="#284235" stroke-width="1.8" stroke-linejoin="round" fill="none">
+              <path d="M12 68 78 18l66 50v72H12z" fill="#fbfaf6"/>
+              <path d="M2 71 78 12l76 59" stroke="#365747" stroke-width="2.6" stroke-linecap="round"/>
+              <rect x="61" y="96" width="34" height="44" fill="#365747"/>
+              <rect x="28" y="84" width="22" height="22" fill="#e7e2d7"/>
+              <rect x="106" y="84" width="22" height="22" fill="#e7e2d7"/>
+              <path d="M12 140h132"/>
+            </g>
+            <g transform="translate(178 28)">
+              <rect width="120" height="144" fill="#fbfaf6" stroke="#284235" stroke-width="1.5"/>
+              <rect x="8" y="8" width="104" height="128" fill="none" stroke="#ccc6b9" stroke-width=".9"/>
+              <text x="16" y="27" font-size="8.5" letter-spacing="1.2" class="four-art-mono" fill="#365747">${escapeHtml(copy.register || "HOME REGISTER")}</text>
+              <path d="M16 35h88" stroke="#365747" stroke-width="1.2"/>
+              <path d="M16 52h84M16 64h64M16 82h84M16 94h54" stroke="#7a756b" stroke-width="1.2"/>
+              <rect x="16" y="108" width="88" height="20" fill="#365747"/>
+              <text x="60" y="121" text-anchor="middle" font-size="8.5" letter-spacing="1" class="four-art-mono" fill="#f1eee7">127.0.0.1</text>
+            </g>`
 };
 
 export function renderExhibitArt(slug, copy) {

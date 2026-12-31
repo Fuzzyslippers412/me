@@ -108,6 +108,10 @@ for (const project of projectData.projects || []) {
     dateModified: project.modified,
     disambiguatingDescription: project.identity.descriptor,
     ...applicationDetails(project, "WebApplication"),
+    ...(project.slug === "aradu-zero" ? {
+      producer: { "@type": "Organization", name: "Gwintara Studios" },
+      publisher: { "@type": "Organization", name: "Gwintara Studios" }
+    } : {}),
     creator: {
       "@type": "Person",
       "@id": "https://armeltenkiang.com/#person",
@@ -120,9 +124,12 @@ for (const project of projectData.projects || []) {
     },
     subjectOf: { "@type": "WebPage", "@id": personalProjectPage }
   };
+  const creatorLine = project.slug === "aradu-zero"
+    ? `<p class="project-creator">Created by Gwintara Studios, where <a href="${personalProjectPage}" rel="author">Armel Tenkiang</a> works as a researcher.</p>`
+    : `<p class="project-creator">Created by <a href="${personalProjectPage}" rel="author">Armel Tenkiang</a>.</p>`;
   const snippet = [
     `<!-- Reciprocal project identity for ${escapeHtml(project.name)}. Keep the visible creator line. -->`,
-    `<p class="project-creator">Created by <a href="${personalProjectPage}" rel="author">Armel Tenkiang</a>.</p>`,
+    creatorLine,
     '<script type="application/ld+json">',
     JSON.stringify(schema, null, 2),
     "</script>",

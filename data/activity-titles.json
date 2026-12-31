@@ -28,5 +28,35 @@
     "it": "Storie di infermieristica, insegnamento e informatica con prove sui luoghi di lavoro",
     "fr": "Histoires des soins infirmiers, de l’enseignement et de l’informatique avec preuves sur les lieux de travail",
     "pt": "Histórias de enfermagem, ensino e informática com evidência sobre locais de trabalho"
+  },
+  "b9be46f": {
+    "en": "Refine career-map claim links, feedback length, search, and mobile touch targets",
+    "it": "Collegamenti alle affermazioni della mappa carriere, ricerca e bersagli tattili su mobile",
+    "fr": "Liens de preuves sur la carte des carrières, recherche et zones tactiles mobiles",
+    "pt": "Ligações às afirmações no mapa de carreiras, pesquisa e alvos táteis móveis"
+  },
+  "012be72": {
+    "en": "Verify the SQLite database export across macOS and Linux builds",
+    "it": "Verifica dell’esportazione SQLite nelle build CI su macOS e Linux",
+    "fr": "Vérification de l’export SQLite dans les compilations CI sur macOS et Linux",
+    "pt": "Verificação da exportação SQLite nas compilações CI em macOS e Linux"
+  },
+  "81b0aed": {
+    "en": "Expand job-title accuracy, unified source citations, and Worker rate limits",
+    "it": "Precisione sui titoli di lavoro, citazioni unificate e limiti di richiesta del Worker",
+    "fr": "Précision des intitulés de poste, citations unifiées et limites de requêtes du Worker",
+    "pt": "Precisão nos títulos profissionais, citações unificadas e limites de pedidos no Worker"
+  },
+  "1e46dee": {
+    "en": "Add Home Passport records for rooms, systems, manuals, and Home Team",
+    "it": "Aggiunta di Home Passport per stanze, impianti, manuali e squadra di casa",
+    "fr": "Ajout de Home Passport pour pièces, équipements, manuels et artisans habituels",
+    "pt": "Adição do Home Passport para divisões, sistemas, manuais e equipa da casa"
+  },
+  "04601e8": {
+    "en": "Test homeowner and contractor workflows end to end in a real browser",
+    "it": "Verifica completa dei flussi proprietario e artigiano in un browser reale",
+    "fr": "Vérification complète des parcours propriétaire et artisan dans un vrai navigateur",
+    "pt": "Verificação completa dos fluxos de proprietário e prestador num navegador real"
   }
 }

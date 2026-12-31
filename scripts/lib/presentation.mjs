@@ -62,7 +62,10 @@ export function enhancePresentation(html, { lang, route, config, project, projec
   }
   if (project?.slug === "mycasapro") {
     html = html.replace(/\s*<figure class="system-map"[\s\S]*?<\/figure>/, "");
-    html = html.replace(/(<div class="cta">[\s\S]*?<\/div>)/, `$1\n<!-- presentation:diagram:start -->\n${renderInvitationBoundary(lang)}\n<!-- presentation:diagram:end -->`);
+    const anchor = project.media
+      ? /(<figure class="project-media project-media--case-study"[\s\S]*?<\/figure>)/
+      : /(<div class="cta">[\s\S]*?<\/div>)/;
+    html = html.replace(anchor, `$1\n<!-- presentation:diagram:start -->\n${renderInvitationBoundary(lang)}\n<!-- presentation:diagram:end -->`);
   }
   const architecture = renderArchitecture(project?.slug || (route === `${config.research}galidima/` ? "galidima" : ""), lang);
   if (architecture) {

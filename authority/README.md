@@ -17,7 +17,7 @@ These files are deployment patches for profiles and project sites outside the pe
 | Home | blocked | No verified public destination; no external authorship patch is generated. |
 | Door Notes | ready | Install the visible creator line and matching JSON-LD on https://doornotes.org/. |
 | MUDECA Tri-State | ready | Install the visible creator line and matching JSON-LD on https://mudecatristate.org/. |
-| MyCasaPro | ready | Install the visible creator line and matching JSON-LD on https://mycasapro.com. |
+| MyCasaPro | ready | Install the visible creator line and matching JSON-LD on https://www.mycasapro.com/. |
 | Liga do Povo | ready | Install the visible creator line and matching JSON-LD on https://ligadopovo.com. |
 | THEO | ready | Install the visible creator line and matching JSON-LD on https://www.theo.farm/about. |
 | Au Jour Le Jour | ready | Install the visible creator line and matching JSON-LD on https://aujourlejour.xyz. |

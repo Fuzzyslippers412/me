@@ -58,7 +58,7 @@ body {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0 18px;
+  gap: 8px 18px;
 }
 
 #main-content .breadcrumbs {
@@ -178,7 +178,7 @@ body {
 #main-content .atlas-heading .page-byline,
 #main-content .atlas-heading .page-meta .page-updated {
   order: 2;
-  margin-top: 8px;
+  margin-top: 12px;
   font: 400 0.8125rem/1.5 var(--mono);
   color: var(--muted);
 }
@@ -229,6 +229,20 @@ body {
   line-height: 1.64;
 }
 
+#main-content .editorial-notes .technical-notes a {
+  text-decoration: none;
+}
+
+#main-content .editorial-notes .technical-notes a span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#main-content .editorial-notes .technical-notes a small {
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
 #main-content .page-section > p a,
 #main-content .page-section li a {
   color: var(--slate);
@@ -249,6 +263,10 @@ body {
 
 #main-content:has(> .project-media) > :is(.study-intro, .page-section:not(:has(h2))) {
   grid-column: 1;
+}
+
+#main-content:has(> .project-media) > .page-section:not(:has(h2)) > .river-thread {
+  display: none;
 }
 
 #main-content .study-intro .page-section {
@@ -298,6 +316,13 @@ body {
   background: var(--ground);
 }
 
+#main-content .page-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 6px;
+}
+
 .contents-disclosure > summary,
 .study-nav small,
 .project-evidence-grid dt,
@@ -331,6 +356,8 @@ body {
 
 /* Architecture & System Diagrams */
 #main-content > figure:not(.project-media) {
+  position: relative;
+  z-index: 1;
   padding: clamp(20px, 2.8vw, 34px);
   background: var(--ground);
   margin: 0 0 var(--space);

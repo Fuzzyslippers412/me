@@ -384,7 +384,7 @@ const researchOutputData = JSON.parse(await fs.readFile(path.join(rootDir, "data
 const updateNotes = JSON.parse(await fs.readFile(path.join(rootDir, "data/update-notes.json"), "utf8"));
 const renderedUpdates = JSON.parse(await fs.readFile(path.join(rootDir, "data/updates.json"), "utf8"));
 const myCasa = projectData.projects?.find((project) => project.name === "MyCasaPro");
-if (myCasa?.status !== "In the lab") errors.push("data/projects.json: MyCasaPro must remain In the lab");
+if (myCasa?.status !== "Live" || !publicProjectSite(myCasa)) errors.push("data/projects.json: MyCasaPro must remain Live with a verified public site");
 
 const manifest = JSON.parse(await fs.readFile(path.join(rootDir, "site.webmanifest"), "utf8"));
 if (!(manifest.icons || []).some((icon) => icon.src === "/favicon-48.png" && icon.sizes === "48x48")) {
@@ -411,7 +411,7 @@ for (const priorityUrl of siteData.priority_urls || []) {
 
 const projectNames = new Set();
 const projectSlugs = new Set();
-const flagshipOrder = ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero"];
+const flagshipOrder = ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero", "mycasapro"];
 if (JSON.stringify(selectedProjects) !== JSON.stringify(flagshipOrder)) {
   errors.push(`data/editorial.json: flagship order must be ${flagshipOrder.join(", ")}`);
 }
@@ -897,7 +897,7 @@ for (const [homeFile, projectsFile] of [
     if (projectCards.get(project.slug) !== normalizeText(escapeHtml(indexCopy))) errors.push(`${projectsFile}: ${project.name} summary differs from its source record`);
   }
   if (homeCards.size !== projectData.projects.length) errors.push(`${homeFile}: unexpected homepage selection count`);
-  if ((homeHtml.match(/class="project-media project-media--exhibit"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected five flagship product figures`);
+  if ((homeHtml.match(/class="project-media project-media--exhibit"/g) || []).length !== flagshipOrder.length) errors.push(`${homeFile}: expected ${flagshipOrder.length} flagship product figures`);
   if (!homeHtml.includes('<section class="research-interlude" id="research"') || !homeHtml.includes(`${projectData.projects.find((project) => project.slug === "home")?.name}</a></h3>`) || !homeHtml.includes("Galidima</a></h3>") || !homeHtml.includes("Au Jour Le Jour</a></h3>")) {
     errors.push(`${homeFile}: missing unified research section or core projects`);
   }

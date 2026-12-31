@@ -10,7 +10,7 @@ Computer scientist and researcher working on distributed systems, local-first so
 - [Home](https://armeltenkiang.com/en/projects/home/) — Local Household Systems. Private development.
 - [Door Notes](https://armeltenkiang.com/en/projects/door-notes/) — Black Professional History. Live.
 - [MUDECA Tri-State](https://armeltenkiang.com/en/projects/mudeca/) — M’muock Community Platform. Live.
-- [MyCasaPro](https://armeltenkiang.com/en/projects/mycasapro/) — Private Home-Repair Operations. In the lab.
+- [MyCasaPro](https://armeltenkiang.com/en/projects/mycasapro/) — Private Home Register. Live.
 - [Liga do Povo](https://armeltenkiang.com/en/projects/liga-do-povo/) — Pickup Football Directory. Live.
 - [THEO](https://armeltenkiang.com/en/projects/theo-farm/) — Agricultural Intelligence. Live.
 - [Au Jour Le Jour](https://armeltenkiang.com/en/projects/au-jour-le-jour/) — Private Household Ledger. Live.

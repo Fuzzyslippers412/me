@@ -174,12 +174,40 @@ test("private repository updates still require the public marker and never expos
   assert.equal(items[0].url, "https://example.invalid/");
 });
 
+test("branch-targeted private sources query the configured branch and stay marked-only", async (t) => {
+  const f = await feedFixture(t);
+  const { sources } = await readJson(path.join(root, "data/sources.json"));
+  const aradu = sources.find((item) => item.name === "ARADU ZERO");
+  assert.equal(aradu.repo, "Fuzzyslippers412/aradu-zero-site");
+  assert.equal(aradu.branch, "live");
+  assert.equal(aradu.visibility, "private");
+  assert.equal(aradu.publish_mode, "marked");
+  await put(path.join(f.site, "data/sources.json"), { sources: [aradu], profile: { github_user: "fixture-user" } });
+  const commit = (message) => ({ sha: "f38991b123456", html_url: "https://github.com/Fuzzyslippers412/aradu-zero-site/commit/f38991b", commit: {
+    message, author: { date: "2026-12-31T09:24:00Z" }
+  } });
+  await put(f.responses, {
+    "https://api.github.com/repos/Fuzzyslippers412/aradu-zero-site/commits?per_page=10&sha=live": { body: [
+      commit("Internal staging commit"),
+      commit("PUBLIC_UPDATE: Release Origins 101 radio chapters")
+    ] },
+    "https://api.github.com/graphql": { body: profileResponse }
+  });
+  const result = await f.run("build-updates");
+  assert.equal(result.code, 0, result.stderr);
+  const { items } = await readJson(path.join(f.site, "data/updates.json"));
+  assert.equal(items.length, 1);
+  assert.equal(items[0].title, "Release Origins 101 radio chapters");
+  assert.equal(items[0].url, "https://araduzero.com/");
+  assert.equal(items[0].verified_commit, "f38991b");
+});
+
 test("MyCasaPro collects verified commits directly without requesting the missing website feed", async (t) => {
   const f = await feedFixture(t);
   const { sources } = await readJson(path.join(root, "data/sources.json"));
   const source = sources.find((item) => item.name === "MyCasaPro");
   assert.equal(source.repo, "Fuzzyslippers412/Mycasapro");
-  assert.equal(source.site, "https://mycasapro.com");
+  assert.equal(source.site, "https://www.mycasapro.com/");
   assert.equal(source.feed, undefined);
   await put(path.join(f.site, "data/sources.json"), { sources: [source], profile: { github_user: "fixture-user" } });
   const url = "https://github.com/Fuzzyslippers412/Mycasapro/commit/abcdef1234567";

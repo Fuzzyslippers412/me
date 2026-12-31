@@ -74,7 +74,7 @@ const cleanUpdateTitle = (value) => {
   return title ? `${title[0].toUpperCase()}${title.slice(1)}` : "Update";
 };
 
-const HOUSEKEEPING_RE = /^(chore|ci|build|style|test|docs)(\([^)]+\))?:|^merge\b|^wip\b|^save (local|remaining)|^initial commit$|\b(css gradients?|thick borders|soften kicker|remove em-?dash(?:es)?|og share card|self-host (?:fontshare|newsreader|switzer|gambetta|satoshi))\b/i;
+const HOUSEKEEPING_RE = /^(chore|ci|build|style|test|docs)(\([^)]+\))?:|^merge\b|^wip\b|^save (local|remaining)|^initial commit$|^match the smoke test\b|\b(css gradients?|thick borders|soften kicker|remove em-?dash(?:es)?|og share card|agent instructions|self-host (?:fontshare|newsreader|switzer|gambetta|satoshi))\b/i;
 
 const isPresentableUpdate = (item) => {
   if (!isUpdateItem(item)) return false;
@@ -204,8 +204,12 @@ const fetchGitHubUpdates = async (source) => {
   }
 
   try {
+    const commitParams = new URLSearchParams({ per_page: "10" });
+    if (source.branch) {
+      commitParams.set("sha", String(source.branch));
+    }
     const response = await fetch(
-      `https://api.github.com/repos/${source.repo}/commits?per_page=10`,
+      `https://api.github.com/repos/${source.repo}/commits?${commitParams}`,
       { headers }
     );
     if (!response.ok) {
@@ -445,7 +449,8 @@ const fetchGitHubRepoCommitCountSince = async (source, author, since) => {
         per_page: "100",
         page: String(page),
         since,
-        author
+        author,
+        ...(source.branch ? { sha: String(source.branch) } : {})
       });
       const response = await fetch(`https://api.github.com/repos/${source.repo}/commits?${params}`, { headers });
       if (!response.ok) {

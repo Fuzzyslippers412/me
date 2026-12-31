@@ -113,12 +113,12 @@ for (const lang of locales) {
     assert.ok(html.includes(`href="${config.research}observatory/"`), `Missing homepage Observatory link for ${lang}`);
     assert.ok(!html.includes(`href="${config.research}#technical-notes"`), `Technical notes link should be removed from homepage for ${lang}`);
     assert.equal((html.match(/class="boundary-figure"/g) || []).length, 0);
-    assert.equal((html.match(/class="project-aside"/g) || []).length, 1);
+    assert.equal((html.match(/class="project-aside"/g) || []).length, 2);
     assert.match(html, /class="river-thread"[^>]*aria-hidden="true"/);
     const cards = [...html.matchAll(/<article[^>]+data-project="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(selectedProjects, ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero"]);
+    assert.deepEqual(selectedProjects, ["kinfolio", "door-notes", "theo-farm", "mudeca", "aradu-zero", "mycasapro"]);
     assert.equal(cards.length, projectData.projects.length);
-    assert.equal((html.match(/class="project-media project-media--exhibit"/g) || []).length, 5);
+    assert.equal((html.match(/class="project-media project-media--exhibit"/g) || []).length, 6);
     for (const slug of selectedProjects) assert.ok(html.includes(`data-project-media="${slug}"`));
     assert.match(html, /<section class="research-interlude" id="research"/);
     for (const name of ["Home", "Galidima", "Au Jour Le Jour"]) assert.match(html, new RegExp(`<h3\\b[^>]*><a [^>]*>${name}<\\/a><\\/h3>`));

@@ -5,10 +5,10 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "MyCasaPro",
-  "url": "https://mycasapro.com",
-  "description": "MyCasaPro is Armel Tenkiang’s system for coordinating home repairs, private requests, estimates, appointments, invoices, and secure contractor invitations.",
-  "dateModified": "2026-09-06",
-  "disambiguatingDescription": "Private Home-Repair Operations",
+  "url": "https://www.mycasapro.com/",
+  "description": "MyCasaPro by Armel Tenkiang is a private home register and contractor desk with Home Passport, EXIF privacy, $0 guest links, and local Docker storage.",
+  "dateModified": "2026-12-31",
+  "disambiguatingDescription": "Private Home Register",
   "applicationCategory": "WebApplication",
   "operatingSystem": "Web",
   "creator": {
@@ -19,7 +19,7 @@
   },
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://mycasapro.com"
+    "@id": "https://www.mycasapro.com/"
   },
   "subjectOf": {
     "@type": "WebPage",
